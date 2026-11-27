@@ -15,6 +15,7 @@
       "1": "an offering received; going through",
       "3": "fitting; the harvest cut in time",
       "4": "to hold steady; a divining",
+      "6": "no, without",
       "7": "blame that comes back"
     },
     "rendering": [
@@ -37,9 +38,14 @@
       "zh": "官有渝，貞吉。出門交有功。",
       "gloss": {
         "0": "office, official; a hall",
+        "1": "there is",
         "2": "to change, to alter",
+        "4": "holding steady; a steady divining",
+        "5": "in accord",
+        "7": "to go out",
         "8": "gate",
         "9": "to cross, to mix, to exchange",
+        "10": "there is",
         "11": "work done, result"
       },
       "rendering": [
@@ -62,8 +68,8 @@
         "6": "man, husband"
       },
       "rendering": [
-        "[[Tied|tied]] to the small child,",
-        "[[the grown man is lost|little-grown]]."
+        "[[Tied|tied]] to the small child:",
+        "[[losing the grown man|little-grown]]."
       ],
       "comment": "An open line in the center of the lower trigram. It can follow down to the firm line under it, or up to the firm fifth line that answers it. The line shows one tie and its cost. It gives no verdict word. The Chinese does not say that the choice is wrong; [[Legge's English does|legge-follow]]. It says that a tie in one direction is a loss in the other."
     },
@@ -72,14 +78,22 @@
       "zh": "係丈夫，失小子。隨，有求得利，居貞。",
       "gloss": {
         "0": "to tie, to bind",
+        "1": "a measure of height; grown",
+        "2": "man, husband",
+        "4": "to lose, to let slip",
+        "5": "small",
+        "6": "child, son",
+        "8": "to follow; following",
+        "10": "there is",
         "11": "to seek",
         "12": "to get",
+        "13": "fitting; gain",
         "15": "to stay, to dwell",
         "16": "to hold steady; a divining"
       },
       "rendering": [
-        "Tied to the grown man,",
-        "the small child is lost.",
+        "Tied to the grown man:",
+        "losing the small child.",
         "Following: [[what is sought is found|sought]].",
         "Fitting to stay in place and hold steady."
       ],
@@ -89,20 +103,27 @@
       "label": "九四",
       "zh": "隨有獲，貞凶。有孚在道，以明，何咎。",
       "gloss": {
+        "0": "to follow; following",
+        "1": "there is",
         "2": "a catch in the hunt; to capture",
+        "4": "holding steady; a divining",
         "5": "out of accord",
+        "7": "there is",
         "8": "trust; a pledge; captives",
+        "9": "at, on",
         "10": "road, way",
+        "12": "by this, thereby",
         "13": "bright, clear",
-        "15": "what?"
+        "15": "what?",
+        "16": "fault; blame that comes back"
       },
       "rendering": [
         "Following [[makes a catch|catch]].",
         "Holding steady: out of accord.",
-        "[[Trust on the road|trust-road]], and by its light:",
+        "[[Trust on the road|trust-road]], and by this, clear:",
         "what fault?"
       ],
-      "comment": "A firm line just under the ruler's place. Others follow it, and it gains. To hold on to that gain is out of accord in this place, because the gain belongs to the fifth line's time, not to the fourth line. The second half turns the scene. When the bond is on the open road and seen in the light, the line asks: what fault is there?"
+      "comment": "A firm line just under the ruler's place. Others follow it, and it gains. The line calls holding steady here out of accord. Commentators who read by position explain it: a minister who draws the ruler's followers is in danger. The second half turns the scene. When the bond is on the open road and clear to see, the line asks: what fault is there?"
     },
     {
       "label": "九五",
@@ -125,16 +146,21 @@
       "gloss": {
         "0": "to seize, to hold back",
         "1": "to tie, to bind",
+        "2": "it, them (what is bound)",
         "4": "then",
         "5": "to follow; from",
         "6": "a cord; to bind fast",
+        "7": "it, them (what is bound)",
+        "9": "the king",
+        "10": "to use; thereby",
         "11": "here: to make offering (享)",
+        "12": "at, on",
         "13": "west",
         "14": "mountain"
       },
       "rendering": [
-        "Seized and tied,",
-        "then followed and [[bound fast|bound-fast]].",
+        "Seized and tied;",
+        "then, following on, [[bound fast|bound-fast]].",
         "The king [[makes offering|offering]]",
         "on [[the western mountain|west-mountain]]."
       ],
@@ -144,7 +170,7 @@
   "notes": {
     "four-words": {
       "kind": "history",
-      "title": "Lady Mu Jiang reads this line",
+      "title": "Lady Mu Jiang reads this judgment",
       "body": "The Zuozhuan (Duke Xiang, year 9) tells a story about this judgment. Lady Mu Jiang of Lu was confined after a plot. She divined, and the result changed into 隨. The scribe said that Following means getting out. She answered with the text: 元亨利貞无咎. She explained the four words as four qualities, and she said that she had none of them. So the 'no fault' was not for her, and she said she would die there. It is the earliest known reading of 元亨利貞 as four qualities. The older reading takes two phrases: a great offering received, and a fitting divining.",
       "src": [
         "Zuozhuan, Xiang 9"
@@ -168,7 +194,7 @@
     "tuan-time": {
       "kind": "wings",
       "title": "Following the time",
-      "body": "The 彖 (Tuan) reads the figure this way: 剛來而下柔，動而說, 'the firm comes and goes below the open; movement, and gladness'. Then: 天下隨時，隨時之義大矣哉, 'all under the sky follows the time; great indeed is the sense of following the time'. This belongs to the Ten Wings, centuries after the line texts. It moves the question from 'whom to follow' to 'when'. Some old editions are reported to read 隨之, 'follows it', where ours reads 隨時. In both forms, the firm goes below the open first, and then the world follows."
+      "body": "The 彖 (Tuan) reads the figure this way: 剛來而下柔，動而說, 'the firm comes and goes below the open; movement, and gladness'. Then: 天下隨時，隨時之義大矣哉, 'all under the sky follows the time; great indeed is the sense of following the time'. This belongs to the Ten Wings, centuries after the line texts. It moves the question from 'whom to follow' to 'when'. Some old editions are reported to read 隨之, 'follows it', where the received text reads 隨時. In both forms, the firm goes below the open first, and then the world follows."
     },
     "office": {
       "kind": "gap",
@@ -188,22 +214,22 @@
     "little-grown": {
       "kind": "pair",
       "title": "The small child and the grown man",
-      "body": "Lines two and three are one sentence said two ways. 係小子，失丈夫: tied to the small child, the grown man is lost. 係丈夫，失小子: tied to the grown man, the small child is lost. 小子 is a boy or a junior. 丈夫 is a man of full height. The 小象 says of line two: 弗兼與也, 'both cannot be kept together'. The text does not call the small one bad and the grown one good. Only line three gets a result word. Each tie makes its loss, and the pair shows that following always has this second side."
+      "body": "Lines two and three are one sentence said two ways. 係小子，失丈夫: tied to the small child, losing the grown man. 係丈夫，失小子: tied to the grown man, losing the small child. 小子 is a boy or a junior. 丈夫 is a man of full height. The 小象 says of line two: 弗兼與也, 'both cannot be kept together'. The text does not call the small one bad and the grown one good. Only line three gets a result word. Each tie makes its loss, and the pair shows that following always has this second side."
     },
     "sought": {
       "kind": "gap",
       "title": "Where the phrase breaks",
-      "body": "The text given here punctuates 隨，有求得利，居貞. Most editions break the words as 隨有求得，利居貞: 'following: seeking finds; fitting to stay and hold steady'. The second way keeps the common formula 利…貞 together, so we render it. The first way would say 'what is sought brings gain; stay steady'. The old text had no punctuation at all. Each comma is an editor's reading. 居 is to stay in one's place. It appears with 貞 in other lines of the book, for example in hexagram 3, 利居貞."
+      "body": "The punctuation here is 隨，有求得利，居貞. Most editions break the words as 隨有求得，利居貞: 'following: seeking finds; fitting to stay and hold steady'. The second way keeps the common formula 利…貞 together, so we render it. The first way would say 'what is sought brings gain; stay steady'. The old text had no punctuation at all. Each comma is an editor's reading. 居 is to stay in one's place. It appears with 貞 in other lines of the book, for example in hexagram 3, 利居貞."
     },
     "catch": {
       "kind": "gap",
       "title": "獲: the catch",
-      "body": "獲 is what a hunt or a raid takes: game, or prisoners. It is a strong word for gain. Then the line says 貞凶. By our term table that is 'holding steady: out of accord'. Read as a diviner's note it is: 'the divining: out of accord'. In both forms, the line says that a gain made by being followed is not a thing to settle on. The 小象 says 其義凶也, 'its sense is out of accord'. This is one of the lines where 貞 does not lead to 吉. Steadiness is fitting to a time. It is not good in itself."
+      "body": "獲 is what a hunt or a raid takes: game, or prisoners. It is a strong word for gain. Then the line says 貞凶. We render 'holding steady: out of accord'. Read as a diviner's note it is 'the divining: out of accord', an adverse result with no advice in it. The later ethical reading warns against holding on to this gain. Commentators who read by position add a cause: a minister draws the followers of the ruler above. The 小象 says 其義凶也, 'its sense is out of accord'. This is one of the lines where 貞 does not lead to 吉."
     },
     "trust-road": {
       "kind": "gap",
       "title": "有孚在道，以明",
-      "body": "孚 is trust, a pledge that holds. In Bronze Age readings 孚 is a captive, and the phrase says that there are captives on the road. 道 is the road, and later the Way. 明 is bright, or to make clear. Some modern philologists read it as 盟, a sworn covenant. So the phrase can be 'trust in the way, and so clear', or 'captives on the road, for the covenant'. We keep the road as a road and the light as light. The last two words are a question, 何咎, 'what fault?'. The line does not assert. It asks."
+      "body": "孚 is trust, a pledge that holds. In Bronze Age readings 孚 is a captive, and the phrase says that there are captives on the road. 道 is the road, and later the Way. 明 is bright, or to make clear. Some modern philologists read it as 盟, a sworn covenant. So the phrase can be 'trust in the way, and so clear', or 'captives on the road, for the covenant'. We keep the road as a road and 明 as plain clarity. The last two words are a question, 何咎, 'what fault?'. The line does not assert. It asks."
     },
     "fine": {
       "kind": "gap",
@@ -213,12 +239,12 @@
     "bound-fast": {
       "kind": "wordplay",
       "title": "Three words for tying",
-      "body": "拘 is to seize and hold back. 係 is to tie. 維 is a strong cord, and to fasten with one. The top line piles them up: 拘係之，乃從維之. Between them stands 從, which also means 'to follow', a near twin of the hexagram name 隨. So the line that ends Following is tied three times and followed once. The 小象 says 上窮也, 'at the top it is used up'. Following taken to its limit becomes binding. Read the other way, binding at its limit is offered up and let go."
+      "body": "拘 is to seize and hold back. 係 is to tie. 維 is a strong cord, and to fasten with one. The top line piles them up: 拘係之，乃從維之. Each 之, 'it' or 'them', is the thing bound. The Chinese does not say what it is, and our passive leaves it unnamed. Between the verbs stands 從, 'to follow', a near twin of the hexagram name 隨. It can mean that the binding follows on, or that the bound one then follows. The 小象 says 上窮也, 'at the top it is used up'. Following taken to its limit becomes binding. Read the other way, binding at its limit is offered up and let go."
     },
     "offering": {
-      "kind": "wordplay",
+      "kind": "gap",
       "title": "亨 as the offering",
-      "body": "In the judgment we render 亨 as 'flowing through'. Here the same character is the verb of a rite: 王用亨于西山, the king uses it to make offering on the western mountain. 亨 and 享 were one word in early writing. The offering goes up and is received, and so things go through. Most readers pronounce the word xiǎng in this line. The term table gives 'flowing through', and it does not fit a king on a mountain. So we write 'makes offering'. The same phrase returns in hexagram 46: 王用亨于岐山."
+      "body": "In the judgment we render 亨 as 'flowing through'. Here the same character is the verb of a rite: 王用亨于西山, the king uses it to make offering on the western mountain. 亨 and 享 were one word in early writing. The offering goes up and is received, and so things go through. Most readers pronounce the word xiǎng in this line. 'Flowing through' does not fit a king on a mountain. So we write 'makes offering'. The same phrase returns in hexagram 46: 王用亨于岐山."
     },
     "west-mountain": {
       "kind": "history",
@@ -236,14 +262,14 @@
     "legge-follow": {
       "kind": "legge",
       "title": "Legge fills in the person",
-      "body": "Legge gives line two as: 'one who cleaves to the little boy, and lets go the man of age and experience'. The Chinese has six characters and no 'one who'. His 'cleaves' and 'man of age and experience' make a moral case: a foolish choice of company. In line four he writes 'Though he be firm and correct, there will be evil', which is 貞凶 in his fixed terms. His frame comes from Cheng Yi and Zhu Xi, who read the lines as advice to an official. It is a careful reading. It is one reading, and the brackets show where it begins."
+      "body": "Legge gives line two as: 'one who cleaves to the little boy, and lets go the man of age and experience'. The Chinese has six characters and no 'one who'. His 'cleaves' and 'man of age and experience' make a moral case: a foolish choice of company. In line four he writes 'Though he be firm and correct, there will be evil', which is 貞凶 in his fixed terms. His frame comes from Cheng Yi and Zhu Xi, who read the lines as advice to an official. It is a careful reading. It is one reading. His added words, 'one who' and 'Though he be', show where it begins."
     }
   },
   "lenses": {
     "ground": "The name 隨 has the walking sign in it: feet on a road, going after. The line texts are full of cords. 係 comes three times, with 拘 and 維 at the top. There is an office that changes, a gate, a hunt's catch, a road, a feast, and a king on a western mountain. Bronze Age readings see a campaign: prisoners tied, some lost, and at last an offering on the mountain of the Zhou homeland. The commentary tradition sees ties between people. The words allow both. See [[係|tied]] and [[the western mountain|west-mountain]].",
     "flow": "Following comes after 豫 (16), where thunder came out of the earth with gladness. Now the thunder has gone under the lake. The mover rests below the glad one. The lines climb from a change in the office, through ties that cost, to trust, and then to binding at the top. What follows too long hardens into a bond. Then the figure turns over into [[蠱, Decay|pair-gu]], where what was simply carried along must be repaired. The 彖 names the whole movement [[following the time|tuan-time]].",
     "inner": "Following is not obedience. In the figure the firm line goes below the open ones, and the loud thunder lies under still water. There is no fixed leader and no fixed follower. There is a time, and a movement that fits it. When night comes, the body follows it into rest. When a tie forms, a loss forms with it. The lines ask for attention to what the following is tied to, and whether the tie is a rope or [[trust|trust-road]]. The one who follows and the thing followed arise together.",
-    "relating": "Every team and family has this pattern. To go with one person is to move away from another: [[the small child and the grown man|little-grown]]. The fourth line shows a person who gathers followers under a leader, and whose gain is at once out of accord. The answer in the line is openness: the bond on the road, in the light. The fifth line shows the tie that needs no cord. People follow what they trust, and they trust what is fine.",
+    "relating": "Every team and family has this pattern. To go with one person is to move away from another: [[the small child and the grown man|little-grown]]. The fourth line shows a gain made by being followed, and the verdict on holding to it is out of accord. The positional reading sees a person who gathers followers under a leader. The answer in the line is openness: the bond on the road, in the light. The fifth line shows the tie that needs no cord. People follow what they trust, and they trust what is fine.",
     "practice": "Tonight, follow the dusk. When the light goes, lower the lights in the room with it. Stop the work of the day at that point, even if it is not done. Notice the pull to continue, and the tie it comes from. The [[Great Image|dusk]] makes this the whole teaching of the hexagram: go in, and rest. Tomorrow, notice one moment when leading would be easier than following, and follow."
   },
   "translators": [
@@ -335,7 +361,7 @@
           "m": "sound"
         }
       ],
-      "story": "A water word. The Shuowen defines it as a change for the worse, as when water turns foul. In early texts 渝 is often the breaking of a pledge. A covenant that does not 渝 is one that holds. In this hexagram it is paired with 官, the office. The same word is in hexagram 6, line four, 渝安貞, and in hexagram 16, top line, 成有渝.",
+      "story": "A water word. The Shuowen, under 水部, defines it as a change for the worse, as when water turns foul. In early texts 渝 is often the breaking of a pledge. A covenant that does not 渝 is one that holds. In this hexagram it is paired with 官, the office. The same word is in hexagram 6, line four, 復即命渝, and in hexagram 16, top line, 成有渝.",
       "shuowen": "變汙也。从水俞聲。",
       "shuowenEn": "To change and become foul. From water; 俞 gives the sound."
     }

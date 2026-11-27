@@ -13,11 +13,18 @@
     "gloss": {
       "0": "head, source; great",
       "1": "an offering received; going through",
+      "3": "fitting",
       "4": "to wade, to ford",
+      "5": "great",
       "6": "river",
       "8": "before",
       "9": "first of the ten stems; first day of the ten-day week",
-      "13": "after"
+      "10": "three",
+      "11": "day",
+      "13": "after",
+      "14": "the jia day, first of the ten stems",
+      "15": "three",
+      "16": "day"
     },
     "rendering": [
       "Source. Flowing through.",
@@ -31,7 +38,7 @@
     "rendering": [
       "[[Wind under the mountain|wind-mountain]]: Decay.",
       "The cultivated one stirs the people",
-      "and feeds [[the power in them|de]]."
+      "and feeds [[inner power|de]]."
     ]
   },
   "lines": [
@@ -41,10 +48,16 @@
       "gloss": {
         "0": "trunk, stem; to set straight, to manage",
         "1": "father",
+        "2": "of (links owner and thing)",
         "3": "worms in a vessel; decay",
+        "5": "there is",
+        "6": "child, son",
         "7": "a dead father; to complete, to examine",
+        "9": "no, without",
+        "10": "fault",
         "12": "at the edge; a whetstone",
-        "13": "end"
+        "13": "end",
+        "14": "in accord"
       },
       "rendering": [
         "[[Setting right|gan]] the father's [[decay|gu-name]].",
@@ -59,13 +72,15 @@
       "gloss": {
         "0": "trunk, stem; to set straight",
         "1": "mother",
+        "2": "of (links owner and thing)",
+        "3": "worms in a vessel; decay",
         "5": "not",
         "6": "can, may",
         "7": "to hold steady; a divining"
       },
       "rendering": [
         "Setting right [[the mother's decay|father-mother]].",
-        "[[Not to be held steady.|not-steady]]"
+        "[[Holding steady is not possible.|not-steady]]"
       ],
       "comment": "A firm line in the center of the lower trigram, the wind. It answers the open fifth line above. The matter here is the mother's, and the firm line meets something that does not want firmness. The same hand that set the father's matter straight would do harm here. The 小象 says that the line gets the middle way. In this place, the repair gives way and goes around."
     },
@@ -74,8 +89,13 @@
       "zh": "幹父之蠱，小有悔，无大咎。",
       "gloss": {
         "0": "trunk, stem; to set straight",
+        "1": "father",
+        "2": "of (links owner and thing)",
+        "3": "worms in a vessel; decay",
         "5": "small",
+        "6": "there is",
         "7": "regret",
+        "9": "no, without",
         "10": "great",
         "11": "blame that comes back"
       },
@@ -92,6 +112,8 @@
       "gloss": {
         "0": "ample, roomy; to be easy on",
         "1": "father",
+        "2": "of (links owner and thing)",
+        "3": "worms in a vessel; decay",
         "5": "to go",
         "6": "to see, to meet",
         "7": "a narrowing; shame"
@@ -107,6 +129,9 @@
       "zh": "幹父之蠱，用譽。",
       "gloss": {
         "0": "trunk, stem; to set straight",
+        "1": "father",
+        "2": "of (links owner and thing)",
+        "3": "worms in a vessel; decay",
         "5": "to use; by means of",
         "6": "praise, a good name"
       },
@@ -120,16 +145,18 @@
       "label": "上九",
       "zh": "不事王侯，高尚其事。",
       "gloss": {
-        "1": "to serve; work, affairs",
+        "0": "not",
+        "1": "to serve",
         "2": "king",
         "3": "lord",
         "5": "high",
         "6": "to esteem, to set above",
-        "7": "its, one's own"
+        "7": "its, one's own",
+        "8": "work, affairs"
       },
       "rendering": [
         "[[Not serving|not-serving]] king or lord.",
-        "Setting one's own work higher."
+        "Holding one's own work high."
       ],
       "comment": "The firm line at the top stands outside the work of the five lines below. Every other line has a parent's matter to set right. This one has none, and it serves no court. The line is not a judgment on those who serve. The repair below is complete, and one place in the figure is free of it. Later ages took this line as the pattern of the person who withdraws."
     }
@@ -154,7 +181,7 @@
     "qin-fox": {
       "kind": "history",
       "title": "Another text for this hexagram",
-      "body": "The Zuozhuan (Duke Xi, year 15) tells of a divination before a battle between Qin and Jin. The diviner gets 蠱, and he recites: 'A thousand chariots are driven off three times. After the three, the male fox is taken.' These words are not in our Zhouyi. So in the seventh century BCE, as the story tells it, a diviner could use this figure with other verses. The text we read is one tradition of several. Its words were not yet fixed for every user.",
+      "body": "The Zuozhuan (Duke Xi, year 15) tells of a divination before a battle between Qin and Jin. The diviner gets 蠱, and he recites: 'A thousand chariots are driven off three times. After the three, the male fox is taken.' These words are not in the received Zhouyi. So in the seventh century BCE, as the story tells it, a diviner could use this figure with other verses. The text we read is one tradition of several. Its words were not yet fixed for every user.",
       "src": [
         "Zuozhuan, Xi 15"
       ]
@@ -187,7 +214,7 @@
     "de": {
       "kind": "gap",
       "title": "德 is not 'virtue'",
-      "body": "The Great Image ends 育德, 'to rear 德'. Legge and most older versions write 'virtue'. In English that word means moral merit, a score kept by a judge. 德 in early Chinese is closer to the power that a person or a thing has when it acts from its own nature. A ruler's 德 draws people without force. So the image says: stir the people, and feed that power, as a child or a plant is fed. We write 'the power in them'. This is the Ten Wings layer. The line texts of this hexagram do not use the word."
+      "body": "The Great Image ends 育德, 'to rear 德'. Legge and most older versions write 'virtue'. In English that word means moral merit, a score kept by a judge. 德 in early Chinese is closer to the power that a person or a thing has when it acts from its own nature. A ruler's 德 draws people without force. So the image says: stir the people, and feed that power, as a child or a plant is fed. The Chinese does not say whose power. Many commentators take it as the cultivated one's own. We write 'inner power' and add no owner. This is the Ten Wings layer. The line texts of this hexagram do not use the word."
     },
     "gan": {
       "kind": "etymology",
@@ -200,7 +227,7 @@
     "kao": {
       "kind": "gap",
       "title": "有子考无咎",
-      "body": "Five characters with two ways to cut them. Cut as 有子，考无咎: 'there is a child; the dead father is without fault'. 考 is the ritual word for a father after death, as in bronze inscriptions that honor 'my august 考'. Cut as 有子考，无咎, which is how the text given here punctuates: 'there is a child to complete it; no fault'. 考 then means to complete or to examine. We render the first, with the 小象, which says 意承考也, 'the intent is to take up the dead father's part'. In both, the fault ends because someone takes the matter up."
+      "body": "Five characters with two ways to cut them. Cut as 有子，考无咎: 'there is a child; the dead father is without fault'. 考 is the ritual word for a father after death, as in bronze inscriptions that honor 'my august 考'. Cut as 有子考，无咎, which is the punctuation here: 'there is a child to complete it; no fault'. 考 then means to complete or to examine. We render the first, with the 小象, which says 意承考也, 'the intent is to take up the dead father's part'. In both, the fault ends because someone takes the matter up."
     },
     "father-mother": {
       "kind": "pair",
@@ -210,7 +237,7 @@
     "not-steady": {
       "kind": "gap",
       "title": "不可貞",
-      "body": "By our term table, 貞 is 'holding steady'. Here the text says 不可貞: it cannot be held steady, or it is not to be held steady. Read as a diviner's note, it says that the matter cannot be settled by divining. Legge writes that the son 'should not (carry) his firm correctness (to the utmost)', and the brackets show how much he adds. The four words are one of the few places where the Zhouyi sets a limit on 貞 itself. Steadiness is fitting in most lines. Here it is the wrong tool, and the text says so without any blame."
+      "body": "貞 is rendered 'holding steady'. Here the text says 不可貞: holding steady is not possible, or not permitted; 可 covers both. The words do not make the mother's matter a thing that is held. Read as a diviner's note, they say 'not to be divined'. Legge writes that the son 'should not (carry) his firm correctness (to the utmost)', and the brackets show how much he adds. These three characters are one of the few places where the Zhouyi sets a limit on 貞 itself. Steadiness is fitting in most lines. Here it is the wrong tool, and the text says so without any blame."
     },
     "yu": {
       "kind": "gap",
@@ -223,7 +250,7 @@
     "praise": {
       "kind": "gap",
       "title": "用譽",
-      "body": "Two characters: 'use' and 'praise'. Who praises whom is not said. One reading: the repair wins praise, a good name. Another: the repair is done by means of praise, by honoring what the father did well. A third, in Bronze Age readings, takes 用 as the verb of a rite: an offering is made with a chant of praise. Legge's 'He obtains the praise of using (the fit instrument for his work)' tries to hold two of these in one sentence. 'By way of praise' keeps the first two open. The 小象 points to 德, [[the power that draws without force|de]]."
+      "body": "Two characters: 'use' and 'praise'. Who praises whom is not said. One reading: the repair wins praise, a good name. Another: the repair is done by means of praise, by honoring what the father did well. A third, in Bronze Age readings, takes 用 as the verb of a rite: an offering is made with a chant of praise. Legge's 'He obtains the praise of using (the fit instrument for his work)' tries to hold two of these in one sentence. Our 'by way of praise' chooses the second: praise as the means. The first, praise as the result, stays here in the note. The 小象 points to 德, [[the power that draws without force|de]]."
     },
     "not-serving": {
       "kind": "wordplay",
@@ -233,7 +260,7 @@
     "pair-sui": {
       "kind": "pair",
       "title": "Decay and Following",
-      "body": "Hexagram 18 is hexagram 17, 隨 (Following), turned upside down. It is also 17 with every line changed. The 序卦 joins them with a cause: 以喜隨人者必有事，故受之以蠱. 'One who follows others out of gladness will surely have work to do; so Decay comes next.' Going along is easy and leaves things as they are. Things left as they are spoil. The spoiling calls for the upright post, [[幹|gan]]. And when the repair is done, there is again an order that can be followed. The 雜卦 puts it in six words: 隨，无故也；蠱，則飭也.",
+      "body": "Hexagram 18 is hexagram 17, 隨 (Following), turned upside down. It is also 17 with every line changed. The 序卦 joins them with a cause: 以喜隨人者必有事，故受之以蠱. 'One who follows others out of gladness will surely have work to do; so Decay comes next.' Going along is easy and leaves things as they are. Things left as they are spoil. The spoiling calls for the upright post, [[幹|gan]]. And when the repair is done, there is again an order that can be followed. The 雜卦 puts it in eight characters: 隨，无故也；蠱，則飭也.",
       "src": [
         "序卦傳",
         "雜卦傳"
@@ -242,14 +269,14 @@
     "legge-son": {
       "kind": "legge",
       "title": "Legge's son and his 'troubles'",
-      "body": "Legge begins five lines with '(a son) dealing with the troubles caused by his father' or his mother. The son is in brackets: the Chinese has no subject. 'Troubles caused by' makes the parent the guilty party, and the line a case of a child cleaning up. The Chinese says 父之蠱, 'the father's decay'. It can be decay that he caused. It can also be decay that he suffered, or decay of what he built, after his death. Legge follows the Song reading of a family in disorder. His choice is clear and it is moral. The character is nearer to a bowl that stood too long."
+      "body": "Legge begins four lines with '(a son) dealing with the troubles caused by his father' or his mother, and line four with '(a son) viewing indulgently' those troubles. The son is in brackets: the Chinese has no subject. 'Troubles caused by' makes the parent the guilty party, and the line a case of a child cleaning up. The Chinese says 父之蠱, 'the father's decay'. It can be decay that he caused. It can also be decay that he suffered, or decay of what he built, after his death. Legge follows the Song reading of a family in disorder. His choice is clear and it is moral. The character is nearer to a bowl that stood too long."
     }
   },
   "lenses": {
-    "ground": "The name is a picture: [[worms in a bowl|gu-name]]. The lines repeat one phrase five times, 幹父之蠱 or 幹母之蠱. The verb is [[the trunk, the post|gan]]. In Bronze Age readings the scene is ritual. A dead parent is the source of an affliction, a child must deal with it, and the judgment gives the days for the rite, counted around [[the jia day|jia]]. The Zuozhuan shows two more early uses: a physician who cites the figure for an illness of excess ([[Physician He|physician]]), and a diviner who recites [[other verses|qin-fox]] for it.",
+    "ground": "The name is a picture: [[worms in a bowl|gu-name]]. Four lines begin with one phrase, 幹父之蠱 or 幹母之蠱; line four changes the verb to 裕. The verb is [[the trunk, the post|gan]]. In Bronze Age readings the scene is ritual. A dead parent is the source of an affliction, a child must deal with it, and the judgment gives the days for the rite, counted around [[the jia day|jia]]. The Zuozhuan shows two more early uses: a physician who cites the figure for an illness of excess ([[Physician He|physician]]), and a diviner who recites [[other verses|qin-fox]] for it.",
     "flow": "Decay comes out of ease. In [[隨, Following|pair-sui]], things were carried along. Here the wind is stopped under the mountain and the air has turned. The six lines are six ways to meet what was inherited: begin and clear the father; go gently with the mother; go too hard; go too easy; work through a good name; and stand outside. Then the count passes the jia day, and [[the end becomes a beginning|tuan-begin]]. The next hexagram is 臨, Drawing Near, where new firm lines grow from below.",
     "inner": "Nothing in this hexagram is thrown away. The decay is the father's and the mother's, and so it is one's own. The verb is not 'remove'. It is 'be the upright for'. A habit, a belief, or a way of working was once alive in someone before, and it was handed on. It spoiled because it was kept without being lived. The lines show attention that is neither blame nor excuse. Where the firm hand would harm, [[it is not used|not-steady]]. The repair and the one who repairs are the same thing being set straight.",
-    "relating": "Every family and every team inherits something spoiled: a rule that no one remembers the reason for, a silence, a debt. The first line shows that to take it up clears the ones who came before. That is different from accusing them. [[The father's matter and the mother's|father-mother]] need different hands. Line four shows the kindness that lets the matter stand, and its cost. Line five shows the strongest method in the figure: honor what was good, and through that honor change what was not.",
+    "relating": "Every family and every team inherits something spoiled: a rule that no one remembers the reason for, a silence, a debt. The first line shows that to take it up clears the ones who came before. That is different from accusing them. [[The father's matter and the mother's|father-mother]] need different hands. Line four shows the kindness that lets the matter stand, and its cost. Line five, on our reading, shows another method: honor what was good, and through that honor change what was not.",
     "practice": "Choose one small inherited thing that has gone stale: a shared document, a household habit, a standing meeting. Mark a day to renew it. In the three days before, look at it and ask what it was for. On the day, set one part straight. In the three days after, come back and check that it holds. This is the shape of the judgment: [[three days before, three days after|three-days]]. Notice whether your habit is the third line's or the fourth's."
   },
   "translators": [
@@ -292,7 +319,7 @@
     },
     {
       "id": "outside-the-court",
-      "claim": "One place in every order belongs to the person who serves no lord and holds other work higher.",
+      "claim": "One place in every order belongs to the person who serves no lord and holds other work high.",
       "prompts": [
         "Do you agree or disagree?",
         "Where does the view come from: a wish to leave, or a fear of leaving?",

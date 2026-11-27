@@ -25,8 +25,8 @@
   "image": {
     "zh": "雷出地奮，豫。先王以作樂崇德，殷薦之上帝，以配祖考。",
     "rendering": [
-      "[[Thunder comes out; the earth shakes awake|thunder]]: [[Delight|name-yu]].",
-      "The former kings, by this,",
+      "[[Thunder comes out of the earth, surging|thunder]]: [[Delight|name-yu]].",
+      "The early kings, by this,",
       "[[made music to honor inner power|music]],",
       "and offered it in fullness to [[the Lord on High|shangdi]],",
       "with the ancestors beside."
@@ -61,7 +61,7 @@
         "9": "in accord"
       },
       "rendering": [
-        "[[Edged in stone|stone]].",
+        "[[Edged like stone|stone]].",
         "[[Not to the end of the day|same-day]].",
         "Holding steady is in accord."
       ],
@@ -75,7 +75,8 @@
         "1": "delight",
         "3": "regret",
         "5": "slow, late",
-        "6": "there is"
+        "6": "there is",
+        "7": "regret"
       },
       "rendering": [
         "[[Wide-eyed delight|wide-eyed]]: regret.",
@@ -117,10 +118,10 @@
         "5": "to die"
       },
       "rendering": [
-        "[[A steady illness|illness]].",
-        "It lasts, and does not die."
+        "[[Steady in illness|illness]]:",
+        "going on, not dying."
       ],
-      "comment": "The fifth line is open and in the ruler's place, and it sits right on top of the firm fourth line. The small image names that as the cause of the illness: it rides on the firm (乘剛也). The power of the time is in the minister below, and the ruler is chronic and unwell. The word 豫 is not in this line. The line is not out of accord. The center is not lost (中未亡也), and life goes on."
+      "comment": "The fifth line is open and in the ruler's place, and it sits right on top of the firm fourth line. The small image names that as the cause of the illness: it rides on the firm (乘剛也). The power of the time is in the minister below, and the ruler is long unwell. The word 豫 is not in this line. The line is not out of accord. The center is not lost (中未亡也), and life goes on."
     },
     {
       "label": "上六",
@@ -131,6 +132,7 @@
         "3": "done, complete",
         "4": "there is",
         "5": "to change, to turn",
+        "7": "no, without",
         "8": "fault"
       },
       "rendering": [
@@ -138,7 +140,7 @@
         "[[What is done holds a change|change]].",
         "No fault."
       ],
-      "comment": "The top line is open and at the end of the thunder trigram. The gladness has gone on into the night and no longer sees. The small image asks: how could it last (何可長也)? The line then opens a door. Even a thing that is complete has a turn in it. If the dark delight changes, no fault comes. See [[delight and its stone|pair-delight]]. The next figure, hexagram 17, begins from that change."
+      "comment": "The top line is open and at the end of the thunder trigram. The gladness has gone on into the night and no longer sees. The small image asks: how could it last (何可長也)? The line then opens a door. What has been completed can still turn. If the dark delight changes, no fault comes. See [[delight and its stone|pair-delight]]. The next figure, hexagram 17, begins from that change."
     }
   ],
   "notes": {
@@ -147,7 +149,7 @@
       "title": "豫: the great elephant",
       "body": "The Shuowen defines 豫 with an animal: 象之大者, 'a large kind of elephant'. The right side of the character is 象, elephant, and 予 gives the sound. It adds a comment from the scholar Jia Kui: it does not harm things. Elephants lived in north China in the Shang period, and the Shang are said to have tamed them. How 'great elephant' relates to 'ease and gladness' is not agreed. Some see the slow, large, harmless animal as the picture of ease. Others hold that the two words only share a written form. Some Bronze Age readings keep the elephant as the name. See [[glad, ready, and unsure|senses]].",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen, 象部"
       ]
     },
     "senses": {
@@ -165,25 +167,25 @@
       "title": "建侯行師: lords and armies",
       "body": "建侯 is to set up a 侯, a lord who holds a domain for the king. After the conquest of Shang, the early Zhou kings are said to have sent kinsmen and allies out to found such domains across the east. 建 in the Shuowen is to set up the rules of a court. 行師 is to put the army on the march. The same 利建侯 stands in the judgment of hexagram 3. These are the two largest acts of a Zhou king, and both need people who follow gladly. The Tuan, a Ten Wings text, says so: move by going along (順以動), and people accept.",
       "src": [
-        "Shuowen Jiezi",
+        "Shuowen, 廴部",
         "Tuan zhuan"
       ]
     },
     "thunder": {
       "kind": "image",
       "title": "Thunder out of the earth",
-      "body": "This is the Ten Wings layer. The lower trigram is 坤, earth. The upper trigram is 震, thunder, the first stir of the firm. The Great Image says 雷出地奮: thunder comes out, and the earth 奮. The Shuowen explains 奮 with a bird that spreads its wings over a field to fly up. In the Chinese year thunder is said to sleep in the ground in winter and to come out in spring, and then the insects wake and the seeds break. Hexagram 15 hid a mountain in the earth. Turned over, the same figure lets thunder out.",
+      "body": "This is the Ten Wings layer. The lower trigram is 坤, earth. The upper trigram is 震, thunder, the first stir of the firm. The Great Image says 雷出地奮: thunder comes out of the earth and 奮, surges. Thunder is the subject of both verbs; 出地 is 'to come out of the earth'. The Shuowen explains 奮 with a bird that spreads its wings over a field to fly up. In the Chinese year thunder is said to sleep in the ground in winter and to come out in spring, and then the insects wake and the seeds break. Hexagram 15 hid a mountain in the earth. Turned over, the same figure lets thunder out.",
       "src": [
-        "Shuowen Jiezi",
+        "Shuowen, 奞部",
         "Great Image"
       ]
     },
     "music": {
       "kind": "wings",
       "title": "作樂崇德: music",
-      "body": "The Great Image names 'the former kings', not 'the cultivated one': this is an act of state and of the founders. 作樂 is to make music. In Zhou thought music was the sound of a rightly ordered world, played with bells, stone chimes, drums, and dance at the ancestral offerings. 樂 (yuè), music, is also 樂 (lè), joy: one character. So music is the form that the Wings give to delight. It is gladness with a measure in it, a beat that many bodies share. 殷薦 is to offer in full abundance; the Shuowen quotes this very sentence under 殷.",
+      "body": "The Great Image names 'the early kings', not 'the cultivated one': this is an act of state and of the founders. 作樂 is to make music. In Zhou thought music was the sound of a rightly ordered world, played with bells, stone chimes, drums, and dance at the ancestral offerings. 樂 (yuè), music, is also 樂 (lè), joy: one character. So music is the form that the Wings give to delight. It is gladness with a measure in it, a beat that many bodies share. 殷薦 is to offer in full abundance; the Shuowen quotes this very sentence under 殷.",
       "src": [
-        "Shuowen Jiezi",
+        "Shuowen, 㐆部",
         "Great Image"
       ]
     },
@@ -200,9 +202,9 @@
     "stone": {
       "kind": "translators",
       "title": "介于石",
-      "body": "介 in the Shuowen is 畫也, 'to draw a line': a border, an edge; 'each person has a 介'. From this come the senses 'set apart', 'upright', 'firm'. 介于石 is then 'edged in stone', firm as a rock. Legge follows this: 'firm as a rock'. Bronze Age readings take the words as a scene: wedged between rocks, or scratched by stone, and out again within the day. The commentary reading gives a quality of character, the other gives a narrow escape. Both show a hard limit that is met early. The line is commonly noted as the source of a personal name of Chiang Kai-shek, 介石.",
+      "body": "介 in the Shuowen is 畫也, 'to draw a line': a border, an edge; 'each person has a 介'. From this come the senses 'set apart', 'upright', 'firm'. 介于石 is then 'edged at stone', firm as a rock; the Xici, a Ten Wings text, writes 介如石, 'edged like stone', and we follow it. Legge follows this: 'firm as a rock'. Bronze Age readings take the words as a scene: wedged between rocks, or scratched by stone, and out again within the day. The commentary reading gives a quality of character, the other gives a narrow escape. Both show a hard limit that is met early. The line is commonly noted as the source of a personal name of Chiang Kai-shek, 介石.",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen, 八部"
       ]
     },
     "same-day": {
@@ -218,7 +220,7 @@
       "title": "盱: eyes wide open",
       "body": "盱 has an eye (目) and 于 for the sound. The Shuowen says 張目也: to open the eyes wide. 盱豫 is delight with staring eyes. The position reading says that the third line stares up at the firm fourth line and hopes for favor; Legge has 'looking up (for favours)'. The word can also be plain wonder, or the wide eyes of someone carried away. Old editions are reported to have other characters here, with senses such as 'boastful' or 'slow'. In each case the delight is fixed on something outside, and regret follows.",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen, 目部"
       ]
     },
     "late": {
@@ -229,7 +231,7 @@
     "source": {
       "kind": "gap",
       "title": "由豫: delight comes from here",
-      "body": "由 is 'from', and as a noun the source or the way a thing comes. 由豫 puts it before the name of the hexagram: 'from, delight'. The usual reading: this line is what delight comes from. Legge has 'him from whom the harmony and satisfaction come'. There is a second echo. Turned round, the two syllables are 猶豫 (also written 由豫 in old texts), 'to hesitate'. The next phrase but one is 勿疑, do not doubt. So the line that is the source of gladness has hesitation at its edge, and the text speaks to it directly."
+      "body": "由 is 'from', and as a noun the source or the way a thing comes. 由豫 puts it before the name of the hexagram: 'from, delight'. The usual reading: this line is what delight comes from. Legge has 'him from whom the harmony and satisfaction come'. There is a second echo. The same two syllables are also 猶豫 (written 由豫 in some old texts), 'to hesitate'. The next phrase but one is 勿疑, do not doubt. So the line that is the source of gladness has hesitation at its edge, and the text speaks to it directly."
     },
     "one-firm": {
       "kind": "position",
@@ -244,15 +246,15 @@
       "title": "朋盍簪: the hair clasp",
       "body": "The line ends 朋盍簪. 盍 is read as 合, to gather. 簪 is a hairpin, the pin that holds a topknot; the Shuowen has the older form 兂 and says 首笄也. So: friends gather as hair is gathered by a pin, many strands held by one firm thing. That fits the figure of one firm line and five open ones. The word is one of the most uncertain in the book. Old editions and manuscripts are reported to have several other characters in its place, among them 戠, and some readers take the phrase to mean 'friends come quickly'.",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen, 兂部"
       ]
     },
     "illness": {
       "kind": "gap",
       "title": "貞疾: a steady illness",
-      "body": "貞 in the oracle bones is to divine; the Shuowen still says 卜問也, 'to ask by cracking'. 疾 is illness. So 貞疾 in the diviner's sense is 'a divining about illness', and the answer follows: it will go on, the person will not die. Illness was one of the most common subjects put to the oracle. In the later sense of 貞 the phrase is 'steady in illness' or 'a constant illness'. Legge has 'a chronic complaint'. Our 'steady illness' can be heard both ways. The line has no 吉 and no 凶. It reports a long condition that is lived with.",
+      "body": "貞 in the oracle bones is to divine; the Shuowen still says 卜問也, 'to ask by cracking'. 疾 is illness. So 貞疾 in the diviner's sense is 'a divining about illness', and the answer follows: it will go on, the person will not die. Illness was one of the most common subjects put to the oracle. In the later sense of 貞 the phrase is 'steady in illness' or 'a constant illness'. Legge has 'a chronic complaint'. Our 'steady in illness' takes the later sense and leaves the sick person unnamed, as the Chinese does. The line has no 吉 and no 凶. It reports a long condition that is lived with.",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen, 卜部"
       ]
     },
     "dark": {
@@ -260,35 +262,35 @@
       "title": "冥: the dark",
       "body": "冥 is dim and dark. The Shuowen says 幽也, and explains the parts with the moon: on the sixteenth day the moon begins to wane into the dark. So the word has in it the moment just past the full. 冥豫 is delight that has gone past its full and into the night: revels that go on, pleasure that no longer sees what it does. The same word stands at the top of hexagram 46, as 冥升, to climb in the dark. Legge makes it a state of mind, 'with darkened mind'. The Chinese says only: dark delight.",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen, 冥部"
       ]
     },
     "change": {
       "kind": "gap",
       "title": "成有渝",
-      "body": "成 is complete, done. 渝 is to change; the Shuowen says 變汙也, to change and go foul, as water or a dye does. In the Changes 渝 is used for a turn in a set course, and here the turn removes the fault. 成有渝 has no 'if'. It says: the complete has a change. Legge reads a condition and a person: 'if he change his course even when (it may be considered as) completed'. We write 'what is done holds a change'. It is a statement about all finished things, placed at the top line, where the hexagram itself is about to change.",
+      "body": "成 is complete, done. 渝 is to change; the Shuowen says 變汙也, to change and go foul, as water or a dye does. In the Changes 渝 is used for a turn in a set course, and here the turn removes the fault. 成有渝 marks no 'if', but classical Chinese often sets a condition beside its result with no marker. Wang Bi reads a need: it must change, and then there is no fault. Legge reads a condition and a person: 'if he change his course even when (it may be considered as) completed'. We write the plain statement, 'what is done holds a change', and name the conditional reading here. The words stand at the top line, where the hexagram itself is about to change.",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen, 水部"
       ]
     },
     "pair-delight": {
       "kind": "pair",
       "title": "Delight and its stone",
-      "body": "The hexagram is named Delight, and its lines are careful with delight. The three lines that name it in an open place are warned: sounding, wide-eyed, dark. The line that is in accord by holding steady has no delight in its words; it has stone. The source line is told not to doubt. A quick reading takes this as a ranking: restraint good, pleasure bad. The judgment and the Great Image do not allow that. They give delight the largest works there are: lords, armies, music for the ancestors. Gladness is what moves people together, and stone is what tells when. Each needs the other. The same holds for the pair of figures. Hexagram 15, Modesty, is this one turned over: the mountain kept in the earth, and here the thunder let out. The Zagua, a Ten Wings text, puts it in four words: 謙輕而豫怠, modesty is light and delight is slack. It names the shadow of both sides."
+      "body": "The hexagram is named Delight, and its lines are careful with delight. The three open lines that name it are warned: sounding, wide-eyed, dark. The line that is in accord by holding steady has no delight in its words; it has stone. The source line is told not to doubt. A quick reading takes this as a ranking: restraint good, pleasure bad. The judgment and the Great Image do not allow that. They give delight the largest works there are: lords, armies, music for the ancestors. Gladness is what moves people together, and stone is what tells when. Each needs the other. The same holds for the pair of figures. Hexagram 15, Modesty, is this one turned over: the mountain kept in the earth, and here the thunder let out. The Zagua, a Ten Wings text, puts it in five characters: 謙輕而豫怠, modesty is light and delight is slack. It names the shadow of both sides."
     }
   },
   "lenses": {
     "ground": "The judgment is a king's business: found domains, send out the army. The lines are short scenes. A voice cries out its pleasure. Someone is up against stone and is through with it inside a day. Someone stares, and is late. From one person gladness spreads, and friends gather like hair in a pin. A sick person is divined about and lives on. Revels go on in the dark, and something done is changed. The old dictionary says the name is a large elephant. The Great Image says thunder, music, and offerings to the powers above.",
     "flow": "The time before is Modesty (hexagram 15): the mountain under the earth, much evened out with little. The Xugua, a Ten Wings text, says that one who has much and can be modest must come to delight. The stored force comes out. Inside the hexagram the gladness spreads from the fourth line to all the others, and each open line takes it in a different way: too loud, just right and brief, too slow, long ill, too dark. At the top the complete thing changes. Then comes Following (hexagram 17): where there is delight, people follow.",
     "inner": "Delight is not a thing that the self has. It comes out, like thunder from the ground, when nothing holds it. The lines show what the mind then does with it. It announces it. It stares at where it came from and waits for more. It keeps it going in the dark. Each time the gladness is made into a possession, it turns. The stone line does not hold on, and does not push away. It knows the first sign and is done within the day. Then there is room for the next thunder.",
-    "relating": "A group moves when people are glad to move. This is why the judgment speaks of lords and armies in a hexagram of delight: nothing large is done by order alone. The fourth line is the person from whom the gladness comes, and who must not start to doubt it. The fifth line is the formal head who rides on that person's energy and is a little ill with it. Around them are the loud one, the starer, the one who can not stop. And the second line: the member who enjoys the feast and knows when to go home.",
+    "relating": "A group moves when people are glad to move. This is why the judgment speaks of lords and armies in a hexagram of delight: nothing large is done by order alone. The fourth line is the person from whom the gladness comes, and who must not start to doubt it. The fifth line is the formal head who rides on that person's energy and is a little ill with it. Around them are the loud one, the starer, the one who cannot stop. And the second line: the member who enjoys the feast and knows when to go home.",
     "body": "Put on music with a clear beat and let the body move for one song. Note the moment when the movement starts from below, in the feet and belly, before any plan. That is thunder out of the earth. Then note the moment, some time later, when the body has had enough and the mind wants to go on. That is the edge of stone. Stop there, within the day. Rest in the stillness after the music. It is part of the delight."
   },
   "translators": [
     {
       "who": "legge",
       "on": "豫 and 上帝",
-      "body": "Legge leaves the name as Yü and explains it as 'pleasure and satisfaction', two words for one, as he does with 否. His lines are small moral portraits: one who proclaims his pleasure, one who is 'firm as a rock', one 'with darkened mind'. In the Great Image, the phrase 上帝 was for him a name of God, a view he defended all his life against other missionaries. His frame makes the music of the former kings into worship of a single deity. The Chinese sets that power in a row with the ancestors, at one feast."
+      "body": "Legge leaves the name as Yü and explains it as 'pleasure and satisfaction', two words for one, as he does with 否. His lines are small moral portraits: one who proclaims his pleasure, one who is 'firm as a rock', one 'with darkened mind'. In the Great Image, the phrase 上帝 was for him a name of God, a view he defended all his life against other missionaries. His frame makes the music of the early kings into worship of a single deity. The Chinese sets that power in a row with the ancestors, at one feast."
     },
     {
       "who": "wilhelm",
@@ -298,7 +300,7 @@
     {
       "who": "shaughnessy",
       "on": "the name in the silk text",
-      "body": "Studies of the excavated manuscripts, such as Shaughnessy's, set the received name beside the forms in the tomb texts. The Mawangdui manuscript is reported to write 餘, 'surplus', for 豫. Whether this is only a sound loan or a different idea of the hexagram can not be settled from one manuscript. The approach shows that the meaning 'delight' was fixed by the commentary tradition and not by the oldest copies we have. It does not tell a reader what to do with the line texts as they stand."
+      "body": "Studies of the excavated manuscripts, such as Shaughnessy's, set the received name beside the forms in the tomb texts. The Mawangdui manuscript is reported to write 餘, 'surplus', for 豫. Whether this is only a sound loan or a different idea of the hexagram cannot be settled from one manuscript. The approach shows that the meaning 'delight' was fixed by the commentary tradition and not by the oldest copies we have. It does not tell a reader what to do with the line texts as they stand."
     }
   ],
   "questions": [

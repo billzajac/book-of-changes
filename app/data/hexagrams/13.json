@@ -18,7 +18,9 @@
       "5": "the offering goes through",
       "7": "fitting",
       "8": "to wade, to ford",
+      "9": "great",
       "10": "river",
+      "12": "fitting",
       "13": "lord",
       "14": "son; 君子 the cultivated one",
       "15": "holding steady; a steady divining"
@@ -48,8 +50,8 @@
         "1": "people",
         "2": "at",
         "3": "gate, door",
-        "6": "fault",
-        "5": "no, without"
+        "5": "no, without",
+        "6": "fault"
       },
       "rendering": [
         "People together [[at the gate|gate]].",
@@ -92,7 +94,7 @@
       },
       "rendering": [
         "[[Soldiers hidden in the brush|ambush]].",
-        "Climbing its high hill.",
+        "Climbing the high hill.",
         "[[Three years, no rising|three-years]]."
       ],
       "comment": "The third line is firm in a firm place, at the top of the lower trigram. It wants the open line below it, and the fifth line above is stronger. So it hides its arms, climbs to look, and does not move. The small image says the opponent is firm (敵剛也). The name of the hexagram does not appear in this line. Where there is ambush, people are not together. Three years pass in the grass."
@@ -114,7 +116,7 @@
         "[[The attack does not come off|no-attack]].",
         "In accord."
       ],
-      "comment": "The fourth line is firm in an open place, the first line of the upper trigram. It goes one step past the third line: it is on top of the wall. And then it does not attack, or can not. The small image reads a return to the rule: in a tight place, it turns back (困而反則也). The line is in accord because the attack fails. A wall climbed and not used is the hinge of this hexagram."
+      "comment": "The fourth line is firm in an open place, the first line of the upper trigram. It goes one step past the third line: it is on top of the wall. And then the attack fails: 弗克 says 'not able'. The small image reads a return to the rule: in a tight place, it turns back (困而反則也). The line is in accord because the attack fails. A wall climbed and not used is the hinge of this hexagram."
     },
     {
       "label": "九五",
@@ -124,6 +126,7 @@
         "1": "people",
         "3": "first",
         "4": "to cry out",
+        "5": "to wail",
         "6": "and then",
         "7": "after",
         "8": "to laugh",
@@ -131,15 +134,14 @@
         "11": "army",
         "12": "to be able; to overcome",
         "13": "each other",
-        "14": "to meet",
-        "5": "to wail"
+        "14": "to meet"
       },
       "rendering": [
         "People together:",
         "[[first cries and wailing, then laughter|cry-laugh]].",
-        "[[The great armies get through and meet|armies]]."
+        "[[The great army overcomes, and there is meeting|armies]]."
       ],
-      "comment": "The fifth line is firm, central, and in the ruler's place. Its partner is the open second line, and two firm lines stand between them. The meeting is real and it is hard. First there is loud grief, then laughter. It takes a great army to get through. The small image says the first cries come from a straight center (以中直也). The text does not treat the tears as failure. They are the first half of the meeting. See [[two of one heart|xici]]."
+      "comment": "The fifth line is firm, central, and in the ruler's place. Its partner is the open second line, and two firm lines stand between them. The meeting is real and it is hard. First there is loud grief, then laughter. A great army has to overcome before the two meet. The small image says the first cries come from a straight center (以中直也). The text does not treat the tears as failure. They are the first half of the meeting. See [[two of one heart|xici]]."
     },
     {
       "label": "上九",
@@ -149,8 +151,8 @@
         "1": "people",
         "2": "in",
         "3": "the outskirts, the land outside the town",
-        "6": "regret",
-        "5": "no, without"
+        "5": "no, without",
+        "6": "regret"
       },
       "rendering": [
         "People together [[in the outskirts|outskirts]].",
@@ -165,21 +167,21 @@
       "title": "同人: at one with people, or mustering people",
       "body": "同 is 'same' and, as a verb, to join and to be at one with. The Shuowen says 合會也: to come together, to meet. 人 is people. The commentary tradition reads the name as concord among people; Legge gives 'Union of men'. Bronze Age readings take 同 as a plain verb, to assemble, and read 同人 as a call-up of men, as for a hunt or a war. That fits the soldiers, the wall, and the great army in lines three to five. Our name, People Together, leaves room for both. The Chinese does not say 'men'. 人 is people of any kind.",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen, 𠔼部"
       ]
     },
     "wilds": {
       "kind": "history",
       "title": "Gate, clan, outskirts, open country",
-      "body": "The lines move outward through the rings of a Zhou settlement. First the gate (門) of the house. Then the 宗, the clan and its hall. Then a wall. Then the 郊: the Shuowen says land within a hundred li of the capital is 郊. Beyond the 郊 is the 野; the Shuowen defines 野 as 郊外也, 'outside the outskirts'. The judgment puts the meeting in the 野, the farthest ring, where no clan owns the ground. The top line reaches only the 郊. So the six lines never arrive at the place that the judgment names.",
+      "body": "The lines move outward through the rings of a Zhou settlement. First the gate (門) of the house. Then the 宗, the clan and its hall. Then a wall. Then the 郊: the Shuowen says that 郊 is the land a hundred li from the capital. Beyond the 郊 is the 野; the Shuowen defines 野 as 郊外也, 'outside the outskirts'. The judgment puts the meeting in the 野, the farthest ring, beyond the clan hall of line two. The top line reaches only the 郊. So the six lines never arrive at the place that the judgment names.",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen, 邑部 and 里部"
       ]
     },
     "river": {
       "kind": "image",
       "title": "涉大川: crossing the great river",
-      "body": "涉 is to cross water on foot: the character has water and a pair of steps. 大川 is a big river. In the Zhou homeland that meant a real danger, and a crossing was a matter to divine about. The phrase 利涉大川 comes many times in the book. It is a real ford and also any threshold that can not be half crossed. Here it follows 'people together in the open country'. The Tuan, a Ten Wings text, says the crossing is the action of 乾, the sky trigram: a river is crossed by people who are joined."
+      "body": "涉 is to cross water on foot: the character has water and a pair of steps. 大川 is a big river. In the Zhou homeland that meant a real danger, and a crossing was a matter to divine about. The phrase 利涉大川 comes many times in the book. It is a real ford and also any threshold that cannot be half crossed. Here it follows 'people together in the open country'. The Tuan, a Ten Wings text, says the crossing is the action of 乾, the sky trigram: a river is crossed by people who are joined."
     },
     "junzi": {
       "kind": "gap",
@@ -205,7 +207,7 @@
       "title": "At the gate",
       "body": "門 is a picture of a two-leaf door; the Shuowen says 从二戶, 'from two door leaves'. The gate is where the house meets the road. In the Zhou world guests were met at the gate and seen off at the gate. The line can be read from both sides: people come together at one's gate, or one goes out of the gate to join people. The small image takes the second and adds the word 出, 'to go out'. The first meeting is in neither the private place nor the public place. It is on the line between them.",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen, 門部"
       ]
     },
     "clan": {
@@ -213,7 +215,7 @@
       "title": "宗: the hall of the ancestors",
       "body": "宗 is a roof (宀) over an altar (示). The Shuowen says 尊祖廟也: the temple where the ancestors are honored. From the hall the word goes to the people who share it: the clan, the line of descent. In Zhou society the 宗 was the strongest tie that a person had. The line calls togetherness there 吝, a narrowing. The small image is blunt: 吝道也, 'a narrow way'. Legge softens it into 'occasion for regret'. Line two is the line that the Tuan praises most, and the line text narrows it. The two layers of the book pull apart here.",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen, 宀部"
       ]
     },
     "one-open": {
@@ -226,33 +228,33 @@
       "title": "Soldiers in the brush",
       "body": "伏 is to lie low; the Shuowen writes it with a person and a dog, a watchman. 戎 is weapons, and the people who carry them. 莽 is thick, tall grass; the Shuowen explains it through a dog that chases hares in the grass. So the line is a picture of an ambush: armed men flat in the brush, and one who climbs the high mound to look out. In a hexagram named People Together this is the first thing that happens after the clan hall. The text does not explain. It puts the picture there.",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen, 人部 and 茻部"
       ]
     },
     "three-years": {
       "kind": "gap",
       "title": "三歲不興",
-      "body": "歲 is a year counted by harvests. 興 is to rise, to start up, to raise troops. So 三歲不興 is 'for three years there is no rising'. Who does not rise? The ambush is not sprung. Or the hidden side can not recover. Or no war starts. The Chinese does not choose, and Legge's 'he makes no demonstration' picks the first. The small image has two words: 安行也, which can mean 'how could it go forward?' or 'it goes calmly'. We keep the bare phrase. Three years is the book's usual count for a long, stuck time."
+      "body": "歲 is a year counted by harvests. 興 is to rise, to start up, to raise troops. So 三歲不興 is 'for three years there is no rising'. Who does not rise? The ambush is not sprung. Or the hidden side cannot recover. Or no war starts. The Chinese does not choose, and Legge's 'he makes no demonstration' picks the first. The small image says 安行也. 安 before a verb is commonly a question word: 'how could it go forward?' We keep the bare phrase. Three years is the book's usual count for a long, stuck time."
     },
     "wall": {
       "kind": "variant",
       "title": "乘其墉: on the wall",
       "body": "The line reads 乘其墉，弗克攻，吉. Some copies write 庸 for 墉. 墉 is a town wall; the Shuowen says 城垣也. 乘 is to mount and to be on top of, the word for riding a chariot. So someone has climbed the wall of the other side, the last step before the attack. 其, 'its' or 'their', does not say whose wall it is. Commentators who read the lines by position say the fourth line climbs the wall of the third to reach the second. The plain scene needs no such map: a wall, and someone on it.",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen, 土部"
       ]
     },
     "no-attack": {
       "kind": "gap",
       "title": "弗克攻，吉",
-      "body": "弗 is a strong 'not'. 克 is to be able, and also to conquer. 攻 is to attack. So 弗克攻 is 'can not attack', or 'does not manage the attack', or 'attacks and does not conquer'. Then: in accord. English wants a reason. Legge supplies a will: 'he does not proceed to make the attack (he contemplates)'. The small image says that by what is right the attack does not succeed (義弗克也). We write 'the attack does not come off', which leaves open if this is a choice or a failure. The line counts both as in accord."
+      "body": "弗 is a strong 'not'. 克 is to be able, and also to conquer. 攻 is to attack. So 弗克攻 is 'cannot attack', or 'does not manage the attack', or 'attacks and does not conquer'. All three are a failure, not a choice: 不克 has the same sense in hexagram 6, 不克訟. Then: in accord. English wants a reason. Legge supplies a will: 'he does not proceed to make the attack (he contemplates)'. The small image adds a reason of its own: by what is right the attack does not succeed (義弗克也). We write 'the attack does not come off'. The line counts the failed attack as in accord."
     },
     "cry-laugh": {
       "kind": "wordplay",
       "title": "First wailing, then laughter",
-      "body": "號 is to cry out loud; the Shuowen says 呼也. The next character, 咷, is also written 啕 in later texts; both are words for loud weeping. The Shuowen says of 咷 that in Chu it was the word for a child who cries and can not stop. The phrase has a mirror in the book. Hexagram 56, top line, says 先笑後號咷: first laughter, then wailing, for a traveler whose nest burns. Here the order is turned round. The same two sounds, and the order makes the whole difference in the verdict.",
+      "body": "號 is to cry out loud; the Shuowen says 呼也. The next character, 咷, is also written 啕 in later texts; both are words for loud weeping. The Shuowen gives it in the pair 噭咷, the Chu word for a child who cries and cannot stop. The phrase has a mirror in the book. Hexagram 56, top line, says 先笑後號咷: first laughter, then wailing, for a traveler whose nest burns. Here the order is turned round. The same two sounds, and the order makes the whole difference in the verdict.",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen, 号部 and 口部"
       ]
     },
     "armies": {
@@ -271,7 +273,7 @@
     "outskirts": {
       "kind": "position",
       "title": "The top line in the outskirts",
-      "body": "The top place is outside the action of a hexagram. This line has no partner: the third line, which would answer it, is also firm. So it joins with people in the 郊, the open fields where there is no one to fight over. The verdict is 無悔, no regret. It is not 吉. The small image says the aim is not yet reached. Read with the judgment, the line is honest about a limit. To be together with all people, in the 野, is the aim of the hexagram. No single line claims it."
+      "body": "The top place is outside the action of a hexagram. This line has no partner: the third line, which would answer it, is also firm. So it joins with people in the 郊, the open fields where there is no one to fight over. The verdict is 无悔, no regret. It is not 吉. The small image says the aim is not yet reached. Read with the judgment, the line is honest about a limit. To be together with all people, in the 野, is the aim of the hexagram. No single line claims it."
     },
     "pair-same": {
       "kind": "pair",
@@ -280,17 +282,17 @@
     }
   },
   "lenses": {
-    "ground": "A walled town of the Western Zhou and the land around it. People gather at a house gate. People gather in the hall of the ancestors. Armed men lie in the tall grass, and a scout climbs the mound. Someone gets on top of a wall and the attack does not happen. Then there is loud crying, then laughing, and big armies find each other. At the end, people are together out in the fields. The judgment sets the meeting farther out still, in the wild land, and speaks of fording a great river.",
-    "flow": "The time before is No Passage (hexagram 12): above and below do not meet. That can not last, and what breaks it is not an order from above. People go out of their gates. The lines show the cost of this. The first ring, the clan, is too tight. Between the rings there is fear, and arms. At the wall the attack fails, and that failure is the turn. Then the meeting comes with tears first. After this time comes Great Having (hexagram 14): where people are together, things gather.",
-    "inner": "Who is 'us'? The mind draws the ring at the gate, then at the family, then at the people who think the same way. Each ring is warm and each has a wall. The hexagram walks out through the rings. It does not say that the self has to be given up. It says that the meeting is in the open country, on ground that belongs to no side. In the middle lines the fear of the other is shown without blame: the hiding, the climbing to look. Then the weapon is not used. That is where it turns.",
-    "relating": "In a team or a family, line two is the comfort of the in-group, and the text calls it a narrowing. Lines three and four are what an in-group does to the next group: it watches from cover, and it gets up on the wall. The way through is line five. Real meeting begins with what hurts, said aloud. The laughter comes after that and not in place of it. If a group has never cried out together, it may only have met at the gate.",
+    "ground": "A walled town of the Western Zhou and the land around it. People gather at a house gate. People gather in the hall of the ancestors. Armed men lie in the tall grass, and a scout climbs the mound. Someone gets on top of a wall and the attack does not happen. Then there is loud crying, then laughing, and a great army overcomes before the meeting. At the end, people are together out in the fields. The judgment sets the meeting farther out still, in the wild land, and speaks of fording a great river.",
+    "flow": "The time before is No Passage (hexagram 12): above and below do not meet. That cannot last, and what breaks it is not an order from above. People go out of their gates. The lines show the cost of this. The first ring, the clan, is too tight. Between the rings there is fear, and arms. At the wall the attack fails, and that failure is the turn. Then the meeting comes with tears first. After this time comes Great Having (hexagram 14): where people are together, things gather.",
+    "inner": "Who is 'us'? The mind draws the ring at the gate, then at the family, then at the people who think the same way. Each ring is warm and each has a wall. The hexagram walks out through the rings. It does not say that the self has to be given up. It says that the meeting is in the open country. Read inwardly, that is ground beyond every private tie. In the middle lines the fear of the other is shown without blame: the hiding, the climbing to look. Then the weapon is not used. That is where it turns.",
+    "relating": "In a team or a family, line two is the comfort of the in-group, and the text calls it a narrowing. Lines three and four are what an in-group does to the next group: it watches from cover, and it gets up on the wall. The way through is line five. There the meeting begins with what hurts, said aloud, and the laughter comes after that and not in place of it. One use of the line: ask if a group that has never cried out together has met only at the gate.",
     "practice": "Today, go one ring farther out than usual. Speak with one person who is outside your clan hall: another team, another view, another age. Do not look for sameness first. Do the work of the Great Image: note exactly how you differ. Then note the one direction in which you both move, as fire and sky do."
   },
   "translators": [
     {
       "who": "legge",
       "on": "同人",
-      "body": "Legge glosses the name as 'Union of men' and gives each line a figure who stands for it: '(shows the representative of) the union of men just issuing from his gate'. The repeated bracket shows how much he has to add; the Chinese says only 'same people at gate'. His reading follows the commentary consensus: lines three and four are rivals who want the second line, and the fifth line 'and the subject of the second line meet together'. He keeps the position logic clear. The scene in the grass becomes a diagram of suitors."
+      "body": "Legge glosses the name as 'Union of men' and gives each line a figure who stands for it: '(shows the representative of) the union of men just issuing from his gate'. The repeated bracket shows how much he has to add; the Chinese says only 'same people at gate'. His reading follows the commentary consensus: lines three and four are rivals who want the second line, and in the fifth line 'he (and the subject of the second line) meet together'. He keeps the position logic clear. The scene in the grass becomes a diagram of suitors."
     },
     {
       "who": "wilhelm",
@@ -316,7 +318,7 @@
     },
     {
       "id": "tears-first",
-      "claim": "Real meeting between people begins with crying out, and the laughter comes after.",
+      "claim": "Some meetings between people have to pass through crying out before they can laugh.",
       "prompts": [
         "Do you agree or disagree?",
         "Which meeting in your life began with a fight or with grief?",
@@ -361,7 +363,7 @@
           "m": "sound"
         }
       ],
-      "story": "The land beyond the last ring of the town. The Shuowen defines it by the ring inside it: outside the 郊. No hall and no wall stand there. Later the word also means 'rough', the opposite of courtly. The judgment of this hexagram puts the true meeting in that rough place.",
+      "story": "The land beyond the last ring of the town. The Shuowen defines it by the ring inside it: outside the 郊. It lies past the gate, the hall, and the wall of the lines. Later the word also means 'rough', the opposite of courtly. The judgment of this hexagram puts the true meeting in that rough place.",
       "shuowen": "郊外也。从里予聲。",
       "shuowenEn": "What is outside the outskirts. From village; 予 gives the sound."
     },

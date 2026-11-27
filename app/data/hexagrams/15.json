@@ -19,7 +19,7 @@
     },
     "rendering": [
       "Flowing through.",
-      "The cultivated one [[carries it to the end|end]]."
+      "The cultivated one [[comes to completion|end]]."
     ]
   },
   "image": {
@@ -37,10 +37,12 @@
       "zh": "謙謙君子，用涉大川，吉。",
       "gloss": {
         "0": "modest",
+        "1": "modest (the word doubled: a manner)",
         "2": "lord",
         "3": "son; 君子 the cultivated one",
         "5": "to use; by this",
         "6": "to ford",
+        "7": "great",
         "8": "river",
         "10": "in accord"
       },
@@ -80,7 +82,7 @@
       },
       "rendering": [
         "[[Toiling and modest|toil]]: the cultivated one",
-        "carries it to the end.",
+        "comes to completion.",
         "In accord."
       ],
       "comment": "This is [[the one firm line|one-firm]], in a firm place, at the top of the mountain trigram and under the earth. It does the work of the whole figure and does not rise above it. The words of the judgment return here: 君子有終. So this line is the hexagram in one place. The small image says the ten thousand people accept it (萬民服也). They accept the one who works and takes no height from the work."
@@ -114,14 +116,16 @@
         "8": "to use",
         "9": "to move in on, to raid",
         "10": "to strike, to attack",
-        "12": "nothing"
+        "12": "no, none",
+        "13": "not",
+        "14": "fitting"
       },
       "rendering": [
         "[[Not rich, and with the neighbors|not-rich]].",
         "[[Fitting to raid and to strike|strike]].",
         "Nothing that is not fitting."
       ],
-      "comment": "The fifth line is open, central, and in the ruler's place. The word 謙 does not appear in it. A ruler without wealth has the neighbors all the same. Then the line turns: it is fitting to attack. The small image names the target: those who do not submit (征不服也). Modesty in the ruler's place is not softness in every case. It can act with force because it does not act for itself."
+      "comment": "The fifth line is open, central, and in the ruler's place. The word 謙 does not appear in it. A ruler who is not rich has the neighbors all the same. Then the line turns: it is fitting to attack. The small image names the target: those who do not submit (征不服也). Modesty in the ruler's place is not softness in every case. The line sets modesty and force side by side and gives no motive."
     },
     {
       "label": "上六",
@@ -151,7 +155,7 @@
       "title": "謙: words held double",
       "body": "謙 has 言, speech, and 兼, which gives the sound. The Shuowen glosses it 敬也: respect, care. 兼 is a hand that holds two stalks of grain at once; the Shuowen says 兼持二禾. A common explanation of the word is speech that holds back, that keeps less than its full measure. The mouth form 嗛, 'to hold in the mouth, not yet satisfied', is a close relative, and old texts write the two for each other; see [[the name in the manuscripts|variant-qian]]. Legge writes 'humility'. That word has a Christian history: the low place of a creature before its maker. 謙 has no maker in it. It is a mountain that stands lower than the plain.",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen, 言部 and 秝部"
       ]
     },
     "variant-qian": {
@@ -162,19 +166,22 @@
     "end": {
       "kind": "gap",
       "title": "君子有終",
-      "body": "Four characters: the cultivated one, has, an end. 終 is the end of a thread; the Shuowen ties it to silk. It is an end in the sense of a thing brought to completion. Most undertakings in the book start well and turn. This judgment says that here there is a finish. Legge writes 'will have a (good) issue (to his undertakings)' and has to add three things in brackets. In Western Zhou speech 有終 could also be a plain omen phrase: there will be a conclusion. We write 'carries it to the end'. The phrase comes back in line three, with 吉."
+      "body": "Four characters: the cultivated one, has, an end. 終 is the end of a thread; the Shuowen ties it to silk. It is an end in the sense of a thing brought to completion. Most undertakings in the book start well and turn. This judgment says that here there is a finish. Legge writes 'will have a (good) issue (to his undertakings)' and has to add three things in brackets. In Western Zhou speech 有終 could also be a plain omen phrase: there will be a conclusion. We write 'comes to completion' and add no object. The phrase comes back in line three, with 吉.",
+      "src": [
+        "Shuowen, 糸部"
+      ]
     },
     "mountain": {
       "kind": "image",
       "title": "A mountain within the earth",
-      "body": "This is the Ten Wings layer. The lower trigram is 艮, mountain. The upper trigram is 坤, earth. A mountain is the highest thing on the land, and here it is under the land. The Great Image says 地中有山: in the middle of the earth there is a mountain. It does not say that the mountain is gone or made flat. The height is all there and it does not stand out. Another way to see it: where the ground is level, the level itself holds a mountain. The Tuan says 卑而不可逾: low, and it can not be stepped over."
+      "body": "This is the Ten Wings layer. The lower trigram is 艮, mountain. The upper trigram is 坤, earth. A mountain is the highest thing on the land, and here it is under the land. The Great Image says 地中有山: in the middle of the earth there is a mountain. It does not say that the mountain is gone or made flat. The height is all there and it does not stand out. Another way to see it: where the ground is level, the level itself holds a mountain. The Tuan says 卑而不可逾: low, and it cannot be stepped over."
     },
     "level": {
       "kind": "wings",
       "title": "裒多益寡: to even out",
       "body": "The Great Image says 裒多益寡，稱物平施. 裒 is commonly read as 'to take away from, to reduce' (some read 'to gather'). So: take from where there is much, add where there is little. 稱 is to weigh on a scale; the Shuowen says 銓也. 平施 is to give out level. The Image turns the mountain under the earth into a public act. Modesty here is not a feeling of being small. It is a way to handle goods and praise so that the heights and the hollows come nearer to each other. Compare the next image of the pair, in hexagram 16: thunder, music, and offerings.",
       "src": [
-        "Shuowen Jiezi",
+        "Shuowen, 禾部",
         "Great Image"
       ]
     },
@@ -186,20 +193,20 @@
     "use-cross": {
       "kind": "gap",
       "title": "用涉大川",
-      "body": "The usual formula in the book is 利涉大川: fitting to cross the great river. This line says 用涉大川. 用 is 'to use', and also 'by this, with this'. So the line is more exact than the formula. It names the means of the crossing, and the means is the doubled modesty before it. Legge keeps the point: '(Even) the great stream may be crossed with this'. A river is crossed by the one who goes down to the water. The lowest line of the lowest hexagram does it."
+      "body": "The usual formula in the book is 利涉大川: fitting to cross the great river. This line says 用涉大川. 用 is 'to use', and also 'by this, with this'. So the line is more exact than the formula. It names the means of the crossing, and the means is the doubled modesty before it. Legge keeps the point: '(Even) the great stream may be crossed with this'. A river is crossed by the one who goes down to the water. The lowest line of this low figure does it."
     },
     "sounding": {
       "kind": "gap",
       "title": "鳴謙: modesty that calls",
       "body": "鳴 is a bird's call; the Shuowen says 鳥聲也, and the character is a bird with a mouth. 鳴謙 is 'calling modesty'. Readers split. One reading: a modesty so real that it is heard of, its name goes out. Legge has 'humility that has made itself recognised'. Another: modesty that gives voice, that speaks up. A third hears a warning: modesty that cries itself aloud. The phrase comes twice. In line two it has 貞吉. In line six it has no 吉, and an army. The next hexagram begins with 鳴豫, and there the verdict is 凶.",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen, 鳥部"
       ]
     },
     "toil": {
       "kind": "wings",
       "title": "勞謙: work without claim",
-      "body": "勞 is heavy work, and the merit that comes from it. 勞謙 is 'toil, modest'. The Xici, a Ten Wings text, quotes this line and gives the Master's comment: 勞而不伐，有功而不德，厚之至也. To toil and not boast; to have results and not count them as one's own power: this is depth at its limit. It adds: 德言盛，禮言恭, in power, speak of fullness; in rite, speak of respect. The comment reads the line as a rule of character. The line text is shorter: work, modesty, an end, accord.",
+      "body": "勞 is heavy work, and the merit that comes from it. 勞謙 is 'toil, modest'. The Xici, a Ten Wings text, quotes this line and gives the Master's comment: 勞而不伐，有功而不德，厚之至也. To toil and not boast; to have results and not count them as one's own power: this is depth at its limit. It adds: 德言盛，禮言恭: of inner power, the word is fullness; of rite, the word is respect. The comment reads the line as a rule of character. The line text is shorter: work, modesty, an end, accord.",
       "src": [
         "Xici zhuan"
       ]
@@ -214,26 +221,26 @@
       "title": "撝: the hand that waves",
       "body": "撝 is rare. The Shuowen says 裂也, 'to split', and then 一曰手指也: 'some say, to point with the hand'. Commentators read it as 揮, to wave, to signal. So 撝謙 is modesty in a gesture. It can be a hand that waves credit away, or a hand that spreads modesty out in all directions, or one that points the way for others. Legge has 'stirring up (the more) his humility'. We keep the hand and do not say what it waves at. The word order of the line is also odd: the verdict comes first.",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen, 手部"
       ]
     },
     "not-rich": {
       "kind": "wordplay",
       "title": "不富以其鄰, a third time",
-      "body": "The phrase about wealth and neighbors comes three times in this part of the book. Hexagram 9, line five: 富以其鄰, rich with the neighbors. Hexagram 11, line four: 不富以其鄰. And here. The text given here puts a comma after 不富, which sets 'not rich' apart. 以 can be 'with', 'by means of', or 'to lead': not rich, and still leads the neighbors. Legge takes that sense: 'without being rich, is able to employ his neighbours'. In the hexagram of modesty the point is sharp. The center has nothing to pay with, and the neighbors come."
+      "body": "The phrase about wealth and neighbors comes three times in this part of the book. Hexagram 9, line five: 富以其鄰, rich with the neighbors. Hexagram 11, line four: 不富以其鄰. And here. The punctuation here puts a comma after 不富, which sets 'not rich' apart. 以 can be 'with', 'by means of', or 'to lead': not rich, and still leads the neighbors. Legge takes that sense: 'without being rich, is able to employ his neighbours'. In the hexagram of modesty the point is sharp. The center is not rich, and the neighbors are with it."
     },
     "strike": {
       "kind": "gap",
       "title": "侵伐: force in the hexagram of modesty",
-      "body": "侵 is to move in on another's land by degrees; the Shuowen says 漸進也. 伐 is to strike with a weapon; the Shuowen says 擊也, and draws a person with a dagger-axe. Together they are the words for a campaign. Readers who expect modesty to be meek are stopped by this line and the next. The text sees no conflict. English 'modesty' drags in shyness. 謙 is nearer to 'not full of oneself', and one who is not full of oneself can strike when the time asks for it, without heat. The small image limits the target to those who will not submit.",
+      "body": "侵 is to move in on another's land by degrees; the Shuowen says 漸進也. 伐 is to strike with a weapon; the Shuowen says 擊也, and draws a person with a dagger-axe. Together they are the words for a campaign. Readers who expect modesty to be meek are stopped by this line and the next. The text sees no conflict. English 'modesty' drags in shyness. 謙 is nearer to 'not full of oneself'. The line says nothing of the striker's motive or mood; a reading of force without self-display is a modern one. The small image limits the target to those who do not submit.",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen, 人部"
       ]
     },
     "march": {
       "kind": "legge",
       "title": "征邑國: whose towns?",
-      "body": "征 is to march against, to bring to order by arms. 邑國 is 'towns and state'. The Chinese does not say whose. Legge writes: 'but (he will only) punish his own towns and state'. The brackets carry a whole reading: the modest ruler turns the army only on his own domain, as a kind of self-correction. That follows the Song commentators, who could not let humility attack a neighbor. The small image says only 'it may be used to march on town and state'. We leave the towns unowned. The line may be about rule at home or about war abroad."
+      "body": "征 is to march against, to bring to order by arms. 邑國 is 'towns and state'. The Chinese does not say whose. Legge writes: 'but (he will only) punish his own towns and state'. The brackets carry a whole reading: the modest ruler turns the army only on his own domain, as a kind of self-correction. That follows a Song reading by position, commonly cited from Zhu Xi: the line is open and holds no ruling place, so its march stops at its own domain. Other old readings allow a campaign abroad. The small image says only 'it may be used to march on town and state'. We leave the towns unowned. The line may be about rule at home or about war abroad."
     },
     "tuan-full": {
       "kind": "wings",
@@ -250,10 +257,10 @@
     }
   },
   "lenses": {
-    "ground": "The Chinese of this hexagram is plain. A person of rank is modest, and uses that to ford a big river. Modesty calls out like a bird. A person works hard, stays modest, and finishes. A hand waves. A lord with no wealth has his neighbors with him, and attacks. Modesty calls out again, an army marches on towns. It is commonly said that no line here has a bad verdict word: no 凶, no 吝, no 悔. The Great Image adds the picture that became famous: a mountain inside the earth.",
-    "flow": "The time before is Great Having (hexagram 14). The Xugua, a Ten Wings text, says that one who has much can not be full, and so Modesty follows. The fullness goes under the ground. In the lines, the low place is first a means (crossing), then a voice, then work, then a gesture, and then, in the two top lines, force. Modesty at its limit does not get more quiet. It acts. Then the figure turns over into Delight (hexagram 16): the stored mountain comes out of the earth as thunder.",
-    "inner": "The usual idea of modesty is a self that makes itself small. That is still a self, busy with its size. The mountain in the earth is different. It has not shrunk. It is not looking at its own height. The first line calls this modest about modesty. In practice it is a turn of attention from 'how do I stand?' to 'what does the work need?'. The third line toils and finishes, and the count of credit never starts. When that is so, even a hard act, as in line five, has no self-display in it.",
-    "relating": "In a team, the third line is the person who carries most of the load and does not need to be seen above the others. The text says that everyone accepts such a person. The fourth line is the one who stands between that worker and the boss, and waves the credit to where it belongs. The fifth line is a leader with nothing to buy loyalty with, who still has it. The Great Image gives the group rule: take from where there is much and add where there is little, in goods, in airtime, in praise.",
+    "ground": "The Chinese of this hexagram is plain. A person of rank is modest, and uses that to ford a big river. Modesty calls out like a bird. A person works hard, stays modest, and finishes. A hand waves. A lord who is not rich has his neighbors with him, and attacks. Modesty calls out again, an army marches on towns. It is commonly said that no line here has a bad verdict word: no 凶, no 吝, no 悔. The Great Image adds the picture that became famous: a mountain inside the earth.",
+    "flow": "The time before is Great Having (hexagram 14). The Xugua, a Ten Wings text, says that one who has much cannot be full, and so Modesty follows. The fullness goes under the ground. In the lines, the low place is first a means (crossing), then a voice, then work, then a gesture, and then, in the two top lines, force. Modesty at its limit does not get more quiet. It acts. Then the figure turns over into Delight (hexagram 16): the stored mountain comes out of the earth as thunder.",
+    "inner": "The usual idea of modesty is a self that makes itself small. That is still a self, busy with its size. The mountain in the earth is different. It has not shrunk. It is not looking at its own height. The first line calls this modest about modesty. In practice it is a turn of attention from 'how do I stand?' to 'what does the work need?'. The third line toils and finishes, and the count of credit never starts. On this reading, even a hard act, as in line five, can be free of self-display.",
+    "relating": "In a team, the third line is the person who carries most of the load and does not need to be seen above the others. The text says that everyone accepts such a person. The fourth line is the one who stands between that worker and the boss, and waves the credit to where it belongs. The fifth line is a leader who is not rich and still has the neighbors' support. The Great Image gives the group rule: take from where there is much and add where there is little, in goods, in airtime, in praise.",
     "body": "Stand with the knees soft and let the weight go down through the feet. The head stays where it is; the height is not lost. This is the mountain within the earth: the center of weight is low and the form is whole. In push-hands and in judo the one who is lower and less full is harder to move, and can move the other. Try one talk today from that stance: lower the voice a little, let the breath out, and let the other person be the tall one.",
     "practice": "Once today, do a piece of work fully and leave your name off it. Once today, do the work of the Great Image: find where there is too much (talk, food, credit, load) and move some of it to where there is too little. Do not tell anyone about either act."
   },
@@ -261,7 +268,7 @@
     {
       "who": "legge",
       "on": "謙 as humility",
-      "body": "Legge writes 'humility' throughout: 'the superior man who adds humility to humility'. For a missionary of his time the word had a full Christian sense, the first of the virtues, and he praises this hexagram warmly in his notes. The choice makes the six lines a portrait of a good man. It also gives him trouble at the end, where humility goes to war, and he solves it with brackets: '(he will only) punish his own towns and state'. The brackets show the place where the frame and the text do not fit."
+      "body": "Legge writes 'humility' throughout: 'the superior man who adds humility to humility'. For a missionary of his time the word had a full Christian sense, the first of the virtues, and he praises this hexagram warmly in his notes. The choice makes the six lines a portrait of a good man. At the end, where the army marches, he adds brackets: '(he will only) punish his own towns and state'. This follows a Song reading by line position. The brackets mark words that the Chinese does not have."
     },
     {
       "who": "wilhelm",
@@ -287,7 +294,7 @@
     },
     {
       "id": "modesty-strikes",
-      "claim": "Real modesty can use force, because it does not act for itself.",
+      "claim": "This hexagram sets modesty and the use of force side by side; the two are not opposites.",
       "prompts": [
         "Do you agree or disagree?",
         "Does the idea frighten you or free you, and why?",
@@ -361,7 +368,7 @@
           "m": "bird"
         }
       ],
-      "story": "A bird and its mouth. The word is used for any creature or thing that gives its own sound: cocks, deer, bells, drums. In this hexagram it joins with 謙 twice, and in the next with 豫. A call goes out and can not be taken back. What is inside is now in the air.",
+      "story": "A bird and its mouth. The word is used for any creature or thing that gives its own sound: cocks, deer, bells, drums. In this hexagram it joins with 謙 twice, and in the next with 豫. A call goes out and cannot be taken back. What is inside is now in the air.",
       "shuowen": "鳥聲也。从鳥从口。",
       "shuowenEn": "The sound of a bird. From bird and mouth."
     }
