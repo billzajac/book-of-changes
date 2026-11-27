@@ -12,9 +12,12 @@
     "zh": "亨，无咎。利貞，利有攸往。",
     "gloss": {
       "0": "to flow through",
+      "2": "there is no",
       "3": "fault",
       "5": "fitting",
       "6": "to hold steady; a divining",
+      "8": "fitting",
+      "9": "to have; there is",
       "10": "a place, somewhere",
       "11": "to go"
     },
@@ -41,6 +44,7 @@
         "1": "lasting, constant",
         "3": "to hold steady",
         "4": "out of accord",
+        "6": "there is no",
         "7": "place",
         "8": "fitting"
       },
@@ -69,9 +73,11 @@
       "gloss": {
         "0": "not",
         "1": "to make last, to keep constant",
+        "2": "its, one's",
         "3": "the power within; character",
         "5": "someone; perhaps",
         "6": "to receive, to hold up, to present",
+        "7": "it, that one: the object of 承",
         "8": "shame; (older) an offering of food",
         "10": "to hold steady",
         "11": "a narrowing"
@@ -101,13 +107,14 @@
       "zh": "恆其德，貞，婦人吉，夫子凶。",
       "gloss": {
         "0": "to make last",
+        "1": "its, one's",
         "2": "the power within",
         "4": "to hold steady; a divining",
         "6": "wife, married woman",
         "7": "person",
         "8": "in accord",
         "10": "husband, man",
-        "11": "child, son; master",
+        "11": "(in 夫子) a term for an adult man; with 夫: the husband, the man",
         "12": "out of accord"
       },
       "rendering": [
@@ -141,7 +148,7 @@
     "heng-char": {
       "kind": "etymology",
       "title": "恆: heart, boat, moon",
-      "body": "The Shuowen defines 恆 as 常也, \"constant\", and explains the parts as a heart and a boat between two lines: 心以舟施，恆也, \"the heart carried across by the boat: that is 恆.\" Modern scholars commonly explain the early form differently: a crescent moon between two lines, the moon moving between its limits. The Book of Odes has 如月之恆, \"like the moon's waxing\". The two explanations give one picture. Something crosses steadily between two bounds, and that regular crossing is what \"constant\" means. On the written forms, see [[恒 and 恆|name-form]].",
+      "body": "The Shuowen defines 恆 as 常也, \"constant\", and explains the parts as a heart and a boat between two lines: 心以舟施，恆也, \"the heart carried across by the boat: that is 恆.\" Modern scholars commonly explain the early form differently: a crescent moon between two lines, the moon moving between its limits. The Book of Odes has 如月之恆, \"like the moon's waxing\", where the character has the old reading gèng. The two explanations give one picture. Something crosses steadily between two bounds, and that regular crossing is what \"constant\" means. On the written forms, see [[恒 and 恆|name-form]].",
       "src": [
         "Shuowen Jiezi, 二部",
         "Shijing, \"Tian bao\""
@@ -173,7 +180,7 @@
     "stand": {
       "kind": "wings",
       "title": "立不易方",
-      "body": "立 is to stand. 不易 is \"not change\", and 易 is the word in the book's own title, the Changes. 方 is a direction, a place, a square, and a method. So the phrase is \"stands, and does not change direction\", or \"does not change his ground\", or \"his method\". The wing puts a person in the storm who keeps a bearing. This is not rigidity. A person can turn the whole body and keep the same north. It is Ten Wings ethics; the Zhouyi lines have a dredger and a hunter."
+      "body": "立 is to stand. 不易 is \"not change\", and 易 is the word in the book's own title, the Changes. 方 is a direction, a place, a square, and a method. So the phrase is \"stands, and does not change direction\", or \"does not change one's ground\", or \"one's method\". Kong Yingda glosses 方 as 道, a way. The wing puts a person in the storm who keeps a bearing. This is not rigidity. A person can turn the whole body and keep the same north. It is Ten Wings ethics; the Zhouyi lines have a dredger and a hunter."
     },
     "dredge": {
       "kind": "etymology",
@@ -196,7 +203,7 @@
     "de": {
       "kind": "gap",
       "title": "德: the power within",
-      "body": "德 is usually translated \"virtue\". The English word now means moral merit. Early 德 is a stored charge of character: the quality in a person that others can feel and count on. The Shuowen entry for the older form 悳 says 外得於人，内得於己也: it \"obtains from others outside, and from oneself inside.\" We write \"the power within\". Lines 3 and 5 use the same three characters, 恆其德, once with \"not\". What is kept or not kept is this charge, not a rule of conduct.",
+      "body": "德 is usually translated \"virtue\". The English word now means moral merit. Early 德 is character that has an effect: the quality in a person that others can feel and count on. It includes conduct; Wang Bi writes 德行無恆 here, \"quality and conduct have no constancy\". The Shuowen entry for the older form 悳 says 外得於人，内得於己也: it \"obtains from others outside, and from oneself inside.\" We write \"the power within\", which is our image and not a definition. Lines 3 and 5 use the same three characters, 恆其德, once with \"not\". What is kept or not kept is this quality.",
       "src": [
         "Shuowen Jiezi, 心部 (悳)"
       ]
@@ -266,8 +273,8 @@
   },
   "lenses": {
     "ground": "The lines are short and plain. Someone [[dredges|dredge]]. Regret goes. Someone does not keep to a way and is handed shame, or an offering. A hunt finds [[no game|field]]. A divining comes out one way for a wife and another for a husband. Something shakes. The character [[恆|heng-char]] is commonly explained from the moon, which the Zhou watched for their calendar and their rites. A Bronze Age reader may have heard in these lines a set of omens about whether a thing, once begun, would hold.",
-    "flow": "The Xugua wing gives the order: the way of husband and wife must be long, so after [[咸|pair-xian]] comes 恆. The quick stirring of 31 has become a household. Inside the figure the time runs from too early to too late. Line 1 wants depth on the first day. Line 2 rests in the middle. Line 3 lets go. Line 4 persists in the wrong place. Line 5 persists and finds that fit depends on role. Line 6 cannot stop moving. After this the book gives 33, 遯, Withdrawal: what lasts also knows when to step back.",
-    "inner": "Look for something that has been constant through the whole of today. The thoughts changed. The moods changed. The body moved from room to room. The Tuan says the sun and moon [[last by changing|tuan]]. So the constant thing is not found among the things that stay put. The noticing itself did not come and go with what it noticed. The Great Image calls it [[a direction|stand]]. A person can be blown about like wind and loud as thunder, and still face one way.",
+    "flow": "The Xugua wing gives the order: the way of husband and wife must be long, so after [[咸|pair-xian]] comes 恆. The quick stirring of 31 has become a household. Inside the figure the time runs from too early to too late. Line 1 wants depth on the first day. Line 2 rests in the middle. Line 3 lets go. Line 4 persists in the wrong place. Line 5 persists and finds that fit depends on role. Line 6 cannot stop moving. After this the book gives 33, 遯, Withdrawing: what lasts also knows when to step back.",
+    "inner": "Look for something that has been constant through the whole of today. The thoughts changed. The moods changed. The body moved from room to room. The Tuan says the sun and moon [[last by changing|tuan]]. So the constant thing is not found among the things that stay put. A contemplative application asks whether attention kept one bearing while its objects changed. The Great Image does not name awareness. It speaks of [[a direction|stand]] that a person stands by. A person can be blown about like wind and loud as thunder, and still face one way.",
     "relating": "The Ten Wings read this figure as a long marriage: the eldest son and the eldest daughter, [[thunder and wind|image-tw]], each moving and each bound to the other. Any long bond meets the six lines. Someone demands depth too soon. Someone is inconstant. Someone works hard in a place where the relation has no life. The fifth line is the hardest. What one partner calls loyalty, [[the other role|wife-husband]] may need to break. The judgment still says: flowing through, no fault. Lasting includes all six.",
     "practice": "Try [[one small act at the same hour|practice-daily]] for seven days. Alongside it, use the third line as a mirror once a day. Ask: what did I say I would keep to, and did I keep to it today? Do not add a judgment. The Analects reads that line as [[a matter of plain fact|analects]], with no need for an oracle. Then use the judgment: have somewhere to go. Pick the next step of the thing that is meant to last."
   },

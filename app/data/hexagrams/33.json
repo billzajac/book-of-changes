@@ -25,7 +25,7 @@
     "zh": "天下有山，遯；君子以遠小人，不惡而嚴。",
     "rendering": [
       "[[Below the sky there is a mountain|sky-mountain]]: Withdrawing.",
-      "[[The cultivated one|junzi]] keeps [[the small person|xiaoren]] far,",
+      "[[The cultivated one|junzi]], in this way, keeps [[the small person|xiaoren]] far,",
       "[[without hatred, and with gravity|no-hatred]]."
     ]
   },
@@ -38,12 +38,14 @@
         "1": "tail; the rear end",
         "3": "at the edge; whetstone",
         "5": "do not",
+        "6": "to use; to act on",
+        "7": "to have",
         "8": "a place where",
         "9": "to go"
       },
       "rendering": [
         "[[The tail|tail]] of the [[withdrawing|dun]]: [[at the edge|li]].",
-        "Do not use this [[to go somewhere|you-wang]]."
+        "Do not act on [[having somewhere to go|you-wang]]."
       ],
       "comment": "The beginning line is the last to leave. The front of the movement is already far away, and the rear is exposed. The text gives one of its few direct instructions here: do not start a journey. The small image asks a plain question: if there is no going, what harm can come? At the tail, to stay still is the withdrawing."
     },
@@ -52,16 +54,20 @@
       "zh": "執之用黃牛之革，莫之勝說。",
       "gloss": {
         "0": "to hold, to seize",
+        "1": "it: the object of 執",
+        "2": "using, with",
         "3": "yellow; the color of the center",
         "4": "ox",
+        "5": "of (links the ox to the hide)",
         "6": "hide, leather",
-        "8": "nothing, no one",
-        "10": "to be able to; to overcome",
+        "8": "none: nothing, no one",
+        "9": "it: the object of 說, placed before the verb after 莫",
+        "10": "to be equal to, to be able to (classical reading shēng)",
         "11": "here read 脫: to loosen, to take off"
       },
       "rendering": [
         "Held with the hide of a [[yellow ox|yellow-ox]]:",
-        "nothing can [[work it loose|tuo]]."
+        "none can [[work it loose|tuo]]."
       ],
       "comment": "This is the only line that does not name the withdrawing. Something is tied, and the tie holds. The line is open, in the center of the lower trigram, and it answers the firm fifth line. The small image reads the strap as a fixed purpose. A Bronze Age reading sees an animal tied for the rite. In both readings, one thing stays in place while all the other things leave."
     },
@@ -70,6 +76,8 @@
       "zh": "係遯，有疾厲，畜臣妾吉。",
       "gloss": {
         "0": "to tie, to bind",
+        "1": "to withdraw; (early reading) piglet",
+        "3": "there is",
         "4": "sickness; haste",
         "5": "at the edge",
         "7": "to keep, to rear",
@@ -80,23 +88,25 @@
       "rendering": [
         "[[A tied withdrawing|tied]]:",
         "there is sickness, at the edge.",
-        "Keeping [[servants and bondwomen|chenqie]]: [[in accord|ji]]."
+        "Keeping [[bondmen and bondwomen|chenqie]]: [[in accord|ji]]."
       ],
-      "comment": "The third line is firm and stands at the top of the mountain trigram, next to the two open lines that rise. The line wants to leave and is held. The text calls the result a sickness. Then the scale becomes small: the care of a household is in accord. The small image adds that this is not a time for great affairs. A tie can be carried when the work is near and small."
+      "comment": "The third line is firm and stands at the top of the mountain trigram, above the two open lines that rise. The line wants to leave and is held. The text calls the result a sickness. Then the scale becomes small: the care of a household is in accord. The small image adds that this is not a time for great affairs. A tie can be carried when the work is near and small."
     },
     {
       "label": "九四",
       "zh": "好遯君子吉，小人否。",
       "gloss": {
         "0": "good; to like, to love",
+        "1": "to withdraw; (early reading) piglet",
         "2": "ruler",
         "3": "son, child",
         "4": "in accord",
         "6": "small",
-        "8": "not so; blocked"
+        "7": "person",
+        "8": "not so; bad; (as pǐ) blocked"
       },
       "rendering": [
-        "[[A glad withdrawing|hao]].",
+        "[[A fond withdrawing|hao]].",
         "For the cultivated one, in accord;",
         "for the small person, [[not so|pi]]."
       ],
@@ -131,7 +141,7 @@
         "[[A fat withdrawing|fei]].",
         "Nothing that is not fitting."
       ],
-      "comment": "The top line is the farthest from the two open lines, and no line below answers it. Nothing holds it. The small image says there is nothing left to doubt. The three upper lines climb in three words: [[glad, fine, fat|climb]]. The withdrawing that began in danger at the tail ends in plenty at the top. Then the figure turns over and becomes [[Great Vigor|pair]]."
+      "comment": "The top line is the farthest from the two open lines, and no line below answers it. Nothing holds it. The small image says there is nothing left to doubt. The three upper lines climb in three words: [[fond, fine, fat|climb]]. The withdrawing that began in danger at the tail ends in plenty at the top. Then the figure turns over and becomes [[Great Vigor|pair]]."
     }
   ],
   "notes": {
@@ -143,7 +153,7 @@
     "small-fitting": {
       "kind": "gap",
       "title": "Two Ways to Read 小利貞",
-      "body": "The three characters are small, fitting, hold steady. One reading: it is fitting to hold steady in small things, and large moves are not for this time. A second reading: for the small, it is fitting to hold steady. In this reading, \"the small\" is the two open lines that rise from below. The Tuan says of them 浸而長, \"they soak in and grow\". The rendering takes the first reading. The second reading is also in the Chinese."
+      "body": "The three characters are small, fitting, hold steady. One reading: it is fitting to hold steady in small things, and large moves are not for this time. A second reading: for the small, it is fitting to hold steady. In this reading, \"the small\" is the two open lines that rise from below. The Tuan says of them 浸而長, \"they soak in and grow\". Wang Bi gives a third: the open lines grow slowly, the straight way is not yet gone, and so there is still a small fitness in holding steady. The rendering takes the first reading. The others are also in the Chinese."
     },
     "sky-mountain": {
       "kind": "image",
@@ -175,7 +185,7 @@
       "title": "遯: To Slip Away",
       "body": "遯 has the \"walking\" sign 辶 and 豚, a young pig. The Shuowen says 逃也, \"to escape\". Later Chinese writes the same word 遁. The word is not a military \"retreat\" with a plan and a line of defense. It is nearer to slipping away and going out of sight, as a recluse leaves the court. The rendering uses \"withdrawing\", a process word, because the hexagram shows a movement still in progress.",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen Jiezi, 辵部"
       ]
     },
     "piglet": {
@@ -190,12 +200,12 @@
     "li": {
       "kind": "gap",
       "title": "At the Edge (厲)",
-      "body": "厲 is a whetstone, and so to grind and to sharpen. As an omen word it marks danger that is close and that makes one alert. \"Peril\" in Legge sounds like a threat from outside. \"At the edge\" keeps the blade and the nearness. The person and the danger are in one place. The word occurs two times in this figure, in the first line and in the third: the two places closest to the rising open lines."
+      "body": "厲 is a whetstone, and so to grind and to sharpen. As an omen word it marks danger that is close and that makes one alert. \"Peril\" in Legge sounds like a threat from outside. \"At the edge\" keeps the blade and the nearness. The person and the danger are in one place. The word occurs two times in this figure, in the first line and in the third: the rear of the movement, and the firm line that is tied."
     },
     "you-wang": {
       "kind": "gap",
-      "title": "Do Not Use This to Go Somewhere",
-      "body": "勿用有攸往 is one of the direct instructions in the old text. 勿用 is \"do not use\" or \"do not act\". 有攸往 is \"to have a place to go\". The phrase 有攸往 is common in the Changes, and usually it is fitting. Here it is refused. This is strange in a hexagram about leaving. The point is timing. The tail that runs now is caught. The rendering adds \"this\", which the Chinese does not have."
+      "title": "Do Not Act on Having Somewhere to Go",
+      "body": "勿用有攸往 is one of the direct instructions in the old text. 勿用 is \"do not use\", and before a verb phrase \"do not act on\". 有攸往 is \"to have a place to go\". The phrase 有攸往 is common in the Changes, and usually it is fitting. Here it is refused. This is strange in a hexagram about leaving. The point is timing. The tail that runs now is caught."
     },
     "yellow-ox": {
       "kind": "image",
@@ -210,11 +220,11 @@
     "tied": {
       "kind": "position",
       "title": "The Third Line: Held at the Limit",
-      "body": "The third line is firm in an odd place, so its place is correct. But it is the top of the mountain, the trigram of stopping, and it is the nearest firm line to the two open lines below. Wang Bi's reading takes the tie as the pull of those two lines. No line answers it above, because the top line is also firm. The line shows what it is to want to go and to have real ties."
+      "body": "The third line is firm in an odd place, so its place is correct. But it is the top of the mountain, the trigram of stopping, and it is the nearest firm line to the two open lines below. Wang Bi's reading takes the tie as the pull of the open second line, which it stands next to (在內近二). No line answers it above, because the top line is also firm. The line shows what it is to want to go and to have real ties."
     },
     "chenqie": {
       "kind": "history",
-      "title": "Servants and Bondwomen (臣妾)",
+      "title": "Bondmen and Bondwomen (臣妾)",
       "body": "臣妾 is commonly read here as the male and female dependants or servants of a household. Their exact status in the Western Zhou is not certain. In later Chinese 臣 is most often a minister and 妾 a concubine, and Legge's \"a servant or concubine\" stands between the two uses. The line says that to keep them is in accord. This shows the social world of the text. It is a fact of that world, not a rule for ours."
     },
     "ji": {
@@ -225,25 +235,25 @@
     "hao": {
       "kind": "gap",
       "title": "好: Good, or Fond",
-      "body": "好 is hǎo, \"good, fine\", and also hào, \"to like, to be fond of\". 好遯 can be \"a good withdrawing\", \"a withdrawing that is liked\", or \"to withdraw from what one likes\". Legge chose the third: \"retiring notwithstanding his likings\". The commentary tradition agrees, because the fourth line answers the first and so has an attachment below. \"A glad withdrawing\" keeps the pleasure in the word and does not decide where the pleasure is."
+      "body": "好 is hǎo, \"good, fine\", and also hào, \"to like, to be fond of\". 好遯 can be \"a good withdrawing\", \"a withdrawing that is liked\", or \"to withdraw from what one likes\". Legge chose the third: \"retiring notwithstanding his likings\". The commentary tradition agrees, because the fourth line answers the first and so has an attachment below. \"A fond withdrawing\" keeps the liking in the word and does not decide what is liked."
     },
     "pi": {
       "kind": "gap",
       "title": "否: \"Not So\"",
-      "body": "否 is read fǒu, \"not\", and pǐ, \"blocked\", as in the name of hexagram 12. Here it stands opposite to 吉 and most readers take it as a plain \"not\": for the small person, it is not so. The line does not say why. The commentary tradition says the small person cannot let go of what is liked. A Bronze Age reading sees only a divination result that differs by rank. Line statements often split the verdict in this way."
+      "body": "否 is read fǒu, \"not\", and pǐ, \"blocked\", as in the name of hexagram 12. Here it stands opposite to 吉, and many readers take it as a plain \"not\": for the small person, it is not so. Wang Bi reads it as the 否 of 臧否, \"good and bad\": for the small person it goes badly. The line does not say why. The commentary tradition says the small person cannot let go of what is liked. A Bronze Age reading sees only a divination result that differs by rank. Line statements often split the verdict in this way."
     },
     "jia": {
       "kind": "gap",
       "title": "嘉: Fine, Festive",
       "body": "嘉 is \"fine, excellent\", with a sense of celebration. The Shuowen glosses it 美也, \"beautiful\". In ritual language 嘉 names the joyful rites, such as weddings and feasts. So a 嘉遯 is a withdrawing that is done well, almost with ceremony. If the Bronze Age reading is correct, it is a fine pig for the feast. In both readings the fifth line is the place where form and act agree.",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen Jiezi, 壴部"
       ]
     },
     "fei": {
       "kind": "variant",
       "title": "Fat, or Flying",
-      "body": "肥 is \"fat\", and so rich and plentiful. Wang Bi and later readers take 肥遯 as a withdrawing with room in it: far away, with no ties and nothing lacking. Some early citations of the line are reported to write 飛 or 蜚, \"to fly\", and then the top line is a flying withdrawal. The two words had a similar sound. The rendering keeps \"fat\", the word in the received text. It is a strange and concrete word, and it fits the pig reading too."
+      "body": "肥 is \"fat\", and so rich and plentiful. Wang Bi takes 肥遯 as the farthest withdrawing: no line answers it within, and it has no doubt and no backward look. Kong Yingda quotes an old gloss of 肥: 饒裕, \"plentiful, with room\". Some early citations of the line are reported to write 飛 or 蜚, \"to fly\", and then the top line is a flying withdrawal. The two words had a similar sound. The rendering keeps \"fat\", the word in the received text. It is a strange and concrete word, and it fits the pig reading too."
     },
     "tuan": {
       "kind": "wings",
@@ -258,12 +268,12 @@
     "pair": {
       "kind": "pair",
       "title": "Withdrawing and Great Vigor",
-      "body": "Turn this figure over and it is hexagram 34, 大壯, Great Vigor: four firm lines that push up from below. The two are one movement seen from two ends. Force that advances has already begun to be the force that will step back. The stepping back keeps the force whole for the next advance. The line-by-line opposite is hexagram 19, 臨, Approaching. A reading that makes withdrawing a defeat, or vigor a victory, sees only half of the turn."
+      "body": "Turn this figure over and it is hexagram 34, 大壯, Great Vigor: four firm lines that push up from below. The two are one movement seen from two ends. Force that advances has already begun to be the force that will step back. The stepping back keeps the force whole for the next advance. The line-by-line opposite is hexagram 19, 臨, Drawing Near. A reading that makes withdrawing a defeat, or vigor a victory, sees only half of the turn."
     },
     "climb": {
       "kind": "wordplay",
-      "title": "Glad, Fine, Fat",
-      "body": "Five of the six lines have the word 遯. The first line has \"遯 tail\", and four lines have the pattern \"X 遯\": tied, glad, fine, fat. The first two of the five are trouble, and the last three are praise words that rise: 好, 嘉, 肥. Many hexagrams are built on this type of ladder, with the same word in a new place in each line. The form itself teaches the non-dual point. There is not one \"withdrawing\". There are six, and each is the same word in a different position."
+      "title": "Fond, Fine, Fat",
+      "body": "Five of the six lines have the word 遯. The first line has \"遯 tail\", and four lines have the pattern \"X 遯\": tied, fond, fine, fat. The first two of the five are trouble, and the last three are praise words that rise: 好, 嘉, 肥. Many hexagrams are built on this type of ladder, with the same word in a new place in each line. The form itself teaches the non-dual point. There is not one \"withdrawing\". There are six, and each is the same word in a different position."
     },
     "legge": {
       "kind": "legge",
@@ -272,7 +282,7 @@
     }
   },
   "lenses": {
-    "ground": "The old text gives six short scenes with one repeated word. If the word is \"withdraw\", the scenes are: the tail of a column in danger, something tied fast with oxhide, a leaving that is held back, and then three leavings that go well. If the word is \"young pig\", as some Bronze Age readings have it, the scenes are a pig's tail, a tied animal, and good, fine, and fat pigs for the rite. The household with its servants and bondwomen is the same in the two readings. So is the hide of the yellow ox.",
+    "ground": "The old text gives six short scenes with one repeated word. If the word is \"withdraw\", the scenes are: the tail of a column in danger, something tied fast with oxhide, a leaving that is held back, and then three leavings that go well. If the word is \"young pig\", as some Bronze Age readings have it, the scenes are a pig's tail, a tied animal, and good, fine, and fat pigs for the rite. The household with its bondmen and bondwomen is the same in the two readings. So is the hide of the yellow ox.",
     "flow": "The figure before this one is 恆, Lasting. The Xugua, a Ten Wings text, says that things cannot stay long in one place, and so Withdrawing follows. The two open lines at the bottom are a tide that comes in. The firm lines do not fight the tide and do not wait to be pushed. They move while movement is still free. The withdrawing is complete at the top line, and there the figure turns over into Great Vigor. To step back and to push forward are two halves of one breath.",
     "inner": "Withdrawing is not a move from a bad place to a safe place. The one who withdraws and the thing left behind are in one field. The Great Image asks for distance without hatred because hatred is a form of holding on. Attention can step back from a thought, a quarrel, or a role, and nothing has to be pushed away. Then there is room. The top line calls this room \"fat\". No one is left out when it is done in this way.",
     "relating": "In a family or a team there are times when pressure from one side grows and to answer it would feed it. This hexagram shows a third way between fight and surrender: more distance, with the same warmth, and without contempt. The third line is honest about ties. Some people cannot leave, because others depend on them. For them the text makes the task smaller: look after the household. The fourth line adds that the same step does not suit all persons.",
@@ -283,7 +293,7 @@
     {
       "who": "legge",
       "on": "好遯",
-      "body": "Legge reads 好 as the verb \"to like\" and writes of \"its subject retiring notwithstanding his likings\". He follows Cheng Yi and Zhu Xi: the fourth line answers the first, so it has a fondness below that it must give up. This makes the line a lesson in self-denial. The reading is possible. But the Chinese has only two characters, \"good/fond\" and \"withdraw\", and they can also mean a withdrawing that is itself good or glad."
+      "body": "Legge reads 好 as the verb \"to like\" and writes of \"its subject retiring notwithstanding his likings\". He follows the commentary tradition, from Wang Bi to the Song readers: the fourth line answers the first, so it has a fondness below that it must give up. This makes the line a lesson in self-denial. The reading is possible. But the Chinese has only two characters, \"good/fond\" and \"withdraw\", and they can also mean a withdrawing that is itself good, or one that is liked."
     },
     {
       "who": "kunst",

@@ -51,6 +51,7 @@
       "zh": "咸其腓，凶，居吉。",
       "gloss": {
         "0": "to feel, to stir",
+        "1": "its, the, one's",
         "2": "the calf of the leg",
         "4": "out of accord",
         "6": "to stay, to dwell",
@@ -68,8 +69,10 @@
       "zh": "咸其股，執其隨，往吝。",
       "gloss": {
         "0": "to feel, to stir",
+        "1": "its, the, one's",
         "2": "the thigh",
         "4": "to grasp, to hold",
+        "5": "its, the, one's",
         "6": "to follow; what follows",
         "8": "to go",
         "9": "a narrowing, a tight place"
@@ -103,14 +106,16 @@
         "[[Wavering, wavering, going and coming|chong]]:",
         "[[friends follow your thought|heart-line]]."
       ],
-      "comment": "The fourth line is firm, the first line of the lake trigram, and it answers the first line. It is the only line that names no part of the body. By its place above the thigh and below the back, it is the heart. It is also the only line where the name word 咸 is missing. See [[the body ladder|ladder]]. The Small Image says 未光大也: \"not yet bright and great.\""
+      "comment": "The fourth line is firm, the first line of the lake trigram, and it answers the first line. It is the only line that names no part of the body. By its place above the thigh and below the back, readers since Wang Bi take it as the heart. It is also the only line where the name word 咸 is missing. See [[the body ladder|ladder]]. The Small Image says 未光大也: \"not yet bright and great.\""
     },
     {
       "label": "九五",
       "zh": "咸其脢，无悔。",
       "gloss": {
         "0": "to feel, to stir",
+        "1": "its, the, one's",
         "2": "the flesh of the back, along the spine",
+        "4": "there is no",
         "5": "regret"
       },
       "rendering": [
@@ -124,6 +129,7 @@
       "zh": "咸其輔，頰，舌。",
       "gloss": {
         "0": "to feel, to stir",
+        "1": "its, the, one's",
         "2": "the jawbone, the cheek frame",
         "4": "the cheeks, the sides of the face",
         "6": "the tongue"
@@ -138,7 +144,7 @@
     "xian-name": {
       "kind": "gap",
       "title": "咸: feeling without the heart",
-      "body": "咸 as an everyday word means \"all, together\"; the Shuowen says 皆也. The Tuan glosses the name as 感, \"to feel, to be stirred\", and the Shuowen defines 感 as 動人心也, \"to move a person's heart\". The two characters differ by one part: 感 is 咸 with 心, the heart, added below. Readers have long remarked on the missing heart. The feeling in this hexagram comes before intention and belongs to both sides at once. \"Influence\" and \"wooing\" each name one side acting. We write \"mutual feeling\".",
+      "body": "咸 as an everyday word means \"all, together\"; the Shuowen says 皆也. The Tuan glosses the name as 感, \"to feel, to be stirred\", and the Shuowen defines 感 as 動人心也, \"to move a person's heart\". The two characters differ by one part: 感 is 咸 with 心, the heart, added below. Readers have long remarked on the missing heart. The Tuan gives the feeling to both sides at once (感應以相與). Some readers add that it comes before intention. \"Influence\" and \"wooing\" each name one side acting. We write \"mutual feeling\".",
       "src": [
         "Shuowen Jiezi, 口部 and 心部"
       ]
@@ -172,7 +178,7 @@
     "accord": {
       "kind": "gap",
       "title": "吉 and 凶: with the time, against it",
-      "body": "吉, \"in accord\", says an act moves with its time. 凶, \"out of accord\", says it moves against. They are not luck and not reward. The second line shows it in six characters: 凶，居吉. One line holds both words. The stirring in the calf is not bad. Running with it is against the moment, and staying with it is with the moment. The feeling is the same in both cases. This is the only 凶 in the hexagram."
+      "body": "吉, \"in accord\", says an act moves with its time. 凶, \"out of accord\", says it moves against. They are not luck and not reward. The second line shows it in three characters: 凶，居吉. One line holds both words. The stirring in the calf is not bad. Running with it is against the moment, and staying with it is with the moment. The feeling is the same in both cases. This is the only 凶 in the hexagram."
     },
     "image-lake": {
       "kind": "image",
@@ -184,7 +190,7 @@
       "title": "以虛受人",
       "body": "Four characters: \"by\", \"empty\", \"receive\", \"people\". 虛 is emptiness, room. The Shuowen defines 受 as 相付也, \"to hand over to one another\": the old character is commonly explained as two hands with something between them. So receiving is already mutual. The wing draws its ethics from the crater lake. A full mind has no place for another person to enter. This is a Ten Wings teaching. It gives the Zhouyi's body lines one common center: the place that can be touched is the place that is not already full.",
       "src": [
-        "Shuowen Jiezi, entry 受"
+        "Shuowen Jiezi, 𠬪部"
       ]
     },
     "toe": {
@@ -198,7 +204,7 @@
     "calf": {
       "kind": "etymology",
       "title": "腓: the calf",
-      "body": "The Shuowen defines 腓 as 脛腨也, the fleshy part of the lower leg. The left part is 月, the form that 肉, \"flesh\", takes inside a character. Three of the body words in this hexagram are written with it: 腓, 股, and 脢. The calf is the muscle of flight. It tightens before a person knows that they mean to run. Hexagram 52, the Mountain, uses the same word in its second line, where the calf is held still. There stillness, here stirring, in the same muscle.",
+      "body": "The Shuowen defines 腓 as 脛腨也, the fleshy part of the lower leg. The left part is 月, the form that 肉, \"flesh\", takes inside a character. Three of the body words in this hexagram are written with it: 腓, 股, and 脢. The calf is the muscle of flight. It tightens before a person knows that they mean to run. Hexagram 52, Stilling, uses the same word in its second line, where the calf is held still. There stillness, here stirring, in the same muscle.",
       "src": [
         "Shuowen Jiezi, 肉部"
       ]
@@ -257,7 +263,7 @@
     "tuan": {
       "kind": "wings",
       "title": "The Tuan: two breaths answer",
-      "body": "The Tuan defines the name, 咸，感也, and describes the figure: 柔上而剛下，二氣感應以相與, \"the yielding is above and the firm below; the two breaths stir and answer and so give to each other.\" It adds 止而說, \"still and glad\", the two trigrams. Then it widens: 天地感而萬物化生, \"sky and earth stir each other and the ten thousand things are born.\" It ends: look at what stirs things, and the nature of sky, earth and all things can be seen. This is the Ten Wings layer, where a touch is a cosmic principle."
+      "body": "The Tuan defines the name, 咸，感也, and describes the figure: 柔上而剛下，二氣感應以相與, \"the open is above and the firm below; the two breaths stir and answer and so give to each other.\" It adds 止而說, \"still and glad\", the two trigrams. Then it widens: 天地感而萬物化生, \"sky and earth stir each other and the ten thousand things are born.\" It ends: look at what stirs things, and the nature of sky, earth and all things can be seen. This is the Ten Wings layer, where a touch is a cosmic principle."
     },
     "pair-heng": {
       "kind": "pair",
@@ -278,8 +284,8 @@
   "lenses": {
     "ground": "The lines name a body from the ground up: [[toe|toe]], [[calf|calf]], thigh, back, jaws, cheeks, tongue. The judgment speaks of [[taking a wife|qu-nu]]. Many readers see a courtship, or a touch that travels up a body. Some Bronze Age readings see [[something else|xian-cut]]: a list of wounds, or the parts of an offering. Either way the text is unusually physical. There is no weather, no animal, no journey in the lines. There is one body and what happens in it, part by part.",
     "flow": "[[The Lower Canon opens here.|canon-turn]] Thirty hexagrams have set out sky, earth, and their forces, ending in fire. Now two people stand near each other. Inside the figure the stirring rises. It begins where it cannot be seen, in a toe. It passes the legs, where it wants to run. It crosses the heart, which wavers. It rests in the back and leaves by the mouth. Then the figure turns over and becomes [[恆|pair-heng]], Lasting. The quick thing, if it continues, becomes the long thing.",
-    "inner": "Feeling arrives before the one who feels. That is the plain content of [[the missing heart|xian-name]]. A toe stirs, a calf tightens, and only later a mind says \"I am drawn to this\". The fourth line shows the mind's part: [[wavering, going and coming|chong]]. The Great Image shows what makes any of it possible: [[an empty place|empty]]. Nothing in the hexagram tells a person to produce a feeling or to stop one. It shows the order in which a response rises, so that it can be watched from the first step.",
-    "relating": "In this figure neither side does the influencing. The lake does not act on the mountain. The Tuan's phrase is 相與, \"they give to each other\", and it adds that [[the firm places itself below|tuan]]. In a family or a team this is the moment of real contact, which cannot be ordered. What can be done is on the mountain's side: stay, and make room. The top line marks the point where contact turns into [[talk|mouth]]. Talk is the last step of a meeting and the easiest one to fake.",
+    "inner": "A contemplative reading starts from [[the missing heart|xian-name]]: feeling arrives before the one who feels. The graph does not prove this. It is an application. A toe stirs, a calf tightens, and only later a mind says \"I am drawn to this\". The fourth line shows the mind's part: [[wavering, going and coming|chong]]. The Great Image shows what makes any of it possible: [[an empty place|empty]]. Nothing in the hexagram tells a person to produce a feeling or to stop one. It shows the order in which a response rises, so that it can be watched from the first step.",
+    "relating": "In this figure the influence runs both ways. The Tuan's phrase is 感應以相與, \"they stir and answer, and so give to each other\", and it adds that [[the firm places itself below|tuan]]. The Tuan also keeps directed influence: the sage stirs people's hearts (聖人感人心). In a family or a team this is the moment of real contact, which cannot be ordered. What can be done is on the mountain's side: stay, and make room. The top line marks the point where contact turns into [[talk|mouth]]. Talk is the last step of a meeting and the easiest one to fake.",
     "body": "Stand barefoot. Press the big toe into the floor and feel the arch and the calf answer. Let the response climb: knee, thigh, hip. Do not help it. Now find [[the back|back]], the area between the shoulder blades, and breathe into it. This is the part of the body that feels and cannot reach. Many people live in the front of the body, in the face and the hands. For a trial with another person, see [[the first stirring|practice-toe]]."
   },
   "translators": [
@@ -340,7 +346,7 @@
       "senses": [
         "all, together, entirely",
         "(as hexagram name) to feel, to stir; in some readings, to cut",
-        "(modern) salty"
+        "(in Simplified Chinese) also writes 鹹, \"salty\""
       ],
       "parts": [
         {

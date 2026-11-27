@@ -16,14 +16,14 @@
       "2": "to hold steady; to divine"
     },
     "rendering": [
-      "[[Fitting for the woman's steadiness|nv-zhen]]."
+      "[[Fitting: the woman's steadiness|nv-zhen]]."
     ]
   },
   "image": {
     "zh": "風自火出，家人；君子以言有物，而行有恆。",
     "rendering": [
       "[[Wind comes out of fire|wind-fire]]: The Household.",
-      "[[The cultivated one|junzi]] speaks, and [[the words have substance|words-acts]];",
+      "[[The cultivated one|junzi]], in this way, speaks, and [[the words have substance|words-acts]];",
       "acts, and the acts have constancy."
     ]
   },
@@ -39,7 +39,7 @@
         "5": "to be gone"
       },
       "rendering": [
-        "[[Barring the gate|xian]] of the house.",
+        "[[Barring the house|xian]].",
         "[[Regret falls away|hui-wang]]."
       ],
       "comment": "The beginning line is firm and in its correct place, at the bottom of the fire trigram. A household starts with an edge: a gate that can close. The text does not say what is kept out or in. The small image says the bar is set while \"the purpose has not yet changed\", that is, at the start, before habits form. A limit that is made early needs little force later."
@@ -59,7 +59,7 @@
       },
       "rendering": [
         "[[Nothing to pursue|wu-sui]].",
-        "At the center: [[the food offerings|zhong-kui]].",
+        "At [[the serving of food within|zhong-kui]].",
         "Holding steady: [[in accord|ji]]."
       ],
       "comment": "The second line is open, central, and in its correct place: the middle of the fire, the hearth itself. It answers the firm fifth line. Nothing here goes out after a goal. The work is at the center, and the work is food: for the living, and for the ancestors. The tradition reads the line as the wife of the house. The line itself names no person. It names a place and a task."
@@ -71,18 +71,20 @@
         "0": "house",
         "1": "person, people",
         "2": "a harsh, scolding sound",
+        "3": "a harsh, scolding sound (doubled)",
         "5": "regret",
         "6": "at the edge",
         "7": "in accord",
         "9": "wife, married woman",
         "10": "child, son",
         "11": "the sound of laughter",
+        "12": "the sound of laughter (doubled)",
         "14": "in the end",
         "15": "a narrowing"
       },
       "rendering": [
         "The household: [[stern shouts|hehe]].",
-        "Regret, [[the edge|li]]; in accord.",
+        "Regret; [[at the edge|li]]; in accord.",
         "Wife and children: [[giggling|hehe]].",
         "In the end, [[a narrowing|lin]]."
       ],
@@ -120,7 +122,7 @@
         "Do not worry.",
         "In accord."
       ],
-      "comment": "The fifth line is firm, central, and correct, and it answers the open second line: the ruler's place and the hearth's place meet. The largest thing in the realm arrives at the smallest unit of it. The household might fear such a visit. The text says there is no cause. The small image reads the meeting as 交相愛也, \"they love one another in exchange\". This is one of the rare places where the Wings speak of love."
+      "comment": "The fifth line is firm, central, and correct, and it answers the open second line: the ruler's place and the hearth's place meet. The largest thing in the realm arrives at the smallest unit of it. If this is a visit, the household might fear it. The text says there is no cause. The small image reads the meeting as 交相愛也, \"they love one another in exchange\". This is one of the rare places where the Wings speak of love."
     },
     {
       "label": "上九",
@@ -134,7 +136,7 @@
         "6": "in accord"
       },
       "rendering": [
-        "There is [[trust|fu]], and [[a grave bearing|wei]].",
+        "There is [[trust|fu]], and [[awe in the bearing|wei]].",
         "In the end, in accord."
       ],
       "comment": "The top line is firm, at the end of the figure. It is the only line [[not in its correct place|places]]. Here the household is complete, and what holds it is named: trust, with dignity. The small image turns the awe around: 反身之謂也, \"this speaks of turning back to oneself\". Authority that lasts is the look of a person who has examined the self first. From here the figure turns over into [[Diverging|pair]]."
@@ -144,7 +146,7 @@
     "nv-zhen": {
       "kind": "gap",
       "title": "利女貞: Three Readings",
-      "body": "The judgment is three characters: fitting, woman, hold steady (or: divine). It can be a diviner's note: \"a favorable divining for a woman\", or \"about a woman\", perhaps a daughter or a bride. It can be counsel: \"it is fitting for the woman to hold steady\". It can be descriptive: \"what fits here is a woman's steadiness\". The rendering leaves the grammar loose. The text itself names a woman. It does not name a rule for all women. For later readings, see [[inside and outside|tuan-roles]]."
+      "body": "The judgment is three characters: fitting, woman, hold steady (or: divine). It can be a diviner's note: \"a favorable divining for a woman\", or \"about a woman\", perhaps a daughter or a bride. It can be counsel: \"it is fitting for the woman to hold steady\". It can be descriptive: \"what fits here is a woman's steadiness\". The rendering keeps 女貞 as a noun phrase, as in hexagram 2, and leaves the rest open. Wang Bi narrows it: the way of a household is inside the house, so the text does not say \"the cultivated one's steadiness\". The text itself names a woman. It does not name a rule for all women. For later readings, see [[inside and outside|tuan-roles]]."
     },
     "tuan-roles": {
       "kind": "wings",
@@ -179,7 +181,7 @@
       "title": "閑: A Bar across the Gate",
       "body": "閑 is a gate, 門, with a piece of wood, 木, in it. The Shuowen says 闌也, \"a barrier\". From the picture come the senses: to bar, to guard, to train (a horse within a fence), and to be skilled. Later the character was also used for \"leisure\". So 閑有家 is \"to bar the house\", or \"to guard the household\". 有 before a noun is often only a particle in early texts. Legge writes \"establishing restrictive regulations\". The Chinese has one concrete word: a barred gate.",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen Jiezi, 門部"
       ]
     },
     "hui-wang": {
@@ -194,8 +196,8 @@
     },
     "zhong-kui": {
       "kind": "history",
-      "title": "中饋: The Food at the Center",
-      "body": "饋 is to present food: to the living at a meal, and to the ancestors in sacrifice. 中 is \"within, at the center\". In Zhou society the preparation of food and wine for the ancestral rites was women's work and a serious charge. Ode 189 says of a daughter that wine and food are her concern, and the same ode expects very different things of a son. Later 中饋 became a set phrase for a wife. The feeding of the lineage, dead and living, was the act that made a group of people a house. It was not seen as small work.",
+      "title": "中饋: Serving Food Within",
+      "body": "饋 is to present food: to the living at a meal, and to the ancestors in sacrifice. 中 is \"within, at the center\". 在 puts the line at that work. Kong Yingda explains the charge as 饋食供祭, meals and provision for the rites. In Zhou society the preparation of food and wine for the ancestral rites was women's work and a serious charge. Ode 189 says of a daughter that wine and food are her concern, and the same ode expects very different things of a son. Later 中饋 became a set phrase for a wife. The feeding of the lineage, dead and living, was the act that made a group of people a house. It was not seen as small work.",
       "src": [
         "Shijing, Ode 189"
       ]
@@ -213,7 +215,7 @@
     "li": {
       "kind": "gap",
       "title": "At the Edge (厲)",
-      "body": "厲 is a whetstone, and so sharpness and near danger. In the third line it stands between 悔 and 吉: regret, the edge, in accord. The three words have no connecting words, and readers must decide how they join. One reading: there is regret for the severity, and it is in accord. Another: if the danger is regretted and corrected, then it is in accord. The rendering keeps the three as a bare list, as the Chinese has them."
+      "body": "厲 is a whetstone, and so sharpness and near danger. In the third line it stands between 悔 and 吉: regret, at the edge, in accord. The three words have no connecting words, and readers must decide how they join. One reading: there is regret for the severity, and it is in accord. Another: if the danger is regretted and corrected, then it is in accord. The rendering keeps the three as a bare list, as the Chinese has them."
     },
     "lin": {
       "kind": "gap",
@@ -223,27 +225,27 @@
     "fu-jia": {
       "kind": "gap",
       "title": "富家: A Rich House, or to Enrich It",
-      "body": "富 is \"rich\", and as a verb \"to make rich\". The Shuowen glosses it 備也, \"fully provided\", and gives a second sense, \"thick\". So 富家 is \"a wealthy house\" or \"enriching the house\". The line has no subject. The commentary tradition sees the open fourth line as the one who manages the stores, and often says this is the wife. The line says only that the house is well provided, and that this is greatly in accord.",
+      "body": "富 is \"rich\", and as a verb \"to make rich\". The Shuowen glosses it 備也, \"fully provided\", and gives a second sense, \"thick\". So 富家 is \"a wealthy house\" or \"enriching the house\". The line has no subject. Wang Bi and Kong Yingda see the open fourth line as one who is compliant, in the right place, and near the ruler: an officer whose rank and income last. Some later readers say it is the wife, who keeps the stores. The line says only that the house is well provided, and that this is greatly in accord.",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen Jiezi, 宀部"
       ]
     },
     "wang-ge": {
       "kind": "gap",
       "title": "王假有家: The King Arrives",
-      "body": "假 usually means \"false\" or \"to borrow\". Here commentators read it as 格 (gé), \"to arrive, to come near\", an old ritual word for the coming of a king or of a spirit. Hexagrams 45 and 59 have the same phrase with a temple: 王假有廟, \"the king comes to the temple\". So the house in this line is given the weight of a shrine. A different old reading takes 假 as \"great\": the king makes his house great. [[Legge|legge]] writes \"the influence of the king extending to his family\"."
+      "body": "假 usually means \"false\" or \"to borrow\". Here commentators read it as 格 (gé), \"to arrive, to come near\", an old ritual word for the coming of a king or of a spirit. Hexagrams 45 and 59 have the same phrase with a temple: 王假有廟, \"the king comes to the temple\". So the house in this line is given the weight of a shrine. Wang Bi glosses 假 as 至, \"to reach\", and reads no visit: the king reaches this way of the house, and those below are changed by it. A different old reading takes 假 as \"great\": the king makes his house great. [[Legge|legge]] writes \"the influence of the king extending to his family\"."
     },
     "fu": {
       "kind": "gap",
       "title": "Trust (孚)",
-      "body": "孚 in the received tradition is trust: the thing inside a person that others can rely on. Bronze Age readings take it as 俘, captives, or as a pledge. All are bonds. The top line puts 孚 first and awe second. The order matters to the commentary tradition: without trust, a stern look is only fear. The fifth line of hexagram 14 has a similar pair, trust that is mutual and a look of awe, and is also in accord."
+      "body": "孚 in the received tradition is trust: the thing inside a person that others can rely on. Bronze Age readings take it as 俘, captives, or as a pledge. All are bonds. The top line puts 孚 first and awe second. Wang Bi stresses the second. A house that is founded on love tends to lack awe, he says, so the way of the household values awe; trust and awe together carry it to the end. The fifth line of hexagram 14 has a similar pair, trust that is mutual and a look of awe, and is also in accord."
     },
     "wei": {
       "kind": "etymology",
       "title": "威: Awe, and the Senior Woman",
       "body": "威 is awe, dignity, the power to make others careful. 如 after it makes it a look or a manner. The character has 女, \"woman\", under 戌, which was first a picture of an axe. The Shuowen gives a surprising gloss: 姑也, \"husband's mother\", and quotes a Han law that uses the phrase 威姑 for a mother-in-law. So the Han dictionary records a \"mother-in-law\" sense for the character. The historical relation between that sense and \"awe\" is not certain. The legal phrase shows that a senior woman could be a figure of authority in a house.",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen Jiezi, 女部"
       ]
     },
     "places": {
@@ -254,12 +256,12 @@
     "women": {
       "kind": "history",
       "title": "The Women in This Text",
-      "body": "What the old text says: a woman's steadiness or divining in the judgment; \"wife and children\" who laugh in the third line; and a task at the center, the food offerings, that was women's ritual work. What it does not say: that women obey, or that men rule. Those ideas come with later commentary. Song readers such as Cheng Yi made the hexagram a lesson in the husband's strict rule. Some modern historians read it as evidence of the real work of women in a Zhou lineage house. Both readings use the same few characters, and neither shows that the sexes had equal standing."
+      "body": "What the old text says: a woman's steadiness or divining in the judgment; \"wife and children\" who laugh in the third line; and a task at the center, the serving of food, that was women's work in the home and in the rites. What it does not say: that women obey, or that men rule. Those ideas come with later commentary. Wang Bi already reads the second line as a wife whose way is compliance. Song readers are commonly said to have made the hexagram a lesson in strict rule by the head of the house. Some modern historians read it as evidence of the real work of women in a Zhou lineage house. Both readings use the same few characters, and neither shows that the sexes had equal standing."
     },
     "legge": {
       "kind": "legge",
       "title": "Legge's \"His\" and \"Her\"",
-      "body": "The Chinese lines have no pronouns. Legge gives each line a gendered subject. The first line is \"his household\". The second is \"taking nothing on herself, but in her central place attending to the preparation of the food\". The third has \"its subject\" who treats the family \"with stern severity\". Each choice follows the Song commentaries, and each fixes who commands and who serves."
+      "body": "The Chinese lines have no pronouns. Legge gives each line a gendered subject. The first line is \"his household\". The second is \"taking nothing on herself, but in her central place attending to the preparation of the food\". The third has \"its subject\" who treats the family \"with stern severity\". Each choice follows the commentary tradition, and each fixes who commands and who serves."
     },
     "sequence": {
       "kind": "wings",
@@ -269,21 +271,21 @@
     "pair": {
       "kind": "pair",
       "title": "The Household and Diverging",
-      "body": "Turn the figure over and it is hexagram 38, 睽, Diverging: fire that goes up and a lake that goes down, two sisters in one house whose purposes differ. A household is not the opposite of difference. It is made of persons who differ and stay. A family that allows no divergence is only the barred gate of the first line. The line-by-line opposite is hexagram 40, 解, Release. Inside and outside, binding and loosening: each side needs the other to be what it is."
+      "body": "Turn the figure over and it is hexagram 38, 睽, Diverging: fire that goes up and a lake that goes down, two sisters in one house whose purposes differ. A household is not the opposite of difference. It is made of persons who differ and stay. A family that allows no divergence is only the barred house of the first line. The line-by-line opposite is hexagram 40, 解, Release. Inside and outside, binding and loosening: each side needs the other to be what it is."
     }
   },
   "lenses": {
-    "ground": "The words are few and domestic. A barred gate. Food set out at the center of the house. Harsh voices, and then the laughter of a wife and children. A house that is rich. A king who comes to the house. Trust, and a look that others respect. The judgment speaks of a woman. In the Western Zhou a \"house\" was a lineage: its buildings, its fields, its dependents, its dead. The center of the house was the hearth and the ancestral offerings, and [[women|women]] had charge of much of that work.",
+    "ground": "The words are few and domestic. A barred house. Food served at the center of the house. Harsh voices, and then the laughter of a wife and children. A house that is rich. A king who comes to the house. Trust, and a look that others respect. The judgment speaks of a woman. In the Western Zhou a \"house\" was a lineage: its buildings, its fields, its dependents, its dead. The center of the house was the hearth and the ancestral offerings, and [[women|women]] had charge of much of that work.",
     "flow": "The figure comes [[after the wound|sequence]]: the light that was hurt outside turns home. Inside, a form grows line by line. First an edge, then a center, then the heat of people who live close together, then plenty. At the fifth line the house is open to the largest thing outside it. The top line names what remains when the form is complete: trust. Then the figure turns over into [[Diverging|pair]], where the members of one house look in different directions. A household is a moment too, and it turns.",
     "inner": "The Great Image does not tell anyone to rule a family. It says: let the words have something in them, and let the acts be constant. The top line's small image says that dignity is a turning back to oneself. So the household begins at the innermost point, and no one else can do that part. There is not one self here that is the \"inside\" and others who are the \"outside\". The fire and the draft are one movement of air.",
-    "relating": "Each group that lives or works closely has these six places. Someone sets the first limits. Someone feeds the center and does not need to chase a goal. Heat rises, and the group must find its tone between harshness and looseness. The text is honest that harshness has a cost. Resources come when the roles fit. The fifth and top lines say what makes authority safe: it comes near, it does not frighten, and it rests on trust. A role in this hexagram is a place to stand. It is not a rank of worth.",
+    "relating": "Each group that lives or works closely has these six places. Someone sets the first limits. Someone feeds the center and does not need to chase a goal. Heat rises, and the group must find its tone between harshness and looseness. The text is honest that harshness has a cost. Resources come when the roles fit. The fifth and top lines join authority with nearness, with the words \"do not worry\", with trust, and with awe. Authority that does not frighten is a present-day hope. The text keeps the awe. A role in this hexagram is a place to stand. It is not a rank of worth.",
     "practice": "For one day at home, or with the people nearest to you, apply the Image. Before you speak, ask: is there a thing in these words? Say less if there is not. Then choose one small act that you have promised, and do it at the time you said. In the evening, see if the air in the house moved differently."
   },
   "translators": [
     {
       "who": "legge",
       "on": "无攸遂，在中饋",
-      "body": "Legge writes that the subject is \"taking nothing on herself, but in her central place attending to the preparation of the food\". He follows Cheng Yi: the open second line is the wife, and her excellence is that she starts nothing herself. The reading is faithful to the Song tradition. It adds a person, a sex, and a self-denial to seven characters that state only that nothing is pursued and that the food offerings are at the center."
+      "body": "Legge writes that the subject is \"taking nothing on herself, but in her central place attending to the preparation of the food\". He follows the commentary tradition, already in Wang Bi: the open second line is the wife, and her excellence is that she starts nothing herself. The reading is faithful to that tradition. It adds a person, a sex, and a self-denial to six characters that state only that nothing is pursued and that the place is the serving of food within."
     },
     {
       "who": "wilhelm",

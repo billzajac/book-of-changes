@@ -39,16 +39,18 @@
       "zh": "履錯然，敬之无咎。",
       "gloss": {
         "0": "to tread; footsteps; shoes",
-        "1": "crossed, inlaid in a pattern; mixed",
+        "1": "crossed, mixed; (Wang Bi) watchful",
         "2": "-like, in that manner",
         "4": "respectful care, alertness",
+        "5": "them, it: the object of 敬",
+        "6": "there is no",
         "7": "fault"
       },
       "rendering": [
         "[[Footsteps crossing every way|steps]].",
         "[[Meeting them with care|jing]]: no fault."
       ],
-      "comment": "The first line is firm, at the bottom of the lower fire. It is first light. People and things begin to move, and the tracks cross. Nothing has gone wrong yet. The line asks for one quality only, 敬. The Small Image says 以辟咎也: \"by this, fault is avoided.\" The care comes at the start, before there is anything to repair."
+      "comment": "The first line is firm, at the bottom of the lower fire. One reading makes it first light: people and things begin to move, and the tracks cross. Nothing has gone wrong yet. The line asks for one quality only, 敬. The Small Image says 以辟咎也: \"by this, fault is avoided.\" The care comes at the start, before there is anything to repair."
     },
     {
       "label": "六二",
@@ -63,7 +65,7 @@
         "[[Yellow light|yellow]].",
         "In accord at the source."
       ],
-      "comment": "The second line is open, central, and in its correct place. It is the open middle of the lower flame, and the Tuan's phrase 柔麗乎中正, \"the open fastens on the center and the true\", points here. Two characters carry the whole line. This is the sun near noon, or the steady yellow of a lamp. The Small Image says 得中道也: \"it has the way of the center.\""
+      "comment": "The second line is open, central, and in its correct place. It is the open middle of the lower flame, and the Tuan's phrase 柔麗乎中正, \"the open fastens on the center and the true\", points here. Two characters carry the whole line. Readers see the sun near noon here, or the steady yellow of a lamp. The Small Image says 得中道也: \"it has the way of the center.\""
     },
     {
       "label": "九三",
@@ -71,23 +73,27 @@
       "gloss": {
         "0": "sun",
         "1": "the sun in the west, slanting",
+        "2": "of (links the slanting sun to the light)",
         "3": "light",
+        "5": "not",
         "6": "to beat, to drum",
         "7": "a clay pot",
+        "8": "and",
         "9": "to sing",
         "11": "then",
         "12": "great",
         "13": "very old; in one's seventies or eighties",
+        "14": "of (links great old age to the sigh)",
         "15": "a sigh; to sigh",
         "17": "out of accord"
       },
       "rendering": [
         "[[Light of the slanting sun|sunset]].",
-        "No [[beating the clay pot|pot]], no song:",
+        "Not [[beating the clay pot|pot]] and singing:",
         "then [[the sigh of great old age|old-age]].",
         "Out of accord."
       ],
-      "comment": "The third line is firm, at the top of the lower fire: the end of the first day. The light is going. The line sets two responses side by side. One is to drum on the pot and sing. The other is the long sigh. The Small Image asks 何可久也: \"how can it last?\" It cannot, and the line asks what is done with that fact."
+      "comment": "The third line is firm, at the top of the lower fire: the end of the first brightness. The light is going. The line sets two responses side by side. One is to drum on the pot and sing. The other is the long sigh. The Small Image asks 何可久也: \"how can it last?\" It cannot, and the line asks what is done with that fact."
     },
     {
       "label": "九四",
@@ -95,10 +101,15 @@
       "gloss": {
         "0": "to burst out, sudden",
         "1": "-like, in that manner",
+        "2": "its, that",
         "3": "to come",
+        "4": "-like, in that manner",
         "6": "to burn",
+        "7": "-like, in that manner",
         "9": "to die",
-        "12": "to throw away, to abandon"
+        "10": "-like, in that manner",
+        "12": "to throw away, to abandon",
+        "13": "-like, in that manner"
       },
       "rendering": [
         "[[Sudden, its coming.|sudden]]",
@@ -116,6 +127,7 @@
         "3": "-like, in that manner",
         "5": "grief",
         "6": "to sigh",
+        "7": "-like, in that manner",
         "9": "in accord"
       },
       "rendering": [
@@ -133,18 +145,21 @@
         "1": "to use; thereby",
         "2": "to go out",
         "3": "to march, a campaign",
+        "5": "there is",
         "6": "fine, praiseworthy; a celebration",
         "7": "to break off, to sever",
         "8": "head; chief",
         "10": "to capture",
         "11": "not",
+        "12": "its, their, that",
         "13": "kind, crowd; (later) ugly",
+        "15": "there is no",
         "16": "fault"
       },
       "rendering": [
         "The king thereby marches out.",
         "[[A fine thing: the head is severed|king-march]].",
-        "[[Those taken are not of the crowd|chou]].",
+        "[[Those taken are not of that kind|chou]].",
         "No fault."
       ],
       "comment": "The top line is firm, the outer edge of the upper fire, where light reaches farthest. Brightness becomes the king's campaign. The Small Image explains the aim: 以正邦也, \"to set the realm straight.\" The line limits the act as it describes it. One thing is cut. The rest are told apart from it. Light at its farthest is the power to distinguish."
@@ -167,12 +182,12 @@
     "order": {
       "kind": "gap",
       "title": "利貞。亨: the order is changed",
-      "body": "Most judgments with these words run 亨 first and 利貞 after: flowing through, then fitting to hold steady. Here the order is turned: 利貞, then 亨. The traditional explanation is from fire. A flame must hold to something before it can burn, so the holding comes first and the flowing through follows from it. [[The Tuan|tuan]] says the same in its own terms: 柔麗乎中正，故亨, \"the open fastens on the center and the true, and so it flows through.\" 貞 here is our \"holding steady\", and in the oldest layer, a divining."
+      "body": "Most judgments with these words run 亨 first and 利貞 after: flowing through, then fitting to hold steady. Here the order is turned: 利貞, then 亨. Wang Bi explains the order: this figure takes the open line as its norm, so it must hold steady first, and only then does it flow through (必貞而後乃亨). A flame, too, must hold to something before it can burn. [[The Tuan|tuan]] says the same in its own terms: 柔麗乎中正，故亨, \"the open fastens on the center and the true, and so it flows through.\" 貞 here is our \"holding steady\", and in the oldest layer, a divining."
     },
     "cow": {
       "kind": "image",
       "title": "Rearing a Cow",
-      "body": "畜 is the herdsman's word from hexagrams 9 and 26: to keep, feed, and breed. 牝牛 is a female ox, a cow. Hexagram 2, Earth, has \"the steadiness of a mare\" in its judgment. Here the fire hexagram is given earth's kind of animal. The usual reading: fire is quick and consuming, and what sustains it is slow, patient tending. [[Legge|legge-cow]] adds \"(a docility like that of)\". Bronze Age readings take the phrase as a plain omen for cattle breeding. In both, brightness is fed by something that is not bright."
+      "body": "畜 is the herdsman's word from hexagrams 9 and 26: to keep, feed, and breed. 牝牛 is a female ox, a cow. Hexagram 2, Earth Yielding, has \"the steadiness of a mare\" in its judgment. Here the fire hexagram is given earth's kind of animal. Wang Bi's reading: the cow is open within and strong without, like the figure, so this is a time to rear the compliant animal and not a fierce one. [[Legge|legge-cow]] adds \"(a docility like that of)\". Bronze Age readings take the phrase as a plain omen for cattle breeding. In both, brightness is fed by something that is not bright."
     },
     "accord": {
       "kind": "gap",
@@ -187,12 +202,12 @@
     "ji-ming": {
       "kind": "wings",
       "title": "繼明: carrying the brightness on",
-      "body": "繼 is to continue a thread, to succeed an elder. 繼明 is \"continuing the brightness\". The wing gives this to the 大人, the great person, where most Great Images name the 君子, the cultivated one. A flame lasts by passing to new fuel. Clear seeing in a house or a state lasts in the same way: someone takes it up after someone else. 照于四方 is \"shining on the four directions\". This is Ten Wings political thought. The Zhouyi lines show a day: morning steps, noon, sunset, fire, tears."
+      "body": "繼 is to continue a thread, to succeed an elder. 繼明 is \"continuing the brightness\". The wing gives this to the 大人, the great person, where most Great Images name the 君子, the cultivated one. A flame lasts by passing to new fuel. Clear seeing in a house or a state lasts in the same way: someone takes it up after someone else. 照于四方 is \"shining on the four directions\". This is Ten Wings political thought. The Zhouyi lines give scenes: crossing steps, yellow light, a slanting sun, fire, tears. Only line 3 names an hour."
     },
     "steps": {
       "kind": "gap",
       "title": "履錯然",
-      "body": "履 is to tread, and shoes. 錯 in the Shuowen is 金涂也, metal inlay: lines of gold set crosswise into bronze. From that comes \"crisscross\", \"mixed\", and much later \"mistaken\". 然 makes it a manner: \"crisscross-like\". So the phrase is tracks crossing in all directions, the bustle of first light. Legge writes \"confused steps\", which hears the later sense. The Chinese picture is a pattern, and it is not yet an error. That is why the response is [[care|jing]] and not correction.",
+      "body": "履 is to tread, and shoes. The Shuowen defines 錯 as 金涂也, \"to coat with metal\": a word of metal decoration. In bronze craft the word also names inlay, and in early texts it means \"crossed\" and \"mixed\". 然 makes it a manner. We read the phrase as steps that cross and mix. Wang Bi reads it differently: 警慎之貌, \"the look of alert caution\", so that the steps themselves are careful. Legge writes \"confused steps\", which is a tangle and not yet an error. On each of these readings nothing has gone wrong. That is why the response is [[care|jing]] and not correction.",
       "src": [
         "Shuowen Jiezi, 金部"
       ]
@@ -216,7 +231,7 @@
     "sunset": {
       "kind": "etymology",
       "title": "昃: the sun in the west",
-      "body": "The Shuowen defines 昃 as 日在西方時。側也: \"the time when the sun is in the west. Slanting.\" It then quotes this line of the Changes, writing the character in an older shape. The parts are 日, sun, and 仄, which means tilted and gives the sound. The word is the afternoon sun past its height. The Tuan of hexagram 55 uses it in a famous sentence: 日中則昃, \"the sun at the center then slants.\" Noon is line 2. This is the same light, some hours on.",
+      "body": "The Shuowen defines 昃 as 日在西方時。側也: \"the time when the sun is in the west. Slanting.\" It then quotes this line of the Changes, writing the character in an older shape. The parts are 日, sun, and 仄, which means tilted and gives the sound. The word is the afternoon sun past its height. The Tuan of hexagram 55 uses it in a famous sentence: 日中則昃, \"the sun at the center then slants.\" Some readers place noon at line 2. Then this is the same light, some hours on.",
       "src": [
         "Shuowen Jiezi, 日部"
       ]
@@ -248,13 +263,13 @@
       "title": "棄: thrown away",
       "body": "The Shuowen defines 棄 as 捐也, \"to discard\". It explains the old form as two hands pushing a winnowing basket with an upside-down child in it, and it calls that child 逆子, \"a child that goes against\". Many scholars take the graph as the exposure of an infant. Some readers of this line connect 焚, 死, 棄 with the punishments of an unfilial son, and others with a comet or a raid. These are proposals. What the line gives is a sequence: burned, dead, and then not even kept.",
       "src": [
-        "Shuowen Jiezi, entry 棄"
+        "Shuowen Jiezi, 𠦒部"
       ]
     },
     "tears": {
       "kind": "gap",
       "title": "Tears, and \"in accord\"",
-      "body": "涕 is tears; the Shuowen says 泣也, weeping. 沱 is a branch of a river, and so \"streaming\". 若 is a manner suffix, used twice, like the 如 of line 4. English readers expect \"in accord\" to follow joy. Here it follows weeping. The traditional reading says the open line in the ruler's place knows the danger around it and grieves, and that this clear grief is what holds things together. We add nothing. The tears are the brightness of this line: nothing is hidden.",
+      "body": "涕 is tears; the Shuowen says 泣也, weeping. 沱 is a branch of a river, and so \"streaming\". 若 is a manner suffix, used twice, like the 如 of line 4. English readers expect \"in accord\" to follow joy. Here it follows weeping. Wang Bi's reading: the open line rides a firm line that it cannot control, and it grieves at the harm that is coming. It holds the honored place, so the many help it, and the grief ends in accord. We add nothing. The tears are the brightness of this line: nothing is hidden.",
       "src": [
         "Shuowen Jiezi, 水部"
       ]
@@ -271,7 +286,7 @@
     "chou": {
       "kind": "gap",
       "title": "獲匪其醜",
-      "body": "獲 is to take in a hunt or in war. 匪 is \"not\". 醜 later means \"ugly\"; the Shuowen says 可惡也, \"detestable\". In early texts it also means \"of a kind, the mass, the crowd\". So the phrase has at least three readings. The captives are not of the leader's own kind, so the followers are spared. Or those captured are not the common mass, but the chiefs. Or, as a war report, the captured are the non-kin enemy. We keep \"not of the crowd\". This is a line we are unsure of.",
+      "body": "獲 is to take in a hunt or in war. 匪 is \"not\". 醜 later means \"ugly\"; the Shuowen says 可惡也, \"detestable\". In early texts it also means \"of a kind, the mass, the crowd\". 其 is \"its, their, that\", and the line does not say whose kind. So the phrase has at least three readings. Those taken are not of the chief's kind: the followers are spared. Or those taken are not the common mass, but the chiefs. Or, as Wang Bi and Kong Yingda read, the campaign removes those who are not of one's own kind (非類). We write \"not of that kind\" and keep the question open. This is a line we are unsure of.",
       "src": [
         "Shuowen Jiezi, 鬼部"
       ]
@@ -279,7 +294,7 @@
     "tuan": {
       "kind": "wings",
       "title": "The Tuan: 離 is 麗",
-      "body": "The Tuan opens with a gloss: 離，麗也. 麗 is to be attached, to go as a pair. The Shuowen explains 麗 from deer, which travel in company. Then the wing gives examples: 日月麗乎天，百穀草木麗乎土, \"sun and moon fasten on the sky; the hundred grains, grasses and trees fasten on the soil.\" Nothing shines from nowhere. Everything bright rests on something. It ends 乃化成天下: so \"all under the sky is transformed and completed.\" This is the Ten Wings layer, a cosmology of dependence built from one word.",
+      "body": "The Tuan opens with a gloss: 離，麗也. 麗 is to be attached, to go as a pair. The Shuowen explains 麗 from deer, which travel in company. Then the wing gives examples: 日月麗乎天，百穀草木麗乎土, \"sun and moon fasten on the sky; the hundred grains, grasses and trees fasten on the soil.\" Nothing shines from nowhere. Everything bright rests on something. It goes on, 乃化成天下: so \"all under the sky is transformed and completed.\" This is the Ten Wings layer, a cosmology of dependence built from one word.",
       "src": [
         "Shuowen Jiezi, 鹿部"
       ]
@@ -311,8 +326,8 @@
     }
   },
   "lenses": {
-    "ground": "The lines follow light through a day and past it. Feet cross at dawn. [[Yellow light|yellow]] stands at noon. The sun slants and someone may [[drum on a clay pot|pot]] and sing. Then fire comes without warning: burning, dying, casting off. Someone weeps. The king marches, and heads are cut. The judgment speaks of breeding cows. The character [[離|li-bird]] is an oriole in the oldest dictionary and may also be a net. A Western Zhou reader had omens of sun, bird, fire, and war in these lines.",
-    "flow": "The Xugua wing says 陷必有所麗: what falls into the pit fastens on something. Water reached the bottom [[in 29|pair-kan]], and here light catches. The six lines are one arc. Light begins in line 1, is full in line 2, and declines in line 3. The second flame bursts from the first in line 4, is grieved in line 5, and is turned to use in line 6. Then [[the Upper Canon ends|canon-end]]. The next figure is 咸, where the fire of the sky becomes feeling between two people.",
+    "ground": "The lines give six scenes, and one of them names an hour. Footsteps cross. There is [[yellow light|yellow]]. The sun slants and someone may [[drum on a clay pot|pot]] and sing. Then fire comes without warning: burning, dying, casting off. Someone weeps. The king marches, and heads are cut. The judgment speaks of breeding cows. The character [[離|li-bird]] is an oriole in the oldest dictionary and may also be a net. A Western Zhou reader had omens of sun, bird, fire, and war in these lines.",
+    "flow": "The Xugua wing says 陷必有所麗: what falls into the pit fastens on something. Water reached the bottom [[in 29|pair-kan]], and here light catches. One reading makes the six lines the arc of a day's light: it begins in line 1, is full in line 2, and declines in line 3. Kong Yingda reads line 3 as dusk and line 4 as the next dawn. The second flame bursts from the first in line 4, is grieved in line 5, and is turned to use in line 6. Then [[the Upper Canon ends|canon-end]]. The next figure is 咸, where the book turns to feeling between two people.",
     "inner": "Awareness is like the flame in this figure. It is never found by itself. It is always the seeing of this page, the hearing of this sound. It [[holds to something|li-name]], and it has no body of its own apart from what it lights. Its center is [[open|pos-open]]. This is why the hexagram is not about getting more light. Line 3 shows the light going, and the question there is not how to keep it. The question is whether the going can be sung.",
     "relating": "Brightness in a family or a team is dependent, like every flame. One person sees clearly because another keeps the cow: feeds, tends, waits. The Great Image asks for [[brightness carried on|ji-ming]], from one person to the next, and not for one brilliant person. Line 4 is what brilliance does with nothing to hold: it arrives fast, burns the room, and is dropped. Line 5 is the leader who can weep openly after the fire. The text calls that in accord.",
     "practice": "Light one candle and watch where the flame meets the wick. See that the flame is attached, and that the center near the wick is dark. Ask what your own clarity is resting on today: sleep, a person, a routine, a cow someone else is rearing. Thank it in some small, concrete way. In the evening, try [[the slanting hour|practice-pot]]. On a crowded morning, try line 1: [[care|jing]] before anything has gone wrong."
@@ -331,7 +346,7 @@
     {
       "who": "rutt",
       "on": "離 as a bird or a net",
-      "body": "Bronze Age readings, such as Rutt's and Kunst's, start from the fact that 離 is not first a word for fire. They look to the oriole of the old dictionaries, to a bird omen in 黃離, or to a word for a net, and they read the top line as a campaign report in the language of the bronzes. On this view \"fire\" belongs to the trigram system that was laid over the text. The reading gives the lines their own subjects back. It leaves the day-arc of light unexplained."
+      "body": "Bronze Age readings, such as Rutt's and Kunst's, start from the fact that 離 is not first a word for fire. They look to the oriole of the old dictionaries, to a bird omen in 黃離, or to a word for a net, and they read the top line as a campaign report in the language of the bronzes. On this view \"fire\" belongs to the trigram system that was laid over the text. The reading gives the lines their own subjects back. It gives up the later reading of the six lines as one course of light."
     },
     {
       "who": "hinton",

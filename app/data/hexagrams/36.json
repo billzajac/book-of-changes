@@ -23,7 +23,7 @@
     "zh": "明入地中，明夷；君子以蒞眾，用晦而明。",
     "rendering": [
       "[[Brightness goes into the earth|sunset]]: Brightness Wounded.",
-      "The cultivated one, [[coming before the many|li-zhong]],",
+      "The cultivated one, in this way, [[oversees the many|li-zhong]]:",
       "[[uses the dark, and is bright|hui-ming]]."
     ]
   },
@@ -34,14 +34,25 @@
       "gloss": {
         "0": "bright; (early reading) 鳴, to call",
         "1": "to wound, to level; (early reading) 雉, pheasant",
+        "2": "in, at: with 飛, \"in flight\" (a song formula)",
         "3": "to fly",
         "5": "to hang down",
+        "6": "its",
         "7": "wing",
+        "9": "ruler, lord",
+        "10": "son; with 君: the cultivated one",
+        "11": "in, on: with 行, \"on the road\"",
         "12": "to travel; the road",
         "14": "three",
+        "15": "day",
+        "16": "not",
         "17": "to eat",
+        "19": "there is; to have",
+        "20": "a place where",
         "21": "to go",
         "23": "host, master",
+        "24": "person; with 主: the host",
+        "25": "there is; to have",
         "26": "words, talk"
       },
       "rendering": [
@@ -58,7 +69,10 @@
       "label": "六二",
       "zh": "明夷，夷于左股，用拯馬壯，吉。",
       "gloss": {
+        "0": "bright; (early reading) 鳴, to call",
         "1": "to wound",
+        "3": "to wound: the verb of this phrase",
+        "4": "in, at",
         "5": "left",
         "6": "thigh",
         "8": "to use",
@@ -73,15 +87,19 @@
         "For the rescue, [[a horse in its strength|horse]]:",
         "[[in accord|ji]]."
       ],
-      "comment": "The second line is open, central, and in its correct place: the heart of the fire trigram. The wound has now arrived, and it is in the leg, so walking is hard. But the line is not alone and not passive. There is a strong horse, and the rescue is quick. The small image says the line follows the pattern of things. A wound that is met without panic can still move with the time."
+      "comment": "The second line is open, central, and in its correct place: the heart of the fire trigram. The wound has now arrived, and it is in the leg, so walking is hard. But the line is not alone and not passive. There is a strong horse for the rescue. The small image says the line follows the pattern of things. A wound that is met without panic can still move with the time."
     },
     {
       "label": "九三",
       "zh": "明夷于南狩，得其大首，不可疾貞。",
       "gloss": {
+        "0": "bright; (early reading) 鳴, to call",
+        "1": "to wound, to level; (early reading) 雉, pheasant",
+        "2": "at, in, on",
         "3": "south",
         "4": "the winter hunt; a royal hunt",
         "6": "to get",
+        "7": "its",
         "8": "great",
         "9": "head; chief",
         "11": "not",
@@ -101,12 +119,15 @@
       "zh": "入于左腹，獲明夷之心，于出門庭。",
       "gloss": {
         "0": "to enter",
+        "1": "into",
         "2": "left",
         "3": "belly",
         "5": "to catch, to get",
         "6": "bright",
         "7": "wounded",
+        "8": "of (links 明夷 to the heart)",
         "9": "heart, mind",
+        "11": "at, in; the sense here is uncertain",
         "12": "to go out",
         "13": "gate",
         "14": "courtyard"
@@ -116,7 +137,7 @@
         "[[the heart of the brightness wounded|heart]] is caught",
         "in going out of gate and courtyard."
       ],
-      "comment": "The fourth line is open, the first line of the earth trigram: the place where the light has just gone under. This is the darkest text in a dark hexagram. Something goes into the inside of a body and finds the heart of the matter. Then it leaves the house. The tradition reads the line as a person close to the dark power who learns its real mind, and so knows to go."
+      "comment": "The fourth line is open, the first line of the earth trigram: the place where the light has just gone under. This is the darkest text in a dark hexagram. Something goes into the inside of a body and finds the heart of the matter. Then it leaves the house. Wang Bi reads one close to the dark power who gains its mind, and so is near without danger. Later readers add: and so knows to go."
     },
     {
       "label": "六五",
@@ -145,15 +166,17 @@
         "2": "dark; the last day of the moon",
         "4": "at first",
         "5": "to climb",
+        "6": "to",
         "7": "sky",
         "9": "afterward",
         "10": "to enter",
+        "11": "into",
         "12": "earth"
       },
       "rendering": [
         "[[Not bright: dark|not-bright]].",
-        "First it climbs to the sky;",
-        "afterward it goes into the earth."
+        "First climbing to the sky;",
+        "afterward entering the earth."
       ],
       "comment": "The top line is open, at the top of the earth trigram, the farthest from the light. The tradition reads it as the one who causes the wound: the last Shang king. The line does not need the story. It gives the whole path of the sun, or of any power, in two short phrases. That which rose to the sky goes into the ground. The dark is also a moment. It turns over into [[Advancing|pair]]."
     }
@@ -171,24 +194,24 @@
     },
     "li-zhong": {
       "kind": "wings",
-      "title": "蒞眾: Before the Many",
+      "title": "蒞眾: Overseeing the Many",
       "body": "蒞 is to arrive at a post, to come before people as one who oversees them. 眾 is the many: the people, the troops. In the Great Image the cultivated one (君子, once \"a ruler's son\", later a person of trained character) is someone with a charge over others. The upper trigram, earth, is the many. This is Ten Wings ethics for an official. The old line statements show a bird, a wound, a hunt, and a prince. They do not show an office."
     },
     "hui-ming": {
       "kind": "wings",
       "title": "用晦而明: Dark, and Bright",
-      "body": "The Great Image ends with 用晦而明: \"use the dark, and be bright\". 晦 is the last day of the lunar month, when no moon shows. 而 joins the two words and does not rank them. The commentary tradition reads the phrase as a way to lead: do not light up each fault of others, do not show all that is seen, and clarity stays. The dark is not a mask over the light here. The two work as one thing."
+      "body": "The Great Image ends with 用晦而明: \"using the dark, and bright\". 晦 is the last day of the lunar month, when no moon shows. 而 joins the two words and does not rank them. Wang Bi reads a way to lead: brightness that is stored within is kept, and brightness that is shown outside is what the cunning learn to avoid. Kong Yingda adds the ruler's cap, whose hanging beads veil the eyes. The dark is not a mask over the light here. The two work as one thing."
     },
     "mingyi": {
       "kind": "gap",
       "title": "明夷: The Name",
       "body": "明 is bright: the sun and moon together in the modern form. 夷 has many senses: level, to make flat, to cut down, to wound, and also the peoples of the east. The Shuowen gives 平也, \"level\". The Ten Wings read the name as \"the bright is hurt\". English wants to know who hurt it and whose brightness it is. The Chinese does not say. The rendering keeps the two words bare. See also [[the pheasant reading|pheasant]].",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen Jiezi, 大部"
       ]
     },
     "pheasant": {
-      "kind": "variant",
+      "kind": "gap",
       "title": "The Calling Pheasant",
       "body": "In the twentieth century Li Jingchi proposed that 明夷 in the line statements is a bird that calls, and he thought of a water bird. Gao Heng proposed \"calling pheasant\": 明 for 鳴, \"to call\", and 夷 for 雉, \"pheasant\", which had a similar sound. The two scholars do not read all the lines the same way. In the pheasant reading the first line is a bird that flies with low wings. Bronze Age readings, such as Kunst's and Rutt's, take up bird readings of this type. Others keep \"brightness\", or see a sun-bird. The Ten Wings already read \"the light is wounded\". The two readings may both be old.",
       "src": [
@@ -209,7 +232,7 @@
     "three-days": {
       "kind": "gap",
       "title": "Three Days without Food",
-      "body": "三日不食 is plain: three days, not eating. The line does not say why. Later readers gave reasons. The small image says 義不食也, \"by what is right, no eating\". Later commentators explain that the traveler refuses the pay of a bad court. A Bronze Age reading sees only the hunger of the road, or a fast before a rite. \"Three\" often means \"several\". The rendering gives no reason, because the line gives none."
+      "body": "三日不食 is plain: three days, not eating. The line does not say why. Later readers gave reasons. The small image says 義不食也, \"by what is right, no eating\". Wang Bi reads haste: the traveler is so set on going that there is no time to eat. Later commentators explain that the traveler refuses the pay of a bad court. A Bronze Age reading sees only the hunger of the road, or a fast before a rite. \"Three\" often means \"several\". The rendering gives no reason, because the line gives none."
     },
     "host": {
       "kind": "gap",
@@ -219,7 +242,7 @@
     "left-thigh": {
       "kind": "gap",
       "title": "The Left Thigh",
-      "body": "夷于左股: wounded in the left thigh. Why left? The commentary tradition says that the right side is the stronger side, and so a wound on the left can be carried. This is a later explanation. In the pheasant reading the bird is hit in the left leg and can still be saved or caught. The fourth line has \"left\" again, in \"the left of the belly\". The repeated word ties the two open lines together."
+      "body": "夷于左股: wounded in the left thigh. Why left? Kong Yingda quotes an older reader: the left is named because the wound is slight. Wang Bi says only that the walk cannot be strong. These are later explanations. In the pheasant reading the bird is hit in the left leg and can still be saved or caught. The fourth line has \"left\" again, in \"the left of the belly\". The repeated word ties the two open lines together."
     },
     "horse": {
       "kind": "wordplay",
@@ -229,14 +252,14 @@
     "ji": {
       "kind": "gap",
       "title": "In Accord (吉)",
-      "body": "吉 is the only positive verdict word in this hexagram, and it comes in the line with the wound. A favorable verdict can stand beside an injury. \"In accord\" is this translation's choice: 吉 says that the act moves with the time. The time is dark, and the act is a fast rescue. This translation also does not use \"fate\" language. The dark of this hexagram is not a sentence on anyone. It is evening, and evening passes."
+      "body": "吉 is the only positive verdict word in this hexagram, and it comes in the line with the wound. A favorable verdict can stand beside an injury. \"In accord\" is this translation's choice: 吉 says that the act moves with the time. The time is dark, and the act is a rescue with a strong horse. This translation also does not use \"fate\" language. The dark of this hexagram is not a sentence on anyone. It is evening, and evening passes."
     },
     "south-hunt": {
       "kind": "history",
       "title": "The Southern Hunt",
       "body": "狩 is the great hunt of winter, led by a king or a lord. It was also training for war, and the word is used of royal campaigns. The Shuowen quotes this line under 狩. Later commentators read the hunt as the campaign of King Wu against the last Shang king. The [[Tuan|tuan]] names only King Wen and Jizi. The line itself names no one. South is the direction of fire and light in later trigram lore.",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen Jiezi, 犬部"
       ]
     },
     "great-head": {
@@ -247,12 +270,12 @@
     "ji-zhen": {
       "kind": "gap",
       "title": "不可疾貞: Two Readings",
-      "body": "疾 is \"sick\" and also \"fast\". 貞 is \"to hold steady, to make correct\" and also \"to divine\". So the four characters can say: it cannot be made correct in haste. This is the reading of the commentary tradition and of Legge. They can also say: in a divining about sickness, not favorable. Many oracle-bone questions are about sickness. The rendering takes the first reading. The two readings are both defensible."
+      "body": "疾 is \"sick\" and also \"fast\". 貞 is \"to hold steady, to make correct\" and also \"to divine\". So the four characters can say: it cannot be made correct in haste. This is the reading of the commentary tradition and of Legge; Wang Bi writes 不可速正, \"it cannot be set straight quickly\". They can also say: in a divining about sickness, not favorable. Many oracle-bone questions are about sickness. The rendering takes the first reading. The two readings are both defensible."
     },
     "left-belly": {
       "kind": "gap",
       "title": "The Left of the Belly",
-      "body": "入于左腹: enter into the left belly. No reading of this phrase is certain. The commentary tradition says that the belly is the inner part of the dark power, and that \"left\" means by a side way, quietly. Legge fills it out as \"the belly (of the dark land)\". Some modern readers see the opened body of a hunted animal or a sacrifice, where the heart is found. The rendering does not explain it. The line is obscure in Chinese too."
+      "body": "入于左腹: enter into the left belly. No reading of this phrase is certain. Wang Bi says that \"left\" is chosen for compliance. Kong Yingda adds that the belly is the place where the true state of a matter lies. Legge fills it out as \"the belly (of the dark land)\". Some modern readers see the opened body of a hunted animal or a sacrifice, where the heart is found. The rendering does not explain it. The line is obscure in Chinese too."
     },
     "heart": {
       "kind": "gap",
@@ -271,7 +294,7 @@
     "jizi-variant": {
       "kind": "variant",
       "title": "Was It Always Jizi?",
-      "body": "The History of the Han reports that a scholar named Zhao Bin read 箕子 as two common words with similar sounds, about roots and growth, and denied that the line names a man. Other specialists of his time rejected the reading. A reading 其子, \"his son\", has also been proposed. The published transcription of the Mawangdui silk text has 箕子. If the line does name Jizi, it connects the text with traditions about the end of Shang. That alone does not fix the date of the line.",
+      "body": "The History of the Han reports that a scholar named Zhao Bin read 箕子 as two common words with similar sounds, about roots and growth, and denied that the line names a man. Other specialists of his time rejected the reading. A reading 其子, \"his son\", has also been proposed. Published transcriptions of the Mawangdui silk text are reported to have 箕子. If the line does name Jizi, it connects the text with traditions about the end of Shang. That alone does not fix the date of the line.",
       "src": [
         "Hanshu 88"
       ]
@@ -284,7 +307,7 @@
     "tuan": {
       "kind": "wings",
       "title": "The Tuan: King Wen and Jizi",
-      "body": "The Tuan names two men. Of the trigrams it says 內文明而外柔順，以蒙大難，文王以之: \"patterned and bright within, soft and yielding without, and so going through great trouble: King Wen used this\". Of the judgment it says 內難而能正其志，箕子以之: \"in trouble within the house, and able to keep the purpose straight: Jizi used this\". This is the Ten Wings layer. It makes the hexagram a model of conduct under a bad ruler. See [[King Wen|kingwen]] and [[Jizi|jizi]]."
+      "body": "The Tuan names two men. Of the trigrams it says 內文明而外柔順，以蒙大難，文王以之: \"patterned and bright within, open and yielding without, and so going through great trouble: King Wen used this\". Of the judgment it says 內難而能正其志，箕子以之: \"in trouble within the house, and able to keep the purpose straight: Jizi used this\". This is the Ten Wings layer. It makes the hexagram a model of conduct under a bad ruler. See [[King Wen|kingwen]] and [[Jizi|jizi]]."
     },
     "kingwen": {
       "kind": "history",
@@ -302,7 +325,7 @@
     "legge": {
       "kind": "legge",
       "title": "Legge's Lord of Darkness",
-      "body": "Legge supplies a villain in brackets. The third line takes \"the great chief (of the darkness)\". The fourth leaves \"the gate and courtyard (of the lord of darkness)\". The words in brackets are not in the Chinese. They come from the Song commentaries, which read the top line as the Shang tyrant. The result is a moral drama of light against dark. The line statements show wounds and movements. They give the dark no person, and they blame no one."
+      "body": "Legge supplies a villain in brackets. The third line takes \"the great chief (of the darkness)\". The fourth leaves \"the gate and courtyard (of the lord of darkness)\". The words in brackets are not in the Chinese. They come from the commentary tradition. Kong Yingda already reads the top line as the dark ruler, and the Song readers follow. The result is a moral drama of light against dark. The line statements show wounds and movements. They give the dark no person, and they blame no one."
     }
   },
   "lenses": {
@@ -317,7 +340,7 @@
     {
       "who": "legge",
       "on": "明夷",
-      "body": "Legge does not translate the name in the lines. He writes \"(in the condition indicated by) Ming I\" each time, and then adds a subject who flies \"with drooping wings\" or is \"wounded in the left thigh\". This keeps him safe from a choice between \"brightness\" and anything else. But it makes each line a case study of a good officer under a tyrant, the reading of Cheng Yi and Zhu Xi, with the tyrant supplied in brackets."
+      "body": "Legge does not translate the name in the lines. He writes \"(in the condition indicated by) Ming I\" each time, and then adds a subject who flies \"with drooping wings\" or is \"wounded in the left thigh\". This keeps him safe from a choice between \"brightness\" and anything else. But it makes each line a case study of a good officer under a tyrant, the reading of the commentary tradition from Kong Yingda to the Song, with the tyrant supplied in brackets."
     },
     {
       "who": "rutt",
@@ -332,7 +355,7 @@
     {
       "who": "shaughnessy",
       "on": "箕子",
-      "body": "Historians of early China, such as Shaughnessy, connect lines like this one with traditions about the end of Shang, and use them as one type of evidence for the history of the text. Work on the excavated manuscripts also shows that the characters of the name and of key words differ between copies. This reading sees the text as a thing with a history. It makes less claim about what the line means for a reader."
+      "body": "Historians of early China, such as Shaughnessy, connect lines like this one with traditions about the end of Shang, and use them as one type of evidence for the history of the text. Work on the excavated manuscripts is also reported to show that some names and key words are written with different characters in different copies. This reading sees the text as a thing with a history. It makes less claim about what the line means for a reader."
     }
   ],
   "questions": [
@@ -443,7 +466,7 @@
           "m": "the old picture of the basket; later borrowed for \"its, his\""
         }
       ],
-      "story": "其 was first a drawing of a winnowing basket. The word for \"its\" had the same sound, and it took the character. Then the basket got a bamboo sign on top to make it different. So 箕子 \"Lord of Ji\" and 其子 \"his son\" are, in old writing, almost one form. This is why the reading of the fifth line could be in doubt. The Shuowen glosses the word as a tool that tosses grain.",
+      "story": "其 was first a drawing of a winnowing basket. The word for \"its\" had the same sound, and it took the character. Then the basket got a bamboo sign on top to make it different. So 箕子 \"Lord of Ji\" and 其子 \"his son\" are, in old writing, almost one form. This is why the reading of the fifth line could be in doubt. The Shuowen glosses the word with a verb: 簸, to winnow.",
       "shuowen": "簸也。",
       "shuowenEn": "To winnow."
     }
