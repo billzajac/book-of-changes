@@ -1,6 +1,7 @@
 // The pack's Worker (worker/pack.js): the core Worker with this app's sync values and journal.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import worker, { EVENTS, SYNC } from '../worker/pack.js';
 import { makeWorker } from '../worker/index.js';
 import { journalStore } from '../app/js/text/identity.js';
@@ -47,4 +48,34 @@ test('the pack journal refuses a unit outside 1–64', async () => {
   const r = await post('/api/journal/sync', { journal: withUnit(65) }, token);
   assert.equal(r.status, 400);
   assert.deepEqual(await r.json(), { error: 'invalid' });
+});
+
+/** JSONC as Wrangler reads it: line and block comments, trailing commas; a string may hold "//". */
+function readJsonc(url) {
+  const src = readFileSync(url, 'utf8');
+  let out = '';
+  for (let i = 0; i < src.length; i++) {
+    if (src[i] === '"') {
+      let j = i + 1;
+      while (j < src.length && src[j] !== '"') j += src[j] === '\\' ? 2 : 1;
+      out += src.slice(i, j + 1);
+      i = j;
+    } else if (src.startsWith('//', i)) {
+      while (i < src.length && src[i] !== '\n') i++;
+      out += '\n';
+    } else if (src.startsWith('/*', i)) {
+      i = src.indexOf('*/', i + 2) + 1;
+    } else out += src[i];
+  }
+  return JSON.parse(out.replace(/,(\s*[}\]])/g, '$1'));
+}
+
+test('the Worker answers only on its own domain: no workers.dev or preview URLs', () => {
+  // Passkeys are bound to RP_ID; on a *.workers.dev or preview origin they fail, and that copy of the
+  // site would keep a separate journal in the browser.
+  const cfg = readJsonc(new URL('../wrangler.jsonc', import.meta.url));
+  assert.equal(cfg.workers_dev, false);
+  assert.equal(cfg.preview_urls, false);
+  assert.deepEqual(cfg.routes, [{ pattern: 'yijing.tensor.group', custom_domain: true }]);
+  assert.equal(cfg.vars.RP_ID, 'yijing.tensor.group');
 });

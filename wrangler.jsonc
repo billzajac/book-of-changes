@@ -23,5 +23,9 @@
     { "name": "SYNC_LIMIT", "namespace_id": "4202", "simple": { "limit": 60, "period": 60 } },
     { "name": "SIGNUP_LIMIT", "namespace_id": "4203", "simple": { "limit": 3, "period": 60 } }
   ],
-  "routes": [{ "pattern": "yijing.tensor.group", "custom_domain": true }]
+  "routes": [{ "pattern": "yijing.tensor.group", "custom_domain": true }],
+  // Only that domain: passkeys fail on a *.workers.dev or preview origin, and such a copy of the site
+  // would keep a separate journal in the browser.
+  "workers_dev": false,
+  "preview_urls": false
 }
