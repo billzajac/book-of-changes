@@ -65,6 +65,18 @@ generated block of `sw.js`, so cache names start with it. Core tests in
   `visibilitychange` (keepalive when hidden) and `online` triggers. In its views: `syncCard()` after a draw,
   `syncSection()` and a restore box (in its own words) on the Journal page, and `onSyncNews()` on every
   page that lists the journal.
+- `core/search.js` + `core/search-view.js` + `scripts/core/search-index.mjs`: search by idea and by word,
+  all on the reader's device. The engine is a WordPiece tokenizer, Model2Vec static token vectors, and a
+  keyword bonus; a query of Han characters only scores on exact matches. The build embeds the documents
+  with the same code that embeds a query. `makeSearchData()` loads the model and the index on first use
+  (`sw.js` caches them; they are never precached) and tries again after a failed load. `searchPage()` is
+  the page: the box, filter pills, suggestions, and results. The `search` event carries the filter key,
+  never the words, and the route drops `?q=`. The pack supplies: the model files in `app/model/` (copy
+  them byte for byte; do not re-vendor); its documents (`scripts/build-search.mjs`: one
+  `{ type, key, title, body, units, snippet? }` per document, written by `writeIndex()` in `npm run build`);
+  `text/search.js` (`LABEL`, `FILTERS`, `SUGGEST`, `INTRO`, with no DOM, so a test proves every
+  suggestion finds a result); a view that passes `renderResult(doc)` (where each result leads); the
+  `#/search` route; and the header button (`a.search-btn`).
 
 ## What a text pack must provide
 
@@ -112,7 +124,6 @@ generated block of `sw.js`, so cache names start with it. Core tests in
 
 ## Still in the Tao app only (port when needed)
 
-The in-browser search model, Listen (audio), art galleries, stroke-order
-brushwork, the margin notes. Each is
+Listen (audio), art galleries, stroke-order brushwork, the margin notes. Each is
 text-agnostic in principle; move it into `core/` when the second text needs
 it.

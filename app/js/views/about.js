@@ -41,6 +41,7 @@ export async function aboutView(sectionId) {
         h('li', { text: 'Chinese text: the received Zhouyi with the Ten Wings, from Wikisource (周易). The classical text is in the public domain.' }),
         h('li', { text: 'Legge: The Yî King, Sacred Books of the East vol. 16 (Oxford, 1882). Hexagrams 1–31 from the Wikisource transcription; 32–64 from an OCR scan on archive.org, lightly cleaned.' }),
         h('li', { text: 'Character data: Unicode Unihan; the Shuowen Jiezi (c. 100 CE).' }),
+        h('li', { text: 'Search: a trimmed copy of the Model2Vec potion-retrieval-32M static embedding model by MinishLab (MIT License), distilled from BAAI’s bge-base-en-v1.5 (MIT License). It runs entirely in your browser; nothing you type is sent anywhere.' }),
         h('li', { text: 'The English renderings, notes, and commentary are new (2026).' }))),
     h('section', {}, h('h2', { text: 'Your journal lives in this browser' }),
       h('p', { text: 'Entries are stored on this device, in this browser. Unless you turn on sync, nothing is sent anywhere. Browsers can delete site data: Brave Shields with “forget me when I close this site,” clearing site data, Safari’s 7-day rule for sites you do not visit, or removing a home-screen app. Export from the Journal page now and then, and after anything you would hate to lose. Import merges files, so old and new backups can be combined.' })),

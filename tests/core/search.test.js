@@ -39,6 +39,21 @@ test('rank: meaning beats wording, and exact names get a bonus', () => {
   assert.equal(rank(model, 'tax', idx, { filter: (d) => d !== 1 })[0][0] === 1, false);
 });
 
+test('a query of Han characters only is ranked by exact matches', () => {
+  // The model knows 井 as a token, but one character's vector says little about a text in English:
+  // its meaning score would put a page full of 井 far above a page that is about the well.
+  const texts = ['往來井井 井井', 'the well in the town 井', 'water and stone'];
+  const dim = model.dim;
+  const vecs = new Int8Array(texts.length * dim);
+  texts.forEach((t, i) => vecs.set(toInt8(embed(model, t)), i * dim));
+  const idx = { vecs, dim, texts, titles: ['往來井井', 'the well', 'water'] };
+  const scores = (q) => rank(model, q, idx).map(([d, s]) => [d, Math.round(s * 1000) / 1000]);
+  assert.deepEqual(scores('井'), [[0, 0.18], [1, 0.12], [2, 0]]); // title and text, text only, neither
+  assert.deepEqual(scores('「井」？'), [[0, 0.18], [1, 0.12], [2, 0]]); // punctuation is not a letter
+  // With other letters in the query, the meaning part counts again.
+  assert.notEqual(rank(model, 'well 井', idx).find(([d]) => d === 2)[1], 0);
+});
+
 // A fetch that serves a fixed set of paths with real Response objects and records every request.
 function fakeFetch(files, { failFirst = [] } = {}) {
   const asked = [];

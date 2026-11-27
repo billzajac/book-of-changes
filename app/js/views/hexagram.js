@@ -10,7 +10,7 @@ import { journalStore } from '../text/pack.js';
 import { LENS } from '../text/sections.js';
 import { state } from '../app.js';
 
-export async function hexagramView(n, drawId) {
+export async function hexagramView(n, drawId, line = null) {
   if (!(n >= 1 && n <= 64)) return h('p', { text: 'There are 64 hexagrams.' });
   const [{ text: t, rich: r }, all, tr] = await Promise.all([getHexagram(n), getText(), getTranslators()]);
   const draw = drawId ? state.journal.draws.find((d) => d.id === drawId) : null;
@@ -91,6 +91,9 @@ export async function hexagramView(n, drawId) {
   const jbox = journalBox(n, draw);
   if (r?.questions?.length) root.append(questionSection(r.questions, jbox));
   root.append(jbox.el);
+  // A search result for a line (#/h/N?l=P). The timer starts after the last await above, so it runs after
+  // the router has put the page in the document and scrolled to the top.
+  if (line) setTimeout(() => { if (root.isConnected) root.querySelector(`#line-${line}`)?.scrollIntoView({ block: 'start' }); }, 0);
   return root;
 }
 

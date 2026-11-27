@@ -114,12 +114,17 @@ export function keywords(q) {
   return [...new Set(words.filter((w) => /\p{Script=Han}/u.test(w) || (w.length >= 3 && !STOP.has(w))))];
 }
 
+/** True when every letter and digit of q is a Han character. */
+const hanOnly = (q) => { const c = String(q).match(/[\p{L}\p{N}]/gu) || []; return c.length > 0 && c.every((ch) => /\p{Script=Han}/u.test(ch)); };
+
 /**
  * Rank documents (model may be null: keyword part only). vecs: Int8Array (n x dim); texts: lower-cased search text per doc.
  * Score = cosine similarity + a keyword bonus (exact terms, with a bonus for the title).
+ * A query of Han characters only scores on exact matches: the model knows few Han characters, and the
+ * vector of one character puts a text full of it far above a text about it.
  */
 export function rank(model, query, { vecs, dim, texts, titles }, { limit = 40, filter } = {}) {
-  const qv = model ? embed(model, query) : null;
+  const qv = model && !hanOnly(query) ? embed(model, query) : null;
   const terms = keywords(query);
   const n = texts.length;
   const out = [];

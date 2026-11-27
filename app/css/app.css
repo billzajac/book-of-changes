@@ -124,7 +124,7 @@ h3 { font-size: 1.1rem; margin: 1.2rem 0 .4rem; }
 .legge { margin: .5rem 0; font-size: .97rem; color: var(--ink-2); }
 .legge summary { cursor: pointer; color: var(--ink-3); font-size: .88rem; letter-spacing: .06em; min-height: 36px; display: flex; align-items: center; }
 .legge-missing { margin: .3rem 0; }
-.line { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--rule); }
+.line { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--rule); scroll-margin-top: 4.5rem; }
 .line.moving { background: linear-gradient(90deg, var(--wash), transparent 70%); border-left: 3px solid var(--seal); padding-left: .7rem; margin-left: -.7rem; }
 .line-fig { padding-top: .35rem; }
 .line h3 { margin: 0 0 .2rem; font-size: 1rem; display: flex; flex-wrap: wrap; gap: .4rem; align-items: baseline; }

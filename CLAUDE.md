@@ -16,7 +16,7 @@ npm test             # node --test tests/*.test.js
 npm run check        # content check (all files present) + core check
 node scripts/check-content.mjs NN   # one hexagram file
 node scripts/skeleton.mjs NN        # start a hexagram file (Chinese copied by script) and print its sources
-npm run build        # text.json, lexicon.json, index.json, docs/translators.md, precache
+npm run build        # text.json, lexicon.json, index.json, docs/translators.md, search index, precache
 npm run dev          # wrangler dev on http://localhost:8787 with local D1 (Worker, analytics, passkey sync; vars in .dev.vars)
 scripts/analytics.sh 7 [--local]   # usage report from D1 (last 7 days)
 npm run sources      # refetch and reparse sources (rarely)
@@ -30,14 +30,15 @@ Run `npm test` and `npm run check` before you say a change is done. Run
 ## Layout
 
 - `app/js/core/` is text-agnostic (router, `h()`, sheet, notes, journal,
-  theme, analytics client, sync client and UI). `scripts/check-core.mjs` enforces it. Do not
+  theme, analytics client, sync client and UI, search engine and page). `scripts/check-core.mjs` enforces it. Do not
   import pack code there.
 - `app/js/text/` is the I Ching pack: `hexagram.js` (trigrams, King Wen table,
   relations, `readCast`), `cast.js` (yarrow and coins), `figure.js` (SVG
   figures, trigram pictograms, Shao Yong circle), `data.js`, `identity.js`
-  (`PACK` and `journalStore`, no DOM: the Worker imports it too), `pack.js`.
+  (`PACK` and `journalStore`, no DOM: the Worker imports it too), `sections.js`
+  (the reflection lenses), `search.js` (the search page's words), `pack.js`.
 - `app/js/views/` one module per page: cast, hexagram, browse, trigrams,
-  journal, about, how.
+  journal, about, how, search.
 - `app/data/hexagrams/NN.json` one file per hexagram (shape in
   `docs/creation-brief.md`). `text.json`, `lexicon.json`, `index.json` are generated.
 - `app/data/translators.json` translator profiles; `docs/translators.md` is generated from it and the hexagram files.
@@ -88,4 +89,18 @@ Run `npm test` and `npm run check` before you say a change is done. Run
   4201–4203 belong to this app on the Cloudflare account. `npm run dev` is the
   only way to test passkeys locally (`.dev.vars`: `RP_ID=localhost`,
   `ORIGIN=http://localhost:8787`).
+- **Search** (`#/search`, the magnifier in the header) runs in the browser:
+  `app/js/core/search.js` (BERT WordPiece + mean of 4-bit static token vectors
+  from `app/model/`, copied byte for byte from the Tao app: Model2Vec
+  potion-retrieval-32M, MIT) plus a keyword bonus. A query of Han characters
+  only scores on exact matches. `scripts/build-search.mjs` (part of
+  `npm run build`) lists every hexagram, line, note, reflection, question,
+  translator reading, and translator profile; `scripts/core/search-index.mjs`
+  embeds them into `app/data/search/` with the same code that embeds a query.
+  `tests/core/fixtures/wordpiece.json` pins tokenizer parity. The page is
+  `core/search-view.js` with this app's words in `text/search.js` and its links
+  in `views/search.js`; a line result opens `#/h/N?l=P` at that line. Model and
+  index are cached on first use by `sw.js`, never precached. Rebuild the index
+  after content changes. A search query never reaches analytics: the route
+  drops `?q=`, and the `search` event carries only the filter.
 - **Template.** The list of future texts is in `docs/TODO.md` (Meditations is next).

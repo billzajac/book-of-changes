@@ -3,6 +3,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { hexagramDocs } from '../scripts/build-search.mjs';
+import { loadModel, rank } from '../app/js/core/search.js';
+import { visibleResults } from '../app/js/core/search-view.js';
+import { SUGGEST } from '../app/js/text/search.js';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
@@ -78,4 +81,33 @@ test('bodies hold the renderings and the commentary; snippets come from the plan
   const legge = find('translator', 'legge');
   assert.equal(legge.snippet, translators.translators.legge.frame);
   for (const part of ['Sacred Books of the East', 'The commentary tradition', 'Cheng Yi and Zhu Xi', 'Red Sea', 'careful and literal', 'Victorian moral vocabulary']) assert.ok(legge.body.includes(part), part);
+});
+
+// The built index (npm run build) and the model, as the page loads them.
+const meta = read('app/model/potion-r29k-256-q4.json');
+const bin = readFileSync(new URL('app/model/potion-r29k-256-q4.bin', root));
+const model = loadModel(meta, bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.byteLength));
+const ix = read('app/data/search/index.json');
+const vb = readFileSync(new URL('app/data/search/vecs.bin', root));
+const fold = (s) => s.toLowerCase().normalize('NFD').replace(/\p{Mn}/gu, '');
+const index = { docs: ix.docs, dim: ix.dim, vecs: new Int8Array(vb.buffer, vb.byteOffset, vb.byteLength), texts: ix.text, titles: ix.docs.map((d) => fold(d.title)) };
+const shown = (q) => visibleResults(rank(model, q, index, { limit: 40 })).map(([d]) => ix.docs[d]);
+
+test('every suggestion finds at least one result', () => {
+  assert.ok(SUGGEST.length >= 6 && SUGGEST.length <= 8, `${SUGGEST.length} suggestions`);
+  for (const s of SUGGEST) assert.ok(shown(s).length > 0, s);
+});
+
+test('a Chinese name finds its hexagram among many exact matches', () => {
+  const well = shown('井');
+  assert.ok(well.length > 10, `${well.length} results for 井`);
+  assert.ok(well.slice(0, 3).some((d) => d.type === 'hexagram' && d.key === 48), well.slice(0, 3).map((d) => d.title).join(' | '));
+  assert.ok(well.every((d) => `${d.title} ${ix.text[ix.docs.indexOf(d)]}`.includes('井')));
+  assert.equal(shown('乾')[0].key, 1);
+});
+
+test('the dragon lines lead a search for "dragon"', () => {
+  const top = shown('dragon').slice(0, 5);
+  assert.equal(top.length, 5);
+  for (const d of top) assert.ok([1, 2].includes(d.units[0]), d.title);
 });

@@ -1,0 +1,81 @@
+// The search page: a search box, filter pills, suggestions, and ranked results. (Core.)
+// Search by idea (static embeddings) plus exact words, all on this device: the query never leaves it.
+// The pack passes its words (intro, suggest, filters), how one result looks (renderResult), and the data
+// (makeSearchData() from search.js).
+import { h, fill } from './ui.js';
+import { rank } from './search.js';
+import { track } from './track.js';
+
+/**
+ * The results worth showing: within 60 % of the top score and over a floor of 0.12. The cutoff is relative
+ * because scores vary a lot by query (a query in Han characters scores only on exact matches).
+ */
+export function visibleResults(ranked) {
+  const top = ranked[0]?.[1] || 0;
+  return ranked.filter(([, s]) => s > 0.01 && s >= Math.max(0.12, top * 0.6));
+}
+
+/**
+ * filters: [[key, label, document types | null]], the first one selected; suggest: string[];
+ * renderResult(doc) → li.result; data: { fetchIndex(), fetchModel() }.
+ */
+export function searchPage({ initial = '', intro, suggest = [], filters, renderResult, data }) {
+  let filter = filters[0][0];
+  let index = null;
+  let model = null;
+  const failed = { index: false, model: false }; // a load failed: keep saying so when the other one arrives
+  let timer;
+  let searchTimer;
+  const input = h('input', {
+    type: 'search', id: 'q', enterkeyhint: 'search', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false',
+    placeholder: 'An idea, a feeling, a name…', 'aria-label': 'Search by idea or word',
+  });
+  input.value = initial;
+  const status = h('p', { class: 'muted small search-status', role: 'status', 'aria-live': 'polite' });
+  const pills = h('div', { class: 'filters', role: 'group', 'aria-label': 'Show' });
+  const results = h('ol', { class: 'results' });
+  const tryRow = h('p', { class: 'suggest' }, 'Try: ', suggest.map((s) => h('button', { class: 'pill', type: 'button', text: s, onclick: () => { input.value = s; run(); } })));
+
+  const setStatus = () => {
+    if (failed.index) status.textContent = 'The search index could not load. If you are offline, open Search once while online.';
+    else if (!index) status.textContent = 'Loading the index…';
+    else if (failed.model) status.textContent = 'Meaning search could not load; showing word matches only.';
+    else if (!model) status.textContent = 'Loading meaning search (about 4 MB, once; then it works offline). Showing word matches for now.';
+    else status.textContent = '';
+  };
+  const run = () => {
+    if (!input.isConnected || !location.hash.startsWith('#/search')) return; // the reader has left Search
+    const q = input.value.trim();
+    history.replaceState(null, '', q ? `#/search?q=${encodeURIComponent(q)}` : '#/search');
+    tryRow.hidden = !!q;
+    if (!q || !index) { fill(results); return; }
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => track('search', filter), 1500); // that a search happened, and the filter; never the words
+    const types = filters.find(([k]) => k === filter)[2];
+    const shown = visibleResults(rank(model, q, index, { limit: 40, filter: types ? (d) => types.includes(index.docs[d].type) : null }));
+    fill(results, ...shown.map(([d]) => renderResult(index.docs[d])));
+    if (!shown.length) results.append(h('li', { class: 'muted', text: 'Nothing close. Try other words, or fewer.' }));
+    if (model) status.textContent = shown.length ? `${shown.length} result${shown.length === 1 ? '' : 's'}` : '';
+  };
+  const drawPills = () => fill(pills, ...filters.map(([k, label]) => h('button', {
+    type: 'button', class: 'pill', 'aria-pressed': String(filter === k), text: label, onclick: () => { filter = k; drawPills(); run(); },
+  })));
+  drawPills();
+  input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 160); });
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { clearTimeout(timer); run(); input.blur(); } });
+
+  setStatus();
+  // setTimeout: when the files are already loaded, these resolve before the router puts the page in the document.
+  data.fetchIndex().then((ix) => { index = ix; setTimeout(() => { setStatus(); run(); }, 0); })
+    .catch(() => { failed.index = true; setStatus(); });
+  data.fetchModel().then((m) => { model = m; setTimeout(() => { setStatus(); run(); }, 0); })
+    .catch(() => { failed.model = true; setStatus(); });
+
+  // After the router has put the page in the document and focused it.
+  setTimeout(() => { if (!initial && input.isConnected) input.focus({ preventScroll: true }); }, 0);
+  return h('section', { class: 'search' },
+    h('h1', { text: 'Search' }),
+    intro ? h('p', { class: 'muted', text: intro }) : null,
+    h('form', { class: 'search-box', role: 'search', onsubmit: (e) => { e.preventDefault(); run(); input.blur(); } }, input),
+    pills, status, tryRow, results);
+}

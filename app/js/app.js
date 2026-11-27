@@ -12,6 +12,7 @@ import { trigramsView } from './views/trigrams.js';
 import { journalView } from './views/journal.js';
 import { aboutView } from './views/about.js';
 import { howView } from './views/how.js';
+import { searchView } from './views/search.js';
 
 export const state = {
   journal: journalStore.load(),
@@ -62,9 +63,13 @@ function askPersistentStorage() {
 
 addEventListener('storage', (e) => { if (e.key === journalStore.KEY) state.journal = journalStore.load(); });
 
+const safeDecode = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
+
 startRouter([
   [/^#?\/?$/, () => castView(), 'cast'],
-  [/^#\/h\/(\d{1,2})(?:\?d=([\w-]+))?$/, (m) => hexagramView(Number(m[1]), m[2]), null],
+  // ?d= a cast from the journal; ?l= a line to scroll to (a search result).
+  [/^#\/h\/(\d{1,2})(?:\?(?:d=([\w-]+)|l=([1-7])))?$/, (m) => hexagramView(Number(m[1]), m[2], m[3] ? Number(m[3]) : null), null],
+  [/^#\/search(?:\?q=([^&]*))?$/, (m) => searchView(m[1] ? safeDecode(m[1]) : ''), 'search'],
   [/^#\/browse(?:\?v=(\w+))?$/, (m) => browseView(m[1]), 'browse'],
   [/^#\/trigrams$/, () => trigramsView(), 'browse'],
   [/^#\/journal$/, () => journalView(), 'journal'],
