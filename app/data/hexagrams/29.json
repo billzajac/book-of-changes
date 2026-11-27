@@ -34,7 +34,7 @@
     "rendering": [
       "[[Water comes, and comes again|image-water]]: [[Pit upon Pit|xi-kan]].",
       "",
-      "The cultivated one, in this way, keeps the power within constant in action",
+      "The cultivated one, in this way, keeps inner power constant in action",
       "and [[practices the work of teaching|teaching]]."
     ]
   },
@@ -46,6 +46,7 @@
         "0": "repeated, doubled; to practice",
         "1": "pit",
         "3": "to enter",
+        "4": "into, at",
         "5": "pit",
         "6": "a small pit inside a pit",
         "8": "out of accord"
@@ -62,6 +63,7 @@
       "zh": "坎有險，求小得。",
       "gloss": {
         "0": "pit",
+        "1": "there is, to have",
         "2": "steep, a narrow pass; danger",
         "4": "to seek",
         "5": "small",
@@ -84,6 +86,9 @@
         "5": "steep",
         "6": "and also",
         "7": "a pillow; to rest the head on",
+        "9": "to enter",
+        "10": "into, at",
+        "11": "pit",
         "12": "pit within a pit",
         "14": "do not",
         "15": "to use, to act"
@@ -151,10 +156,12 @@
         "2": "a three-strand cord",
         "3": "a two-strand rope; black rope",
         "5": "to set down, to put",
+        "6": "in, at",
         "7": "thicket",
         "8": "thorn bush, wild jujube",
         "10": "three",
         "11": "year, harvest",
+        "12": "not",
         "13": "to get",
         "15": "out of accord"
       },
@@ -210,7 +217,7 @@
     "teaching": {
       "kind": "wings",
       "title": "常德行，習教事",
-      "body": "The Great Image draws two things from flowing water. 常德行: to make constant the power within and the conduct that comes from it. 習教事: to practice the work of teaching. 習 is the word from the hexagram's own name. Teaching, on this reading, is like the stream: it arrives again and again, and the repeating is the method. This is Ten Wings ethics, a Warring States or Han reading. The Zhouyi lines have no teacher in them. They have a pit, a little wine, and a thorn hedge."
+      "body": "The Great Image draws two things from flowing water. 常德行: to make inner power constant, and the conduct that comes from it. 習教事: to practice the work of teaching. 習 is the word from the hexagram's own name. Teaching, on this reading, is like the stream: it arrives again and again, and the repeating is the method. This is Ten Wings ethics, a Warring States or Han reading. The Zhouyi lines have no teacher in them. They have a pit, a little wine, and a thorn hedge."
     },
     "dan": {
       "kind": "etymology",
@@ -328,7 +335,7 @@
     {
       "who": "legge",
       "on": "有孚，維心亨",
-      "body": "Legge writes that the figure \"shows the possession of sincerity, through which the mind is penetrating.\" He follows Cheng Yi and Zhu Xi: the firm line in the center of each trigram is the sincere heart, which no outer danger can block. He sees the structure of the trigram and reads it faithfully. His \"sincerity\" for 孚 and \"mind\" for 心 make the line a statement about a moral subject. The Chinese has no possessor: there is trust; a heart; a flowing through."
+      "body": "Legge writes that the figure \"shows the possession of sincerity, through which the mind is penetrating.\" He follows the Song school of Cheng Yi and Zhu Xi: the firm line in the center of each trigram is the sincere heart, which no outer danger can block. He sees the structure of the trigram and reads it faithfully. His \"sincerity\" for 孚 and \"mind\" for 心 make the line a statement about a moral subject. The Chinese has no possessor: there is trust; a heart; a flowing through."
     },
     {
       "who": "wilhelm",

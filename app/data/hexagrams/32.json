@@ -74,7 +74,7 @@
         "0": "not",
         "1": "to make last, to keep constant",
         "2": "its, one's",
-        "3": "the power within; character",
+        "3": "inner power; character",
         "5": "someone; perhaps",
         "6": "to receive, to hold up, to present",
         "7": "it, that one: the object of 承",
@@ -83,7 +83,7 @@
         "11": "a narrowing"
       },
       "rendering": [
-        "Not making [[the power within|de]] last.",
+        "Not making [[inner power|de]] last.",
         "[[Someone presents it with shame|shame]].",
         "Holding steady: a narrowing."
       ],
@@ -108,7 +108,7 @@
       "gloss": {
         "0": "to make last",
         "1": "its, one's",
-        "2": "the power within",
+        "2": "inner power",
         "4": "to hold steady; a divining",
         "6": "wife, married woman",
         "7": "person",
@@ -118,7 +118,7 @@
         "12": "out of accord"
       },
       "rendering": [
-        "Making the power within last: holding steady.",
+        "Making inner power last: holding steady.",
         "[[For a wife, in accord.|wife-husband]]",
         "For a husband, out of accord."
       ],
@@ -202,8 +202,8 @@
     },
     "de": {
       "kind": "gap",
-      "title": "德: the power within",
-      "body": "德 is usually translated \"virtue\". The English word now means moral merit. Early 德 is character that has an effect: the quality in a person that others can feel and count on. It includes conduct; Wang Bi writes 德行無恆 here, \"quality and conduct have no constancy\". The Shuowen entry for the older form 悳 says 外得於人，内得於己也: it \"obtains from others outside, and from oneself inside.\" We write \"the power within\", which is our image and not a definition. Lines 3 and 5 use the same three characters, 恆其德, once with \"not\". What is kept or not kept is this quality.",
+      "title": "德: inner power",
+      "body": "德 is usually translated \"virtue\". The English word now means moral merit. Early 德 is character that has an effect: the quality in a person that others can feel and count on. It includes conduct; Wang Bi writes 德行無恆 here, \"quality and conduct have no constancy\". The Shuowen entry for the older form 悳 says 外得於人，内得於己也: it \"obtains from others outside, and from oneself inside.\" We write \"inner power\", which is our image and not a definition. Lines 3 and 5 use the same three characters, 恆其德, once with \"not\". What is kept or not kept is this quality.",
       "src": [
         "Shuowen Jiezi, 心部 (悳)"
       ]
@@ -248,7 +248,7 @@
     "accord": {
       "kind": "gap",
       "title": "吉 and 凶 in this hexagram",
-      "body": "吉 is \"in accord\": the act moves with the time. 凶 is \"out of accord\": it moves against. Neither is luck or sentence. The fifth line proves it more plainly than any note. One act, making the power within last, is 吉 and 凶 in the same breath, according to who stands where. The words measure fit. The two 凶 at the ends of the hexagram mark two misfits of timing: lasting forced at the start, and restlessness kept up at the end."
+      "body": "吉 is \"in accord\": the act moves with the time. 凶 is \"out of accord\": it moves against. Neither is luck or sentence. The fifth line proves it more plainly than any note. One act, making inner power last, is 吉 and 凶 in the same breath, according to who stands where. The words measure fit. The two 凶 at the ends of the hexagram mark two misfits of timing: lasting forced at the start, and restlessness kept up at the end."
     },
     "tuan": {
       "kind": "wings",

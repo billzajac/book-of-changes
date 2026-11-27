@@ -46,11 +46,11 @@
         "0": "to use; by means of",
         "1": "to lift out, to rescue",
         "2": "horse",
-        "3": "strong, in its prime",
+        "3": "strong, in full vigor",
         "5": "in accord"
       },
       "rendering": [
-        "[[For the rescue, a strong horse.|horse]]",
+        "[[For the rescue, a horse in full vigor.|horse]]",
         "[[In accord.|line-one-text]]"
       ],
       "comment": "The beginning line is open, at the bottom of the water trigram. It is the only line that does not name 渙. The scattering has just started, and here the fitting act is quick help with a strong animal. The small image says only 順也: \"it goes along\". The open line uses the horse, which a common later reading takes as the firm second line just above it. At the start, what has begun to come apart can still be lifted out whole."
@@ -183,7 +183,7 @@
     "horse": {
       "kind": "wordplay",
       "title": "The same horse as in hexagram 36",
-      "body": "用拯馬壯，吉 also stands, word for word, in hexagram 36 line 2, where a wound in the left thigh is followed by this rescue. 拯 is to lift someone out of water or a pit. 壯 is strength in its prime, the word in the name of hexagram 34. The grammar is loose: \"use, to rescue, horse strong\". It may be a rescue by means of a strong horse, or the rescue of a horse that is strong. The repeated phrase was probably a diviner's stock saying for timely help."
+      "body": "用拯馬壯，吉 also stands, word for word, in hexagram 36 line 2, where a wound in the left thigh is followed by this rescue. 拯 is to lift someone out of water or a pit. 壯 is vigor, the word in the name of hexagram 34. The grammar is loose: \"use, to rescue, horse strong\". It may be a rescue by means of a strong horse, or the rescue of a horse that is strong. The repeated phrase was probably a diviner's stock saying for timely help."
     },
     "line-one-text": {
       "kind": "variant",

@@ -17,7 +17,9 @@
       "4": "nearly; (of water) run low",
       "5": "to cross a river",
       "7": "to wet, to soak",
+      "8": "its, the",
       "9": "tail",
+      "11": "no, there is no",
       "12": "a place, anywhere",
       "13": "fitting"
     },
@@ -25,7 +27,7 @@
       "Flowing through.",
       "[[The small fox|fox]], [[almost across|qi]],",
       "gets its tail wet.",
-      "[[Nowhere is this fitting.|nowhere-fitting]]"
+      "[[Nowhere is it fitting.|nowhere-fitting]]"
     ]
   },
   "image": {
@@ -42,6 +44,7 @@
       "zh": "濡其尾，吝。",
       "gloss": {
         "0": "to wet, to soak",
+        "1": "its, the",
         "2": "tail",
         "4": "a narrowing; a tight place"
       },
@@ -56,6 +59,7 @@
       "zh": "曳其輪，貞吉。",
       "gloss": {
         "0": "to drag, to hold back",
+        "1": "its, the",
         "2": "wheel",
         "4": "holding steady; a steady divining",
         "5": "in accord"
@@ -74,7 +78,9 @@
         "1": "across; to cross",
         "3": "to march out, to go on campaign",
         "4": "out of accord",
+        "6": "fitting",
         "7": "to wade, to ford",
+        "8": "great",
         "9": "river"
       },
       "rendering": [
@@ -88,12 +94,20 @@
       "label": "九四",
       "zh": "貞吉，悔亡，震用伐鬼方，三年有賞于大國。",
       "gloss": {
+        "0": "holding steady; a steady divining",
+        "1": "in accord",
+        "3": "regret",
+        "4": "to fall away, to be gone",
         "6": "to shake, to quake; thunder; (possibly) a personal name",
         "7": "thereby; to use",
         "8": "to attack",
         "9": "ghost; here it writes a name",
         "10": "a region; a polity outside the king's domain (鬼方: the Gui lands, a northern people)",
+        "12": "three",
+        "13": "year",
+        "14": "there is, to have",
         "15": "reward",
+        "16": "from, in, at",
         "17": "great",
         "18": "state, realm (some copies write 邦)"
       },
@@ -102,7 +116,7 @@
         "[[A shaking|zhen]], and so the attack on [[the Gui lands|gui-fang]].",
         "Three years, and there are rewards from [[the great realm|da-guo]]."
       ],
-      "comment": "The fourth line is firm in an open place, the first line of the fire trigram. The river is behind it. This is the same war as in the previous hexagram, seen from the other side. There the line stood at the end of the effort and spoke of exhaustion. Here the line stands at the start of the upper trigram and speaks of reward. The small image says 志行也: \"the aim is carried out\". Long effort that would wear out a finished world gives a direction to an unfinished one."
+      "comment": "The fourth line is firm in an open place, the first line of the fire trigram. The river is behind it. This is the war of the previous hexagram, from the other side. There the line stood at the end of the effort and spoke of exhaustion. Here the line stands at the start of the upper trigram and speaks of reward. The small image says 志行也: \"the aim is carried out\". Long effort that would wear out a finished world gives a direction to an unfinished one."
     },
     {
       "label": "六五",
@@ -110,9 +124,15 @@
       "gloss": {
         "0": "holding steady; a steady divining",
         "1": "in accord",
+        "3": "no, without",
         "4": "regret",
+        "6": "lord, ruler",
+        "7": "child, son; with 君, the cultivated one",
+        "8": "of (links the cultivated one and the light)",
         "9": "light, radiance",
-        "12": "trust"
+        "11": "there is, to have",
+        "12": "trust",
+        "14": "in accord"
       },
       "rendering": [
         "Holding steady: in accord. No regret.",
@@ -125,11 +145,18 @@
       "label": "上九",
       "zh": "有孚于飲酒，无咎，濡其首，有孚失是。",
       "gloss": {
+        "0": "there is, to have",
         "1": "trust",
+        "2": "in, at",
         "3": "to drink",
         "4": "wine, fermented drink",
+        "6": "no, without",
+        "7": "fault",
         "9": "to wet, to soak",
+        "10": "its, the",
         "11": "head",
+        "13": "there is, to have",
+        "14": "trust; a captive, a pledge",
         "15": "to lose",
         "16": "this; what is so, what is right"
       },
@@ -183,7 +210,7 @@
     "tail-first": {
       "kind": "wordplay",
       "title": "The same wet tail, a different verdict",
-      "body": "濡其尾 appears three times in the last two hexagrams: in the first line of 63 with \"no fault\", in the judgment of 64 with \"nowhere fitting\", and here with \"a narrowing\". The picture is the same each time, and the place decides its value. In 63 the tail was wet by one who had already crossed and was braking. Here it is wet at the start of a crossing still to be made, in the lowest line of the water. The small image uses the word 極, \"limit, ridgepole\": this line does not yet know how far its strength goes."
+      "body": "濡其尾 appears three times in the last two hexagrams: in the first line of 63 with \"no fault\", in the judgment of 64 with \"nowhere is it fitting\", and here with \"a narrowing\". The picture is the same each time, and the place decides its value. In 63 the tail was wet by one who had already crossed and was braking. Here it is wet at the start of a crossing still to be made, in the lowest line of the water. The small image uses the word 極, \"limit, ridgepole\": this line does not yet know how far its strength goes."
     },
     "mirror": {
       "kind": "wordplay",
@@ -201,7 +228,7 @@
     "line3-paradox": {
       "kind": "gap",
       "title": "Out of accord to march, fitting to cross",
-      "body": "The line says 征凶 and then 利涉大川. Both are forms of going forward, and they get opposite verdicts. Zhu Xi suspected that a 不 had dropped out, so that the line once said \"not fitting to cross\". No surviving version is certain to have it. Other readers keep the text. 征 is a campaign, movement by force against an enemy. 涉 is wading, movement through a danger that is nobody's enemy. At the edge of the water trigram one cannot fight the river. One can cross it. We keep both phrases as they stand."
+      "body": "The line says 征凶 and then 利涉大川. Both are forms of going forward, and they get opposite verdicts. Zhu Xi is commonly cited as suspecting that a 不 had dropped out, so that the line once said \"not fitting to cross\". No surviving version is certain to have it. Other readers keep the text. 征 is a campaign, movement by force against an enemy. 涉 is wading, movement through a danger that is nobody's enemy. At the edge of the water trigram one cannot fight the river. One can cross it. We keep both phrases as they stand."
     },
     "zhen": {
       "kind": "gap",

@@ -16,9 +16,11 @@
       "3": "fitting",
       "4": "female of an animal",
       "5": "horse",
+      "6": "of (links the mare and the steadiness)",
       "7": "to hold steady; to divine",
       "9": "lord",
       "10": "child",
+      "11": "there is, to have",
       "12": "a place where",
       "13": "to go",
       "15": "ahead, first",
@@ -29,11 +31,14 @@
       "21": "fitting (it takes what follows: in the southwest)",
       "22": "west",
       "23": "south",
+      "24": "to get, to find",
       "25": "companions; a string of cowrie shells",
       "27": "east",
       "28": "north",
       "29": "to lose",
+      "30": "friend, companion; a string of cowries",
       "32": "at rest, settled",
+      "33": "holding steady; a steady divining",
       "35": "in accord"
     },
     "rendering": [
@@ -53,7 +58,7 @@
     "zh": "地勢坤，君子以厚德載物。",
     "rendering": [
       "The lie of the earth: [[yielding|kun-name]].",
-      "So the cultivated one, with [[deep capacity|de]],",
+      "So the cultivated one, with [[deep inner power|de]],",
       "carries all things."
     ]
   },
@@ -89,7 +94,7 @@
       },
       "rendering": [
         "[[Straight, square, great.|zhifangda]]",
-        "[[Unrehearsed|buxi]], and nothing is unfitting."
+        "[[Unrehearsed|buxi]]: nothing that is not fitting."
       ],
       "comment": "The second place is the center of the lower trigram, and an open line is [[in its own kind of place|second-place]]. This is the line where earth is most itself. Three words describe ground: it runs straight, it has four sides, it is wide. Nothing here has been practiced. The earth does not rehearse how to carry a seed. The line says that such unpracticed action fits everywhere. Its [[end word rhymes|rhyme]] with the other lines."
     },
@@ -233,7 +238,7 @@
     "de": {
       "kind": "gap",
       "title": "德: Capacity, Not Merit",
-      "body": "The Great Image says 厚德: thick 德. Legge and most versions write 'virtue'. In English that word now means moral merit, a score. Early 德 is closer to the Latin sense of virtue: the power that a thing has by being what it is, and the pull it has on others. The earth's 德 is that it is thick enough to carry everything: mountains, rivers, the dead, the seed. The image asks for depth, not goodness. We write 'capacity'. The line is from the Ten Wings layer, where 德 is also on its way to an ethical sense, so both are present."
+      "body": "The Great Image says 厚德: thick 德. Legge and most versions write 'virtue'. In English that word now means moral merit, a score. Early 德 is closer to the Latin sense of virtue: the power that a thing has by being what it is, and the pull it has on others. The earth's 德 is that it is thick enough to carry everything: mountains, rivers, the dead, the seed. The image asks for depth, not goodness. We write 'inner power', as in every Great Image; the power here is the capacity to carry. The line is from the Ten Wings layer, where 德 is also on its way to an ethical sense, so both are present."
     },
     "frost": {
       "kind": "image",
@@ -328,7 +333,7 @@
     "second-place": {
       "kind": "position",
       "title": "The Second Place",
-      "body": "Places in a hexagram count from the bottom. Odd places (1, 3, 5) are called firm places and even places (2, 4, 6) open places. A line is 'in its own kind of place' when an open line stands in an open place. Places 2 and 5 are the centers of the two trigrams. Line two of this hexagram is open, in an open place, at a center, and inside the earth trigram. Commentators since Wang Bi treat it as the line that holds the sense of the whole figure. Line five is also central, and there an open line sits in the ruler's place."
+      "body": "Places in a hexagram count from the bottom. Odd places (1, 3, 5) are called firm places and even places (2, 4, 6) open places. A line is 'in its own kind of place' when an open line stands in an open place. Places 2 and 5 are the centers of the two trigrams. Line two of this hexagram is open, in an open place, at a center, and inside the earth trigram. Wang Bi says of it 居中得正，極於地質: 'central and correct, the full measure of the stuff of earth'. Later readers, as commonly cited, call it the line that holds the sense of the whole figure. Line five is also central, and there an open line sits in the ruler's place."
     },
     "pair": {
       "kind": "pair",

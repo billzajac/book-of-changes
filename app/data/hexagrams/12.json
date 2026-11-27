@@ -73,6 +73,7 @@
         "4": "person",
         "5": "in accord",
         "7": "great",
+        "8": "person",
         "9": "no passage; not",
         "11": "the offering goes through"
       },
@@ -101,6 +102,7 @@
       "gloss": {
         "0": "there is",
         "1": "command; mandate",
+        "3": "no, without",
         "4": "fault",
         "6": "plowed fields; here 儔: companions, those of a kind",
         "7": "to hold to, to light on; also: to part",
@@ -146,6 +148,7 @@
         "0": "to tilt, to tip over",
         "1": "no passage",
         "3": "first, before",
+        "4": "no passage",
         "5": "after",
         "6": "joy"
       },
@@ -169,7 +172,7 @@
     "feiren": {
       "kind": "gap",
       "title": "否之匪人: a hard phrase",
-      "body": "Four characters: 否, a linking 之, 匪 (here 'not'), 人 (person). Readers have never agreed on them. One reading: the blockage is not of human making. Another: the blockage is made by those who are not the right people. Another: in a blocked time, people can not be people to each other; Legge has 'the want of good understanding between the (different classes of) men'. Hexagram 8, line three, has 比之匪人, and Zhu Xi suspected that the three characters were copied into this judgment by mistake. 匪 is 'is not', as in 比之匪人. We write 'not the right people', the second reading, and the other two stay possible."
+      "body": "Four characters: 否, a linking 之, 匪 (here 'not'), 人 (person). Readers have never agreed on them. One reading: the blockage is not of human making. Another: the blockage is made by those who are not the right people. Another: in a blocked time, people can not be people to each other; Legge has 'the want of good understanding between the (different classes of) men'. Hexagram 8, line three, has 比之匪人, and Zhu Xi is commonly cited as suspecting that the three characters were copied into this judgment by mistake. 匪 is 'is not', as in 比之匪人. We write 'not the right people', the second reading, and the other two stay possible."
     },
     "not-fitting": {
       "kind": "gap",

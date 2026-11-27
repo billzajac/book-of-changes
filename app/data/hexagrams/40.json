@@ -103,17 +103,17 @@
       "gloss": {
         "0": "to loosen, to release",
         "1": "here read 爾: your",
-        "2": "thumb; big toe",
+        "2": "the big toe; the thumb",
         "4": "friend, companion",
         "5": "to arrive",
         "6": "then, thereupon",
         "7": "trust"
       },
       "rendering": [
-        "[[Loosen your thumb|mu]].",
+        "[[Loosen your big toe|mu]].",
         "A friend arrives, and then there is [[trust|fu]]."
       ],
-      "comment": "The fourth line is firm, the first line of the thunder trigram: the place where the movement starts. It answers the open beginning line, and the open third line presses on it from below. One small attachment has to be let go before the real ally can come. The image is from the hand or the foot: a grip of one digit. The small image notes that the line is not in its correct place, and so it has a tie that does not belong."
+      "comment": "The fourth line is firm, the first line of the thunder trigram: the place where the movement starts. It answers the open beginning line, and the open third line presses on it from below. One small attachment has to be let go before the real ally can come. The image is from the foot: the big toe, the lowest digit, where the line below holds on. The small image notes that the line is not in its correct place, and so it has a tie that does not belong."
     },
     {
       "label": "六五",
@@ -255,8 +255,8 @@
     },
     "mu": {
       "kind": "gap",
-      "title": "解而拇: Whose Thumb?",
-      "body": "而 is usually \"and\" or \"but\". Here commentators read it as 爾, \"your\"; Kong Yingda says 而，汝也. So the line speaks to someone directly, which is rare, and the rendering keeps \"your\" because the Chinese is read so. 拇 is the thumb, and also the big toe. Kong Yingda takes the toe here; the rendering keeps the hand. The first line of hexagram 31 has the same word, for a feeling that starts in the toe. Wang Bi takes it as a small hanger-on, the open line below.",
+      "title": "解而拇: Whose Toe?",
+      "body": "而 is usually \"and\" or \"but\". Here commentators read it as 爾, \"your\"; Kong Yingda says 而，汝也. So the line speaks to someone directly, which is rare, and the rendering keeps \"your\" because the Chinese is read so. The Shuowen defines 拇 as 將指也, \"the commanding digit\": the thumb on the hand, the big toe on the foot. Kong Yingda says 拇，足大指也, \"拇 is the big toe\", here and at the first line of hexagram 31, where a feeling starts in the same toe. The rendering follows him in both places. Wang Bi takes the toe as the open third line, which attaches itself from below: 三得附之為其拇也. Kong Yingda adds 如指之附足, \"as a toe is attached to the foot\".",
       "src": [
         "Wang Bi; Kong Yingda, 周易正義"
       ]
@@ -295,7 +295,7 @@
     "catch": {
       "kind": "wordplay",
       "title": "Two Catches",
-      "body": "獲, \"to catch, to get\", comes two times: three foxes in the second line and the hawk in the top line. The name 解 comes in the fourth and fifth lines, and 孚, \"trust\", in the same two. So the hexagram has an outer pair of hunts and an inner pair of releases that end in trust. Animals of the ground and of the air are taken. Between them, a thumb is opened and a ruler lets go. The hard acts and the soft acts make one pattern."
+      "body": "獲, \"to catch, to get\", comes two times: three foxes in the second line and the hawk in the top line. The name 解 comes in the fourth and fifth lines, and 孚, \"trust\", in the same two. So the hexagram has an outer pair of hunts and an inner pair of releases that end in trust. Animals of the ground and of the air are taken. Between them, a toe is loosened and a ruler lets go. The hard acts and the soft acts make one pattern."
     },
     "legge": {
       "kind": "legge",
@@ -317,11 +317,11 @@
     }
   },
   "lenses": {
-    "ground": "[[The name|name]] is a butcher's and a weaver's word: to cut apart at the joints, to undo a knot. The judgment gives a direction and two plain rules about travel. Two lines are hunts. Three foxes are taken in the field, and a bronze-colored arrow is found. A hawk is shot from a high wall by a duke. Between the hunts, there is a porter who rides in a carriage and draws robbers, a thumb that is told to let go, and a lord who releases. The first line says only: no fault.",
+    "ground": "[[The name|name]] is a butcher's and a weaver's word: to cut apart at the joints, to undo a knot. The judgment gives a direction and two plain rules about travel. Two lines are hunts. Three foxes are taken in the field, and a bronze-colored arrow is found. A hawk is shot from a high wall by a duke. Between the hunts, there is a porter who rides in a carriage and draws robbers, a big toe that is told to let go, and a lord who releases. The first line says only: no fault.",
     "flow": "The Xugua says that things cannot stay in difficulty to the end, and so Release follows [[Limping|pair]]. The pool on the mountain becomes rain. The movement of the figure is quick, and it is over quickly. First nothing is owed. Then that which still hides is cleared, that which is still carried is named as a risk, and a small grip is opened. The center lets go. The last line removes the last predator with one shot. After the loosening comes hexagram 41, Decrease: the giving up of something. The [[two hunts|catch]] frame the whole.",
-    "inner": "A tension that has lasted a long time becomes a habit of the body and of thought. When the cause ends, the habit goes on. The hexagram is about that second release. The judgment says that if nothing is left to do, the correct act is to come back to the ordinary. The third line shows the person who is free and still carries the pack. To pardon, in the Image, is the same act as to open the thumb. The one who lets the other go is also released.",
+    "inner": "A tension that has lasted a long time becomes a habit of the body and of thought. When the cause ends, the habit goes on. The hexagram is about that second release. The judgment says that if nothing is left to do, the correct act is to come back to the ordinary. The third line shows the person who is free and still carries the pack. To pardon, in the Image, is the same act as to loosen the toe. The one who lets the other go is also released.",
     "relating": "After a conflict ends, a group has a short time in which things can be made easy again. The Image is direct: pardon the errors, and go lightly on the offenses. Do not keep the ledger of the hard time open. The fourth line adds that a real ally arrives only when a convenient small attachment is dropped. The fifth sets release by the one in charge beside trust in the small person, and the small image adds that those who opposed step back. Finish what must be finished early, and then stop.",
-    "body": "Make a fist and hold it hard for ten breaths. Then let go, and see that the hand stays partly closed. The thumb is the last to open. Open it on purpose. Release in the body has two steps: the effort ends, and then the leftover hold is found and loosened. After hard work, shake the limbs as rain shakes a tree. Breathe out with sound, like distant thunder, and let the belly be soft.",
+    "body": "Stand barefoot and grip the floor hard with the toes for ten breaths. Then let go, and see that the toes stay partly curled. The big toe is the last to lie flat. Loosen it on purpose. Release in the body has two steps: the effort ends, and then the leftover hold is found and loosened. After hard work, shake the limbs as rain shakes a tree. Breathe out with sound, like distant thunder, and let the belly be soft.",
     "practice": "Choose one old matter that is in fact over: a quarrel, a debt of blame, a watchfulness that was once needed. Today, close its account. Say or write one sentence of pardon, to the other person or only to yourself. If one last step truly remains, do it this morning. If none remains, go back to ordinary work. In the evening, look for what you still carry on your back."
   },
   "translators": [
@@ -343,7 +343,7 @@
     {
       "who": "lynn",
       "on": "解而拇",
-      "body": "Wang Bi's reading, which Lynn translates, explains the thumb by line relations. The fourth line is firm and out of its correct place, and the open third line clings to it from below. That third line is the \"thumb\". Only when it is let go can the true partner, the beginning line, arrive in trust. This sees the logic of the line with great economy. It needs the whole system of positions, which the Zhou text itself never states."
+      "body": "Wang Bi's reading, which Lynn translates, explains the toe by line relations. The fourth line is firm and out of its correct place, and the open third line clings to it from below. That third line is the \"toe\". Only when it is let go can the true partner, the beginning line, arrive in trust. This sees the logic of the line with great economy. It needs the whole system of positions, which the Zhou text itself never states."
     }
   ],
   "questions": [
@@ -364,7 +364,7 @@
         "Do you agree or disagree?",
         "What is the pack on your back while you ride: a grievance, a caution, a role?",
         "Hold the opposite view for a minute: to keep the load is prudence, and trouble comes to the careless. What arises?",
-        "What does the thumb hold?"
+        "What does the big toe still grip?"
       ]
     },
     {

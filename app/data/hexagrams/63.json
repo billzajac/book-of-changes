@@ -13,8 +13,10 @@
     "gloss": {
       "0": "flowing through; an offering received",
       "1": "small; the small",
+      "3": "fitting",
       "4": "holding steady; a steady divining",
       "6": "beginning",
+      "7": "in accord",
       "8": "end",
       "9": "disorder, tangle"
     },
@@ -38,9 +40,13 @@
       "zh": "曳其輪，濡其尾，无咎。",
       "gloss": {
         "0": "to drag, to pull back",
+        "1": "its, the",
         "2": "wheel",
         "4": "to wet, to soak",
-        "6": "tail"
+        "5": "its, the",
+        "6": "tail",
+        "8": "no, without",
+        "9": "fault"
       },
       "rendering": [
         "[[Dragging at the wheel.|wheel]]",
@@ -55,9 +61,12 @@
       "gloss": {
         "0": "wife, married woman",
         "1": "to lose",
+        "2": "her, its",
         "3": "a carriage screen; (in a reported variant) a head ornament",
+        "5": "do not",
         "6": "to chase",
         "8": "seven",
+        "9": "day",
         "10": "to get, to get back"
       },
       "rendering": [
@@ -76,7 +85,12 @@
         "2": "to attack",
         "3": "ghost; here it writes a name",
         "4": "a region; a polity outside the king's domain (鬼方: the Gui lands, a northern people)",
+        "6": "three",
+        "7": "year",
         "8": "to overcome",
+        "9": "it, them (the object of the victory)",
+        "11": "small",
+        "12": "person",
         "13": "do not",
         "14": "to use, to employ"
       },
@@ -92,6 +106,7 @@
       "zh": "繻有衣袽，終日戒。",
       "gloss": {
         "0": "fine silk; (commonly read as 濡) wet, a leak",
+        "1": "there is, to have",
         "2": "clothing",
         "3": "rags, wadding",
         "5": "end; to the end of",
@@ -114,10 +129,14 @@
         "3": "ox",
         "5": "not",
         "6": "to match, to be as good as (不如: does not match)",
-        "10": "the thin seasonal ancestral offering (spring or summer)",
+        "7": "west",
+        "8": "neighbor",
+        "9": "of (links the neighbor and the offering)",
+        "10": "the spare seasonal offering to the ancestors (spring or summer by different accounts)",
         "11": "sacrifice",
         "13": "truly, in substance",
         "14": "to receive",
+        "15": "its, the",
         "16": "blessing; the favor that comes back from an offering"
       },
       "rendering": [
@@ -125,13 +144,14 @@
         "It does not match the western neighbor's spare offering,",
         "which truly receives [[the blessing|blessing]]."
       ],
-      "comment": "The fifth line is firm, central, and correct, in the ruler's place, at the center of the water. It ranks two offerings: the large one does not match the plain one. One is large: an ox. One is the plainest rite of the year. The small image puts the difference in a single word: 不如西鄰之時也, \"not as timely as the western neighbor\". At the height of completion, size has stopped being the measure. What is received depends on whether the act meets its time. The line does rank. It ranks by what is received, and it names no fault in the ox."
+      "comment": "The fifth line is firm, central, and correct, in the ruler's place, at the center of the water. It ranks two offerings: the ox does not match the plainest rite of the year. The small image puts the difference in a single word: 不如西鄰之時也, \"not as timely as the western neighbor\". At the height of completion, size has stopped being the measure. What is received depends on whether the act meets its time. The line ranks by what is received, and it names no fault in the ox."
     },
     {
       "label": "上六",
       "zh": "濡其首，厲。",
       "gloss": {
         "0": "to wet, to soak",
+        "1": "its, the",
         "2": "head",
         "4": "at the edge; danger"
       },
@@ -225,7 +245,7 @@
     "two-neighbors": {
       "kind": "history",
       "title": "East and west",
-      "body": "From the Han on, commentators read the two neighbors as two houses. The east is the Shang, rich and near its end under its last king. The west is the Zhou of King Wen, small, in the Wei valley. The Shang kills oxen; the Zhou makes the 禴, the thin seasonal offering to the ancestors, in spring or summer by different early accounts, without a lavish slaughter of animals. If this is right, the line is the book's own comment on why the mandate moved. The line itself names no one. It is also a plain remark that any village would understand: the size of the gift does not decide what comes back."
+      "body": "From the Han on, commentators read the two neighbors as two houses. The east is the Shang, rich and near its end under its last king. The west is the Zhou of King Wen, small, in the Wei valley. The Shang kills oxen; the Zhou makes the 禴, the spare seasonal offering to the ancestors, in spring or summer by different early accounts, without a lavish slaughter of animals. If this is right, the line is the book's own comment on why the mandate moved. The line itself names no one. It is also a plain remark that any village would understand: the size of the gift does not decide what comes back."
     },
     "blessing": {
       "kind": "gap",
@@ -261,7 +281,7 @@
     "legge-brackets": {
       "kind": "legge",
       "title": "Legge's brackets in 既濟",
-      "body": "Legge's version of this hexagram shows his method plainly. The first line gains two subjects in brackets, a \"driver\" and \"a fox\". The fourth gains a boat: \"rags provided against any leak (in his boat)\". The fifth gains a motive: the western neighbor's \"sincerity receives the blessing\". Each bracket is a commentary reading, mostly Cheng Yi's, set into the sentence. He is honest about it; the brackets are the proof. The effect is that a set of sharp, separate images becomes a lesson on caution addressed to an official."
+      "body": "Legge's version of this hexagram shows his method plainly. The first line gains two subjects in brackets, a \"driver\" and \"a fox\". The fourth gains a boat: \"rags provided against any leak (in his boat)\". The fifth gains a motive: the western neighbor's \"sincerity receives the blessing\". Each bracket is a commentary reading set into the sentence. The boat is as old as Wang Bi: 衣袽，所以塞舟漏也, 'rags are what stops a leak in a boat'. He is honest about it; the brackets are the proof. The effect is that a set of sharp, separate images becomes a lesson on caution addressed to an official."
     }
   },
   "lenses": {

@@ -49,10 +49,12 @@ for (const f of files) {
     if (w < 30 || w > 110) err(f, `line ${i + 1} comment ${w} words (40–90)`);
   });
 
-  // Gloss offsets land on Han characters.
+  // Gloss offsets land on Han characters, and every Han character has a gloss at its own offset (style guide §4.9).
   const glossCheck = (sec, zhText, gloss, where) => {
     const cps = [...(zhText || '')];
     for (const k of Object.keys(gloss || {})) if (!HAN.test(cps[Number(k)] || '')) err(f, `${where} gloss key ${k} is not on a Han character`);
+    const missing = cps.map((c, i) => (HAN.test(c) && !gloss?.[i] ? `${i}:${c}` : null)).filter(Boolean);
+    if (missing.length) err(f, `${where} has no gloss for ${missing.join(' ')}`);
   };
   glossCheck('j', d.judgment?.zh, d.judgment?.gloss, 'judgment');
   (d.lines || []).forEach((l, i) => glossCheck('l', l.zh, l.gloss, `line ${i + 1}`));

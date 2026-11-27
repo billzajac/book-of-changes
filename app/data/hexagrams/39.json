@@ -37,7 +37,7 @@
     "rendering": [
       "[[On the mountain there is water|mountain-water]]: Limping.",
       "The cultivated one [[turns back to the self|fan-shen]]",
-      "and [[tends the power within|xiu-de]]."
+      "and [[tends inner power|xiu-de]]."
     ]
   },
   "lines": [
@@ -182,7 +182,7 @@
     "xiu-de": {
       "kind": "gap",
       "title": "修德: Not \"Cultivating Virtue\"",
-      "body": "修 is to repair, to trim, to put in order. 德 is usually translated \"virtue\". In early Chinese it is an inner power or quality: that by which a person acts on others without force. In this Ten Wings passage the sense is ethical: the care of one's character. \"Virtue\" in English also suggests merit earned, and this translation avoids that word. Wang Bi says 除難莫若反身脩德: to remove a difficulty, nothing is as good as this. The rendering says \"tends the power within\", the words this translation uses for 德 in the Great Images; the tending is the care of character. The top-line image of hexagram 37 uses 反身 too.",
+      "body": "修 is to repair, to trim, to put in order. 德 is usually translated \"virtue\". In early Chinese it is an inner power or quality: that by which a person acts on others without force. In this Ten Wings passage the sense is ethical: the care of one's character. \"Virtue\" in English also suggests merit earned, and this translation avoids that word. Wang Bi says 除難莫若反身脩德: to remove a difficulty, nothing is as good as this. The rendering says \"tends inner power\", the words this translation uses for 德 in the Great Images; the tending is the care of character. The top-line image of hexagram 37 uses 反身 too.",
       "src": [
         "Wang Bi, 周易正義"
       ]

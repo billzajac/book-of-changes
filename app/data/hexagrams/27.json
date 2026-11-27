@@ -78,7 +78,7 @@
         "[[to the hill, for the jaws|hill]].",
         "Marching: out of accord."
       ],
-      "comment": "The second line is open and central, but its partner in the fifth place is open too, so nothing answers it. It looks down to the firm first line for food, which turns the order over. Then it looks up to the hill, the firm top line. The Small Image says 行失類也: \"in going, it loses its kind.\" The line reaches in two directions and sets out on neither footing."
+      "comment": "The second line is open and central, but its partner in the fifth place is open too, so nothing answers it. Wang Bi reads that it turns to feed the firm first line below (養下曰顛), which turns the order over. A Song reading, as commonly cited, has it seek food below and then at the hill, the firm top line. The Small Image says 行失類也: \"in going, it loses its kind.\" The line reaches in two directions and sets out on neither footing."
     },
     {
       "label": "六三",
@@ -182,7 +182,7 @@
     "accord": {
       "kind": "gap",
       "title": "吉 and 凶 in this hexagram",
-      "body": "吉, \"in accord\", says an act moves with its time. 凶, \"out of accord\", says it moves against its time. Neither is reward or penalty. This hexagram lays the two words out in a clear pattern. The three lower lines all carry 凶. The three upper lines all have 吉. The text does not say that one group of lines is good. It shows two directions of one act. The traditional reading names the two directions: feeding that takes for itself, and feeding that gives. See [[the two trigrams|pos-split]]."
+      "body": "吉, \"in accord\", says an act moves with its time. 凶, \"out of accord\", says it moves against its time. Neither is reward or penalty. This hexagram lays the two words out in a clear pattern. The three lower lines all carry 凶. The three upper lines all have 吉. The text does not say that one group of lines is good. It shows two directions of one act. A Song reading, as commonly cited, names the two directions: feeding that takes for itself, and feeding that gives. See [[the two trigrams|pos-split]]."
     },
     "guan": {
       "kind": "gap",
@@ -228,7 +228,7 @@
     "hill": {
       "kind": "gap",
       "title": "于丘頤: an unclear phrase",
-      "body": "Three characters: \"at\" or \"to\", \"hill\", \"jaws\". The traditional reading takes the hill as the firm top line, high and far away: the second line seeks food from the hill. The phrase can also be cut with the words before it: \"going against the constant at the hill.\" Bronze Age readings take the hill as a real place, perhaps a mound where offerings were set. We write \"to the hill, for the jaws\" and keep the word order. This is one of the lines we are least sure of."
+      "body": "Three characters: \"at\" or \"to\", \"hill\", \"jaws\". Wang Bi glosses 丘，所履之常也, 'the hill is the constant ground that it treads': the line leaves its usual place to feed the first line below. A Song reading, as commonly cited, takes the hill as the firm top line, high and far away: the second line seeks food from the hill. The phrase can also be cut with the words before it: \"going against the constant at the hill.\" Bronze Age readings take the hill as a real place, perhaps a mound where offerings were set. We write \"to the hill, for the jaws\" and keep the word order. This is one of the lines we are least sure of."
     },
     "ten-years": {
       "kind": "gap",
@@ -256,7 +256,7 @@
     "pos-split": {
       "kind": "position",
       "title": "Lower jaw, upper jaw",
-      "body": "The lower trigram is thunder: movement. Its three lines all carry \"out of accord\". The upper trigram is mountain: stillness. Its three lines are all in accord. The traditional reading says the lower lines seek food for themselves and the upper lines feed others. It is one mouth. A lower jaw without an upper jaw chews nothing. The two firm lines, 1 and 6, are the two jawbones. Line 1 moves and line 6 holds, and the bite needs both. The pattern shows two phases of one act. It does not show two kinds of people."
+      "body": "The lower trigram is thunder: movement. Its three lines all carry \"out of accord\". The upper trigram is mountain: stillness. Its three lines are all in accord. A Song reading, as commonly cited, says the lower lines seek food for themselves and the upper lines feed others. Wang Bi does not split the figure so: in his notes the second line feeds the first, and the third feeds the top. It is one mouth. A lower jaw without an upper jaw chews nothing. The two firm lines, 1 and 6, are the two jawbones. Line 1 moves and line 6 holds, and the bite needs both. The pattern shows two phases of one act. It does not show two kinds of people."
     },
     "tuan": {
       "kind": "wings",
@@ -271,7 +271,7 @@
     "legge-nourish": {
       "kind": "legge",
       "title": "Legge's \"proper aliment\"",
-      "body": "Legge's judgment reads: \"We must look at what we are seeking to nourish, and by the exercise of our thoughts seek for the proper aliment.\" The Chinese is six characters with no \"we\", no \"must\", no \"thoughts\", and no \"proper\". He follows Cheng Yi and Zhu Xi, who read the hexagram as moral nourishment: feed what is right, by right means. That reading is the Tuan's, and it is a real part of the book's history. It moves the line from a mouth to a conscience."
+      "body": "Legge's judgment reads: \"We must look at what we are seeking to nourish, and by the exercise of our thoughts seek for the proper aliment.\" The Chinese is six characters with no \"we\", no \"must\", no \"thoughts\", and no \"proper\". He follows the Song school of Cheng Yi and Zhu Xi, which reads the hexagram as moral nourishment: feed what is right, by right means. That reading is the Tuan's, and it is a real part of the book's history. It moves the line from a mouth to a conscience."
     },
     "practice-mouth": {
       "kind": "practice",

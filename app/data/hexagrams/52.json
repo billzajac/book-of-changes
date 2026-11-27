@@ -16,11 +16,16 @@
       "2": "the back",
       "4": "not",
       "5": "to catch (as game in a hunt), to get",
+      "6": "its, one's own",
       "7": "the body; the self",
       "9": "to walk, to go",
+      "10": "its, the",
       "11": "the courtyard",
+      "13": "not",
       "14": "to see",
+      "15": "its, the",
       "16": "the person (of that place)",
+      "18": "no, without",
       "19": "fault"
     },
     "rendering": [
@@ -45,7 +50,9 @@
       "zh": "艮其趾，无咎，利永貞。",
       "gloss": {
         "0": "to still",
+        "1": "its, the",
         "2": "toes, foot",
+        "4": "no, without",
         "5": "fault",
         "7": "fitting",
         "8": "long, lasting",
@@ -62,10 +69,16 @@
       "label": "六二",
       "zh": "艮其腓，不拯其隨，其心不快。",
       "gloss": {
+        "0": "to still, to stop; mountain",
+        "1": "its, the",
         "2": "the calf of the leg",
+        "4": "not",
         "5": "to rescue, to pull up; to lift",
+        "6": "its, the",
         "7": "to follow; what one follows",
+        "9": "its, the",
         "10": "heart, mind",
+        "11": "not",
         "12": "glad, at ease"
       },
       "rendering": [
@@ -79,8 +92,11 @@
       "label": "九三",
       "zh": "艮其限，列其夤，厲薰心。",
       "gloss": {
+        "0": "to still, to stop; mountain",
+        "1": "its, the",
         "2": "a limit, a threshold; here the waist",
         "4": "to split, to set apart",
+        "5": "its, the",
         "6": "the flesh along the spine",
         "8": "at the edge; danger",
         "9": "to smoke, to scent with smoke",
@@ -98,7 +114,9 @@
       "zh": "艮其身，无咎。",
       "gloss": {
         "0": "to still",
+        "1": "its, the",
         "2": "the trunk; the body; the self",
+        "4": "no, without",
         "5": "fault"
       },
       "rendering": [
@@ -111,6 +129,8 @@
       "label": "六五",
       "zh": "艮其輔，言有序，悔亡。",
       "gloss": {
+        "0": "to still, to stop; mountain",
+        "1": "its, the",
         "2": "the jaws, the cheeks",
         "4": "words, speech",
         "5": "to have",
@@ -187,7 +207,7 @@
     "body-ladder": {
       "kind": "wordplay",
       "title": "A Ladder Up the Body",
-      "body": "Five lines begin with the same two words, 艮其, \"stilling at the\", and then name a part of the body: toes, calves, waist, trunk, jaws. The lines climb from the ground to the mouth. Hexagram 31 咸, Feeling, uses the same ladder with the verb \"to feel\": toes, calves, thighs, and up to the jaws and tongue. The two hexagrams are a matched set, sensation and stilling on the same body. In this one, the top line leaves the ladder: it names no part."
+      "body": "Five lines begin with the same two words, 艮其, \"stilling at the\", and then name a part of the body: toes, calves, waist, trunk, jaws. The lines climb from the ground to the mouth. Hexagram 31 咸, Mutual Feeling, uses the same ladder with the verb \"to feel\": toes, calves, thighs, and up to the jaws and tongue. The two hexagrams are a matched set, sensation and stilling on the same body. In this one, the top line leaves the ladder: it names no part."
     },
     "follow": {
       "kind": "gap",
@@ -233,7 +253,7 @@
     "cheng-yi": {
       "kind": "history",
       "title": "The Song Masters on the Back",
-      "body": "Song Neo-Confucian teachers gave this hexagram great weight. Cheng Yi (1033–1107), in his commentary, explains that people cannot rest because desire moves them, and desire follows what is seen. The back is the part that does not see. To stop at what is not seen is to be at rest. He glosses \"the body is not caught\" as forgetting the self. A saying attributed to the Cheng school holds that to read this one hexagram is worth more than a whole Buddhist sutra. Zhu Xi is reported to read the line more plainly: to stop where it is right to stop. [[Other schools read it too|meditation-later]]."
+      "body": "Song Neo-Confucian teachers gave this hexagram great weight. Cheng Yi (1033–1107) is commonly cited as explaining that people cannot rest because desire moves them, and desire follows what is seen. The back is the part that does not see. To stop at what is not seen is to be at rest. He is reported to gloss \"the body is not caught\" as forgetting the self. A saying attributed to the Cheng school holds that to read this one hexagram is worth more than a whole Buddhist sutra. Zhu Xi is reported to read the line more plainly: to stop where it is right to stop. [[Other schools read it too|meditation-later]]."
     },
     "meditation-later": {
       "kind": "history",

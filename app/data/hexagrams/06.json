@@ -86,15 +86,15 @@
         "12": "hundred",
         "13": "household, door",
         "14": "there is no",
-        "15": "harm of one's own making; a film on the eye"
+        "15": "a blight, harm of one's own making; first, a film on the eye"
       },
       "rendering": [
         "The dispute cannot be won.",
         "Going home, [[slipping away|bu-flee]].",
         "The people of that town, [[three hundred households|sanbai]]:",
-        "[[no harm|sheng]]."
+        "[[no blight|sheng]]."
       ],
-      "comment": "The second line is firm and central in the lower trigram. Its natural partner is the fifth, and both are firm, so they do not answer each other: they contend. The small image names it: one below disputes with one above. The line shows a retreat with no shame in the words. The contender goes home and out of sight. Then the view widens to a whole small town, and the verdict is theirs: no harm comes to them."
+      "comment": "The second line is firm and central in the lower trigram. Its natural partner is the fifth, and both are firm, so they do not answer each other: they contend. The small image names it: one below disputes with one above. The line shows a retreat with no shame in the words. The contender goes home and out of sight. Then the view widens to a whole small town, and the verdict is theirs: no blight comes to them."
     },
     {
       "label": "六三",
@@ -272,8 +272,8 @@
     },
     "sheng": {
       "kind": "etymology",
-      "title": "眚: A Film on the Eye",
-      "body": "The Shuowen defines 眚 as 目病生翳也: 'an illness of the eye in which a film grows'. The character has the eye (目) below. From a clouded eye the word came to mean an error and then a disaster. Later commentators set it apart from 災: 災 is harm that falls from outside, and 眚 is harm that one's own fault brings. The distinction is commonly cited, and it fits this line. The harm that does not reach the town is the harm of a lord who could not see past his own case. Legge writes 'no mistake'. The word occurs in five hexagrams.",
+      "title": "眚: Blight, and a Film on the Eye",
+      "body": "The Shuowen defines 眚 as 目病生翳也: 'an illness of the eye in which a film grows'. The character has the eye (目) below. From a clouded eye the word came to mean an error and then a disaster. Later commentators set it apart from 災: 災 is harm that falls from outside, and 眚 is harm that one's own fault brings. The distinction is commonly cited, and it fits this line. We write 'blight' for 眚 in every place: the eye is the root of the word, not its sense here. The blight that does not reach the town is the trouble of a lord who could not see past his own case. Legge writes 'no mistake'. The word occurs in five hexagrams.",
       "src": [
         "Shuowen Jiezi, 目部"
       ]

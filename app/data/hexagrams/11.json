@@ -91,16 +91,21 @@
         "1": "level ground",
         "2": "not",
         "3": "slope, bank",
+        "5": "no, there is no",
         "6": "going",
+        "7": "not",
         "8": "return",
         "10": "hard, hard ground",
         "11": "holding steady; a steady divining",
+        "12": "not",
         "13": "fault",
         "15": "do not",
         "16": "to grieve, to worry",
+        "17": "its, that",
         "18": "trust",
         "20": "at, in",
         "21": "eating, food",
+        "22": "there is, to have",
         "23": "blessing"
       },
       "rendering": [
@@ -116,12 +121,15 @@
       "zh": "翩翩，不富以其鄰；不戒以孚。",
       "gloss": {
         "0": "to flutter, to fly fast and light",
+        "1": "fluttering (the second of the doubled word)",
         "3": "not",
         "4": "rich",
         "5": "with, by means of",
         "6": "its, their",
         "7": "neighbor",
+        "9": "not",
         "10": "to warn, to be on guard",
+        "11": "by means of, with",
         "12": "trust"
       },
       "rendering": [
@@ -241,7 +249,7 @@
     "shang": {
       "kind": "gap",
       "title": "得尚于中行: honor, or a match",
-      "body": "得 is 'to get, to gain'. 尚 is 'to esteem, to honor', and also 'above' and 'still'. Wang Bi glosses 尚 here as 配, 'to match, to pair with': the line gets to match the middle course. Others read 'gains honor' or 'gains help'. 中行 is 'the middle road', or 'walking in the middle'. The phrase returns in hexagrams 24, 42, and 43. The Ten Wings read it as the center place of a trigram, which this second line holds. Some Bronze Age readings are reported to take 中行 as a title or a name. We write 'gaining honor on the middle road', which keeps 得, the verb of getting, and the road."
+      "body": "得 is 'to get, to gain'. 尚 is 'to esteem, to honor', and also 'above' and 'still'. Wang Bi glosses 尚 here as 配, 'to match, to pair with', and says 中行謂五, 'the middle course means the fifth line': the second line gets to match the fifth. Others read 'gains honor' or 'gains help'. 中行 is 'the middle road', or 'walking in the middle'. The phrase returns in hexagrams 24, 42, and 43. The Ten Wings read it as the center place of a trigram, which this second line holds. Some Bronze Age readings are reported to take 中行 as a title or a name. We write 'gaining honor on the middle road', which keeps 得, the verb of getting, and the road."
     },
     "level-slope": {
       "kind": "pair",
@@ -306,7 +314,7 @@
     "flow": "The time before is Treading (hexagram 10): careful steps among larger powers. When the steps are right, the powers meet, and that is this time. Inside it, the lines rise through a full curve. Lines one and two move out with force and width. Line three stands on the border and names the slope. Lines four and five come down from above in trust and in marriage. Line six is the wall on its way back to the moat. Then the figure turns over, and the time is No Passage (hexagram 12). That one also turns.",
     "inner": "When things go well, the mind adds a second thing to the going well: a wish to keep it. Line three speaks to that wish. It does not say the good time is false. It says that level and slope are one ground. To know this in the middle of a good meal is not sadness. The line says: do not grieve; eat. What makes the passage open is that nothing is held outside it, and that includes its own end. The wall that knows it is moat earth has less to defend.",
     "relating": "In a team or a family, this is the time when the ones with weight go low and the ones without weight are lifted. The king marries down. The center takes in the rough and the far, and lets its own circle go. The trust needs no warning and no payment. The test comes at the top. When the open time ends, the group can call out the army, that is, force the old closeness. Or it can speak plainly at home. The line counts the first as out of place and the second as narrow, and still possible.",
-    "practice": "Today, do one thing from line two. Bring in someone or something that the circle leaves out: the far colleague, the rough idea, the task no one wants. And once, when something is going well, say to yourself the eight characters: no level without a slope, no going without a return. Then go on eating."
+    "practice": "Today, do one thing from line two. Bring in someone or something that the circle leaves out: the far colleague, the rough idea, the task no one wants. And once, when something is going well, say to yourself the eight characters: no level without a slope, no going without a return. Then go on eating, as the third line says: in the eating there is blessing."
   },
   "translators": [
     {

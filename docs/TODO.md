@@ -49,6 +49,7 @@ More to come. Add them here.
 
 - [x] Content: all 64 hexagram files written and passing check-content (2026-11-27).
 - [x] Revision pass for "the frame never overrides the grammar" (style guide §4.8–4.9; review in docs/reviews/2026-11-27-translation-review.md): done for all 64 (33–40 by its writer, with a second review).
+- [x] Second translation review (2026-11-27): the 56 hexagrams the first review did not sample, in 7 batches, two independent reads each, every finding verified against the Chinese; then a whole-book pass (docs/reviews/2026-11-27-review-2-summary.md). Wang Bi and Kong Yingda are now a pinned source (`sources/zhengyi/`), and `check-content` requires a gloss on every character.
 - [ ] Legge 32–64 comes from OCR: some lines are missing (32.1, 34.1, 35.1, 39.1, 40.4, 41.6, 47.5), some are spliced with Legge's own notes (42.1, 45.1, 50.1, 52.6, 54.1, 55.6, 35.2, 35.6, 37.4, 39.6), and several judgments are cut short. Transcribe from the scan page images by hand.
 - [ ] Ported later from the Tao app: passkey sync, search, Listen (audio), analytics.
 - [x] Deployed to Cloudflare at https://yijing.tensor.group (2026-11-27).
