@@ -10,7 +10,8 @@
     "build": "node scripts/build-text.mjs && node scripts/build-translators-doc.mjs && node scripts/build-precache.mjs",
     "precache": "node scripts/build-precache.mjs",
     "serve": "npx --yes serve app -l 5174",
-    "deploy": "npm run build && npm run check && npx wrangler deploy"
+    "deploy": "npm run build && npm run check && npx wrangler deploy",
+    "dev": "wrangler d1 execute yijing-analytics --local --file worker/analytics-schema.sql && wrangler dev --local-upstream localhost:8787"
   },
   "devDependencies": {
     "wrangler": "4.168.0"

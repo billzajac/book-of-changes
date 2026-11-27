@@ -5,6 +5,7 @@ import { readCast, bitsOf, trigramsOf, TRIGRAMS } from '../text/hexagram.js';
 import { figure, castFigure, hexFigure, picto } from '../text/figure.js';
 import { getText, getIndex } from '../text/data.js';
 import { journalStore } from '../text/pack.js';
+import { track } from '../core/track.js';
 import { state } from '../app.js';
 
 const METHOD_KEY = 'changes.method';
@@ -101,6 +102,7 @@ async function run(root, method, text) {
   const r = readCast(values);
   const d = journalStore.recordDraw(state.journal, { unit: r.primary, values, method, relating: r.relating, moving: r.moving });
   state.persist();
+  track('cast', `${method} ${r.primary}`);
   skipBtn.remove();
   await reveal(stage, field, build, status, r, values, text, d, wait);
 }

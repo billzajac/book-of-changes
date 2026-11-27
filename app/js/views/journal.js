@@ -1,5 +1,6 @@
 // The journal: entries and casts, with export and merge-safe import.
 import { h, fill, fmtDate, toast } from '../core/ui.js';
+import { track } from '../core/track.js';
 import { getText } from '../text/data.js';
 import { castFigure, hexFigure } from '../text/figure.js';
 import { journalStore } from '../text/pack.js';
@@ -57,6 +58,7 @@ export async function journalView() {
       state.journal = journalStore.merge(state.journal, r.journal);
       state.persist(); draw();
       toast('Imported and merged.');
+      track('journal-import');
     } catch { toast('That file could not be read as a journal.', { warn: true }); } finally { file.value = ''; }
   });
   const exportIt = () => {
@@ -66,6 +68,7 @@ export async function journalView() {
     const a = h('a', { href: url, download: journalStore.exportFilename() });
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
+    track('journal-export');
   };
   root.append(body, h('section', { class: 'backup' }, h('h2', { text: 'Keep it safe' }),
     h('p', { class: 'muted small', text: 'The journal lives only in this browser. Export it now and then. Import merges a file with what is here; nothing is lost.' }),

@@ -42,6 +42,8 @@ export async function aboutView(sectionId) {
         h('li', { text: 'Legge: The Yî King, Sacred Books of the East vol. 16 (Oxford, 1882). Hexagrams 1–31 from the Wikisource transcription; 32–64 from an OCR scan on archive.org, lightly cleaned.' }),
         h('li', { text: 'Character data: Unicode Unihan; the Shuowen Jiezi (c. 100 CE).' }),
         h('li', { text: 'The English renderings, notes, and commentary are new (2026).' }))),
+    h('section', {}, h('h2', { text: 'What this site counts' }),
+      h('p', { text: 'To learn which parts of the site people use, the site counts page visits and a few actions (a cast, a search, a Listen play, sync turned on), with a random ID kept in your browser and the route you came from. It does not record your journal, the words you search for, your IP address, or anything that names you. If your browser sends “Do Not Track” or Global Privacy Control, nothing is counted.' })),
   );
   if (sectionId) queueMicrotask(() => root.querySelector(`#${CSS.escape(sectionId)}`)?.scrollIntoView());
   return root;

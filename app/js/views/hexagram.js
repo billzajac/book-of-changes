@@ -2,6 +2,7 @@
 import { h, fill, fmtDate, keepAboveKeyboard, toast } from '../core/ui.js';
 import { rich, hanify } from '../core/notes.js';
 import { openSheet } from '../core/sheet.js';
+import { track } from '../core/track.js';
 import { getHexagram, getText, getTranslators } from '../text/data.js';
 import { bitsOf, trigramsOf, TRIGRAMS, opposite, inverse, nuclear, parseLabel, POSITION } from '../text/hexagram.js';
 import { figure, hexFigure, picto } from '../text/figure.js';
@@ -165,7 +166,7 @@ function journalBox(n, draw) {
     const text = ta.value.trim();
     if (!text) return;
     journalStore.addEntry(state.journal, { unit: n, text, drawId: draw?.id, q });
-    if (state.persist()) { ta.value = ''; journalStore.saveDraft(n, ''); q = null; qLine.hidden = true; drawList(); toast('Saved to your journal.'); }
+    if (state.persist()) { ta.value = ''; journalStore.saveDraft(n, ''); q = null; qLine.hidden = true; drawList(); toast('Saved to your journal.'); track('journal-save', n); }
   };
   const el = h('section', { class: 'journal-box' }, h('h2', { text: 'Journal' }), qLine, ta,
     h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', text: 'Save', onclick: save }), h('a', { class: 'muted small', href: '#/journal', text: 'All entries' })), list);

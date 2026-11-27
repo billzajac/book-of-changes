@@ -17,6 +17,8 @@ npm run check        # content check (all files present) + core check
 node scripts/check-content.mjs NN   # one hexagram file
 node scripts/skeleton.mjs NN        # start a hexagram file (Chinese copied by script) and print its sources
 npm run build        # text.json, lexicon.json, index.json, docs/translators.md, precache
+npm run dev          # wrangler dev on http://localhost:8787 with local D1 (Worker + analytics)
+scripts/analytics.sh 7 [--local]   # usage report from D1 (last 7 days)
 npm run sources      # refetch and reparse sources (rarely)
 scripts/subset-fonts.sh             # after content changes (needs fonttools)
 node scripts/dev/drive.mjs <url> <outdir> '<steps json>'   # headless Chrome at 390 px
@@ -28,7 +30,8 @@ Run `npm test` and `npm run check` before you say a change is done. Run
 ## Layout
 
 - `app/js/core/` is text-agnostic (router, `h()`, sheet, notes, journal,
-  theme). `scripts/check-core.mjs` enforces it. Do not import pack code there.
+  theme, analytics client). `scripts/check-core.mjs` enforces it. Do not
+  import pack code there.
 - `app/js/text/` is the I Ching pack: `hexagram.js` (trigrams, King Wen table,
   relations, `readCast`), `cast.js` (yarrow and coins), `figure.js` (SVG
   figures, trigram pictograms, Shao Yong circle), `data.js`, `pack.js`.
@@ -60,4 +63,13 @@ Run `npm test` and `npm run check` before you say a change is done. Run
 - **DOM.** Build with `h()`; replace children with `fill()`. Native
   `append()`/`replaceChildren()` print `null`.
 - **Journal** export format stays backward compatible; new fields optional.
+- **Analytics.** `worker/pack.js` is the Wrangler entry. It calls `makeWorker()`
+  from the core `worker/index.js`, which serves `./app` and answers
+  `POST /api/e`. Events go to D1 `yijing-analytics` (binding `ANALYTICS_DB`,
+  schema `worker/analytics-schema.sql`). The client is `app/js/core/track.js`:
+  route views plus a few named actions. It never sends typed text, journal
+  content, IPs, or UA strings, and it is off under DNT/GPC and on any page
+  that is not https. Report: `scripts/analytics.sh [days] [--local]`. A new
+  event name goes into `EVENTS` in `worker/pack.js`; `tests/events.test.js`
+  checks the pages against it.
 - **Template.** The list of future texts is in `docs/TODO.md` (Meditations is next).

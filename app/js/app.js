@@ -1,6 +1,7 @@
 // Entry: app state and routes for the Book of Changes.
 import { toast } from './core/ui.js';
 import { startRouter, registerServiceWorker } from './core/router.js';
+import { trackView } from './core/track.js';
 import { journalStore } from './text/pack.js';
 import { castView } from './views/cast.js';
 import { hexagramView } from './views/hexagram.js';
@@ -32,4 +33,6 @@ startRouter([
   [/^#\/about(?:\?s=([\w-]+))?$/, (m) => aboutView(m[1]), 'about'],
   [/^#\/how$/, () => howView(), 'about'],
 ]);
+trackView(location.hash);
+addEventListener('hashchange', () => trackView(location.hash));
 registerServiceWorker();

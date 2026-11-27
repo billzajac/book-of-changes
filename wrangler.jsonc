@@ -2,9 +2,15 @@
   "name": "book-of-changes",
   "account_id": "cb08826ea543ac8c950a73d3a0b982b2",
   "compatibility_date": "2026-11-01",
-  // Every request is a static file from ./app. Hash router: no SPA fallback, so a missing file is a real 404.
+  // worker/pack.js (pack) calls makeWorker() from worker/index.js (core). The Worker answers
+  // POST /api/e (anonymous usage events into D1); every other request is a static file from ./app.
+  // Hash router: no SPA fallback, so a missing file is a real 404.
   // app/.assetsignore keeps the dev phone frame out of the deploy.
-  "main": "worker/index.js",
+  "main": "worker/pack.js",
   "assets": { "directory": "./app", "binding": "ASSETS" },
+  // Schema: worker/analytics-schema.sql (`npm run dev` applies it to the local copy).
+  "d1_databases": [
+    { "binding": "ANALYTICS_DB", "database_name": "yijing-analytics", "database_id": "45066dc1-c1e4-4671-b0f9-744efc7b9b49" }
+  ],
   "routes": [{ "pattern": "yijing.tensor.group", "custom_domain": true }]
 }

@@ -31,6 +31,16 @@ generated block of `sw.js`, so cache names start with it. Core tests in
 - `core/journal.js`: `makeJournal({ app, isUnit })`: entries, draws, tombstones, a merge that every device agrees on, export and import.
 - `core/theme.js`: light / dark / follows-the-phone, keyed by `<html data-app>`.
 - `sw.js` + `build-precache.mjs`: offline copy and the update flow.
+- `worker/index.js`: `makeWorker(cfg)`, the core Worker. It answers `POST /api/e`, gives a JSON 404 for
+  other `/api/` paths, and serves the static files. The pack's `worker/pack.js` is the Wrangler `main`.
+- `core/track.js` + `worker/analytics.js`: anonymous usage counts. The client sends the route (never its
+  query) and a few named actions, with a random visitor id and session id. It never sends typed text, and
+  it is off under Do Not Track, Global Privacy Control, and on a page that is not https. The Worker stores
+  only the names in the pack's event list, clips every field, and keeps no IP and no user-agent string.
+  The pack supplies: `configureTrack({ app })` (`text/pack.js`); `trackView(location.hash)` on every route
+  change (`app.js`); `track('<name>', detail)` in its views; `EVENTS` in `worker/pack.js`; a D1 database
+  bound as `ANALYTICS_DB` (schema `worker/analytics-schema.sql`); and `scripts/analytics.sh`, which sources
+  `scripts/core/analytics-lib.sh`.
 
 ## What a text pack must provide
 
@@ -78,7 +88,7 @@ generated block of `sw.js`, so cache names start with it. Core tests in
 
 ## Still in the Tao app only (port when needed)
 
-Passkey sync (`worker/sync.js`), anonymous analytics, the in-browser search
-model, Listen (audio), art galleries, stroke-order brushwork, the margin
-notes. Each is text-agnostic in principle; move it into `core/` when the
-second text needs it.
+Passkey sync (`worker/sync.js`), the in-browser search model, Listen (audio),
+art galleries, stroke-order brushwork, the margin notes. Each is
+text-agnostic in principle; move it into `core/` when the second text needs
+it.

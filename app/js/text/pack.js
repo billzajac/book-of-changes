@@ -1,6 +1,7 @@
 // The text pack's identity: what the core needs to know about this text.
 import { makeJournal } from '../core/journal.js';
 import { configureNotes } from '../core/notes.js';
+import { configureTrack } from '../core/track.js';
 import { getLexicon, charLinks } from './data.js';
 
 export const PACK = {
@@ -29,3 +30,4 @@ function sanitizeDraw(d) {
 export const journalStore = makeJournal({ app: PACK.app, isUnit, sanitizeDraw });
 
 configureNotes({ kindLabel: KIND_LABEL, getLexicon, charLinks });
+configureTrack({ app: PACK.app });
