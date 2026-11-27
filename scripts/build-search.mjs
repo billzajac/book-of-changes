@@ -14,6 +14,9 @@ const sentence = (s) => (s && !/[.?!…]$/.test(s) ? `${s}.` : s);
 const join = (...parts) => parts.map(plain).filter(Boolean).join(' ');
 /** "James Legge" → "Legge"; "Richard Wilhelm, English by Cary F. Baynes" → "Wilhelm"; "A B and C D" → "B and D". */
 const surname = (name) => name.split(',')[0].split(' and ').map((p) => p.trim().split(/\s+/).pop()).join(' and ');
+/** Each person named: "Richard Wilhelm, English by Cary F. Baynes" → ["Richard Wilhelm", "Cary F. Baynes"]. */
+const people = (name) => name.split(/,| and /).map((p) => p.replace(/^.*\bby\s+/, '').trim());
+const lastWord = (s) => s.split(/\s+/).pop();
 
 /**
  * hexagrams: the files in app/data/hexagrams/; text: app/data/text.json; translators: app/data/translators.json.
@@ -23,13 +26,20 @@ const surname = (name) => name.split(',')[0].split(' and ').map((p) => p.trim().
  */
 export function hexagramDocs({ hexagrams, text, translators }) {
   const docs = [];
-  const add = (type, key, title, body, units, snippet) => docs.push({ type, key, title: plain(title), body: plain(body), units, ...(snippet != null ? { snippet: plain(snippet) } : {}) });
+  // names: what a reader may type alone to mean this doc; a query equal to one ranks it first.
+  const add = (type, key, title, body, units, { snippet, names } = {}) => docs.push({
+    type, key, title: plain(title), body: plain(body), units,
+    ...(snippet != null ? { snippet: plain(snippet) } : {}), ...(names ? { names: [...new Set(names)] } : {}),
+  });
   const rich = new Map(hexagrams.map((r) => [r.n, r]));
   for (const t of text) {
     const n = t.n;
     const r = rich.get(n);
     const units = [n];
-    if (r) add('hexagram', n, `${n} ${t.name} · ${r.name.en}`, join(sentence(r.title), r.moment, lines(r.judgment?.rendering), lines(r.image?.rendering)), units);
+    if (r) {
+      add('hexagram', n, `${n} ${t.name} · ${r.name.en}`, join(sentence(r.title), r.moment, lines(r.judgment?.rendering), lines(r.image?.rendering)), units,
+        { names: [t.name, r.name.en, r.name.en.replace(/^The /, '')] });
+    }
     add('zh-judgment', n, `${n} ${t.name} · 卦辭`, t.judgment, units);
     add('zh-image', n, `${n} ${t.name} · 大象`, t.image, units);
     t.lines.forEach((ln, i) => {
@@ -41,7 +51,7 @@ export function hexagramDocs({ hexagrams, text, translators }) {
     if (!r) continue;
     for (const [id, note] of Object.entries(r.notes || {})) add('note', [n, id], note.title, note.body, units);
     for (const k of Object.keys(LENS)) if (r.lenses?.[k]) add('lens', [n, k], `${LENS[k]} · ${n} ${t.name}`, r.lenses[k], units);
-    for (const q of r.questions || []) add('question', [n, q.id], q.claim, join(q.claim, ...q.prompts), units, q.prompts[0]);
+    for (const q of r.questions || []) add('question', [n, q.id], q.claim, join(q.claim, ...q.prompts), units, { snippet: q.prompts[0] });
     (r.translators || []).forEach((e, i) => {
       const p = translators.translators[e.who];
       add('reading', [n, i], `${p ? surname(p.name) : e.who} on ${e.on}`, e.body, units);
@@ -49,7 +59,8 @@ export function hexagramDocs({ hexagrams, text, translators }) {
   }
   for (const [id, p] of Object.entries(translators.translators)) {
     const school = translators.schools[p.school];
-    add('translator', id, `${p.name}, ${p.year}`, join(sentence(p.work), school && `${sentence(school.name)} ${school.short}`, p.frame, p.story, p.sees, p.hides), [], p.frame);
+    add('translator', id, `${p.name}, ${p.year}`, join(sentence(p.work), school && `${sentence(school.name)} ${school.short}`, p.frame, p.story, p.sees, p.hides), [],
+      { snippet: p.frame, names: [surname(p.name), ...people(p.name).map(lastWord), ...people(p.name)] });
   }
   return docs;
 }

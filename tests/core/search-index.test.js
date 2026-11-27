@@ -49,3 +49,17 @@ test('writeIndex writes one vector per doc', () => {
   assert.deepEqual(row(0), [...toInt8(embed(model, 'Water wears stone. Soft water wears away the hard stone.'))]);
   assert.deepEqual(row(2), [...toInt8(embed(model, 'Café. A place to sit.'))]);
 });
+
+test('writeIndex keeps the names a doc answers to, and writes none for a doc without them', () => {
+  const out = mkdtempSync(join(tmpdir(), 'search-index-'));
+  const docs = [
+    { type: 'person', key: 'a', title: 'Ann [[Lee|l]], 1900', body: 'A writer.', units: [], names: ['[[Lee|l]]', 'Ann  Lee'] },
+    { type: 'note', key: [1, 'x'], title: 'Lee and the sea', body: 'Lee by the sea.', units: [1] },
+  ];
+  writeIndex({ docs, root, out });
+  const ix = JSON.parse(readFileSync(join(out, 'index.json'), 'utf8'));
+  assert.deepEqual(ix.docs[0].names, ['Lee', 'Ann Lee']);
+  assert.equal('names' in ix.docs[1], false);
+  // A name is not body text: the keyword text and the vector stay "title. body".
+  assert.deepEqual(ix.text, ['ann lee, 1900. a writer.', 'lee and the sea. lee by the sea.']);
+});

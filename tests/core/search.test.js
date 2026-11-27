@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { tokenize, loadModel, embed, keywords, rank, toInt8, makeSearchData } from '../../app/js/core/search.js';
+import { tokenize, loadModel, embed, keywords, rank, toInt8, makeSearchData, loadIndex } from '../../app/js/core/search.js';
 
 const root = new URL('../../', import.meta.url);
 const metaText = readFileSync(new URL('app/model/potion-r29k-256-q4.json', root), 'utf8');
@@ -54,6 +54,57 @@ test('a query of Han characters only is ranked by exact matches', () => {
   assert.notEqual(rank(model, 'well 井', idx).find(([d]) => d === 2)[1], 0);
 });
 
+test('rank: a doc that the whole query names goes first; the other scores do not move', () => {
+  // A person's profile next to two readings by that person, and a named unit next to a note.
+  const rows = [
+    ['Legge on 元亨', 'legge reads 元亨 as legge does: legge, legge.'],
+    ['Legge on 利貞', 'legge on 利貞: legge again.'],
+    ['James Legge, 1882', 'a scottish missionary who taught chinese at oxford and translated the classics.', ['Legge']],
+    ['Following and Decay', 'the pair of units on following and on decay.'],
+    ['18 蠱 · Decay', 'the bowl of worms: what has spoiled, and the work of setting it right.', ['蠱', 'Decay']],
+  ];
+  const ix = { dim: model.dim, docs: rows.map(([title, , names]) => ({ title, ...(names ? { names } : {}) })), text: rows.map(([t, b]) => `${t}. ${b}`.toLowerCase()) };
+  const vecs = new Int8Array(rows.length * model.dim);
+  ix.text.forEach((t, i) => vecs.set(toInt8(embed(model, t)), i * model.dim));
+  const idx = loadIndex(ix, vecs.buffer);
+  const scoresOnly = { ...idx, names: undefined }; // the same index with no exact names: scores alone
+  const first = (q, o, at = idx) => rank(model, q, at, o)[0][0];
+
+  const before = new Map(rank(model, 'Legge', scoresOnly));
+  assert.notEqual(first('Legge', {}, scoresOnly), 2, 'by score alone the profile is not first');
+  const after = rank(model, 'Legge', idx);
+  assert.equal(after[0][0], 2);
+  for (const [d, s] of after.slice(1)) assert.equal(s, before.get(d), `doc ${d} keeps its score`);
+  assert.equal(after[0][1], Math.max(...after.slice(1).map(([, s]) => s)), 'raised to the best other score, so the cutoff does not move');
+  for (const q of ['legge', '  LEGGE? ']) assert.equal(first(q), 2, q); // case, spaces, and punctuation do not count
+  assert.equal(first('Decay'), 4);
+  assert.equal(first('蠱'), 4); // a Han-only query too
+  assert.equal(first('following and decay'), 3); // a whole title
+  assert.notEqual(first('Legge', { filter: (d) => d !== 2 }), 2); // a filtered-out doc is not brought back
+  assert.notEqual(first('Legge readings'), 2); // only the whole query counts
+
+  // Above the best other score, an exact doc keeps its own score; several exact docs keep their order.
+  const top = rank(model, 'following and decay', idx)[0];
+  assert.equal(top[1], new Map(rank(model, 'following and decay', scoresOnly)).get(3));
+  const two = { ...idx, names: idx.names.map((n, d) => (d === 3 ? [...n, 'decay'] : n)) };
+  const raw = new Map(rank(model, 'Decay', scoresOnly));
+  assert.deepEqual(rank(model, 'Decay', two).slice(0, 2).map(([d]) => d), [3, 4].sort((a, b) => raw.get(b) - raw.get(a)));
+  // Raised to the same score, named docs keep the order of their own scores (no model yet: words only).
+  const words = { vecs: new Int8Array(0), dim: 0, texts: ['nothing here', 'legge wrote this', 'legge on 元亨'], titles: ['zero', 'one', 'legge on 元亨'],
+    names: [['zero', 'legge'], ['one', 'legge'], ['legge on 元亨']] };
+  assert.deepEqual(rank(null, 'Legge', words).map(([d, s]) => [d, Math.round(s * 100) / 100]), [[1, 0.18], [0, 0.18], [2, 0.18]]);
+});
+
+test('loadIndex: the index as rank() reads it, with titles and names folded', () => {
+  const idx = loadIndex({ dim: 2, docs: [{ title: 'Café Night', names: ['Café', 'NIGHT  owl!'] }, { title: '18 蠱 · Decay' }], text: ['cafe night. a', 'x'] },
+    new Int8Array([1, -2, 3, -4]).buffer);
+  assert.deepEqual(idx.titles, ['cafe night', '18 蠱 · decay']);
+  // The word forms a whole query must equal to put the doc first: the title, then each name.
+  assert.deepEqual(idx.names, [['cafe night', 'cafe', 'night owl'], ['18 蠱 decay']]);
+  assert.deepEqual([...idx.vecs], [1, -2, 3, -4]);
+  assert.deepEqual([idx.dim, idx.texts], [2, ['cafe night. a', 'x']]);
+});
+
 // A fetch that serves a fixed set of paths with real Response objects and records every request.
 function fakeFetch(files, { failFirst = [] } = {}) {
   const asked = [];
@@ -87,6 +138,7 @@ test('fetchIndex loads the index and the vectors once, with titles folded like t
   assert.deepEqual(ix.texts, INDEX.text);
   // keywords('café') is 'cafe': the title bonus must see the same folding.
   assert.deepEqual(ix.titles, ['cafe night', 'morning']);
+  assert.deepEqual(ix.names, [['cafe night'], ['morning']]);
 });
 
 test('fetchModel reads the vendored model files and gives the same embeddings', async () => {

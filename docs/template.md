@@ -74,7 +74,9 @@ generated block of `sw.js`, so cache names start with it. Core tests in
   the page: the box, filter pills, suggestions, and results. The `search` event carries the filter key,
   never the words, and the route drops `?q=`. The pack supplies: the model files in `app/model/` (copy
   them byte for byte; do not re-vendor); its documents (`scripts/build-search.mjs`: one
-  `{ type, key, title, body, units, snippet? }` per document, written by `writeIndex()` in `npm run build`);
+  `{ type, key, title, body, units, snippet?, names? }` per document, written by `writeIndex()` in `npm run build`;
+  `names` are the short names a reader may type alone, such as a surname or a unit's name: a query equal to
+  one of them, or to the whole title, ranks that document first);
   `text/search.js` (`LABEL`, `FILTERS`, `SUGGEST`, `INTRO`, with no DOM, so a test proves every
   suggestion finds a result); a view that passes `renderResult(doc)` (where each result leads); the
   `#/search` route; and the header button (`a.search-btn`).

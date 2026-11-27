@@ -94,7 +94,9 @@ Run `npm test` and `npm run check` before you say a change is done. Run
   `app/js/core/search.js` (BERT WordPiece + mean of 4-bit static token vectors
   from `app/model/`, copied byte for byte from the Tao app: Model2Vec
   potion-retrieval-32M, MIT) plus a keyword bonus. A query of Han characters
-  only scores on exact matches. `scripts/build-search.mjs` (part of
+  only scores on exact matches. A query equal to a document's whole title or
+  one of its `names` (a hexagram's Chinese or English name; a translator's
+  name or surname) ranks that document first. `scripts/build-search.mjs` (part of
   `npm run build`) lists every hexagram, line, note, reflection, question,
   translator reading, and translator profile, and the Chinese of each
   judgment, image, and line (titled 卦辭, 大象, or the line label, never in

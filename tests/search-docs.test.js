@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { hexagramDocs } from '../scripts/build-search.mjs';
-import { loadModel, rank } from '../app/js/core/search.js';
+import { loadModel, loadIndex, rank } from '../app/js/core/search.js';
 import { visibleResults } from '../app/js/core/search-view.js';
 import { SUGGEST, FILTERS, LABEL, resultHref } from '../app/js/text/search.js';
 
@@ -98,6 +98,15 @@ test('bodies hold the renderings and the commentary; snippets come from the plan
   for (const d of docs.filter((x) => x.type.startsWith('zh-'))) assert.equal(d.snippet, undefined, d.title);
 });
 
+test('names: the Chinese and English name of each hexagram, and the surnames of each translator', () => {
+  assert.deepEqual(find('hexagram', 48).names, ['井', 'The Well', 'Well']); // "well" alone, too
+  assert.deepEqual(find('hexagram', 18).names, ['蠱', 'Decay']);
+  assert.deepEqual(find('translator', 'legge').names, ['Legge', 'James Legge']);
+  assert.deepEqual(find('translator', 'wilhelm').names, ['Wilhelm', 'Baynes', 'Richard Wilhelm', 'Cary F. Baynes']); // "Richard Wilhelm, English by Cary F. Baynes"
+  assert.deepEqual(find('translator', 'ritsema').names, ['Ritsema and Karcher', 'Ritsema', 'Karcher', 'Rudolf Ritsema', 'Stephen Karcher']);
+  for (const d of docs) if (d.type !== 'hexagram' && d.type !== 'translator') assert.equal(d.names, undefined, `${d.type} ${d.title}`);
+});
+
 test('a Chinese doc leads where its rendering leads; "The text" filter and a label cover each type', () => {
   assert.equal(resultHref(find('zh-line', [1, 1])), '#/h/1?l=1');
   assert.equal(resultHref(find('zh-line', [2, 7])), '#/h/2?l=7');
@@ -116,8 +125,7 @@ const bin = readFileSync(new URL('app/model/potion-r29k-256-q4.bin', root));
 const model = loadModel(meta, bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.byteLength));
 const ix = read('app/data/search/index.json');
 const vb = readFileSync(new URL('app/data/search/vecs.bin', root));
-const fold = (s) => s.toLowerCase().normalize('NFD').replace(/\p{Mn}/gu, '');
-const index = { docs: ix.docs, dim: ix.dim, vecs: new Int8Array(vb.buffer, vb.byteOffset, vb.byteLength), texts: ix.text, titles: ix.docs.map((d) => fold(d.title)) };
+const index = loadIndex(ix, vb.buffer.slice(vb.byteOffset, vb.byteOffset + vb.byteLength)); // as the page loads it
 const shown = (q) => visibleResults(rank(model, q, index, { limit: 40 })).map(([d]) => ix.docs[d]);
 
 test('every suggestion finds at least one result', () => {
@@ -153,4 +161,12 @@ test('English words do not bring up the Chinese docs', () => {
   for (const q of ['judgment', 'image', 'the image', 'dragon', 'well', ...SUGGEST]) {
     assert.deepEqual(shown(q).filter((d) => d.type.startsWith('zh-')).map((d) => d.title), [], q);
   }
+});
+
+test('a name finds its doc first: each hexagram name, in Chinese and English, and each translator name and surname', () => {
+  const firstOf = (q) => { const d = shown(q)[0]; return d && [d.type, d.key]; };
+  for (const r of hexagrams) for (const q of [text[r.n - 1].name, r.name.en]) assert.deepEqual(firstOf(q), ['hexagram', r.n], q);
+  for (const id of Object.keys(translators.translators)) for (const q of find('translator', id).names) assert.deepEqual(firstOf(q), ['translator', id], q);
+  // "Legge" puts the profile over 64 "Legge on …" readings and 56 notes with Legge in the title.
+  assert.ok(shown('Legge').length >= 30, 'the readings and notes are still shown');
 });

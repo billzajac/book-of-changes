@@ -21,7 +21,9 @@ const dirUrl = (out, root) => {
 };
 
 /**
- * docs: [{ type, key, title, body, units: number[], snippet? }]. The snippet is cut from `snippet`, else from the body.
+ * docs: [{ type, key, title, body, units: number[], snippet?, names? }]. The snippet is cut from `snippet`, else
+ * from the body. names: short names a reader may type alone (a surname, the name of a unit); a query equal to
+ * one puts the doc first (rank() in app/js/core/search.js). They are not embedded and not keyword text.
  * root: the repository folder (URL); the model is read from app/model/ under it, and `out` resolves against it.
  */
 export function writeIndex({ docs, root, model = MODEL, out = 'app/data/search/' }) {
@@ -30,7 +32,7 @@ export function writeIndex({ docs, root, model = MODEL, out = 'app/data/search/'
   const m = loadModel(meta, bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.byteLength));
   const rows = docs.map((d) => {
     const title = plain(d.title);
-    return { type: d.type, key: d.key, title, snippet: snip(d.snippet ?? d.body), units: d.units || [], text: `${title}. ${plain(d.body)}` };
+    return { type: d.type, key: d.key, title, snippet: snip(d.snippet ?? d.body), units: d.units || [], names: (d.names || []).map(plain), text: `${title}. ${plain(d.body)}` };
   });
   const vecs = new Int8Array(rows.length * m.dim);
   rows.forEach((r, i) => { const v = embed(m, r.text); if (v) vecs.set(toInt8(v), i * m.dim); });
@@ -38,7 +40,7 @@ export function writeIndex({ docs, root, model = MODEL, out = 'app/data/search/'
   mkdirSync(dir, { recursive: true });
   writeFileSync(new URL('index.json', dir), JSON.stringify({
     model, dim: m.dim, count: rows.length,
-    docs: rows.map(({ type, key, title, snippet, units }) => ({ type, key, title, snippet, units })),
+    docs: rows.map(({ type, key, title, snippet, units, names }) => ({ type, key, title, snippet, units, ...(names.length ? { names } : {}) })),
     text: rows.map((r) => fold(r.text)),
   }));
   writeFileSync(new URL('vecs.bin', dir), Buffer.from(vecs.buffer));

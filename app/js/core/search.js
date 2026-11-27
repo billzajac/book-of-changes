@@ -17,6 +17,8 @@ const isControl = (ch) => (ch === '\t' || ch === '\n' || ch === '\r') ? false : 
 const isSpace = (ch) => /\s/u.test(ch);
 // Lower case, no accents: the folding of the query keywords, the keyword text, and the titles.
 const foldCase = (s) => String(s).toLowerCase().normalize('NFD').replace(/\p{Mn}/gu, '');
+// The words of a text, folded and joined by one space: "  LEGGE? " and "Legge" read the same.
+const wordsOf = (s) => (foldCase(s).match(/[\p{L}\p{N}]+/gu) || []).join(' ');
 
 /** BertNormalizer (clean text, space around CJK, lowercase, strip accents) + BertPreTokenizer. */
 export function preTokenize(text) {
@@ -122,10 +124,15 @@ const hanOnly = (q) => { const c = String(q).match(/[\p{L}\p{N}]/gu) || []; retu
  * Score = cosine similarity + a keyword bonus (exact terms, with a bonus for the title).
  * A query of Han characters only scores on exact matches: the model knows few Han characters, and the
  * vector of one character puts a text full of it far above a text about it.
+ * A doc that the whole query names goes first: names[d] (from loadIndex) holds its title and the short
+ * names the pack gave it ("Legge" for "James Legge, 1882"). A word in many titles cannot do this: 64
+ * readings are titled "Legge on …". The doc's score rises to the best other score at most, so the share of
+ * the top score that the page keeps does not move, and every other doc keeps its score.
  */
-export function rank(model, query, { vecs, dim, texts, titles }, { limit = 40, filter } = {}) {
+export function rank(model, query, { vecs, dim, texts, titles, names }, { limit = 40, filter } = {}) {
   const qv = model && !hanOnly(query) ? embed(model, query) : null;
   const terms = keywords(query);
+  const whole = names ? wordsOf(query) : '';
   const n = texts.length;
   const out = [];
   for (let d = 0; d < n; d++) {
@@ -144,10 +151,25 @@ export function rank(model, query, { vecs, dim, texts, titles }, { limit = 40, f
       }
       s += 0.12 * (hit / terms.length) + 0.06 * (inTitle / terms.length);
     }
-    out.push([d, s]);
+    out.push([d, s, whole !== '' && names[d].includes(whole), s]);
   }
-  out.sort((a, b) => b[1] - a[1]);
-  return out.slice(0, limit);
+  let best = -Infinity;
+  for (const r of out) if (!r[2] && r[1] > best) best = r[1];
+  for (const r of out) if (r[2]) r[1] = Math.max(r[1], best);
+  out.sort((a, b) => (b[2] - a[2]) || (b[1] - a[1]) || (b[3] - a[3])); // named first; then score; then own score
+  return out.slice(0, limit).map(([d, s]) => [d, s]);
+}
+
+/**
+ * The index as rank() reads it, from index.json and the ArrayBuffer of vecs.bin. titles are folded like the
+ * query keywords; names[d] is the word form of the title and of each name in docs[d].names.
+ */
+export function loadIndex(ix, buf) {
+  return {
+    docs: ix.docs, dim: ix.dim, vecs: new Int8Array(buf), texts: ix.text,
+    titles: ix.docs.map((d) => foldCase(d.title)),
+    names: ix.docs.map((d) => [d.title, ...(d.names || [])].map(wordsOf)),
+  };
 }
 
 /**
@@ -164,7 +186,7 @@ export function makeSearchData({ model = MODEL, modelDir = 'model/', indexDir = 
   return {
     fetchIndex() {
       indexP ||= Promise.all([get(`${indexDir}index.json`, 'json'), get(`${indexDir}vecs.bin`, 'arrayBuffer')])
-        .then(([ix, buf]) => ({ docs: ix.docs, dim: ix.dim, vecs: new Int8Array(buf), texts: ix.text, titles: ix.docs.map((d) => foldCase(d.title)) }))
+        .then(([ix, buf]) => loadIndex(ix, buf))
         .catch((e) => { indexP = null; throw e; });
       return indexP;
     },
