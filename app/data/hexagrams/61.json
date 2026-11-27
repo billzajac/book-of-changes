@@ -14,7 +14,11 @@
       "0": "piglet, suckling pig",
       "1": "fish",
       "2": "in accord",
+      "4": "fitting",
       "5": "to wade, to ford",
+      "6": "great",
+      "7": "river",
+      "9": "fitting",
       "10": "holding steady; a steady divining"
     },
     "rendering": [
@@ -26,9 +30,9 @@
   "image": {
     "zh": "澤上有風，中孚；君子以議獄緩死。",
     "rendering": [
-      "[[Wind above the lake|wind-lake]]: Inner Trust.",
+      "[[Wind above the lake|wind-lake]]: [[Inner Trust|fu-name]].",
       "The cultivated one [[weighs the cases at law|law]]",
-      "and holds back the sentence of death."
+      "and delays the sentence of death."
     ]
   },
   "lines": [
@@ -38,12 +42,14 @@
       "gloss": {
         "0": "to be ready, to take thought; settled; (also) a rite of repose",
         "1": "in accord",
+        "3": "there is",
         "4": "another, something else (some copies write 他)",
+        "5": "not",
         "6": "a swallow; (as 宴) at ease"
       },
       "rendering": [
         "[[Settled and ready|yu]]: in accord.",
-        "[[With another in view|other]], no ease."
+        "[[With another|other]], no ease."
       ],
       "comment": "The beginning line is firm in a firm place, at the bottom of the lake. Its partner is the open fourth line. The small image says 志未變也: \"the aim has not yet changed\". Trust at its start is simple: it is settled where it is. The second half shows the other case. Once the attention goes off to some other thing, the ease is gone. The line does not forbid looking elsewhere. It shows what unsettles a trust that has only just formed."
     },
@@ -53,16 +59,27 @@
       "gloss": {
         "0": "to call (of a bird)",
         "1": "crane",
+        "2": "at, in",
         "3": "shade; the shaded side",
+        "5": "its",
+        "6": "young one, offspring",
         "7": "(hè) to answer in song",
+        "8": "it (the call)",
+        "10": "I, my",
+        "11": "to have",
+        "12": "good, fine",
         "13": "a bronze wine cup; a noble rank",
-        "18": "to share; to use up"
+        "15": "I",
+        "16": "with, together with",
+        "17": "you",
+        "18": "to share; to use up",
+        "19": "it (the cup)"
       },
       "rendering": [
         "[[A crane calls|crane]] in [[the shade|shade]];",
         "its young one [[answers it|crane-music]].",
         "[[I have|i-you]] a [[fine cup|cup]]:",
-        "with you I will share it."
+        "with you I share it."
       ],
       "comment": "The second line is firm in the center of the lower trigram, under the two open lines. It is hidden, and it does not come out to be seen. It calls, and the call is answered. The small image says 中心願也: \"it is the wish of the inmost heart\". [[The Xici|xici-crane]] uses this line to show how far a true word carries. Then the song turns to a cup and an offer. Nothing is argued. Call and answer, cup and guest, are one movement with two ends."
     },
@@ -74,8 +91,11 @@
         "1": "an enemy; an equal, a match",
         "3": "now… now…; perhaps",
         "4": "to drum",
-        "6": "to stop, to give up",
+        "5": "now… now…; perhaps",
+        "6": "to stop, to give up; (some read pí) worn out",
+        "8": "now… now…; perhaps",
         "9": "to weep",
+        "10": "now… now…; perhaps",
         "11": "to sing"
       },
       "rendering": [
@@ -90,11 +110,13 @@
       "zh": "月幾望，馬匹亡，无咎。",
       "gloss": {
         "0": "moon",
-        "1": "nearly, close to (some copies write 既, \"already\")",
+        "1": "(read jī) nearly, close to (some copies write 既, \"already\")",
         "2": "the full moon; to gaze at from afar",
         "4": "horse",
         "5": "one of a pair; a mate",
-        "6": "to be gone, lost"
+        "6": "to be gone, lost",
+        "8": "no, without",
+        "9": "fault"
       },
       "rendering": [
         "[[The moon close to full.|moon]]",
@@ -107,9 +129,12 @@
       "label": "九五",
       "zh": "有孚攣如，无咎。",
       "gloss": {
+        "0": "there is",
         "1": "trust; a bond; (early) captives",
         "2": "tied together; clasped, cramped",
-        "3": "a suffix: -like"
+        "3": "a suffix: -like",
+        "5": "no, without",
+        "6": "fault"
       },
       "rendering": [
         "There is trust, [[bound fast|bound]].",
@@ -124,21 +149,23 @@
         "0": "a wing feather; a red-plumed fowl",
         "1": "sound, voice",
         "2": "to climb, to mount",
+        "3": "to, at",
         "4": "sky",
+        "6": "holding steady; a steady divining",
         "7": "out of accord"
       },
       "rendering": [
         "[[The cock's cry|cock]] climbs to the sky.",
         "Holding steady: out of accord."
       ],
-      "comment": "The top line is firm at the top of the wind, past the center. The crane called from the shade and was answered. Here a sound goes straight up, toward the sky, where there is no one of its kind to answer. The cock is a bird that cannot follow its own voice. The small image asks 何可長也: \"how could it last?\" Trust that has become a proclamation has left the hollow center. To hold to that course moves against the time."
+      "comment": "The top line is firm at the top of the wind, past the center. The crane called from the shade and was answered. Here a sound goes straight up, toward the sky, where there is no one of its kind to answer. Wang Bi says that the sound flies and the substance does not follow. The small image asks 何可長也: \"how could it last?\" Trust that has become a proclamation has left the hollow center. The line ends 貞凶: holding steady, out of accord."
     }
   ],
   "notes": {
     "piglets-fish": {
       "kind": "gap",
       "title": "豚魚吉",
-      "body": "Three characters: \"piglet, fish, in accord\". There are at least three readings. The plainest takes them as offerings: a suckling pig and fish are small, common gifts, and with trust they are enough. The Tuan reads further: 信及豚魚也, \"good faith reaches even to piglets and fish\", the dullest of creatures. A later reading takes 豚魚 as one animal, the \"river pig\" or river dolphin, which is said to surface before wind. We render the two nouns and leave them open. Legge follows the Tuan and must add a verb: \"(moves even) pigs and fish\"."
+      "body": "Three characters: \"piglet, fish, in accord\". There are at least three readings. The plainest takes them as offerings: a suckling pig and fish are small, common gifts, and with trust they are enough. The Tuan reads further: 信及豚魚也, \"good faith reaches even to piglets and fish\". Wang Bi explains: the fish is the most hidden of creatures and the piglet the lowest. A later reading takes 豚魚 as one animal, the \"river pig\" or river dolphin, which is said to surface before wind. We render the two nouns and leave them open. Legge follows the Tuan and must add a verb: \"(moves even) pigs and fish\"."
     },
     "hollow-boat": {
       "kind": "wings",
@@ -166,7 +193,7 @@
     "yu": {
       "kind": "gap",
       "title": "虞: ready, settled, or a rite",
-      "body": "虞 has several old senses. As a verb it is to take thought beforehand, to be on guard, to reckon. It is also the name of the forester who manages a hunt (hexagram 3 line 3), and of the 虞祭, the rite that settles the spirit of the dead after burial. The commentary tradition reads the line as \"at rest, settled\", or as \"prepared\". Bronze Age readings often choose the rite. We render \"settled and ready\" to hold the first two. All of the senses describe a condition before an action: things are in place and nothing is being sought."
+      "body": "虞 has several old senses. As a verb it is to take thought beforehand, to be on guard, to reckon. It is also the name of the forester who manages a hunt (hexagram 3 line 3), and of the 虞祭, the rite that settles the spirit of the dead after burial. Wang Bi glosses 虞 as 專, \"of one mind\": the heart is tied to one thing. Later readers have \"at rest, settled\", or \"prepared\". Bronze Age readings often choose the rite. We render \"settled and ready\" to hold the first two. All of the senses describe a condition before an action: things are in place and nothing is being sought."
     },
     "other": {
       "kind": "variant",
@@ -176,7 +203,7 @@
     "crane": {
       "kind": "image",
       "title": "The crane",
-      "body": "The 鶴 is the red-crowned crane, a tall white marsh bird with a call that carries for miles. The Shuowen does not describe the bird. It quotes a song: 鳴九臯，聲聞于天, \"it calls in the nine marshes, and its voice is heard in the sky\". That is from the Book of Songs, where the hidden crane is a figure for worth that is heard though unseen. Cranes also call in pairs, one bird answering the other so closely that it sounds like one voice. The line needs no more than that. A call goes out, and its answer is already part of it.",
+      "body": "鶴 names a crane, a tall marsh bird with a call that carries far. It is often pictured as the red-crowned crane; the line does not name a kind. The Shuowen does not describe the bird. It quotes a song: 鳴九臯，聲聞于天, \"it calls in the nine marshes, and its voice is heard in the sky\". That is from the Book of Songs, where the hidden crane is a figure for worth that is heard though unseen. Cranes also call in pairs, one bird answering the other so closely that it sounds like one voice. The line needs no more than that. A call goes out, and its answer is already part of it.",
       "src": [
         "說文解字 鳥部",
         "詩經 小雅 鶴鳴"
@@ -221,7 +248,7 @@
     "moon": {
       "kind": "variant",
       "title": "月幾望: the moon nearly full",
-      "body": "The line reads 月幾望: \"the moon nearly (幾) at the full (望)\". The phrase also stands in hexagram 9 line 6 and hexagram 54 line 5. Some copies write 既, \"already\", for 幾, which would make the moon just past full. The difference matters. Nearly full is the last moment before the peak; the turn has not come. The commentary tradition reads the open fourth line as full of what it receives from the fifth."
+      "body": "The line reads 月幾望: \"the moon nearly (幾) at the full (望)\". The phrase also stands in hexagram 9 line 6 and hexagram 54 line 5. 幾 is read jī here. Some copies write 既, \"already\", for 幾: the moon already full, often read as just past full. The difference matters. Nearly full is the last moment before the peak; the turn has not come. Wang Bi reads the moon as the open fourth line at the height of its own fullness, just under the firm fifth."
     },
     "horse-pair": {
       "kind": "gap",
@@ -236,7 +263,7 @@
     "cock": {
       "kind": "image",
       "title": "翰音: the cock's cry",
-      "body": "翰 is a long wing feather, and by extension to fly high. 翰音, \"wing-sound\", is the ritual name for a chicken offered in sacrifice; the Liji lists it: 雞曰翰音. The Shuowen glosses 翰 as a 天雞, a \"sky fowl\" with red feathers. So the top line most likely shows a cock crowing, and the sound rising where the bird cannot go. Some readers take 翰音 as the sound of wings, a bird flying too high, which links to the next hexagram. Set it beside the crane: a call from the shade that is answered, and a cry at the sky that is not.",
+      "body": "翰 is a long wing feather, and by extension to fly high. 翰音, \"wing-sound\", is the ritual name for a chicken offered in sacrifice; the Liji lists it: 雞曰翰音. The Shuowen glosses 翰 as a 天雞, a \"sky fowl\" with red feathers. So the top line most likely shows a cock crowing, and the sound rising where the bird cannot go. Wang Bi reads no fowl: 翰 is \"to fly high\", and 翰音 is a sound that flies while the substance does not follow. That reading links to the bird of the next hexagram. Set it beside the crane: a call from the shade that is answered, and a cry at the sky that is not.",
       "src": [
         "禮記 曲禮下",
         "說文解字 羽部"
@@ -245,7 +272,7 @@
     "fu-name": {
       "kind": "etymology",
       "title": "The character 孚",
-      "body": "The Shuowen defines 孚 as 卵孚也, \"the brooding of eggs\", and analyses it as a claw, 爪, over a child, 子. It adds: 一曰信也, \"another sense: good faith\". A bird sits and the egg hatches at its time; that is the sort of reliance the word names. Many scholars also see in the old graph a hand over a person and read it as the early form of 俘, \"captive\". In the Zhouyi's line statements 孚 may often mean captives or a pledge. A brood, a pledge, and a prisoner are all held. The name 中孚 puts that holding in the center.",
+      "body": "The Shuowen defines 孚 as 卵孚也, \"the brooding of eggs\", and analyses it as a claw, 爪, over a child, 子. It adds: 一曰信也, \"another sense: good faith\". A common later explanation joins the two senses: a bird sits, and the egg hatches at its time. Many scholars also see in the old graph a hand over a person and read it as the early form of 俘, \"captive\". In the Zhouyi's line statements 孚 may often mean captives or a pledge. A brood, a pledge, and a prisoner are all held. The name 中孚 puts that holding in the center.",
       "src": [
         "說文解字 爪部"
       ]
@@ -261,11 +288,11 @@
     "legge-sincerity": {
       "kind": "legge",
       "title": "Legge's 'sincerity'",
-      "body": "Legge translates 孚 as \"sincerity\" and the fifth line's subject as \"perfectly sincere, and linking (others) to him in closest union\". \"Sincerity\" is a Song Neo-Confucian choice: it joins 孚 to 誠, the inner truthfulness that Zhu Xi's school put at the root of the moral life. It is a quality one person has. The older senses of 孚 are relations: a pledge given, a brood kept, a captive held. Legge also makes the crane female and its young plural, and at the top he has a \"chanticleer\"."
+      "body": "Legge translates 孚 as \"sincerity\" and the fifth line's subject as \"perfectly sincere, and linking (others) to him in closest union\". \"Sincerity\" joins 孚 to 誠, inner truthfulness. Wang Bi already uses 誠 for this hexagram, and the Song schools later put it at the root of the moral life. It is a quality one person has. The older senses of 孚 are relations: a pledge given, a brood kept, a captive held. Legge also makes the crane female and its young plural, and at the top he has a \"chanticleer\"."
     }
   },
   "lenses": {
-    "ground": "The lines read like a set of old songs and omens. An offering of piglet and fish is accepted. Someone is settled, or performs a rite of repose. A crane calls from cover and its chick answers; a host offers a cup. Someone meets a match, and there is drumming and weeping. The moon is close to full and a team horse is lost. Things or people are bound together. A cock crows at the sky. The [[name|fu-name]] may first have meant a brooding bird, or captives. \"Inner trust\" is the reading the Ten Wings made of it.",
+    "ground": "The lines read like a set of old songs and omens. Piglets and fish: in accord, perhaps as an offering. Someone is settled, or performs a rite of repose. A crane calls from cover and its chick answers; a host offers a cup. Someone meets a match, and there is drumming and weeping. The moon is close to full and a team horse is lost. Things or people are bound together. A cock crows at the sky. The [[name|fu-name]] may first have meant a brooding bird, or captives. \"Inner trust\" is the reading the Ten Wings made of it.",
     "flow": "The Xugua says 節而信之: where there is measure, there is trust in it. The bamboo joint of the last figure becomes the tally that can be relied on. The lines go from settled trust (1) to trust answered (2), then to trust thrown about by another (3), trust that lets its mate go (4), and trust as a bond at the center (5). At the top it becomes sound without substance. Then every line changes and the figure becomes [[小過|pair-zhongfu-xiaoguo]], the small bird that has left the egg.",
     "inner": "The figure is [[hollow in the middle|hollow-center]]. That is its teaching. Trust is not a strong belief held at the center. It is the center left open. The crane does not project its voice at a target or check whether the young one heard. It calls from where it is, and the answer comes. When nothing in the middle is being defended, there is room for a response. The top line shows the reverse: a voice aimed at the sky, full of itself, with no hollow for an answer to land in.",
     "relating": "Between people, trust is the [[call and the answer|crane-music]], not a judgment about the other's character. A parent's tone is picked up by a child in another room. A friend's offer of a drink is the whole of the message. The third line shows what happens when the center moves into the other person: every beat of the drum depends on them. The fourth line shows the cost of a wider trust: one's fellow is left behind. The fifth binds. Each of these is a real form of trust, and each belongs to its place.",
@@ -328,7 +355,7 @@
           "m": "a child; an egg's young"
         }
       ],
-      "story": "A claw or hand over a young one. The Shuowen sees a hen on her eggs: she does not fail them, and they hatch on the day. Many modern scholars see a captive under a hand. The word appears dozens of times in the Zhouyi, and no single English word covers it. We write \"trust\" and mark the places where the bond is of another kind.",
+      "story": "A claw or hand over a young one. The Shuowen defines the word as the brooding of eggs, and adds the sense \"good faith\". A common later explanation joins them: the bird does not fail the eggs, and they hatch at their time. Many modern scholars see a captive under a hand. The word appears dozens of times in the Zhouyi, and no single English word covers it. We write \"trust\" and mark the places where the bond is of another kind.",
       "shuowen": "卵孚也。从爪从子。一曰信也。",
       "shuowenEn": "The brooding of eggs. From claw and child. Another sense: good faith."
     },
@@ -366,7 +393,7 @@
           "m": "feathers"
         }
       ],
-      "story": "The feather that lifts. Because brushes were once made of feathers, 翰 came to mean brush and writing; the imperial Hanlin academy is the \"forest of brushes\". In 翰音 it names the fowl by its wing-sound. The top line has the sound of height without the flight.",
+      "story": "The feather that lifts. 翰 also came to name the writing brush, and then writing; the imperial Hanlin academy is the \"forest of brushes\". In 翰音 it names the fowl by its wing-sound. The top line has the sound of height without the flight.",
       "shuowen": "天雞赤羽也。从羽倝聲。",
       "shuowenEn": "The red feathers of the sky fowl. From feathers; 倝 gives the sound."
     }

@@ -13,8 +13,14 @@
     "gloss": {
       "0": "small; in small things",
       "1": "flowing through; an offering received",
+      "3": "fitting",
+      "4": "to have; there is",
       "5": "a place (to go)",
-      "9": "to see; to appear before"
+      "6": "to go",
+      "8": "fitting",
+      "9": "to see; to appear before",
+      "10": "great",
+      "11": "person"
     },
     "rendering": [
       "[[The small flows through.|small-flow]]",
@@ -25,7 +31,7 @@
   "image": {
     "zh": "隨風，巽；君子以申命行事。",
     "rendering": [
-      "[[Wind following wind|wind-wind]]: Entering.",
+      "[[Wind following wind|wind-wind]]: [[Entering|xun-name]].",
       "The cultivated one [[gives the command again|repeat-command]]",
       "and carries the work through."
     ]
@@ -37,7 +43,10 @@
       "gloss": {
         "0": "to advance",
         "1": "to step back",
-        "4": "martial; a warrior",
+        "3": "fitting",
+        "4": "martial, of arms",
+        "5": "person",
+        "6": "a linking word: 's, of",
         "7": "holding steady; a steady divining"
       },
       "rendering": [
@@ -51,24 +60,32 @@
       "zh": "巽在牀下，用史巫紛若，吉无咎。",
       "gloss": {
         "0": "to enter; to crouch; to set out",
+        "1": "at, in",
         "2": "bed, couch",
+        "3": "under, below",
         "5": "to use, to employ",
         "6": "scribe, diviner",
         "7": "spirit medium",
-        "8": "many, tangled, in a swarm"
+        "8": "many, tangled, in a swarm",
+        "9": "a suffix: \"-like\"",
+        "11": "in accord",
+        "12": "no, without",
+        "13": "fault"
       },
       "rendering": [
         "Entering, [[under the bed|under-bed]].",
         "Using [[scribes and spirit mediums|scribes-mediums]], a swarm of them.",
         "In accord. No fault."
       ],
-      "comment": "A firm line in the center of the lower trigram goes down, not up. It enters the dark place under the bed, where a thing that troubles the house may hide. Then it calls in the people whose work is the unseen: those who record and reckon, and those who dance the spirits down. The crowd of them looks like disorder. The line says the act moves with the time. To go low and to ask many voices is the fitting use of this place."
+      "comment": "A firm line in the center of the lower trigram goes down, not up. Wang Bi reads the place under the bed as lowness at its limit. It has no fault, he says, because it is turned toward the spirits and not toward power. Another reading sees a search of the dark place. In each reading the line calls in the people whose work is the unseen: those who record and reckon, and those who dance the spirits down. The line says: in accord, no fault."
     },
     {
       "label": "九三",
       "zh": "頻巽，吝。",
       "gloss": {
-        "0": "again and again; (also read) frowning; at the water's edge"
+        "0": "again and again; (also read) frowning; at the water's edge",
+        "1": "to enter; to yield",
+        "3": "a narrowing"
       },
       "rendering": [
         "[[Entering again and again.|pin]]",
@@ -80,58 +97,81 @@
       "label": "六四",
       "zh": "悔亡，田獲三品。",
       "gloss": {
+        "0": "regret",
+        "1": "to be gone, to fall away",
         "3": "field; the hunt",
         "4": "to catch, to take",
+        "5": "three",
         "6": "kind, grade"
       },
       "rendering": [
         "Regret falls away.",
         "In the hunt, [[three kinds of game|three-kinds]] are taken."
       ],
-      "comment": "The fourth line is open in an open place: it is where it belongs, at the foot of the upper wind. The doubt of the lower trigram is behind it. Now the entering has a result that can be counted. A royal hunt drove the game from three sides, and the catch fed the altar, the guests, and the kitchen. The small image says 有功也, \"there is work done\". Yielding that follows the lay of the land comes home with full hands."
+      "comment": "The fourth line is open in an open place: it is where it belongs, at the foot of the upper wind. The doubt of the lower trigram is behind it. Now the entering has a result that can be counted. Wang Bi lists the three kinds by use: dried meat for the altar, food for guests, and meat for the ruler's kitchen. The small image says 有功也, \"there is work done\". Yielding that follows the lay of the land comes home with full hands."
     },
     {
       "label": "九五",
       "zh": "貞吉悔亡，无不利。无初有終，先庚三日，後庚三日，吉。",
       "gloss": {
+        "0": "holding steady; a steady divining",
+        "1": "in accord",
+        "2": "regret",
+        "3": "to be gone, to fall away",
+        "5": "no, nothing",
+        "6": "not",
+        "7": "fitting",
+        "9": "no, without",
         "10": "beginning",
+        "11": "to have; there is",
         "12": "end",
         "14": "before",
         "15": "geng, the seventh day of the ten-day week",
-        "19": "after"
+        "16": "three",
+        "17": "day",
+        "19": "after",
+        "20": "geng, the seventh day",
+        "21": "three",
+        "22": "day",
+        "24": "in accord"
       },
       "rendering": [
         "Holding steady: in accord. Regret falls away.",
         "Nothing that is not fitting.",
-        "[[No beginning, yet an end.|no-begin-end]]",
+        "[[No beginning; an end.|no-begin-end]]",
         "[[Three days before geng, three days after geng.|geng]]",
         "In accord."
       ],
-      "comment": "The fifth line is firm, central, and in its correct place. It is where the command of the Great Image comes from. The line admits that the start was not good: \"no beginning\". It does not start over. It changes the course in the middle, and it gives the change time on both sides: three days to prepare, three days to watch the result. The line says \"in accord\" twice. A correction made with this much care completes what a clean start could not."
+      "comment": "The fifth line is firm, central, and in its correct place. It is where the command of the Great Image comes from. The line sets \"no beginning\" beside \"an end\", and names three days on each side of the day 庚. Wang Bi reads 庚 as the repeating of a command: the order is given for three days before, and again for three days after. He says that the firm line is not welcome at first, and that it ends at the center. The line says \"in accord\" twice."
     },
     {
       "label": "上九",
       "zh": "巽在牀下，喪其資斧，貞凶。",
       "gloss": {
+        "0": "to enter; to crouch; to set out",
+        "1": "at, in",
+        "2": "bed, couch",
+        "3": "under, below",
         "5": "to lose",
-        "7": "goods, means, travel money",
+        "6": "its, one's own",
+        "7": "means, goods, travel money",
         "8": "axe",
         "10": "holding steady; a steady divining",
         "11": "out of accord"
       },
       "rendering": [
         "Entering, under the bed.",
-        "[[The goods and the axe|goods-axe]] are lost.",
+        "[[The means and the axe|goods-axe]] are lost.",
         "[[Holding steady: out of accord.|zhen-xiong]]"
       ],
-      "comment": "The top line repeats the first words of the second line, and ends in the opposite place. [[The same act at a different height|second-and-top]] is a different act. At the top there is nowhere lower to enter except by giving everything away. The means to travel and the blade that cuts and decides are both gone. To hold to yielding now is to move against the time. The wind that has entered every crack has no force left of its own."
+      "comment": "The top line repeats the first words of the second line, and ends in the opposite place. [[The same act at a different height|second-and-top]] is a different act. At the top there is nowhere lower to enter except by giving everything away. The means to travel and the blade that cuts and decides are both gone. Wang Bi says that yielding past the measure loses the thing that decides. The line ends 貞凶: holding steady, out of accord."
     }
   ],
   "notes": {
     "small-flow": {
       "kind": "gap",
       "title": "小亨: who or what is small?",
-      "body": "The two characters are 小 \"small\" and 亨 \"flowing through\". English must choose a grammar. \"A small flowing through\" makes 小 a measure of the result. \"The small flows through\" makes 小 the thing that moves. The Tuan commentary takes the second way: 柔皆順乎剛，是以小亨, \"the open lines all go along with the firm, and so the small flows through\". In the Changes 小 often names the open lines and 大 the firm lines. Small is not lesser here. It is the side that enters by fitting itself to what is there."
+      "body": "The two characters are 小 \"small\" and 亨 \"flowing through\". English must choose a grammar. \"A small flowing through\" makes 小 a measure of the result. \"The small flows through\" makes 小 the thing that moves. The Tuan commentary takes the second way: 柔皆順乎剛，是以小亨, \"the open lines all go along with the firm, and so the small flows through\". In the Changes 小 often names the open lines and 大 the firm lines. Wang Bi takes the first way: a figure that is all yielding has only a small flow. We follow the Tuan, and the note keeps the other reading."
     },
     "direction": {
       "kind": "gap",
@@ -161,7 +201,7 @@
     "warrior": {
       "kind": "position",
       "title": "A warrior's steadiness in an open line",
-      "body": "The beginning line is open in a firm place, under two firm lines. 武人 is a man of arms. 貞 is the steady holding of a course, and in the oldest layer a divining. Read as a Bronze Age omen, the line says: a favorable divining for a warrior. Read as counsel, it says that the back-and-forth of this line is settled by the quality of a soldier, who acts once the order is clear. Hexagram 10 line 3 also has a 武人. The line does not rank resolve above yielding. It names what this yielding lacks."
+      "body": "The beginning line is open in a firm place, under two firm lines. 武人 is a person of arms. 貞 is the steady holding of a course, and in the oldest layer a divining. Read as a Bronze Age omen, the line says: a favorable divining for a warrior. Read as counsel, it says that the back-and-forth of this line is settled by the quality of a soldier, who acts once the order is clear. Hexagram 10 line 3 also has a 武人. The line does not rank resolve above yielding. It names what this yielding lacks."
     },
     "under-bed": {
       "kind": "image",
@@ -179,7 +219,7 @@
     "pin": {
       "kind": "gap",
       "title": "頻: repeated, frowning, or at the bank",
-      "body": "頻 means \"again and again\". That is the reading we render. Two other readings are old. Some commentators take 頻 as 顰, \"to knit the brows\": entering with a frown, yielding against the grain. Others take it as 瀕, \"the water's edge\". The same doubt hangs over 頻復 in hexagram 24 line 3. All three give a yielding that is not whole. We chose repetition because it answers the beginning line's \"advancing, retreating\" and the doubled wind of the figure."
+      "body": "頻 means \"again and again\". That is the reading we render. Two other readings are old. Wang Bi takes 頻 as 頻蹙, a knitted brow, the same word as 顰: yielding unwillingly, with the aim used up. Others take it as 瀕, \"the water's edge\". The same doubt hangs over 頻復 in hexagram 24 line 3. All three give a yielding that is not whole. We chose repetition because it answers the beginning line's \"advancing, retreating\" and the doubled wind of the figure."
     },
     "three-kinds": {
       "kind": "history",
@@ -191,18 +231,18 @@
     },
     "no-begin-end": {
       "kind": "gap",
-      "title": "No beginning, yet an end",
-      "body": "无初有終 is four characters: \"without beginning, having end\". The same phrase stands in hexagram 38 line 3. It does not say the start was a disaster, and it does not promise the end. It shows the shape of a course that was not set right at first and still comes to completion. English wants \"but\" or \"yet\" between the halves. The Chinese sets them side by side. A poor start and a good end belong to one process, and the hinge between them is the [[day geng|geng]]."
+      "title": "No beginning; an end",
+      "body": "无初有終 is four characters: \"without beginning, having end\". The same phrase stands in hexagram 38 line 3. It does not say why there was no beginning. It shows a course that has no good start and still has an end. English wants \"but\" or \"yet\" between the halves. The Chinese sets them side by side. A poor start and a good end belong to one process, and the hinge between them is the [[day geng|geng]]."
     },
     "geng": {
       "kind": "wordplay",
       "title": "Three days before geng, three days after",
-      "body": "The Shang and Zhou counted days in tens, named by the ten stems: 甲 乙 丙 丁 戊 己 庚 辛 壬 癸. 庚 is the seventh. Three days before it is 丁; three days after is 癸. Hexagram 18 has the same formula with 甲, the first stem: a new start. 庚 comes after the middle of the week, so this is change in mid-course. Commentators also hear a pun: 庚 sounds like 更, \"to change, to renew\". Song readers such as Zhu Xi add that 丁 suggests careful instruction (丁寧) and 癸 suggests measuring (揆). The puns are later; the calendar is old."
+      "body": "The Shang and Zhou counted days in tens, named by the ten stems: 甲 乙 丙 丁 戊 己 庚 辛 壬 癸. 庚 is the seventh. Three days before it is 丁; three days after is 癸. Hexagram 18 has the same formula with 甲, the first stem: a new start. 庚 comes after the middle of the week, so this is change in mid-course. Commentators also hear a pun: 庚 sounds like 更, \"to change, to renew\". Wang Bi says 申命令謂之庚: to repeat a command is called 庚. Later readers, Zhu Xi among them as commonly reported, add that 丁 suggests careful instruction (丁寧) and 癸 suggests measuring (揆). The puns are later; the calendar is old."
     },
     "goods-axe": {
       "kind": "variant",
-      "title": "資斧: goods and axe",
-      "body": "資 is goods, means, or money for the road. 斧 is an axe. Hexagram 56, the Wanderer, has the reverse line: 得其資斧, the traveler gets these things. Here they are lost. An axe is a tool, a weapon, and in Zhou ritual an emblem of the power to judge and cut. An old variant is reported: Han-period citations of this line read 齊斧, which commentators explain as a sharp axe. With either reading, what is lost at the top of Entering is the edge: the thing that decides."
+      "title": "資斧: means and axe",
+      "body": "資 is goods, means, or money for the road. 斧 is an axe. Hexagram 56, the Traveler, has the reverse line: 得其資斧, the traveler gets these things. Here they are lost. An axe is a tool, a weapon, and in Zhou ritual an emblem of the power to judge and cut. An old variant is reported: Han-period citations of this line read 齊斧, which commentators explain as a sharp axe. With either reading, what is lost at the top of Entering is the edge: the thing that decides."
     },
     "zhen-xiong": {
       "kind": "gap",
@@ -225,7 +265,7 @@
     },
     "pair-xun-dui": {
       "kind": "pair",
-      "title": "Entering and Delight: 巽 and 兌",
+      "title": "Entering and Open Delight: 巽 and 兌",
       "body": "Turn 巽 ䷸ upside down and it is 兌 ䷹, the next hexagram. In 巽 the open line is at the bottom of each trigram: the open goes under and in. In 兌 the open line is at the top: the open comes out as speech and delight. The Zagua says 兌見而巽伏也: \"兌 shows, 巽 lies hidden\". Neither is the better way. What has entered deeply comes out as joy, and open exchange is what lets an influence go in. The opposite figure of 巽, with every line changed, is 震 ䷲, Thunder: the sudden shock against the slow wind. Each shows what the other leaves out.",
       "src": [
         "雜卦傳"
@@ -239,7 +279,7 @@
   },
   "lenses": {
     "ground": "The lines show a house and a court. Someone goes back and forth at the door. Something is done under a bed, with scribes and spirit mediums in a crowd around it: commonly explained as a rite to find and drive out what harms the sleeper. A hunt brings in three kinds of game. A change is fixed by the calendar, three days each side of the day geng. At the end the travel goods and the axe are lost. The name 巽 may first have meant [[to kneel and set out offerings|xun-name]]. Wind and wood come from the trigram lore of the Ten Wings.",
-    "flow": "Entering comes after the Wanderer (56). The Xugua, a Ten Wings text, says the traveler has nowhere to be received, and so there is 巽, which it glosses as \"to enter\". The moment starts as wavering, goes low, repeats, and then finds its catch in the fourth line and its turning day in the fifth. Past that, yielding has nothing left to yield. The figure then turns over into [[兌|pair-xun-dui]]: what went in comes out as speech and joy. Each line is a point on that curve, not a kind of person.",
+    "flow": "Entering comes after the Traveler (56). The Xugua, a Ten Wings text, says the traveler has nowhere to be received, and so there is 巽, which it glosses as \"to enter\". The moment starts as wavering, goes low, repeats, and then finds its catch in the fourth line and its turning day in the fifth. Past that, yielding has nothing left to yield. The figure then turns over into [[兌|pair-xun-dui]]: what went in comes out as speech and joy. Each line is a point on that curve, not a kind of person.",
     "inner": "Attention can work as wind works. It does not push at a thought. It keeps coming from the same quarter, and the thought gives way. The second line goes under the bed: to the low, unlit part of the mind, with every helper it has. The danger the lines name is not softness. It is softness with no direction, which the third line repeats and the top line completes. There is no separate self here that chooses to yield. Yielding and resolve are one movement, as the beginning line shows with its [[warrior|warrior]].",
     "relating": "Influence in a family or a team is rarely one strong statement. It is the same thing said again, in the same direction, until it is simply how things are. The Great Image calls this [[giving the command again|repeat-command]]. The lines add the other side: the one who yields to everyone enters nothing. Line 2 asks many voices and stays central. Line 6 has agreed so far down that the means to decide are gone. To go along and to hold a direction need each other.",
     "body": "Wind does not strike. It leans. In the body this is slow, even pressure: a stretch held for a long breath, a hand that rests on a tight muscle and waits. Force meets resistance at the surface. Steady light pressure enters, because the tissue has time to let it in. Notice also the moment the third line names: pressing, letting go, pressing again without rest, which only tires both sides.",

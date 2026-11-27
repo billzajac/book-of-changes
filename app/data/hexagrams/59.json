@@ -12,13 +12,19 @@
     "zh": "亨，王假有廟，利涉大川，利貞。",
     "gloss": {
       "0": "flowing through; an offering received",
+      "2": "the king",
       "3": "(read gé) to arrive at, to come to",
+      "4": "a prefix before the noun 廟",
       "5": "ancestral temple",
+      "7": "fitting",
       "8": "to wade, to ford",
-      "10": "river"
+      "9": "great",
+      "10": "river",
+      "12": "fitting",
+      "13": "holding steady; a steady divining"
     },
     "rendering": [
-      "Flowing through.",
+      "[[Flowing through.|heng]]",
       "[[The king comes to the temple.|king-temple]]",
       "Fitting to [[cross the great river|wood-on-water]].",
       "Fitting to hold steady."
@@ -27,7 +33,7 @@
   "image": {
     "zh": "風行水上，渙；先王以享于帝立廟。",
     "rendering": [
-      "[[Wind moves over the water|wind-water]]: Dispersing.",
+      "[[Wind moves over the water|wind-water]]: [[Dispersing|huan-name]].",
       "The early kings made offerings to [[Di|di]]",
       "and set up temples."
     ]
@@ -40,13 +46,14 @@
         "0": "to use; by means of",
         "1": "to lift out, to rescue",
         "2": "horse",
-        "3": "strong, in its prime"
+        "3": "strong, in its prime",
+        "5": "in accord"
       },
       "rendering": [
-        "[[A rescue, by the strength of a horse.|horse]]",
+        "[[For the rescue, a strong horse.|horse]]",
         "[[In accord.|line-one-text]]"
       ],
-      "comment": "The beginning line is open, at the bottom of the water trigram. It is the only line that does not name 渙. The scattering has just started, and here the fitting act is quick help with a strong animal. The small image says only 順也: \"it goes along\". The open line does not rescue by its own force. It uses the horse, which most readers take as the firm second line just above it. At the start, what has begun to come apart can still be lifted out whole."
+      "comment": "The beginning line is open, at the bottom of the water trigram. It is the only line that does not name 渙. The scattering has just started, and here the fitting act is quick help with a strong animal. The small image says only 順也: \"it goes along\". The open line uses the horse, which a common later reading takes as the firm second line just above it. At the start, what has begun to come apart can still be lifted out whole."
     },
     {
       "label": "九二",
@@ -54,10 +61,13 @@
       "gloss": {
         "0": "dispersing; water spreading",
         "1": "to run, to rush",
-        "3": "a low table or armrest; a support"
+        "2": "its, one's own",
+        "3": "(for 几) a low table or armrest; a support",
+        "5": "regret",
+        "6": "to be gone, to fall away"
       },
       "rendering": [
-        "[[Dispersing|anaphora]]: a run for [[the thing to lean on|support]].",
+        "[[Dispersing|anaphora]]: running to [[its armrest|support]].",
         "Regret falls away."
       ],
       "comment": "The second line is firm in the middle of the water trigram, the place of danger. Things are in flood, and the line runs to what holds it up. 机 is the low stand a seated person rests an arm on. The Tuan says of this line 剛來而不窮: \"[[the firm comes and is not used up|tuan-positions]]\". The small image says 得願也, \"it gets what it wished\". When everything spreads out, to find one's support is not a retreat. Regret was near, and it falls away."
@@ -66,8 +76,11 @@
       "label": "六三",
       "zh": "渙其躬，无悔。",
       "gloss": {
+        "0": "dispersing; water spreading",
         "1": "its, one's own",
-        "2": "the body; one's own person"
+        "2": "the body; one's own person",
+        "4": "no, without",
+        "5": "regret"
       },
       "rendering": [
         "Dispersing [[its own body|own-body]].",
@@ -79,44 +92,60 @@
       "label": "六四",
       "zh": "渙其群，元吉。渙有丘，匪夷所思。",
       "gloss": {
+        "0": "dispersing; water spreading",
+        "1": "its, one's own",
         "2": "herd, flock, group",
         "4": "source",
+        "5": "in accord",
+        "7": "dispersing; water spreading",
+        "8": "there is",
         "9": "hill, mound",
         "11": "not",
         "12": "level, ordinary",
+        "13": "that which (makes the next verb a noun)",
         "14": "to think"
       },
       "rendering": [
         "Dispersing [[its herd|herd]]: in accord at the source.",
-        "Dispersing, and [[there is a hill|hill]].",
-        "Not what an ordinary mind would think of."
+        "Dispersing: [[there is a hill|hill]].",
+        "Not what the ordinary think of."
       ],
-      "comment": "The fourth line is open in an open place, the first line of the wind. It has no partner below, since the beginning line is also open, and it stands next to the firm fifth. It lets its own group break up. The line gives this the highest word, 元吉. Then the surprise: out of the scattering a hill rises. The small image says 光大也, \"bright and great\". A small gathering is given up, and a larger one forms that no one planned."
+      "comment": "The fourth line is open in an open place, the first line of the wind. It stands next to the firm fifth. The line gives the dispersing of the herd its highest word, 元吉. Wang Bi reads a minister who clears away the dangers of the group, and who must still keep in mind the mounds that are not yet level. A later reading, which Legge follows, has a private group dissolve and a greater gathering rise like a hill. The small image says 光大也, \"bright and great\"."
     },
     {
       "label": "九五",
       "zh": "渙汗其大號，渙王居，无咎。",
       "gloss": {
+        "0": "dispersing; water spreading",
         "1": "sweat",
+        "2": "its",
         "3": "great",
         "4": "a cry, a call, a proclamation",
-        "8": "dwelling; to dwell; stores"
+        "6": "dispersing; water spreading",
+        "7": "the king",
+        "8": "to dwell, to stay in a place; a dwelling; stores",
+        "10": "no, without",
+        "11": "fault"
       },
       "rendering": [
-        "Dispersing like [[sweat, the great cry|sweat]].",
-        "Dispersing: [[the king's dwelling|king-dwells]].",
+        "Dispersing like [[sweat, its great cry|sweat]].",
+        "Dispersing: [[the king stays in place|king-dwells]].",
         "No fault."
       ],
-      "comment": "The fifth line is firm, central, and correct: the king of the judgment. From this place a great call goes out the way sweat leaves the body, from every pore at once, and it does not come back. Then the line shows the king's own dwelling in the dispersing: either his stores are given out, or he stays at the center while all else moves. The small image chooses the second: 正位也, \"the place is correct\". The center holds by letting everything pass through it."
+      "comment": "The fifth line is firm, central, and correct: the king of the judgment. From this place a great call goes out the way sweat leaves the body, from every pore at once, and it does not come back. Then the line sets the king in the dispersing. We read with the small image, 正位也, \"the place is correct\": the king stays in the king's place while all else moves. Wang Bi says that only the king may hold this place. Another reading has the king's stores given out."
     },
     {
       "label": "上九",
       "zh": "渙其血，去逖出，无咎。",
       "gloss": {
+        "0": "dispersing; water spreading",
+        "1": "its",
         "2": "blood; (read as 恤) worry",
         "4": "to go away",
         "5": "far; (read as 惕) fear",
-        "6": "to go out"
+        "6": "to go out",
+        "8": "no, without",
+        "9": "fault"
       },
       "rendering": [
         "Dispersing [[its blood|blood]].",
@@ -149,7 +178,7 @@
     "di": {
       "kind": "gap",
       "title": "帝: Di",
-      "body": "帝 was the highest power in Shang religion, above the royal ancestors, who sent rain, harvest, and defeat. The Zhou joined Di to 天, the sky. Missionary translators made 帝 the God of the Bible; Legge did so on purpose. The word is not that. Di has no creation story, no scripture, and no jealousy, and offerings reach Di through the ancestors. We leave the name in Chinese. The Great Image says that the early kings answered a scattering time with an offering and a building, not with force."
+      "body": "帝 was the highest power in Shang religion, above the royal ancestors. The oracle bones ask Di about rain, harvest, and defeat. The Zhou joined Di to 天, the sky, and the two words then overlap. Missionary translators made 帝 the God of the Bible; Legge did so on purpose. The word has its own history, and we leave the name in Chinese. This Great Image, a Ten Wings text, names two acts: offerings to Di, and the setting up of temples. Kong Yingda's sub-commentary divides them: the kings offer to Di on high to announce great peace, and they build ancestral temples to offer to the forebears. The early kings answer a scattering time with an offering and a building."
     },
     "horse": {
       "kind": "wordplay",
@@ -159,7 +188,7 @@
     "line-one-text": {
       "kind": "variant",
       "title": "用拯馬壯，吉: where the line ends",
-      "body": "The line reads 用拯馬壯，吉, and ends there. Some copies add 悔亡, \"regret falls away\", after 吉. The standard printed text does not have it in this line. 悔亡 stands in the second line, 渙奔其机，悔亡, and Legge's version of line one has no such words. The extra pair was most likely carried down from line two. The sense changes little: with or without it, the line is in accord."
+      "body": "The line reads 用拯馬壯，吉, and ends there. The Mawangdui silk manuscript is reported to add 悔亡, \"regret falls away\", after 吉. The received text does not have it in this line. 悔亡 stands in the second line, 渙奔其机，悔亡, and Legge's version of line one has no such words. If the report is right, the pair may have come into line one from line two. The sense changes little: with or without it, the line is in accord."
     },
     "anaphora": {
       "kind": "wordplay",
@@ -168,8 +197,12 @@
     },
     "support": {
       "kind": "variant",
-      "title": "机: a low table, or steps",
-      "body": "机 here is the old form of 几: a low stand or armrest used by a person sitting on a mat. By extension it is anything to lean on. The commentary tradition reads the line as running to one's support, and many take the support to be the beginning line or the center itself. The Mawangdui silk manuscript is reported to read 階, \"steps\", for 机: the flood runs up to the stairs. That reading makes 渙 real water. Legge's \"contrivance (for security)\" is a guess from the later sense of 机 as \"device\"."
+      "title": "机: an armrest, or steps",
+      "body": "机 here stands for 几: a low stand or armrest used by a person sitting on a mat. The Shuowen gives 几 as the picture of the stand, and 机 as the name of a tree; the tree word is borrowed here. Wang Bi glosses 机 as 承物者, \"what bears a thing up\". He takes it to be the beginning line: the second line runs to it and finds rest. The Mawangdui silk manuscript is reported to read 階, \"steps\", for 机: the flood runs up to the stairs. That reading makes 渙 real water. Legge writes \"contrivance (for security)\", and the furniture is gone.",
+      "src": [
+        "說文解字 几部",
+        "說文解字 木部"
+      ]
     },
     "own-body": {
       "kind": "gap",
@@ -179,12 +212,12 @@
     "herd": {
       "kind": "gap",
       "title": "群: the herd",
-      "body": "群 has 羊, a sheep, in it. It is a flock, and then any group of one's own kind. To disperse the 群 is to break up the party, the clique, the circle that stands together against others. Wang Bi and the Song readers, [[and Legge after them|legge-state]], praise this: private groupings dissolve so that a common one can form. The line itself gives 元吉, its strongest approval, and then shows the result as a hill. Note that the group is not attacked. It is one more thing that melts when the wind is right."
+      "body": "群 has 羊, a sheep, in it. It is a flock, and then any group of one's own kind. To disperse the 群 is to break up the party, the clique, the circle that stands together against others. Song readers, [[and Legge after them|legge-state]], praise this: private groupings dissolve so that a common one can form. Wang Bi reads another object: 散群之險, the line disperses the dangers of the group, and the group stays. The line itself gives 元吉, its strongest approval, and then shows the result as a hill. In neither reading is the group attacked."
     },
     "hill": {
       "kind": "gap",
       "title": "渙有丘，匪夷所思",
-      "body": "\"Dispersing, there is a hill.\" A 丘 is a mound: earth that has collected. The line puts scattering and heaping in one phrase. Readers take it two ways: the dispersing leaves one great gathering standing, or the dispersing goes on until it reaches even the hill. 匪夷所思 is \"not what the level (ordinary) would think\". It became a common saying in modern Chinese for something beyond imagining. The source of that saying is this line. What it first described is this turn: a letting go that gathers."
+      "body": "\"Dispersing, there is a hill.\" A 丘 is a mound: earth that has collected. The line puts scattering and heaping in one phrase. Readers take it two ways: the dispersing leaves one great gathering standing, or the dispersing goes on until it reaches even the hill. 匪夷所思 is \"not what the level (ordinary) would think\". Wang Bi gives a third reading: the 丘 is a mound that is not yet level (匪夷), a care to keep in mind even with 元吉. The four characters became a common saying in modern Chinese for something beyond imagining. The source of that saying is this line. In the second reading, it first described this turn: a letting go that gathers."
     },
     "sweat": {
       "kind": "image",
@@ -197,12 +230,12 @@
     "king-dwells": {
       "kind": "gap",
       "title": "渙王居: two ways to cut the phrase",
-      "body": "The three characters can be parsed in two ways. One: 渙 is a verb and 王居 its object, \"disperse the king's stores\" (居 as what is laid up). The king opens the granaries in a scattering time. Two: 王居 is a clause, \"amid the dispersing, the king stays\". The small image supports the second: 王居无咎，正位也, \"the king stays, no fault: the place is correct\". We render \"the king's dwelling\" and let both stand. In both, the center is not exempt from the dispersing. It gives out, or it stays put inside it."
+      "body": "The three characters can be parsed in two ways. One: 渙 is a verb and 王居 its object, \"disperse the king's stores\" (居 as what is laid up). The king opens the granaries in a scattering time. Two: 王居 is a clause, \"amid the dispersing, the king stays in place\". The small image supports the second: 王居无咎，正位也, \"the king stays, no fault: the place is correct\". Wang Bi reads the same way: 唯王居之，乃得无咎, \"only when the king holds the place is there no fault\". We render the second. In both readings the center is inside the dispersing. It gives out, or it holds its place."
     },
     "blood": {
       "kind": "variant",
       "title": "血 and 逖: blood and distance, or worry and fear",
-      "body": "Hexagram 9 line 4 reads 血去惕出: \"blood goes, fear leaves\". The last line of 渙 is very close: 渙其血，去逖出. Many commentators think the two are one formula. They read 血 as a loan for 恤, \"worry\", and 逖 \"far\" as a loan for 惕, \"fear\": worry disperses, fear goes out. Others keep the plain characters: blood, and going far away. We render the characters as written, since our rule is to keep the text. Either way something that hurt is released, and the line ends in 无咎."
+      "body": "Hexagram 9 line 4 reads 血去惕出: \"blood goes, fear leaves\". The last line of 渙 is very close: 渙其血，去逖出. Many commentators think the two are one formula. They read 血 as a loan for 恤, \"worry\", and 逖 \"far\" as a loan for 惕, \"fear\": worry disperses, fear goes out. Others keep the plain characters: blood, and going far away. We render the characters as written. Kong Yingda also keeps them: 血 is a wound, and 逖 is \"far\". Either way something that hurt is released, and the line ends in 无咎."
     },
     "tuan-positions": {
       "kind": "position",
@@ -230,14 +263,19 @@
     "legge-state": {
       "kind": "legge",
       "title": "Legge's state in disorder",
-      "body": "Legge reads the whole figure as politics: the minds of the people are scattered and estranged, and the lines show how a ruler brings them back. So the third line \"shows its subject discarding any regard to his own person\", and the fourth \"scattering the (different) parties (in the state)\". He even supplies what the hill is made of: \"good men standing out, a crowd\". This follows Cheng Yi closely and makes good sense of the Tuan. It also turns dispersing into a problem to be remedied. In the lines, 渙 is more often the thing that brings accord."
+      "body": "Legge reads the whole figure as politics: the minds of the people are scattered and estranged, and the lines show how a ruler brings them back. So the third line \"shows its subject discarding any regard to his own person\", and the fourth \"scattering the (different) parties (in the state)\". He even supplies what the hill is made of: \"good men standing out, a crowd\". This follows the Song reading and makes good sense of the Tuan. It also turns dispersing into a problem to be remedied. In the lines, 渙 is more often the thing that brings accord."
+    },
+    "heng": {
+      "kind": "gap",
+      "title": "亨: flowing through",
+      "body": "亨 is the first word of the judgment. In early writing 亨 and 享, \"to offer, to be received\", were one word: the offering is made, it is accepted, and the matter goes through. The Great Image of this hexagram uses the other form, 享于帝, \"offerings to Di\". The Tuan repeats 渙，亨 and gives its reason in the lines: the firm second line comes and is not used up, and the open fourth line has its place outside. In a hexagram named for water that spreads, the flow is close to the plain sense of the word."
     }
   },
   "lenses": {
     "ground": "The [[name|huan-name]] is water flowing out and apart. The judgment is a rite: the king arrives at the ancestral temple; a river crossing is favorable. The lines are a chant on one word. A strong horse pulls someone out. Then the dispersing touches a low table (or, in a reported old reading, the steps), a body, a herd, a hill, the king's house, and blood. Some Bronze Age readings take all of it as a flood rising through a settlement. Others see a rite of cleansing. The chant form is certain; the scene is not.",
     "flow": "The Xugua says: 說而后散之, after delight comes scattering. The joy of 兌 loosens what was tight, and it spreads. The lines move from rescue (1) and support (2) to letting go of the body (3) and the group (4). At the fifth line the dispersing becomes a gift from the center, and at the top the wound itself goes. Then the figure turns over into [[節, Measure|pair-huan-jie]]: the water finds banks. Dispersing is the outward half of one breath.",
     "inner": "Much of what is called \"I\" is a set of lumps: a held grievance, a position, a body braced against the day. The third line does not fight these. It shows the body dispersed, with no regret. The fourth line goes further: the inner faction, the circle of \"my kind\", dissolves, and a hill appears that the ordinary mind did not expect. Nothing is thrown away in this. Ice and water are one stuff. When the hardness goes, what was inside it is still present, and it now reaches everywhere.",
-    "relating": "Groups harden. A team becomes a faction; a family becomes a wall. The fourth line gives its highest word to the breaking up of [[one's own herd|herd]]. That is not disloyalty. It is what lets a wider belonging form. The fifth line adds the leader's part: say the large thing openly, to everyone, [[the way sweat comes|sweat]], and open what the center has stored. The judgment adds the rite. People who are spread out stay one people when there is a place where they stand together before something older than their quarrel.",
+    "relating": "Groups harden. A team becomes a faction; a family becomes a wall. The fourth line gives its highest word to the breaking up of [[one's own herd|herd]]. That is not disloyalty. It is what lets a wider belonging form. The fifth line adds the leader's part: say the large thing openly, to everyone, [[the way sweat comes|sweat]], and hold the place at the center while all else moves. The judgment adds the rite. People who are spread out stay one people when there is a place where they stand together before something older than their quarrel.",
     "body": "Wind over water is breath over the fluid body. Find a place that is held: the belly, the shoulders, the root of the tongue. Do not stretch it. Breathe as if the breath moved across its surface, and let the hardness thin at the edges first. Sweat is the fifth line's image: the body disperses heat through the whole skin at once. After work that brings a sweat, notice how the outline of the body feels wider and less exact.",
     "practice": "Name one lump you are carrying today: a resentment, a fixed plan, an \"us\" that needs a \"them\". Write it in one line. Then do one small dispersing act. Say the thing you were holding back, plainly, to the person it concerns. Or give away something you were storing for no reason. Or walk until you sweat. In the evening, look for the hill: what gathered that you did not arrange?"
   },

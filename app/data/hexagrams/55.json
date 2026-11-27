@@ -22,10 +22,10 @@
       "11": "the middle"
     },
     "rendering": [
-      "Flowing through.",
+      "[[Flowing through.|heng]]",
       "[[The king arrives at this.|king-arrives]]",
       "[[Do not grieve.|no-grief]]",
-      "[[Right for the sun at midday.|midday]]"
+      "[[Right at midday.|midday]]"
     ]
   },
   "image": {
@@ -42,18 +42,21 @@
       "zh": "遇其配主，雖旬无咎，往有尚。",
       "gloss": {
         "0": "to meet, to come upon",
+        "1": "its, one's own",
         "2": "a match, a mate, an equal",
         "3": "lord, host, master",
         "5": "although, even",
         "6": "the ten-day week; a full round",
+        "7": "no, without",
         "8": "fault",
         "10": "going",
+        "11": "has, there is",
         "12": "honor, esteem; to add"
       },
       "rendering": [
         "Meeting the [[lord who is a match|two-lords]].",
         "[[Even for a full ten days|ten-days]]: no fault.",
-        "Going has its honor."
+        "Going has honor."
       ],
       "comment": "The firm line at the bottom, the first light of the lower trigram, 離. It meets its match: the fourth line, which is also firm and is the first line of the thunder above. Light needs movement and movement needs light, and here the two find each other. The line gives the meeting a term, a ten-day week. Inside that term nothing is at fault."
     },
@@ -62,14 +65,17 @@
       "zh": "豐其蔀，日中見斗，往得疑疾，有孚發若，吉。",
       "gloss": {
         "0": "abundant; to make great",
+        "1": "its; the",
         "2": "a screen or awning of mats",
         "4": "sun",
         "5": "middle",
-        "6": "to see; to appear",
+        "6": "to see; or, read xiàn, to appear",
         "7": "the Dipper",
         "9": "going",
+        "10": "to get, to obtain",
         "11": "doubt, suspicion",
         "12": "affliction; hatred",
+        "14": "there is",
         "15": "trust",
         "16": "to shoot forth, to open",
         "17": "a suffix: \"-like\"",
@@ -79,22 +85,27 @@
         "Abundant, the [[screens|screen]]:",
         "at midday [[the Dipper is seen|dipper]].",
         "Going brings [[doubt and affliction|doubt]].",
-        "There is trust, and it breaks open:",
+        "There is trust, breaking forth:",
         "in accord."
       ],
-      "comment": "The open line in the center of the lower trigram, the heart of the light. But the screens are so great that stars show at noon. A step forward into this dark is met with suspicion. The line turns on 孚, trust: a bond that holds in the dark and opens of itself. Nothing is pushed. The Small Image says that trust brings out the intent."
+      "comment": "The open line in the center of the lower trigram, the heart of the light. But the screens are so great that stars show at noon. A step forward into this dark is met with suspicion. The line turns on 孚, trust: a bond that holds in the dark. The line names no one who opens it. We read the trust itself as what breaks forth. The Small Image reads 信以發志: by good faith, the intent is brought out."
     },
     {
       "label": "九三",
       "zh": "豐其沛，日中見沬，折其右肱，无咎。",
       "gloss": {
         "0": "abundant",
+        "1": "its; the",
         "2": "a flood of water; read by many as a banner or curtain",
+        "4": "sun; day",
+        "5": "middle",
         "6": "to see",
         "7": "read as \"dim\": faint stars, or a named small star",
         "9": "to break",
+        "10": "its, one's own",
         "11": "right",
         "12": "the upper arm",
+        "14": "no, without",
         "15": "fault"
       },
       "rendering": [
@@ -110,10 +121,14 @@
       "zh": "豐其蔀，日中見斗，遇其夷主，吉。",
       "gloss": {
         "0": "abundant",
+        "1": "its; the",
         "2": "a screen of mats",
+        "4": "sun; day",
+        "5": "middle",
         "6": "to see",
         "7": "the Dipper",
         "9": "to meet",
+        "10": "its, one's own",
         "11": "level, equal; also to wound; also the eastern peoples",
         "12": "lord, host",
         "14": "in accord"
@@ -132,6 +147,7 @@
       "gloss": {
         "0": "coming",
         "1": "a pattern, a bright design; a section of music or text",
+        "3": "there is",
         "4": "celebration, blessing",
         "5": "praise",
         "7": "in accord"
@@ -141,22 +157,28 @@
         "There is celebration, there is praise.",
         "In accord."
       ],
-      "comment": "The open line in the center of the upper trigram, the place of the ruler. After three lines of darkness, light arrives, and it arrives as 來, a coming. The open line does not produce the brightness. It lets the brightness in. This is the abundance that the judgment meant: the king \"arrives at\" it. It is received at the center, and the celebration is shared."
+      "comment": "The open line in the center of the upper trigram, the place of the ruler. After three lines of darkness, light arrives, and it arrives as 來, a coming. We read the brightness as what comes, and the open center as the place that receives it. Wang Bi reads the other way: the open line comes to the honored place and makes its own brightness plain. Each reading has celebration and praise at the center."
     },
     {
       "label": "上六",
       "zh": "豐其屋，蔀其家，窺其戶，闃其无人，三歲不覿，凶。",
       "gloss": {
         "0": "to make great",
+        "1": "its; the",
         "2": "house, roof",
         "4": "to screen",
+        "5": "its; the",
         "6": "household, family",
         "8": "to peer, to look through a gap",
+        "9": "its; the",
         "10": "a door",
         "12": "silent, empty",
+        "13": "here a particle after 闃: \"silent, it is\"",
+        "14": "no, without; there is no",
         "15": "person",
         "17": "three",
         "18": "year",
+        "19": "not",
         "20": "to see, to meet face to face",
         "22": "out of accord"
       },
@@ -165,7 +187,7 @@
         "Screened, the household.",
         "[[A look through the door|peer]]:",
         "silent, nobody there.",
-        "[[Three years, and nothing seen.|three-years]]",
+        "[[Three years, no one seen.|three-years]]",
         "Out of accord."
       ],
       "comment": "The open line at the top, the end of the movement. The house has become very great and the family is hidden inside it. A look through the door finds silence. Fullness that is kept turns into a wall. The Small Image says 自藏也: this is self-hiding. The next hexagram begins from here: the one whose house is empty is on the road."
@@ -183,7 +205,7 @@
     "king-arrives": {
       "kind": "gap",
       "title": "王假之: The King Arrives",
-      "body": "假 is read gé here, as the word 格, \"to arrive, to come to\". The same verb is in hexagrams 37, 45, and 59: the king arrives at the house, at the temple. In those places it is the approach of a king to a rite, and of the spirits to an offering. Here the object is only 之, \"this\". The Tuan reads: only a king can reach such greatness. Another reading: the king comes to the place where the full vessel is offered. We keep \"arrives at this\"."
+      "body": "假 is read gé here, as the word 格, \"to arrive, to come to\". The same verb is in hexagrams 37, 45, and 59: the king arrives at the house, at the temple. In those places it is the approach of a king to a rite, and of the spirits to an offering. Here the object is only 之, \"this\". The Tuan explains with 尚大也: the king \"honors greatness\". Kong Yingda's sub-commentary adds that one without the qualities of a king cannot arrive at it. Another reading: the king comes to the place where the full vessel is offered. We keep \"arrives at this\"."
     },
     "no-grief": {
       "kind": "gap",
@@ -213,7 +235,7 @@
     "ten-days": {
       "kind": "gap",
       "title": "旬: Ten Days, or \"Equal\"",
-      "body": "旬 is the ten-day week of the Shang and Zhou calendar. Divinations on the oracle bones often ask about the coming ten days. So 雖旬无咎 can be read \"even for a whole ten-day week, no fault\". The Small Image supports a time limit: 過旬災也, \"past the ten days there is disaster\". Wang Bi's reading is reported to take 旬 as 均, \"equal\": although the two are equals, no fault. Legge follows that: \"Though they are both of the same character\". We keep the calendar sense."
+      "body": "旬 is the ten-day week of the Shang and Zhou calendar. Divinations on the oracle bones often ask about the coming ten days. So 雖旬无咎 can be read \"even for a whole ten-day week, no fault\". The Small Image supports a time limit: 過旬災也, \"past the ten days there is disaster\". Wang Bi glosses 旬 as 均, \"equal\": both lines are firm, and although the two are equals, there is no fault. Legge follows that: \"Though they are both of the same character\". We keep the calendar sense."
     },
     "screen": {
       "kind": "gap",
@@ -236,12 +258,12 @@
     "doubt": {
       "kind": "gap",
       "title": "Doubt and Affliction",
-      "body": "往得疑疾: going, one gets 疑 and 疾. 疑 is doubt or suspicion. 疾 is illness, and also hatred. So the phrase can mean \"a sickness of doubt\" in the one who goes, or \"suspicion and hatred\" from those who are met. Then 有孚發若: there is 孚, trust, and it 發, shoots forth, like an arrow or a bud. Bronze Age readings take 孚 as captives. We keep the term-table word. The grammar gives no agent: the trust opens."
+      "body": "往得疑疾: going, one gets 疑 and 疾. 疑 is doubt or suspicion. 疾 is illness, and also hatred. So the phrase can mean \"a sickness of doubt\" in the one who goes, or \"suspicion and hatred\" from those who are met. Then 有孚發若: there is 孚, trust, and it 發, shoots forth, like an arrow or a bud. Bronze Age readings take 孚 as captives. We keep the term-table word. The line names no agent. We read the trust as what breaks forth. The Small Image reads 信以發志: by good faith a person brings the intent out."
     },
     "curtains": {
       "kind": "variant",
       "title": "沛 and 沬: Two Hard Words",
-      "body": "沛 as written means a flood or a marsh. Many old commentators read it as a loan for a word that means a banner or a curtain, parallel to the screens of line two. 沬 is read as 昧, \"dim\": small faint stars, or by one old gloss a small star near the Dipper. Legge writes \"the (small) Mei star\". Manuscripts are reported to have other characters in both places. The sense of the pair of lines is steady: a thicker cover, and smaller stars. We translate \"curtains\" and \"faint stars\"."
+      "body": "沛 as written means a flood or a marsh. Many old commentators read it as a loan for a word that means a banner or a curtain, parallel to the screens of line two. 沬 is read as 昧, \"dim\": small faint stars, or by one old gloss a small star near the Dipper. Legge writes \"(the small) Mei star\". Manuscripts are reported to have other characters in both places. The sense of the pair of lines is steady: a thicker cover, and smaller stars. We translate \"curtains\" and \"faint stars\"."
     },
     "right-arm": {
       "kind": "image",
@@ -251,7 +273,7 @@
     "pattern-comes": {
       "kind": "gap",
       "title": "來章: What Comes?",
-      "body": "章 is a visible pattern: a design on cloth, an emblem, a clear section of music. In hexagrams 2 and 44 the phrase is 含章, \"a pattern held within\". Here the pattern \"comes\". The commentary tradition reads: the ruler brings in people of bright ability. Legge has \"bringing around him the men of brilliant ability\". In the eclipse reading, the light returns. We write \"bright pattern comes\", with no agent, as the Chinese has none."
+      "body": "章 is a visible pattern: a design on cloth, an emblem, a clear section of music. In hexagrams 2 and 44 the phrase is 含章, \"a pattern held within\". Here the pattern \"comes\". Wang Bi reads 來 as the open line coming to the honored fifth place, where it makes its own brightness plain. A later reading, which Legge follows, makes 來 causative: \"bringing around him the men of brilliant ability\". In the eclipse reading, the light returns. The line names no agent. We write \"bright pattern comes\" and leave the question open."
     },
     "peer": {
       "kind": "wordplay",
@@ -261,7 +283,7 @@
     "three-years": {
       "kind": "wordplay",
       "title": "Three Years Unseen",
-      "body": "三歲不覿, \"for three years, not seen\", is also in hexagram 47, first line, where a person enters a dark valley. 覿 is \"to meet face to face\", a formal word for a visit or an audience. \"Three years\" in the Zhouyi is a long, full term. The line does not say who is not seen. The owner sees nobody, and nobody sees the owner."
+      "body": "三歲不覿, \"for three years, not seen\", is also in hexagram 47, first line, where a person enters a dark valley. 覿 is \"to meet face to face\", a formal word for a visit or an audience. \"Three years\" in the Zhouyi is a long, full term. The line does not say who is not seen. Either the owner stays unseen, or the one at the door meets nobody. Wang Bi takes the first: the owner hides deep, and after three years is still not seen."
     },
     "pair-traveler": {
       "kind": "pair",
@@ -271,7 +293,12 @@
     "legge-ruler": {
       "kind": "legge",
       "title": "Legge's Darkened Ruler",
-      "body": "Legge fills the second line with a story in brackets: \"(If he go and try to enlighten his ruler who is thus emblemed), he will make himself to be viewed with suspicion and dislike.\" The screens become the dullness of a king, and the subject of the line becomes a loyal minister. This is the Song reading, and it gives the six lines one plot. The price is that the sky leaves the text. Legge's minister \"can see from them the constellation of the Bushel\", and he reads this only as a figure of speech."
+      "body": "Legge fills the second line with a story in brackets: \"If he go (and try to enlighten his ruler who is thus emblemed), he will make himself to be viewed with suspicion and dislike.\" The screens become the dullness of a king, and the subject of the line becomes a loyal minister. This is the Song reading, and it gives the six lines one plot. The price is that the sky leaves the text. Legge's minister \"can see from them the constellation of the Bushel\", and he reads this only as a figure of speech."
+    },
+    "heng": {
+      "kind": "gap",
+      "title": "亨: flowing through",
+      "body": "亨 is the first word of the judgment. In early writing 亨 and 享, \"to offer, to be received\", were one word: the offering is made, it is accepted, and the matter goes through. The name of this hexagram is a dish filled for an offering, so the old sense is near. Wang Bi joins the word to the king in one phrase: 大而亨者，王之所至, \"what is great and flows through is what the king arrives at\". The flow here belongs to the full hour, and the Tuan says at once that the full hour turns."
     }
   },
   "lenses": {

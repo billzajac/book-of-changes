@@ -16,14 +16,14 @@
       "3": "holding steady; a steady divining"
     },
     "rendering": [
-      "Flowing through.",
+      "[[Flowing through.|formula]]",
       "[[Fitting to hold steady.|formula]]"
     ]
   },
   "image": {
     "zh": "麗澤，兌；君子以朋友講習。",
     "rendering": [
-      "[[Lake joined to lake|joined-lakes]]: Delight.",
+      "[[Lake joined to lake|joined-lakes]]: [[Delight|dui-name]].",
       "The cultivated one, with friends,",
       "[[talks things through and practices|friends-practice]]."
     ]
@@ -34,7 +34,8 @@
       "zh": "和兌，吉。",
       "gloss": {
         "0": "in tune; to answer in song; harmony",
-        "1": "delight; to open; to speak"
+        "1": "delight; to open; to speak",
+        "3": "in accord"
       },
       "rendering": [
         "[[Delight in tune.|in-tune]]",
@@ -47,6 +48,8 @@
       "zh": "孚兌，吉，悔亡。",
       "gloss": {
         "0": "trust; a pledge; (early) captives",
+        "1": "delight; to open; to speak",
+        "3": "in accord",
         "5": "regret",
         "6": "to be gone"
       },
@@ -60,22 +63,27 @@
       "label": "六三",
       "zh": "來兌，凶。",
       "gloss": {
-        "0": "to come; to bring in"
+        "0": "to come; to bring in",
+        "1": "delight; to open; to speak",
+        "3": "out of accord"
       },
       "rendering": [
         "[[Delight that comes.|coming-delight]]",
         "[[Out of accord.|legge-pleasure]]"
       ],
-      "comment": "The third line is open in a firm place, at the top of the lower lake. It is [[the mouth of the trigram|two-mouths]], with nothing firm of its own beneath the opening. 來 means \"coming\": movement toward the inside and down. Delight comes in from outside, or is called in. The line does not condemn pleasure. It marks a direction that moves against this moment: a joy that must arrive from elsewhere empties the one who waits for it."
+      "comment": "The third line is open in a firm place, at the top of the lower lake. It is [[the mouth of the trigram|two-mouths]]: the one open line, on top of two firm lines. 來 means \"coming\": movement toward the inside and down. Delight comes in from outside, or is called in. Wang Bi reads a person who comes to seek delight from a place that is not correct: a flatterer. The verdict is 凶. It falls on this direction of delight, the one that must be brought in from elsewhere."
     },
     {
       "label": "九四",
       "zh": "商兌，未寧，介疾有喜。",
       "gloss": {
         "0": "to weigh, to bargain, to discuss",
+        "1": "delight; to open; to speak",
+        "3": "not yet",
         "4": "at rest, settled",
         "6": "boundary; to set apart; firm",
         "7": "sickness; haste",
+        "8": "there is",
         "9": "joy; (of sickness) recovery"
       },
       "rendering": [
@@ -91,19 +99,21 @@
         "0": "trust",
         "1": "in, toward",
         "2": "to peel, to strip (name of hexagram 23)",
-        "5": "at the edge; danger; a whetstone"
+        "4": "there is",
+        "5": "at the edge: danger; the word also names a whetstone"
       },
       "rendering": [
         "[[Trust in what strips away.|bo]]",
-        "There is an edge."
+        "At the edge."
       ],
-      "comment": "The fifth line is firm, central, and in its correct place: the best seat in the figure. Its nearest neighbor is the open top line, the mouth of the upper lake, which draws. The line says that trust goes toward the thing that peels the firm away, as in hexagram 23. It does not say \"out of accord\". It says 有厲: an edge is present. The seat of the ruler is exactly where pleasing words gather, and where [[joy is used to rule|tuan-people]], and so it is where the ground thins."
+      "comment": "The fifth line is firm, central, and in its correct place: the best seat in the figure. Its nearest neighbor is the open top line, the mouth of the upper lake, which draws. The line says that trust goes toward the thing that peels the firm away, as in hexagram 23. It says 有厲: there is danger, and the line stands at the edge. The seat of the ruler is exactly where pleasing words gather, and where [[joy is used to rule|tuan-people]], and so it is where the ground thins."
     },
     {
       "label": "上六",
       "zh": "引兌。",
       "gloss": {
-        "0": "to draw, to pull; to draw out, to prolong"
+        "0": "to draw, to pull; to draw out, to prolong",
+        "1": "delight; to open; to speak"
       },
       "rendering": [
         "[[Delight drawn out.|drawn-out]]"
@@ -125,7 +135,7 @@
     "friends-practice": {
       "kind": "wings",
       "title": "朋友講習 and the first line of the Analects",
-      "body": "The Great Image says 君子以朋友講習: the cultivated one, with friends, 講 (explains, talks through) and 習 (practices, repeats). Readers have long heard here the opening of the Analects: 學而時習之，不亦說乎？有朋自遠方來，不亦樂乎？ \"To learn and at the right times to practice it: is that not a delight? To have friends come from far: is that not a joy?\" The same three words meet: 說, 朋, 習. The Ten Wings layer turns the trigram's mouth into conversation. Joy is not a private state. It is what happens between people who are learning something.",
+      "body": "The Great Image says 君子以朋友講習: the cultivated one, with friends, 講 (explains, talks through) and 習 (practices, repeats). Readers have long heard here the opening of the Analects: 學而時習之，不亦說乎？有朋自遠方來，不亦樂乎？ \"To learn and at the right times to practice it: is that not a delight? To have friends come from far: is that not a joy?\" The same words meet: 朋 and 習 in the Great Image, and 說, which is the Tuan's gloss of 兌. The Ten Wings layer turns the trigram's mouth into conversation. Joy is not a private state. It is what happens between people who are learning something.",
       "src": [
         "論語 學而"
       ]
@@ -133,17 +143,20 @@
     "in-tune": {
       "kind": "gap",
       "title": "和: harmony as answering",
-      "body": "和 is usually put into English as \"harmony\" or \"peace\", which sound like a calm state. The older sense is musical and active: to sing in answer, to blend one's note with another. The same character, read hè, is in hexagram 61 line 2, where the young crane answers the call. Harmony in this sense needs difference. Two notes that are the same are not in tune; they are one note. The beginning line has no partner line, so some commentators read its harmony as accord with the time itself."
+      "body": "和 is usually put into English as \"harmony\" or \"peace\", which sound like a calm state. The older sense is musical and active: to sing in answer, to blend one's note with another. The same character, read hè, is in hexagram 61 line 2, where the young crane answers the call. Harmony in this sense needs difference. Two notes that are the same are not in tune; they are one note. The beginning line has no partner line. Wang Bi reads its harmony from that fact: it is tied to no faction, and its delight does not flatter."
     },
     "trust-delight": {
       "kind": "gap",
       "title": "孚: trust, and what trust was",
-      "body": "We render 孚 as \"trust\" throughout the book. The Shuowen gives two senses: a bird brooding on eggs, and 信, good faith. Bronze Age readings take 孚 in the Zhouyi as \"captives\" taken in war, or as a pledge. All of these are bonds. In this line the commentary tradition reads the firm, central second line as having its trust inside, so that its delight is real. The same 孚 comes back in the fifth line, where it bonds with the wrong thing. Trust is not a virtue in itself. It is a tie, and it matters what it ties to."
+      "body": "We render 孚 as \"trust\" throughout the book. The Shuowen gives two senses: a bird brooding on eggs, and 信, good faith. Bronze Age readings take 孚 in the Zhouyi as \"captives\" taken in war, or as a pledge. All of these are bonds. In this line the commentary tradition reads the firm, central second line as having its trust inside, so that its delight is real. The same 孚 comes back in the fifth line, where it bonds with the wrong thing. Trust is not a virtue in itself. It is a tie, and it matters what it ties to.",
+      "src": [
+        "說文解字 爪部"
+      ]
     },
     "coming-delight": {
       "kind": "gap",
       "title": "來兌: two ways to read 'coming'",
-      "body": "來 is \"to come\". In the language of the lines, 往 \"going\" is movement up and out, and 來 \"coming\" is movement down and in. So 來兌 may be \"delight that comes\": pleasure that arrives from outside. Or it may be causative, \"to make delight come\": to call it in, to court it. The small image gives a position reason, 位不當也, \"the place is not fitting\": an open line in a firm place. We keep the plain word order and do not add a person who seeks."
+      "body": "來 is \"to come\". In the language of the lines, 往 \"going\" is movement up and out, and 來 \"coming\" is movement down and in. So 來兌 may be \"delight that comes\": pleasure that arrives from outside. Or it may be causative, \"to make delight come\": to call it in, to court it. Wang Bi reads a person who comes to seek delight. The small image gives a position reason, 位不當也, \"the place is not fitting\": an open line in a firm place. We keep the plain word order and do not add a person who seeks."
     },
     "shang": {
       "kind": "gap",
@@ -153,17 +166,17 @@
     "jie-ji": {
       "kind": "gap",
       "title": "介疾有喜",
-      "body": "Four hard characters. 介 is a boundary, a thing between, armor, and by extension \"firm\". 疾 is sickness, and also haste or hatred. 有喜, \"there is joy\", is the Zhouyi's phrase for getting over an illness: see hexagram 25 line 5 and hexagram 41 line 4. So one reading is \"the sickness is bounded off, there is recovery\". Another takes 介 as \"firm\": stand firm against the harm. A third reads 介 as \"small\": a slight illness that heals. We render the first. In all three the joy is what follows when something harmful is kept apart."
+      "body": "Four hard characters. 介 is a boundary, a thing between, armor, and by extension \"firm\". 疾 is sickness, and also haste or hatred. 有喜, \"there is joy\", is the Zhouyi's phrase for getting over an illness: see hexagram 25 line 5 and hexagram 41 line 4. So one reading is \"the sickness is bounded off, there is recovery\". Wang Bi supports it: he glosses 介 as 隔, \"to wall off\". Another takes 介 as \"firm\": stand firm against the harm. A third reads 介 as \"small\": a slight illness that heals. We render the first. In all three the joy is what follows when something harmful is kept apart."
     },
     "bo": {
       "kind": "wordplay",
       "title": "剝: the name of another hexagram",
-      "body": "剝 means to peel, to flay, to strip. It is the name of hexagram 23 ䷖, where five open lines wear away the one firm line at the top. Its appearance here is a cross-reference inside the book. The commentary tradition takes \"what strips\" as the open top line, whose pleasing draw wears down the firm fifth. Another reading is kinder: trust that holds even in a stripping time. Bronze Age readings, which take 孚 as captives, see a harsher scene. The line's own verdict fits all three: 有厲, the whetstone, the edge."
+      "body": "剝 means to peel, to flay, to strip. It is the name of hexagram 23 ䷖, where five open lines wear away the one firm line at the top. Its appearance here is a cross-reference inside the book. Wang Bi takes \"what strips\" as the open top line: the firm fifth gives its trust to the open line beside it and not to the firm lines. Another reading is kinder: trust that holds even in a stripping time. Bronze Age readings, which take 孚 as captives, see a harsher scene. The line's own verdict fits all three: 有厲, \"there is 厲\". 厲 is danger. The word also names a whetstone, and so our term is \"at the edge\"."
     },
     "drawn-out": {
       "kind": "gap",
       "title": "A line with no verdict",
-      "body": "Most lines end with a word of judgment: in accord, no fault, a narrowing. 引兌 has none. 引 can be active (to lead, to draw others in), passive (to be led), or about time (to prolong). Legge chooses the first: \"the pleasure of its subject in leading and attracting others\". We keep \"drawn out\", which holds both the pull and the stretching. The silence is part of the meaning. At the top of Delight the text stops judging and leaves the mouth open."
+      "body": "Most lines end with a word of judgment: in accord, no fault, a narrowing. 引兌 has none. 引 can be active (to lead, to draw others in), passive (to be led), or about time (to prolong). Legge chooses the first: \"the pleasure of its subject in leading and attracting others\". Wang Bi chooses the second: this line holds back, and delights only when another draws it. We keep \"drawn out\", which holds both the pull and the stretching. The silence is part of the meaning. At the top of Delight the text stops judging and leaves the mouth open."
     },
     "two-mouths": {
       "kind": "position",
@@ -178,7 +191,7 @@
     "dui-name": {
       "kind": "etymology",
       "title": "The character 兌",
-      "body": "The Shuowen defines 兌 as 說也. 說 is one written word for three spoken ones: shuō \"to speak\", yuè \"to be pleased\" (later written 悅), and tuō \"to loosen, to shed\" (later 脫). All three have 兌 inside them. The shape is commonly explained as a person with an open mouth and two strokes above it, breath or words going out. So the root picture is an opening through which something is released. The Mawangdui silk manuscript is reported to write the hexagram name as 奪, \"to seize\", which may be a sound loan.",
+      "body": "The Shuowen defines 兌 as 說也. 說 is one written word for several spoken ones, among them shuō \"to speak\", yuè \"to be pleased\" (later written 悅), and tuō \"to loosen, to shed\" (later 脫). All of them have 兌 inside them. The reading in 兌，說也 is yuè. The shape is commonly explained as a person with an open mouth and two strokes above it, breath or words going out. So the root picture is an opening through which something is released. The Mawangdui silk manuscript is reported to write the hexagram name as 奪, \"to seize\", which may be a sound loan.",
       "src": [
         "說文解字 儿部"
       ]
@@ -193,8 +206,8 @@
     },
     "pair-dui-xun": {
       "kind": "pair",
-      "title": "Delight and Entering; Delight and Stillness",
-      "body": "兌 ䷹ is 巽 ䷸ turned over. In 巽 the open line lies under the firm ones and goes in. In 兌 it rides on top and comes out. The Zagua says 兌見而巽伏也: \"兌 shows itself, 巽 lies hidden\". What is shown was first taken in; what is taken in looks for a way out. Change every line of 兌 and it is 艮 ䷳, the Mountain: stillness, the closed mouth. Joy and stillness are not rivals. A delight with no stillness in it is the third line, which has to be fed from outside. A stillness with no delight has nothing to keep still for.",
+      "title": "Delight and Entering; Delight and Stilling",
+      "body": "兌 ䷹ is 巽 ䷸ turned over. In 巽 the open line lies under the firm ones and goes in. In 兌 it rides on top and comes out. The Zagua says 兌見而巽伏也: \"兌 shows itself, 巽 lies hidden\". What is shown was first taken in; what is taken in looks for a way out. Change every line of 兌 and it is 艮 ䷳, Stilling: the mountain, the closed mouth. Joy and stillness are not rivals. A delight with no stillness in it is the third line, which has to be fed from outside. A stillness with no delight has nothing to keep still for.",
       "src": [
         "雜卦傳"
       ]
@@ -202,11 +215,11 @@
     "legge-pleasure": {
       "kind": "legge",
       "title": "Legge's 'pleasure'",
-      "body": "Legge renders 兌 as \"pleasure\" and adds brackets to tell good pleasure from bad: \"the pleasure of (inward) harmony\", \"the pleasure arising from (inward) sincerity\". The word \"inward\" is his, and it sets up the contrast he wants with line 3, whose subject is \"bringing round himself whatever can give pleasure. There will be evil.\" A Victorian reader hears temptation. The Chinese has one word, 兌, in all six lines, with a different word in front each time: in tune, in trust, coming, weighed, drawn out. The lines sort directions of one delight. They do not sort souls."
+      "body": "Legge renders 兌 as \"pleasure\" and adds brackets to tell good pleasure from bad: \"the pleasure of (inward) harmony\", \"the pleasure arising from (inward) sincerity\". The word \"inward\" is his, and it sets up the contrast he wants with line 3, whose subject is \"bringing round himself whatever can give pleasure. There will be evil.\" A Victorian reader hears temptation. The Chinese has one word, 兌, in five of the six lines, with a different word in front each time: in tune, in trust, coming, weighed, drawn out. The fifth line speaks of trust in what strips away. The verdicts sort directions of one delight. They do not sort souls."
     }
   },
   "lenses": {
-    "ground": "The name 兌 shows [[an open mouth|dui-name]]. In the oldest layer the judgment may say only that the offering is received and the divining is favorable. The six lines are six short labels for delight or speech: in tune, in trust, coming, bargained, and drawn out, with one line about trust and stripping between them. There is no story and almost no scenery; this is one of the barest texts in the book. The lake, the friends, and the talk are from the Ten Wings, which read the doubled trigram as two marshes that feed each other.",
+    "ground": "The name 兌 shows [[an open mouth|dui-name]]. In the oldest layer the judgment may say only that the offering is received and the divining is favorable. Five of the six lines are short labels for delight or speech: in tune, in trust, coming, bargained, and drawn out. One line about trust and stripping stands between them. There is no story and almost no scenery; this is one of the barest texts in the book. The lake, the friends, and the talk are from the Ten Wings, which read the doubled trigram as two marshes that feed each other.",
     "flow": "The Xugua says: after entering comes delight, 入而后說之. What [[went in as wind|pair-dui-xun]] comes out as joy. The lower lake moves from a joy that needs nothing (line 1), through trust (line 2), to a joy that must be brought in (line 3). The upper lake reckons and settles (line 4), meets its edge at the best seat (line 5), and ends open (line 6). The next figure is 渙 ䷺, Dispersing: delight spreads out and thins like water in wind. Joy is a passage here, not a place to stay.",
     "inner": "Delight in this figure is not a reward for getting things right. It is what the lake does: it lies open to the sky and reflects it. The firm lines in the center are the depth of the water. The open lines are the surface. When attention rests in the depth, the surface can move with every wind and nothing is lost: that is the first line. When attention lives only at the surface, each pleasure has to come from somewhere, and its absence is felt as lack. There are not two delights. There is one, known from the center or from the edge.",
     "relating": "The Great Image puts joy among friends who [[talk and practice together|friends-practice]]. Each lake fills the other. In a family or a team the test is the same as in the lines. Delight in tune and delight in trust leave both people more themselves. Delight that is bargained for keeps a ledger and does not rest. And the fifth line is a note for anyone with standing: the pleasant voice nearest the chair is the one to weigh most carefully, and the chair is what draws it.",
@@ -217,7 +230,7 @@
     {
       "who": "legge",
       "on": "兌",
-      "body": "Legge keeps the name Tui and translates the idea as \"pleasure\". He follows the Song reading: pleasure is safe when it rests on what is firm and correct, and dangerous when it is sought. So his line 1 is \"the pleasure of (inward) harmony\" and his line 5 has a subject \"trusting in one who would injure him\". This shows the structure the Tuan describes, firm within and open without. It hides how neutral the Chinese is: the lines never say that delight should be controlled."
+      "body": "Legge keeps the name Tui and translates the idea as \"pleasure\". He follows the Song reading: pleasure is safe when it rests on what is firm and correct, and dangerous when it is sought. So his line 1 is \"the pleasure of (inward) harmony\" and his line 5 has a subject \"trusting in one who would injure him\". This shows the structure the Tuan describes, firm within and open without. It hides how spare the Chinese is. The lines rank the directions of delight by verdict: 吉 for the first two, 凶 for the third. They do not preach control."
     },
     {
       "who": "wilhelm",
@@ -247,7 +260,7 @@
       "prompts": [
         "Agree or disagree?",
         "Which do you trust less in yourself, delight or stillness? Where does that come from?",
-        "Take the side of the Mountain for a minute: keep the mouth closed and want nothing. What arises?",
+        "Take the side of Stilling, the mountain, for a minute: keep the mouth closed and want nothing. What arises?",
         "What would a joy with stillness inside it look like today?"
       ]
     }
@@ -293,7 +306,7 @@
           "m": "open mouth; sound and sense"
         }
       ],
-      "story": "One written character served three spoken words in early texts. The Ten Wings use it for the quality of this hexagram: 兌，說也. A reader of classical Chinese cannot see 說 without all three: to explain a thing is to untie it, and to have it untied is a pleasure.",
+      "story": "One written character served several spoken words in early texts; three of them matter here. The Ten Wings use it for the quality of this hexagram: 兌，說也. A reader of classical Chinese cannot see 說 without these three: to explain a thing is to untie it, and to have it untied is a pleasure.",
       "shuowen": "說，釋也。从言、兌。一曰談說。",
       "shuowenEn": "說 is to release, to explain. From 言 (speech) and 兌. Another sense: to talk."
     },
