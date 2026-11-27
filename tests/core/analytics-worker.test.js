@@ -102,6 +102,7 @@ test('other /api/ paths answer 404 JSON when sync is not configured', async () =
   for (const req of [new Request('https://app.example/api/session'), new Request('https://app.example/api/journal/sync', { method: 'POST', body: '{}' })]) {
     const res = await worker.fetch(req, env());
     assert.equal(res.status, 404);
+    assert.equal(res.headers.get('cache-control'), 'no-store');
     assert.deepEqual(await res.json(), { error: 'not-found' });
   }
 });

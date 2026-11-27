@@ -28,11 +28,12 @@ generated block of `sw.js`, so cache names start with it. Core tests in
 - `core/router.js`: `startRouter(routes)` and `registerServiceWorker()`.
 - `core/sheet.js`: the bottom sheet with a back stack, breadcrumbs, browser-history steps, pull-down and swipe-back. Pass a `key`; opening a key that is already open does not nest (the sheet blinks and says so), and a key deeper in the trail jumps back to it.
 - `core/markup.js` + `core/notes.js`: `[[visible text|noteId]]` marks, tappable Han characters with occurrence glosses, note and character sheets. Configure with `configureNotes({ kindLabel, getLexicon, charLinks })`.
-- `core/journal.js`: `makeJournal({ app, isUnit })`: entries, draws, tombstones, a merge that every device agrees on, export and import.
+- `core/journal.js`: `makeJournal({ app, isUnit })`: entries, draws, tombstones, a merge that every device agrees on, export and import, and the parts sync uses (`syncCore`, `sameCore`, `snapshot`, `wipeLocal`).
 - `core/theme.js`: light / dark / follows-the-phone, keyed by `<html data-app>`.
 - `sw.js` + `build-precache.mjs`: offline copy and the update flow.
-- `worker/index.js`: `makeWorker(cfg)`, the core Worker. It answers `POST /api/e`, gives a JSON 404 for
-  other `/api/` paths, and serves the static files. The pack's `worker/pack.js` is the Wrangler `main`.
+- `worker/index.js`: `makeWorker(cfg)`, the core Worker. It answers `POST /api/e`, the sync routes when the
+  pack gives a `journal`, a JSON 404 for other `/api/` paths, and serves the static files. The pack's
+  `worker/pack.js` is the Wrangler `main`.
 - `core/track.js` + `worker/analytics.js`: anonymous usage counts. The client sends the route (never its
   query) and a few named actions, with a random visitor id and session id. It never sends typed text, and
   it is off under Do Not Track, Global Privacy Control, and on a page that is not https. The Worker stores
@@ -41,6 +42,18 @@ generated block of `sw.js`, so cache names start with it. Core tests in
   change (`app.js`); `track('<name>', detail)` in its views; `EVENTS` in `worker/pack.js`; a D1 database
   bound as `ANALYTICS_DB` (schema `worker/analytics-schema.sql`); and `scripts/analytics.sh`, which sources
   `scripts/core/analytics-lib.sh`.
+- `worker/sync.js`: the optional passkey journal sync server (`makeSyncApi()`). Routes: `/api/auth/*`,
+  `/api/session`, `/api/journal/sync`, `/api/account`. The server merges with the pack's own journal store,
+  so it runs the same `validate()` and `merge()` as the pages, and a journal of another app is refused.
+  The session cookie is `__Host-` (HttpOnly, Secure, SameSite=Strict) and only a hash of its token is
+  stored; a write needs the site's Origin; every answer is `no-store`; no answer echoes a request body.
+  The pack supplies: `text/identity.js` (`PACK`, `isUnit`, `sanitizeDraw`, `journalStore`, with no DOM, so
+  the Worker can import it); `SYNC` in `worker/pack.js` (`rpName`, `accountLabel`, and `cookie`, which must
+  start with `__Host-`); a D1 database bound as `SYNC_DB` (schema `worker/sync-schema.sql`); the vars
+  `RP_ID` and `ORIGIN` (the live host; without them no passkey route runs); three rate limits
+  (`AUTH_LIMIT`, `SYNC_LIMIT`, `SIGNUP_LIMIT`) with namespace ids that no other Worker on the Cloudflare
+  account uses; and a `.dev.vars` file (not committed) with `RP_ID=localhost` and
+  `ORIGIN=http://localhost:8787` for `npm run dev`.
 
 ## What a text pack must provide
 

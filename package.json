@@ -11,7 +11,10 @@
     "precache": "node scripts/build-precache.mjs",
     "serve": "npx --yes serve app -l 5174",
     "deploy": "npm run build && npm run check && npx wrangler deploy",
-    "dev": "wrangler d1 execute yijing-analytics --local --file worker/analytics-schema.sql && wrangler dev --local-upstream localhost:8787"
+    "dev": "wrangler d1 execute yijing-sync --local --file worker/sync-schema.sql && wrangler d1 execute yijing-analytics --local --file worker/analytics-schema.sql && wrangler dev --local-upstream localhost:8787"
+  },
+  "dependencies": {
+    "@simplewebauthn/server": "14.1.0"
   },
   "devDependencies": {
     "wrangler": "4.168.0"

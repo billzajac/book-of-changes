@@ -3,14 +3,25 @@
   "account_id": "cb08826ea543ac8c950a73d3a0b982b2",
   "compatibility_date": "2026-11-01",
   // worker/pack.js (pack) calls makeWorker() from worker/index.js (core). The Worker answers
-  // POST /api/e (anonymous usage events into D1); every other request is a static file from ./app.
+  // POST /api/e (anonymous usage events into D1) and the optional passkey journal sync (/api/auth/*,
+  // /api/session, /api/journal/sync, /api/account); every other request is a static file from ./app.
   // Hash router: no SPA fallback, so a missing file is a real 404.
   // app/.assetsignore keeps the dev phone frame out of the deploy.
   "main": "worker/pack.js",
   "assets": { "directory": "./app", "binding": "ASSETS" },
-  // Schema: worker/analytics-schema.sql (`npm run dev` applies it to the local copy).
+  // Schemas: worker/analytics-schema.sql and worker/sync-schema.sql (`npm run dev` applies both to the local copies).
   "d1_databases": [
-    { "binding": "ANALYTICS_DB", "database_name": "yijing-analytics", "database_id": "45066dc1-c1e4-4671-b0f9-744efc7b9b49" }
+    { "binding": "ANALYTICS_DB", "database_name": "yijing-analytics", "database_id": "45066dc1-c1e4-4671-b0f9-744efc7b9b49" },
+    { "binding": "SYNC_DB", "database_name": "yijing-sync", "database_id": "c33fc5cf-dd27-4780-84df-b7e72d6038a1" }
+  ],
+  // Passkeys are bound to this RP ID and origin. `.dev.vars` (not committed) overrides them for `npm run dev` on localhost.
+  "vars": { "RP_ID": "yijing.tensor.group", "ORIGIN": "https://yijing.tensor.group" },
+  // Per-IP request limits for sync (the IP is used for counting only, never stored). Namespace ids are per
+  // Cloudflare account: no other Worker on the account may use 4201–4203 (the Tao app uses 4101–4103).
+  "ratelimits": [
+    { "name": "AUTH_LIMIT", "namespace_id": "4201", "simple": { "limit": 20, "period": 60 } },
+    { "name": "SYNC_LIMIT", "namespace_id": "4202", "simple": { "limit": 60, "period": 60 } },
+    { "name": "SIGNUP_LIMIT", "namespace_id": "4203", "simple": { "limit": 3, "period": 60 } }
   ],
   "routes": [{ "pattern": "yijing.tensor.group", "custom_domain": true }]
 }

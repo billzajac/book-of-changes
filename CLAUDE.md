@@ -17,7 +17,7 @@ npm run check        # content check (all files present) + core check
 node scripts/check-content.mjs NN   # one hexagram file
 node scripts/skeleton.mjs NN        # start a hexagram file (Chinese copied by script) and print its sources
 npm run build        # text.json, lexicon.json, index.json, docs/translators.md, precache
-npm run dev          # wrangler dev on http://localhost:8787 with local D1 (Worker + analytics)
+npm run dev          # wrangler dev on http://localhost:8787 with local D1 (Worker, analytics, passkey sync; vars in .dev.vars)
 scripts/analytics.sh 7 [--local]   # usage report from D1 (last 7 days)
 npm run sources      # refetch and reparse sources (rarely)
 scripts/subset-fonts.sh             # after content changes (needs fonttools)
@@ -34,7 +34,8 @@ Run `npm test` and `npm run check` before you say a change is done. Run
   import pack code there.
 - `app/js/text/` is the I Ching pack: `hexagram.js` (trigrams, King Wen table,
   relations, `readCast`), `cast.js` (yarrow and coins), `figure.js` (SVG
-  figures, trigram pictograms, Shao Yong circle), `data.js`, `pack.js`.
+  figures, trigram pictograms, Shao Yong circle), `data.js`, `identity.js`
+  (`PACK` and `journalStore`, no DOM: the Worker imports it too), `pack.js`.
 - `app/js/views/` one module per page: cast, hexagram, browse, trigrams,
   journal, about, how.
 - `app/data/hexagrams/NN.json` one file per hexagram (shape in
@@ -62,7 +63,9 @@ Run `npm test` and `npm run check` before you say a change is done. Run
   `innerHTML`, no external fonts or CDNs.
 - **DOM.** Build with `h()`; replace children with `fill()`. Native
   `append()`/`replaceChildren()` print `null`.
-- **Journal** export format stays backward compatible; new fields optional.
+- **Journal** data lives in the reader's browser, and on the server only when
+  the reader turns on sync. The export format stays backward compatible:
+  `validate()` accepts old files, and new fields are optional.
 - **Analytics.** `worker/pack.js` is the Wrangler entry. It calls `makeWorker()`
   from the core `worker/index.js`, which serves `./app` and answers
   `POST /api/e`. Events go to D1 `yijing-analytics` (binding `ANALYTICS_DB`,
@@ -72,4 +75,14 @@ Run `npm test` and `npm run check` before you say a change is done. Run
   that is not https. Report: `scripts/analytics.sh [days] [--local]`. A new
   event name goes into `EVENTS` in `worker/pack.js`; `tests/events.test.js`
   checks the pages against it.
+- **Sync** (optional, passkey): `worker/sync.js` (core) serves `/api/auth/*`,
+  `/api/session`, `/api/journal/sync`, `/api/account` from D1 `yijing-sync`
+  (binding `SYNC_DB`, schema `worker/sync-schema.sql`). The server merges with
+  the same `merge()` as the browser: `worker/pack.js` passes `journalStore`
+  from `app/js/text/identity.js`. `lastExportAt` never leaves the device.
+  Removals sync as tombstones (entries and casts). The session cookie is
+  `__Host-changes_s`. Never log or echo journal text. Rate-limit namespace ids
+  4201–4203 belong to this app on the Cloudflare account. `npm run dev` is the
+  only way to test passkeys locally (`.dev.vars`: `RP_ID=localhost`,
+  `ORIGIN=http://localhost:8787`).
 - **Template.** The list of future texts is in `docs/TODO.md` (Meditations is next).

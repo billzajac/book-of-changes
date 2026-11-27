@@ -1,5 +1,6 @@
 // Journal store: localStorage, merge-safe export/import. (Core: the text pack says what a "unit" is.)
-// Merge rules: last writer wins by time, tie-break by text; deletions are tombstones. Every device merges the same way.
+// Merge rules: last writer wins by time, tie-break by text; deletions are tombstones. Every device merges the same way,
+// and so does the sync server (worker/sync.js runs this merge on the pack's own journal store).
 
 export function uuid() {
   if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID();
@@ -28,6 +29,7 @@ function after(prev, now) {
  */
 export function makeJournal({ app, isUnit, sanitizeDraw = null }) {
   const KEY = `${app}.journal.v1`;
+  const SNAPSHOT_KEY = `${app}.journal.snapshot`; // the journal set aside by "Use only this account's journal"
   const DRAFT = (n) => `${app}.draft.${n}`;
   const ls = () => globalThis.localStorage;
   const empty = () => ({ version: 1, app, lastExportAt: null, entries: [], draws: [], tombstones: [] });
@@ -129,6 +131,24 @@ export function makeJournal({ app, isUnit, sanitizeDraw = null }) {
     };
   }
 
+  /** The part of a journal that syncs: all but this device's lastExportAt. It keeps app, so a stored copy names its app. */
+  const syncCore = (j) => ({ version: 1, app, entries: j.entries, draws: j.draws, tombstones: j.tombstones });
+  const sameCore = (a, b) => JSON.stringify(syncCore(a)) === JSON.stringify(syncCore(b));
+
+  /** Keep a copy of a journal before sync replaces it here. False when storage is full. */
+  function snapshot(j, storage = ls()) {
+    try { storage.setItem(SNAPSHOT_KEY, JSON.stringify(j)); return true; } catch { return false; }
+  }
+  /** "Remove it from this browser": the kept copy and every draft go too. */
+  function wipeLocal(storage = ls()) {
+    try {
+      storage.removeItem(SNAPSHOT_KEY);
+      const drafts = [];
+      for (let i = 0; i < storage.length; i++) { const k = storage.key(i); if (k?.startsWith(`${app}.draft.`)) drafts.push(k); }
+      for (const k of drafts) storage.removeItem(k);
+    } catch { /* storage blocked: nothing to remove */ }
+  }
+
   const toExport = (j) => JSON.stringify(j, null, 2);
   function exportFilename(d = new Date()) {
     const p = (x) => String(x).padStart(2, '0');
@@ -137,5 +157,8 @@ export function makeJournal({ app, isUnit, sanitizeDraw = null }) {
   const saveDraft = (n, text, storage = ls()) => { try { if (text) storage.setItem(DRAFT(n), text); else storage.removeItem(DRAFT(n)); } catch { /* best effort */ } };
   const loadDraft = (n, storage = ls()) => { try { return storage.getItem(DRAFT(n)) || ''; } catch { return ''; } };
 
-  return { KEY, empty, validate, load, save, addEntry, updateEntry, remove, recordDraw, merge, toExport, exportFilename, saveDraft, loadDraft };
+  return {
+    KEY, SNAPSHOT_KEY, empty, validate, load, save, addEntry, updateEntry, remove, recordDraw, merge,
+    syncCore, sameCore, snapshot, wipeLocal, toExport, exportFilename, saveDraft, loadDraft,
+  };
 }
