@@ -322,6 +322,43 @@ test('an oversized body is refused from content-length before it is read', async
   assert.equal(res.status, 413);
 });
 
+// A stream of 64 KiB chunks, as a chunked upload with no content-length sends it; it counts what was read.
+function chunked(chunks) {
+  const seen = { pulled: 0, cancelled: false };
+  const body = new ReadableStream({
+    pull(c) { if (seen.pulled === chunks.length) c.close(); else c.enqueue(chunks[seen.pulled++]); },
+    cancel() { seen.cancelled = true; },
+  });
+  return { body, seen };
+}
+
+test('a body with no content-length is read only up to the cap', async () => {
+  const { env, signUp } = setup();
+  const { token } = await signUp();
+  const { body, seen } = chunked(Array.from({ length: 32 }, () => new Uint8Array(64 * 1024).fill(0x20))); // 2 MiB, four times the cap
+  const req = new Request(`${ORIGIN}/api/journal/sync`, { method: 'POST', headers: { origin: ORIGIN, cookie: `__Host-test_s=${token}` }, body, duplex: 'half' });
+  assert.equal(req.headers.get('content-length'), null);
+  const res = await handleApi(req, env, { lib: stubLib(), now: T0 });
+  assert.equal(res.status, 413);
+  assert.ok(seen.pulled <= 10, `${seen.pulled} of 32 chunks read`); // 8 chunks fill the cap; the 9th passes it
+  assert.equal(seen.cancelled, true);
+});
+
+test('a body with no content-length under the cap syncs, with a character split across chunks', async () => {
+  const { env, signUp } = setup();
+  const { token } = await signUp();
+  const j = J.empty();
+  J.addEntry(j, { unit: 1, text: '潛龍 under water' }, '2026-11-25T10:00:00.000Z');
+  const bytes = new TextEncoder().encode(JSON.stringify({ journal: j }));
+  const cut = bytes.indexOf(0xE9) + 1; // after the first of 龍's three bytes (E9 BE 8D)
+  assert.ok(cut > 0);
+  const { body } = chunked([bytes.slice(0, cut), bytes.slice(cut)]);
+  const req = new Request(`${ORIGIN}/api/journal/sync`, { method: 'POST', headers: { origin: ORIGIN, cookie: `__Host-test_s=${token}` }, body, duplex: 'half' });
+  const res = await handleApi(req, env, { lib: stubLib(), now: T0 });
+  assert.equal(res.status, 200);
+  assert.deepEqual((await res.json()).journal.entries.map((e) => e.text), ['潛龍 under water']);
+});
+
 test('a server error answers 500 and never echoes the journal', async () => {
   const { call, signUp, env } = setup();
   const { token } = await signUp();
