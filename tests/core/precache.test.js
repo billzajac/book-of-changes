@@ -82,6 +82,14 @@ test('build writes the block; the version follows the page and the precached fil
   assert.throws(() => build(tree({ 'index.html': '<html data-app="myapp">', 'sw.js': '// no markers\n' })));
 });
 
+test('the listen cache comes before the syllable cache', () => {
+  // LAZY matches in order, and '/audio/' would also match a recording under '/audio/listen/'.
+  const src = read('app/sw.js');
+  const listen = src.indexOf("['/audio/listen/'");
+  assert.ok(listen > 0 && listen < src.indexOf("['/audio/'"), 'the /audio/listen/ entry comes first');
+  assert.match(src, /^importScripts\('js\/core\/sw-range\.js'\);/m);
+});
+
 test('sw.js never answers /api/ and names caches by APP only', () => {
   const src = read('app/sw.js');
   assert.match(src, /if \(url\.pathname\.startsWith\('\/api\/'\)\) return;/);
@@ -97,6 +105,7 @@ class SwRequest extends Request { constructor(input, init) { super(typeof input 
 function loadSw(fetchLog) {
   const on = {};
   const store = new Map();
+  let online = true;
   const keyOf = (r, ignoreSearch) => { const u = new URL(typeof r === 'string' ? r : r.url, `${ORIGIN}/`); if (ignoreSearch) u.search = ''; return u.href; };
   const open = (name) => {
     if (!store.has(name)) store.set(name, new Map());
@@ -105,26 +114,36 @@ function loadSw(fetchLog) {
       match: async (r, o) => m.get(keyOf(r, o?.ignoreSearch))?.clone(),
       put: async (r, res) => { m.set(keyOf(r), res); },
       addAll: async (list) => { for (const r of list) m.set(keyOf(r), new Response(`file ${keyOf(r)}`)); },
+      keys: async () => [...m.keys()].map((u) => new Request(u)),
+      delete: async (r) => m.delete(keyOf(r)),
     };
   };
-  const ctx = vm.createContext({
+  const sandbox = {
     self: { addEventListener: (t, f) => { on[t] = f; }, skipWaiting() {}, clients: { claim: async () => {}, matchAll: async () => [] }, registration: { scope: `${ORIGIN}/` } },
     caches: { open: async (n) => open(n), keys: async () => [...store.keys()], delete: async (n) => store.delete(n) },
-    fetch: async (req) => { fetchLog.push(new URL(req.url).pathname); return new Response(`net ${req.url}`, { status: 200 }); },
-    importScripts() {}, location: new URL(`${ORIGIN}/`), URL, Request: SwRequest, Response, console,
-  });
+    fetch: async (req) => {
+      if (!online) throw new TypeError('Failed to fetch');
+      fetchLog.push(new URL(req.url).pathname);
+      return new Response(`net ${req.url}`, { status: 200 });
+    },
+    location: new URL(`${ORIGIN}/`), URL, Request: SwRequest, Response, console,
+  };
+  // As in a worker: the scripts run in the worker's own global scope, paths relative to the worker (app/).
+  sandbox.importScripts = (...paths) => { for (const p of paths) vm.runInContext(read(`app/${p}`), ctx); };
+  const ctx = vm.createContext(sandbox);
   vm.runInContext(read('app/sw.js'), ctx);
-  const names = vm.runInContext('({ CACHE, MODEL_CACHE, SEARCH_CACHE, AUDIO_CACHE, APP })', ctx);
+  const names = vm.runInContext('({ CACHE, MODEL_CACHE, SEARCH_CACHE, AUDIO_CACHE, LISTEN_CACHE, APP })', ctx);
   const run = async (type, extra = {}) => { const waits = []; on[type]({ waitUntil: (p) => waits.push(p), ...extra }); await Promise.all(waits); };
-  async function get(path) {
+  async function get(path, headers = {}) {
     let answer = null;
     const waits = [];
-    on.fetch({ request: new Request(`${ORIGIN}${path}`), respondWith: (p) => { answer = Promise.resolve(p); }, waitUntil: (p) => waits.push(p) });
+    on.fetch({ request: new Request(`${ORIGIN}${path}`, { headers }), respondWith: (p) => { answer = Promise.resolve(p); }, waitUntil: (p) => waits.push(p) });
     const res = answer && await answer;
     await Promise.all(waits);
     return res;
   }
-  return { store, names, run, get };
+  const put = (cache, path, body) => open(cache).put(path, new Response(body));
+  return { store, names, run, get, put, setOnline: (v) => { online = v; } };
 }
 
 test('the worker leaves /api/ alone, keeps each lazy folder in its own cache, and serves the rest from the precache', async () => {
@@ -150,8 +169,53 @@ test('the worker leaves /api/ alone, keeps each lazy folder in its own cache, an
 
 test('activate drops old caches of this app only', async () => {
   const sw = loadSw([]);
-  const { APP, CACHE, MODEL_CACHE, SEARCH_CACHE, AUDIO_CACHE } = sw.names;
-  for (const n of [CACHE, MODEL_CACHE, SEARCH_CACHE, AUDIO_CACHE, `${APP}-0123456789ab`, `${APP}-model-0000aaaa`, 'other-1']) sw.store.set(n, new Map());
+  const { APP, CACHE, MODEL_CACHE, SEARCH_CACHE, AUDIO_CACHE, LISTEN_CACHE } = sw.names;
+  assert.equal(LISTEN_CACHE, `${APP}-listen`); // not versioned: activate prunes it instead
+  for (const n of [CACHE, MODEL_CACHE, SEARCH_CACHE, AUDIO_CACHE, LISTEN_CACHE, `${APP}-0123456789ab`, `${APP}-model-0000aaaa`, 'other-1']) sw.store.set(n, new Map());
   await sw.run('activate');
-  assert.deepEqual([...sw.store.keys()].sort(), [CACHE, MODEL_CACHE, SEARCH_CACHE, AUDIO_CACHE, 'other-1'].sort());
+  assert.deepEqual([...sw.store.keys()].sort(), [CACHE, MODEL_CACHE, SEARCH_CACHE, AUDIO_CACHE, LISTEN_CACHE, 'other-1'].sort());
+});
+
+test('a recording is stored whole and a Range gets a 206 from the cache, also offline', async () => {
+  const fetched = [];
+  const sw = loadSw(fetched);
+  await sw.run('install');
+  fetched.length = 0;
+  const path = '/audio/listen/01.zh.0123abcd.mp3';
+  const body = `net ${ORIGIN}${path}`;
+  const first = await sw.get(path, { Range: 'bytes=0-3' });
+  assert.equal(first.status, 206);
+  assert.equal(await first.text(), 'net ');
+  assert.equal(await sw.store.get(sw.names.LISTEN_CACHE).get(`${ORIGIN}${path}`).clone().text(), body); // stored whole
+  sw.setOnline(false);
+  const seek = await sw.get(path, { Range: 'bytes=4-8' });
+  assert.equal(seek.status, 206);
+  assert.equal(seek.headers.get('Content-Range'), `bytes 4-8/${body.length}`);
+  assert.equal(await seek.text(), body.slice(4, 9));
+  assert.equal((await sw.get(path)).status, 200); // replay from the start, no Range
+  assert.deepEqual(fetched, [path]);
+  sw.setOnline(true);
+  const syllable = await sw.get('/audio/ba1.mp3', { Range: 'bytes=0-' }); // the syllables take the same path
+  assert.equal(syllable.status, 206);
+  assert.ok(sw.store.get(sw.names.AUDIO_CACHE).has(`${ORIGIN}/audio/ba1.mp3`));
+  assert.equal(sw.store.get(sw.names.LISTEN_CACHE).has(`${ORIGIN}/audio/ba1.mp3`), false);
+});
+
+test('activate keeps the recordings that data/listen.json names, as file or prev, and drops the rest', async () => {
+  const sw = loadSw([]);
+  const { CACHE, LISTEN_CACHE } = sw.names;
+  await sw.put(CACHE, 'data/listen.json', JSON.stringify({ zh: { 1: { file: 'audio/listen/01.zh.aaaaaaaa.mp3', prev: 'audio/listen/01.zh.bbbbbbbb.mp3' } }, en: { 1: { file: 'audio/listen/01.en.dddddddd.mp3' } } }));
+  for (const f of ['01.zh.aaaaaaaa', '01.zh.bbbbbbbb', '01.zh.cccccccc', '01.en.dddddddd']) await sw.put(LISTEN_CACHE, `audio/listen/${f}.mp3`, 'x');
+  await sw.run('activate');
+  assert.deepEqual([...sw.store.get(LISTEN_CACHE).keys()].map((u) => u.slice(ORIGIN.length)).sort(),
+    ['/audio/listen/01.en.dddddddd.mp3', '/audio/listen/01.zh.aaaaaaaa.mp3', '/audio/listen/01.zh.bbbbbbbb.mp3']);
+});
+
+test('a broken data/listen.json never blocks activation and prunes nothing', async () => {
+  const sw = loadSw([]);
+  const { CACHE, LISTEN_CACHE } = sw.names;
+  await sw.put(CACHE, 'data/listen.json', '{ not json');
+  await sw.put(LISTEN_CACHE, 'audio/listen/01.zh.aaaaaaaa.mp3', 'x');
+  await sw.run('activate');
+  assert.equal(sw.store.get(LISTEN_CACHE).size, 1);
 });

@@ -91,6 +91,17 @@ generated block of `sw.js`, so cache names start with it. Core tests in
   `configureNotes()` to put the buttons on the character sheet; and the credit on its About page. A text
   in another script does not use it.
 
+- `core/listen.js` + `core/words.js` + `core/sw-range.js`: the Listen player. `listenRow({ kind, n, file, times,
+  end, cells, onIndex, onPress })` is a play button and three speed buttons (`button.pill`). It lights each
+  cell (`.now`, then `.done`) as it is spoken, pauses when a sheet opens or another sound starts (`app:sound`;
+  `app:listen` lets one row play at a time), holds a screen wake lock while it plays, and sticks to the
+  screen bottom while it is active. `followPage({ lineEls, lineOf, row })` keeps the spoken line on the
+  screen until the reader scrolls away. `words.js` wraps the words of a line in spans (one cell per word).
+  `sw-range.js` lets `sw.js` answer a `Range` request for cached audio with a 206 (seeking and replay
+  offline) and drop recordings that `data/listen.json` no longer names. The pack supplies:
+  `configureListen({ app, languages })`; the cells of each row in the order of the recording, checked with
+  `sameSequence()` before a row is shown; and `data/listen.json` with its files in `app/audio/listen/`.
+
 ## What a text pack must provide
 
 1. **Sources.** Pinned, public-domain inputs and a script that fetches and
@@ -137,6 +148,5 @@ generated block of `sw.js`, so cache names start with it. Core tests in
 
 ## Still in the Tao app only (port when needed)
 
-Listen (audio), art galleries, stroke-order brushwork, the margin notes. Each is
-text-agnostic in principle; move it into `core/` when the second text needs
-it.
+The Listen recording pipeline (the player is in the core), art galleries, stroke-order brushwork, the
+margin notes. Each is text-agnostic in principle; move it into `core/` when the second text needs it.

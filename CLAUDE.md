@@ -32,7 +32,7 @@ Run `npm test` and `npm run check` before you say a change is done. Run
 
 - `app/js/core/` is text-agnostic (router, `h()`, sheet, notes, journal,
   theme, analytics client, sync client and UI, search engine and page,
-  pronunciation). `scripts/check-core.mjs` enforces it. Do not
+  pronunciation, Listen player). `scripts/check-core.mjs` enforces it. Do not
   import pack code there.
 - `app/js/text/` is the I Ching pack: `hexagram.js` (trigrams, King Wen table,
   relations, `readCast`), `cast.js` (yarrow and coins), `figure.js` (SVG

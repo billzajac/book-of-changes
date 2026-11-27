@@ -165,6 +165,21 @@ button.crumb { text-decoration: underline dotted var(--ink-3); text-underline-of
 .say-btn .say-icon { font-size: .75em; }
 .say-btn.playing { background: var(--wash); }
 
+/* Listen: the play row and the lit cell. While a row plays or is paused, it sticks to the screen bottom,
+   so Pause stays in reach. A read cell dims by colour, not opacity (opacity would dim the focus ring too):
+   67 % ink on paper is 5.2:1 (light) and 7.2:1 (dark). A read glossed character keeps the seal colour. */
+.listen-row { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; margin: .75rem 0 0; }
+.listen-row .filters { margin: 0; align-items: center; }
+.listen-row .listen-btn { min-width: 11.5em; } /* fits "Listen in Chinese", so Pause and Resume do not move the speed buttons */
+.listen-row.active { position: sticky; bottom: env(safe-area-inset-bottom, 0px); background: var(--paper); z-index: 4; padding-block: .4rem; }
+.listen-row .listen-speed { color: var(--ink-2); margin-inline-end: .15rem; }
+.listen-row .listen-error { flex-basis: 100%; margin: 0; color: var(--ink-2); }
+/* Empty: out of the flow but still in the accessibility tree, so the status change is announced. */
+.listen-row .listen-error:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.han.now, .lc.now, .w.now { background: var(--seal); color: var(--seal-ink); border-radius: 3px; }
+.han.done, .lc.done, .w.done { color: color-mix(in srgb, var(--ink) 67%, var(--paper)); }
+.han.glossed.done { color: var(--seal); }
+
 /* Narrow phones: keep the top bar (brand, four links, search, theme) inside the screen. */
 @media (max-width: 26rem) {
   .bar { gap: .3rem; padding-left: .6rem; padding-right: .5rem; }
