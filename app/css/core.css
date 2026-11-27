@@ -1,4 +1,4 @@
-/* Core styles: the shell, the bottom sheet, toasts, marks, characters. Colors come only from the tokens
+/* Core styles: the shell, the bottom sheet, toasts, marks, characters, sync. Colors come only from the tokens
    that the text pack's app.css defines (--paper, --paper-2, --ink, --ink-2, --ink-3, --rule, --seal, --seal-ink, --wash, --shadow). */
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -116,6 +116,22 @@ button.crumb { text-decoration: underline dotted var(--ink-3); text-underline-of
 #update { position: fixed; top: calc(.6rem + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 31; background: var(--ink); color: var(--paper); padding: .5rem .6rem .5rem 1rem; border-radius: 999px; font-size: .95rem; }
 #update button { background: var(--seal); color: var(--seal-ink); border: 0; border-radius: 999px; padding: .3rem .8rem; margin-left: .4rem; cursor: pointer; }
 .pending { padding: 1rem; background: var(--paper-2); border-radius: 6px; color: var(--ink-2); font-size: 1rem; }
+
+/* Sync: the card after a draw, the Sync section, in-page confirm boxes, warnings */
+.btn.danger { background: var(--seal); border-color: var(--seal); color: var(--seal-ink); }
+.sync-warn { font-size: .95rem; padding: .8rem 1rem; border-left: 3px solid var(--seal); background: var(--paper-2); color: var(--ink); margin: 1rem 0; }
+.confirm { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: .6rem; background: var(--paper-2); border-radius: 6px; margin-top: .5rem; }
+.sync-card { margin: 1.5rem 0; padding: 1rem; border: 1px solid var(--rule); border-left: 3px solid var(--seal); border-radius: 6px; background: var(--wash); }
+.sync-card .sync-lead { margin: 0 0 .25rem; font-weight: 600; }
+.sync-card .row, .sync-box .row { margin-top: .6rem; }
+.sync-box { margin: 1rem 0 1.5rem; }
+.sync-box h2 { margin-bottom: .3rem; }
+.sync-box details.more { margin-top: .9rem; }
+.sync-box details.more > summary { cursor: pointer; color: var(--ink-2); min-height: var(--tap); display: flex; align-items: center; gap: .4rem; list-style: none; }
+.sync-box details.more > summary::-webkit-details-marker { display: none; }
+.sync-box details.more > summary::before { content: '▸'; display: inline-block; transition: transform .15s; }
+.sync-box details.more[open] > summary::before { transform: rotate(90deg); }
+.sync-box details.more .row { margin-top: .3rem; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }

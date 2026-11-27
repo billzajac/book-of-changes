@@ -97,6 +97,20 @@ export function makeJournal({ app, isUnit, sanitizeDraw = null }) {
     j.tombstones.push({ id, deletedAt: e ? after(e.updatedAt, now) : now });
   }
 
+  /**
+   * Undo a remove(): the entry comes back stamped after its tombstone, so it wins a merge with a copy that
+   * still holds the tombstone (storage, the server), even when this device's clock is behind.
+   * Returns null when the entry is here already (a newer edit from another device brought it back).
+   */
+  function putBack(j, entry, now = new Date().toISOString()) {
+    if (j.entries.some((x) => x.id === entry.id)) return null;
+    const tomb = j.tombstones.find((x) => x.id === entry.id);
+    j.tombstones = j.tombstones.filter((x) => x.id !== entry.id);
+    const e = { ...entry, updatedAt: after(tomb?.deletedAt ?? entry.updatedAt, now) };
+    j.entries.push(e);
+    return e;
+  }
+
   /** A draw record; `detail` is whatever the text pack's draw produced (lines, values, method…). */
   function recordDraw(j, { unit, ...detail }, now = new Date().toISOString()) {
     const d = { id: uuid(), at: now, unit, ...detail };
@@ -158,7 +172,7 @@ export function makeJournal({ app, isUnit, sanitizeDraw = null }) {
   const loadDraft = (n, storage = ls()) => { try { return storage.getItem(DRAFT(n)) || ''; } catch { return ''; } };
 
   return {
-    KEY, SNAPSHOT_KEY, empty, validate, load, save, addEntry, updateEntry, remove, recordDraw, merge,
+    KEY, SNAPSHOT_KEY, empty, validate, load, save, addEntry, updateEntry, remove, putBack, recordDraw, merge,
     syncCore, sameCore, snapshot, wipeLocal, toExport, exportFilename, saveDraft, loadDraft,
   };
 }

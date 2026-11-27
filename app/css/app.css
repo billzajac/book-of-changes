@@ -192,4 +192,3 @@ h3 { font-size: 1.1rem; margin: 1.2rem 0 .4rem; }
 .odds { width: 100%; max-width: 30rem; display: block; margin: 1rem 0; }
 .odds-label, .odds-val { font: 12px var(--serif); fill: var(--ink-2); }
 .bar-yarrow { fill: var(--bronze); } .bar-coins { fill: var(--indigo); }
-.backup { margin-top: 2.5rem; }

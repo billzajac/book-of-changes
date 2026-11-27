@@ -28,7 +28,7 @@ generated block of `sw.js`, so cache names start with it. Core tests in
 - `core/router.js`: `startRouter(routes)` and `registerServiceWorker()`.
 - `core/sheet.js`: the bottom sheet with a back stack, breadcrumbs, browser-history steps, pull-down and swipe-back. Pass a `key`; opening a key that is already open does not nest (the sheet blinks and says so), and a key deeper in the trail jumps back to it.
 - `core/markup.js` + `core/notes.js`: `[[visible text|noteId]]` marks, tappable Han characters with occurrence glosses, note and character sheets. Configure with `configureNotes({ kindLabel, getLexicon, charLinks })`.
-- `core/journal.js`: `makeJournal({ app, isUnit })`: entries, draws, tombstones, a merge that every device agrees on, export and import, and the parts sync uses (`syncCore`, `sameCore`, `snapshot`, `wipeLocal`).
+- `core/journal.js`: `makeJournal({ app, isUnit })`: entries, draws, tombstones, a merge that every device agrees on, export and import, `putBack()` (the Undo of `remove()`, stamped after the tombstone), and the parts sync uses (`syncCore`, `sameCore`, `snapshot`, `wipeLocal`).
 - `core/theme.js`: light / dark / follows-the-phone, keyed by `<html data-app>`.
 - `sw.js` + `build-precache.mjs`: offline copy and the update flow.
 - `worker/index.js`: `makeWorker(cfg)`, the core Worker. It answers `POST /api/e`, the sync routes when the
@@ -54,6 +54,17 @@ generated block of `sw.js`, so cache names start with it. Core tests in
   (`AUTH_LIMIT`, `SYNC_LIMIT`, `SIGNUP_LIMIT`) with namespace ids that no other Worker on the Cloudflare
   account uses; and a `.dev.vars` file (not committed) with `RP_ID=localhost` and
   `ORIGIN=http://localhost:8787` for `npm run dev`.
+- `core/sync.js` + `core/sync-ui.js`: the sync client and its UI. `makeSyncer()` runs one sync at a time
+  (a trigger during a run queues one more), merges the answer into the current journal, and never sends
+  `lastExportAt`. `makeSyncUi({ syncer })` gives `syncCard()` (offered after a draw until the reader turns
+  sync on or says "Not now"), `syncSection(render, { more })` (status, Sign out, and a "More" box for the
+  page's own controls), and `onSyncNews(root, render)`. `keptJournal()` restores the journal that "Use only
+  this account's journal" kept aside. The pack supplies, in `app.js`: `makeSyncer({ app, journal, fetch,
+  storage, getJournal, setJournal, snapshot, wipe, onChange })`, where `onChange` dispatches `SYNC_EVENT`;
+  `syncer.syncNow()` after each good save (in `persist()`); and `syncer.check()` at start, with
+  `visibilitychange` (keepalive when hidden) and `online` triggers. In its views: `syncCard()` after a draw,
+  `syncSection()` and a restore box (in its own words) on the Journal page, and `onSyncNews()` on every
+  page that lists the journal.
 
 ## What a text pack must provide
 
@@ -101,7 +112,7 @@ generated block of `sw.js`, so cache names start with it. Core tests in
 
 ## Still in the Tao app only (port when needed)
 
-Passkey sync (`worker/sync.js`), the in-browser search model, Listen (audio),
-art galleries, stroke-order brushwork, the margin notes. Each is
+The in-browser search model, Listen (audio), art galleries, stroke-order
+brushwork, the margin notes. Each is
 text-agnostic in principle; move it into `core/` when the second text needs
 it.

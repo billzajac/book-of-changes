@@ -76,3 +76,26 @@ test('a removed draw stays removed after a merge with an older copy', () => {
     assert.ok(m.tombstones.some((x) => x.id === d.id));
   }
 });
+
+test('an entry put back after Remove beats its own tombstone, even when this clock is behind', () => {
+  const j = J.empty();
+  // The last edit came from a device whose clock is ahead of this one.
+  const e = J.addEntry(j, { unit: 1, text: 'kept' }, '2030-01-01T00:00:00.000Z');
+  const copy = { ...e };
+  J.remove(j, e.id, T(1));               // stamped just after that edit: 2030-01-01T00:00:00.001Z
+  const stored = J.merge(J.empty(), j);  // storage and the server still hold the tombstone
+  J.putBack(j, copy, T(2));              // Undo, with this clock still behind
+  assert.equal(j.tombstones.length, 0);
+  for (const m of [J.merge(j, stored), J.merge(stored, j)]) assert.deepEqual(m.entries.map((x) => x.text), ['kept']);
+});
+
+test('putBack leaves an entry that a newer edit already brought back', () => {
+  const j = J.empty();
+  const e = J.addEntry(j, { unit: 1, text: 'old' }, T(1));
+  const copy = { ...e };
+  J.remove(j, e.id, T(2));
+  const other = J.merge(J.empty(), { ...J.empty(), entries: [{ ...copy, text: 'newer', updatedAt: T(3) }] });
+  const here = J.merge(j, other);        // a sync brings the newer edit, which beats the tombstone
+  assert.equal(J.putBack(here, copy, T(4)), null);
+  assert.deepEqual(here.entries.map((x) => x.text), ['newer']);
+});

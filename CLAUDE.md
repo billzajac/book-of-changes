@@ -30,7 +30,7 @@ Run `npm test` and `npm run check` before you say a change is done. Run
 ## Layout
 
 - `app/js/core/` is text-agnostic (router, `h()`, sheet, notes, journal,
-  theme, analytics client). `scripts/check-core.mjs` enforces it. Do not
+  theme, analytics client, sync client and UI). `scripts/check-core.mjs` enforces it. Do not
   import pack code there.
 - `app/js/text/` is the I Ching pack: `hexagram.js` (trigrams, King Wen table,
   relations, `readCast`), `cast.js` (yarrow and coins), `figure.js` (SVG
@@ -80,7 +80,10 @@ Run `npm test` and `npm run check` before you say a change is done. Run
   (binding `SYNC_DB`, schema `worker/sync-schema.sql`). The server merges with
   the same `merge()` as the browser: `worker/pack.js` passes `journalStore`
   from `app/js/text/identity.js`. `lastExportAt` never leaves the device.
-  Removals sync as tombstones (entries and casts). The session cookie is
+  Client: `app/js/core/sync.js` (single-flight sync after each save, on tab
+  focus/hide, and online) and `app/js/core/sync-ui.js` (card after a cast,
+  Sync section on the Journal page). Removals sync as tombstones (entries and
+  casts). The session cookie is
   `__Host-changes_s`. Never log or echo journal text. Rate-limit namespace ids
   4201–4203 belong to this app on the Cloudflare account. `npm run dev` is the
   only way to test passkeys locally (`.dev.vars`: `RP_ID=localhost`,

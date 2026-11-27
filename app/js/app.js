@@ -1,8 +1,10 @@
-// Entry: app state and routes for the Book of Changes.
+// Entry: app state, optional passkey sync, and routes for the Book of Changes.
 import { toast } from './core/ui.js';
 import { startRouter, registerServiceWorker } from './core/router.js';
 import { trackView } from './core/track.js';
-import { journalStore } from './text/pack.js';
+import { makeSyncer, available as passkeysAvailable, SYNC_EVENT } from './core/sync.js';
+import { makeSyncUi } from './core/sync-ui.js';
+import { PACK, journalStore } from './text/pack.js';
 import { castView } from './views/cast.js';
 import { hexagramView } from './views/hexagram.js';
 import { browseView } from './views/browse.js';
@@ -18,9 +20,45 @@ export const state = {
     state.journal = journalStore.merge(state.journal, journalStore.load());
     const r = journalStore.save(state.journal);
     if (!r.ok) toast(`Could not save: ${r.error}. Export your journal now.`, { warn: true, ms: 8000 });
+    else { askPersistentStorage(); syncer.syncNow(); }
     return r.ok;
   },
 };
+
+// Optional passkey sync. A sync saves straight to storage (not persist), so it never triggers itself.
+const lsProxy = {
+  getItem: (k) => localStorage.getItem(k),
+  setItem: (k, v) => localStorage.setItem(k, v),
+  removeItem: (k) => localStorage.removeItem(k),
+};
+export const syncer = makeSyncer({
+  app: PACK.app,
+  journal: journalStore,
+  fetch: (...a) => fetch(...a),
+  storage: lsProxy,
+  getJournal: () => state.journal,
+  setJournal: (j, { replace = false } = {}) => {
+    // A sync result merges with storage (another tab may have saved); only the reader's explicit
+    // "Use only this account's journal" or "Remove it from this browser" replaces it.
+    state.journal = replace ? j : journalStore.merge(j, journalStore.load());
+    const r = journalStore.save(state.journal);
+    if (!r.ok) toast(`Could not save: ${r.error}. Export your journal now.`, { warn: true, ms: 8000 });
+  },
+  snapshot: (j) => journalStore.snapshot(j),
+  wipe: () => journalStore.wipeLocal(), // "Remove it from this browser" also removes the kept copy and unsent drafts
+  onChange: (detail) => {
+    if (detail.expired) toast('Signed out of sync. Sign in again on the Journal page.', { warn: true, ms: 6000 });
+    dispatchEvent(new CustomEvent(SYNC_EVENT, { detail }));
+  },
+});
+export const syncUi = makeSyncUi({ syncer });
+
+let asked = false;
+function askPersistentStorage() {
+  if (asked || !navigator.storage?.persist) return;
+  asked = true;
+  navigator.storage.persisted().then((p) => p || navigator.storage.persist()).catch(() => {});
+}
 
 addEventListener('storage', (e) => { if (e.key === journalStore.KEY) state.journal = journalStore.load(); });
 
@@ -35,4 +73,11 @@ startRouter([
 ]);
 trackView(location.hash);
 addEventListener('hashchange', () => trackView(location.hash));
+
+if (passkeysAvailable() || syncer.record()) {
+  syncer.check();
+  document.addEventListener('visibilitychange', () => syncer.syncNow({ keepalive: document.visibilityState === 'hidden' }));
+  addEventListener('online', () => syncer.syncNow());
+}
+
 registerServiceWorker();
