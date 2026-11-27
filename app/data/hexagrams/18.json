@@ -1,0 +1,362 @@
+{
+  "n": 18,
+  "name": {
+    "zh": "蠱",
+    "py": "gǔ",
+    "en": "Setting Decay Right",
+    "literal": "worms in a vessel; decay; a spell, a disorder"
+  },
+  "title": "Three Days Before, Three After",
+  "moment": "What was left alone has spoiled, and the spoiling itself opens the work: an end is turning into a beginning, across a marked day.",
+  "judgment": {
+    "zh": "元亨。利涉大川。先甲三日，後甲三日。",
+    "gloss": {
+      "0": "head, source; great",
+      "1": "an offering received; going through",
+      "4": "to wade, to ford",
+      "6": "river",
+      "8": "before",
+      "9": "first of the ten stems; first day of the ten-day week",
+      "13": "after"
+    },
+    "rendering": [
+      "Source. Flowing through.",
+      "Fitting to [[cross the great river|river]].",
+      "[[Before the jia day|jia]], three days.",
+      "After the jia day, [[three days|three-days]]."
+    ]
+  },
+  "image": {
+    "zh": "山下有風，蠱；君子以振民育德。",
+    "rendering": [
+      "[[Wind under the mountain|wind-mountain]]: Decay.",
+      "The cultivated one stirs the people",
+      "and feeds [[the power in them|de]]."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初六",
+      "zh": "幹父之蠱，有子考，无咎，厲終吉。",
+      "gloss": {
+        "0": "trunk, stem; to set straight, to manage",
+        "1": "father",
+        "3": "worms in a vessel; decay",
+        "7": "a dead father; to complete, to examine",
+        "12": "at the edge; a whetstone",
+        "13": "end"
+      },
+      "rendering": [
+        "[[Setting right|gan]] the father's [[decay|gu-name]].",
+        "[[There is a child: the dead father is without fault.|kao]]",
+        "At the edge. In the end, in accord."
+      ],
+      "comment": "The open line at the bottom begins the work. What decayed is the father's: an order that was once alive and was then only kept. The line does not blame him, though [[Legge's wording|legge-son]] does. It says that because there is a child to take the matter up, the father carries no fault. The repair clears the one who came before. The work is at the edge, and its end is in accord."
+    },
+    {
+      "label": "九二",
+      "zh": "幹母之蠱，不可貞。",
+      "gloss": {
+        "0": "trunk, stem; to set straight",
+        "1": "mother",
+        "5": "not",
+        "6": "can, may",
+        "7": "to hold steady; a divining"
+      },
+      "rendering": [
+        "Setting right [[the mother's decay|father-mother]].",
+        "[[Not to be held steady.|not-steady]]"
+      ],
+      "comment": "A firm line in the center of the lower trigram, the wind. It answers the open fifth line above. The matter here is the mother's, and the firm line meets something that does not want firmness. The same hand that set the father's matter straight would do harm here. The 小象 says that the line gets the middle way. In this place, the repair gives way and goes around."
+    },
+    {
+      "label": "九三",
+      "zh": "幹父之蠱，小有悔，无大咎。",
+      "gloss": {
+        "0": "trunk, stem; to set straight",
+        "5": "small",
+        "7": "regret",
+        "10": "great",
+        "11": "blame that comes back"
+      },
+      "rendering": [
+        "Setting right the father's decay.",
+        "A little regret.",
+        "No great fault."
+      ],
+      "comment": "A firm line in a firm place, at the top of the lower trigram. The repair here goes a little too hard. There is no answering line above, so nothing softens it. The text is exact about the cost: a little regret, and no great fault. Too much energy in a repair leaves a mark, and the repair is still done."
+    },
+    {
+      "label": "六四",
+      "zh": "裕父之蠱，往見吝。",
+      "gloss": {
+        "0": "ample, roomy; to be easy on",
+        "1": "father",
+        "5": "to go",
+        "6": "to see, to meet",
+        "7": "a narrowing; shame"
+      },
+      "rendering": [
+        "[[Giving room to|yu]] the father's decay.",
+        "Going on, a narrowing is met."
+      ],
+      "comment": "An open line in an open place, the first line of the mountain. Mountain is stillness, and here the stillness lets the decay stand. The line is the reverse of the third: too little, where that was too much. Nothing is out of accord yet. The text looks ahead only one step: if this goes on, the way gets narrow."
+    },
+    {
+      "label": "六五",
+      "zh": "幹父之蠱，用譽。",
+      "gloss": {
+        "0": "trunk, stem; to set straight",
+        "5": "to use; by means of",
+        "6": "praise, a good name"
+      },
+      "rendering": [
+        "Setting right the father's decay:",
+        "[[by way of praise|praise]]."
+      ],
+      "comment": "An open line in the ruler's place, answered by the firm second line below. This line does not do the repair by force. It has help from below, and it works through a good name. The 小象 says 承以德也: the line takes up the father's matter with inner power. It honors what was good in the old order, and the old order can then change."
+    },
+    {
+      "label": "上九",
+      "zh": "不事王侯，高尚其事。",
+      "gloss": {
+        "1": "to serve; work, affairs",
+        "2": "king",
+        "3": "lord",
+        "5": "high",
+        "6": "to esteem, to set above",
+        "7": "its, one's own"
+      },
+      "rendering": [
+        "[[Not serving|not-serving]] king or lord.",
+        "Setting one's own work higher."
+      ],
+      "comment": "The firm line at the top stands outside the work of the five lines below. Every other line has a parent's matter to set right. This one has none, and it serves no court. The line is not a judgment on those who serve. The repair below is complete, and one place in the figure is free of it. Later ages took this line as the pattern of the person who withdraws."
+    }
+  ],
+  "notes": {
+    "gu-name": {
+      "kind": "etymology",
+      "title": "蠱: worms in the bowl",
+      "body": "The character sets 蟲, crawling creatures, over 皿, a dish. The Shuowen says: 腹中蟲也, 'worms in the belly', and it quotes the Zuozhuan: 皿蟲爲蠱, 'creatures in a vessel make 蠱'. Food left standing in a bowl breeds worms. So the word means decay that comes from stillness. It also means a wasting illness, a spell, and a confusion of the mind. Bronze Age readings take the line texts in that older sense: an affliction that comes from a dead parent and needs a rite. The Mawangdui silk text is reported to write the name as 箇.",
+      "src": [
+        "Shuowen, 蟲部"
+      ]
+    },
+    "physician": {
+      "kind": "history",
+      "title": "Physician He explains the name",
+      "body": "The Zuozhuan (Duke Zhao, year 1) has a physician from Qin, named He, who examines the ruler of Jin. He calls the illness 蠱 and says that it comes from excess. Asked what 蠱 means, he gives the form of the character, worms in a vessel, and then cites this hexagram: 在周易，女惑男，風落山，謂之蠱. 'In the Zhou Changes, a woman who confuses a man, and wind that brings down the mountain, are called 蠱.' He reads the two trigrams as an elder woman (巽) and a younger man (艮). It is an early reading by trigram images, and it is a reading of its own time.",
+      "src": [
+        "Zuozhuan, Zhao 1"
+      ]
+    },
+    "qin-fox": {
+      "kind": "history",
+      "title": "Another text for this hexagram",
+      "body": "The Zuozhuan (Duke Xi, year 15) tells of a divination before a battle between Qin and Jin. The diviner gets 蠱, and he recites: 'A thousand chariots are driven off three times. After the three, the male fox is taken.' These words are not in our Zhouyi. So in the seventh century BCE, as the story tells it, a diviner could use this figure with other verses. The text we read is one tradition of several. Its words were not yet fixed for every user.",
+      "src": [
+        "Zuozhuan, Xi 15"
+      ]
+    },
+    "river": {
+      "kind": "gap",
+      "title": "Why cross a river in a time of decay",
+      "body": "涉大川 is to ford a great river on foot or by boat. It is a real danger in the Zhou world, and it is a threshold. The surprise is that it stands here. A spoiled time gets the words 元亨, the same opening as the first hexagram. The 彖 commentary explains: 往有事也, 'in going there is work to do'. The 序卦 says plainly 蠱者事也, 'Decay means work'. So the name of the hexagram names the condition and the task in one word. Decay is where work is, and the river is crossed because of it."
+    },
+    "jia": {
+      "kind": "history",
+      "title": "The jia day",
+      "body": "甲 is the first of the ten stems (十干). The Shang and the Zhou counted days in a ten-day week, and each day had a stem name. Shang kings and ancestors were named by their stem day. So 甲 is the first day, the day when a new count begins. 'Three days before jia' is the day 辛. 'Three days after jia' is the day 丁. The phrase marks out a week with the beginning at its center. Hexagram 57 has the twin phrase with 庚, the seventh stem: 先庚三日，後庚三日. That stem is commonly explained as the day of change."
+    },
+    "three-days": {
+      "kind": "wordplay",
+      "title": "辛 and 丁: a pun, as later readers heard it",
+      "body": "Han commentators heard words inside the day names. 辛, three days before 甲, sounds like 新, 'new': make it new. 丁, three days after, begins 丁寧, 'to charge with care': repeat the instruction. So the phrase became a rule for reform: prepare before the new start, and watch over it after. This is a later reading, and it is commonly cited from Zheng Xuan. The Zhouyi line may be a plain note on which days are fitting for the rite. The 彖 gives a third sense: [[an end, and so a beginning|tuan-begin]]."
+    },
+    "tuan-begin": {
+      "kind": "wings",
+      "title": "An end, and so a beginning",
+      "body": "The 彖 commentary on the last phrase: 終則有始，天行也. 'When it ends, there is a beginning: this is the sky's movement.' The Ten Wings read the three days before and after jia as the turn of a cycle, like the turn of the year. Decay is not a failure of the order. Decay is how one order ends, and the end is the place where the next one starts. The same words 天行 come in the 彖 to hexagrams 23 and 24. There the stripping away and the return are also called the sky's movement."
+    },
+    "wind-mountain": {
+      "kind": "image",
+      "title": "Wind under the mountain",
+      "body": "The lower trigram is 巽, wind: an open line under two firm ones, the thing that enters. The upper trigram is 艮, mountain: a firm line over two open ones, the thing that stops. Wind at the foot of a mountain cannot pass. The air turns back on itself and goes stale. The 彖 names the two qualities: 巽而止, 'entering, and stopped'. Yet wind is also what clears stale air. The Great Image uses that side: the cultivated one 振, shakes and stirs, as wind shakes a tree. The same wind is the sickness and the cure."
+    },
+    "de": {
+      "kind": "gap",
+      "title": "德 is not 'virtue'",
+      "body": "The Great Image ends 育德, 'to rear 德'. Legge and most older versions write 'virtue'. In English that word means moral merit, a score kept by a judge. 德 in early Chinese is closer to the power that a person or a thing has when it acts from its own nature. A ruler's 德 draws people without force. So the image says: stir the people, and feed that power, as a child or a plant is fed. We write 'the power in them'. This is the Ten Wings layer. The line texts of this hexagram do not use the word."
+    },
+    "gan": {
+      "kind": "etymology",
+      "title": "幹: the trunk",
+      "body": "幹 is the trunk of a tree and the main post of a frame. The Shuowen has the older form 榦: 築牆耑木也, 'the wooden posts at the ends when a wall is rammed'. Builders packed earth between boards, and the end posts kept the wall true. As a verb, 幹 is to be the post for something: to carry it and keep it straight. So 幹父之蠱 is not 'to cure' and not 'to punish'. It is to stand as the upright for what has sagged. The ten stems are also called 干, written 幹 in some texts. So the verb of the lines may echo the 甲 of the judgment.",
+      "src": [
+        "Shuowen, 木部"
+      ]
+    },
+    "kao": {
+      "kind": "gap",
+      "title": "有子考无咎",
+      "body": "Five characters with two ways to cut them. Cut as 有子，考无咎: 'there is a child; the dead father is without fault'. 考 is the ritual word for a father after death, as in bronze inscriptions that honor 'my august 考'. Cut as 有子考，无咎, which is how the text given here punctuates: 'there is a child to complete it; no fault'. 考 then means to complete or to examine. We render the first, with the 小象, which says 意承考也, 'the intent is to take up the dead father's part'. In both, the fault ends because someone takes the matter up."
+    },
+    "father-mother": {
+      "kind": "pair",
+      "title": "The father's decay and the mother's",
+      "body": "Four lines name the father. One line, the second, names the mother. The text does not say that one decay is worse. It changes the method. For the father's matter the lines set things right, and they err by too much (line three) or too little (line four). For the mother's matter the line says 不可貞: firmness is not the tool. The commentary tradition explains this by the positions: a firm line serves an open one and must go gently. Read without rank, the pair says that repair has two hands. One hand straightens. One hand yields. A repair that knows only one of them makes new decay."
+    },
+    "not-steady": {
+      "kind": "gap",
+      "title": "不可貞",
+      "body": "By our term table, 貞 is 'holding steady'. Here the text says 不可貞: it cannot be held steady, or it is not to be held steady. Read as a diviner's note, it says that the matter cannot be settled by divining. Legge writes that the son 'should not (carry) his firm correctness (to the utmost)', and the brackets show how much he adds. The four words are one of the few places where the Zhouyi sets a limit on 貞 itself. Steadiness is fitting in most lines. Here it is the wrong tool, and the text says so without any blame."
+    },
+    "yu": {
+      "kind": "gap",
+      "title": "裕: to give room",
+      "body": "裕 is about cloth: a garment cut wide. The Shuowen says 衣物饒也, 'clothes and goods in plenty'. From there it means ample, easy, generous. As a verb with the father's decay as its object, it is to be easy on it: to let it have room. Some readers take it as 'to enlarge', so that the decay grows. English 'tolerate' makes it a weakness of will, and 'indulge' is harsher still. The Chinese word is a kind one. Generosity toward what has spoiled is still generosity. The line says only where it leads: 往見吝, a narrowing is met on the way.",
+      "src": [
+        "Shuowen, 衣部"
+      ]
+    },
+    "praise": {
+      "kind": "gap",
+      "title": "用譽",
+      "body": "Two characters: 'use' and 'praise'. Who praises whom is not said. One reading: the repair wins praise, a good name. Another: the repair is done by means of praise, by honoring what the father did well. A third, in Bronze Age readings, takes 用 as the verb of a rite: an offering is made with a chant of praise. Legge's 'He obtains the praise of using (the fit instrument for his work)' tries to hold two of these in one sentence. 'By way of praise' keeps the first two open. The 小象 points to 德, [[the power that draws without force|de]]."
+    },
+    "not-serving": {
+      "kind": "wordplay",
+      "title": "事 twice",
+      "body": "不事王侯，高尚其事. The word 事 comes twice, and the line turns on it. The first time it is a verb: to serve a lord. The second time it is a noun: work, affairs. The one who does not 事 the king still has a 事. And the 序卦 commentary defines this hexagram by the same word: 蠱者事也, 'Decay means work'. So the top line is not outside the work. It is outside the court. The 小象 says 志可則也, 'the aim can be taken as a pattern'. The position is firm at the top with no answering line: the classic place of the one who has stepped out."
+    },
+    "pair-sui": {
+      "kind": "pair",
+      "title": "Decay and Following",
+      "body": "Hexagram 18 is hexagram 17, 隨 (Following), turned upside down. It is also 17 with every line changed. The 序卦 joins them with a cause: 以喜隨人者必有事，故受之以蠱. 'One who follows others out of gladness will surely have work to do; so Decay comes next.' Going along is easy and leaves things as they are. Things left as they are spoil. The spoiling calls for the upright post, [[幹|gan]]. And when the repair is done, there is again an order that can be followed. The 雜卦 puts it in six words: 隨，无故也；蠱，則飭也.",
+      "src": [
+        "序卦傳",
+        "雜卦傳"
+      ]
+    },
+    "legge-son": {
+      "kind": "legge",
+      "title": "Legge's son and his 'troubles'",
+      "body": "Legge begins five lines with '(a son) dealing with the troubles caused by his father' or his mother. The son is in brackets: the Chinese has no subject. 'Troubles caused by' makes the parent the guilty party, and the line a case of a child cleaning up. The Chinese says 父之蠱, 'the father's decay'. It can be decay that he caused. It can also be decay that he suffered, or decay of what he built, after his death. Legge follows the Song reading of a family in disorder. His choice is clear and it is moral. The character is nearer to a bowl that stood too long."
+    }
+  },
+  "lenses": {
+    "ground": "The name is a picture: [[worms in a bowl|gu-name]]. The lines repeat one phrase five times, 幹父之蠱 or 幹母之蠱. The verb is [[the trunk, the post|gan]]. In Bronze Age readings the scene is ritual. A dead parent is the source of an affliction, a child must deal with it, and the judgment gives the days for the rite, counted around [[the jia day|jia]]. The Zuozhuan shows two more early uses: a physician who cites the figure for an illness of excess ([[Physician He|physician]]), and a diviner who recites [[other verses|qin-fox]] for it.",
+    "flow": "Decay comes out of ease. In [[隨, Following|pair-sui]], things were carried along. Here the wind is stopped under the mountain and the air has turned. The six lines are six ways to meet what was inherited: begin and clear the father; go gently with the mother; go too hard; go too easy; work through a good name; and stand outside. Then the count passes the jia day, and [[the end becomes a beginning|tuan-begin]]. The next hexagram is 臨, Drawing Near, where new firm lines grow from below.",
+    "inner": "Nothing in this hexagram is thrown away. The decay is the father's and the mother's, and so it is one's own. The verb is not 'remove'. It is 'be the upright for'. A habit, a belief, or a way of working was once alive in someone before, and it was handed on. It spoiled because it was kept without being lived. The lines show attention that is neither blame nor excuse. Where the firm hand would harm, [[it is not used|not-steady]]. The repair and the one who repairs are the same thing being set straight.",
+    "relating": "Every family and every team inherits something spoiled: a rule that no one remembers the reason for, a silence, a debt. The first line shows that to take it up clears the ones who came before. That is different from accusing them. [[The father's matter and the mother's|father-mother]] need different hands. Line four shows the kindness that lets the matter stand, and its cost. Line five shows the strongest method in the figure: honor what was good, and through that honor change what was not.",
+    "practice": "Choose one small inherited thing that has gone stale: a shared document, a household habit, a standing meeting. Mark a day to renew it. In the three days before, look at it and ask what it was for. On the day, set one part straight. In the three days after, come back and check that it holds. This is the shape of the judgment: [[three days before, three days after|three-days]]. Notice whether your habit is the third line's or the fourth's."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "幹父之蠱",
+      "body": "Legge writes '(a son) dealing with the troubles caused by his father'. He follows Cheng Yi and Zhu Xi, for whom the hexagram is a household or a state in disorder and a capable heir. His note to the judgment explains the three days before and after as careful thought before a change and care after it. This shows the long Chinese use of the hexagram as a guide for reform. It hides the bowl and the worms, and it makes the father a culprit where the Chinese only says that the decay is his."
+    },
+    {
+      "who": "wilhelm",
+      "on": "the name 蠱",
+      "body": "Wilhelm, in the depth tradition's best-known version, treats the name as a task and not only as a condition. That follows the 序卦 gloss 蠱者事也, 'Decay means work', and it is true to how the Ten Wings read the figure. It lets a reader who draws this hexagram see an opening and not a verdict. It gives less weight to the older senses of the word: illness, spell, and the affliction that comes from the dead."
+    },
+    {
+      "who": "rutt",
+      "on": "蠱 as affliction",
+      "body": "Bronze Age readings, such as those of Kunst and Rutt, take 蠱 as a pestilence or a curse that comes from a dead father or mother. The verb 幹 then names the ritual act of dealing with it, and the judgment gives the fitting days in the ten-day week. This reading fits the oracle-bone world, where sick kings asked which ancestor was the cause. It sets aside the reform reading, which is the main Chinese reading from the Han onward."
+    }
+  ],
+  "questions": [
+    {
+      "id": "decay-is-work",
+      "claim": "What has spoiled is the place where the work is; decay opens a beginning and is not only a loss.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Where does your view come from: something you repaired, or something you could not?",
+        "Hold the view of 隨, the paired hexagram: go along with things as they come. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "clear-the-father",
+      "claim": "To take up what a parent left undone clears the parent of fault; repair is not accusation.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Where does the view come from: your past, your shadow?",
+        "Hold the opposite view for a minute: some things must be named as faults first. What arises?",
+        "Why is it worth knowing whether you tend to go too hard or too easy?"
+      ]
+    },
+    {
+      "id": "outside-the-court",
+      "claim": "One place in every order belongs to the person who serves no lord and holds other work higher.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Where does the view come from: a wish to leave, or a fear of leaving?",
+        "Hold the opposite view: no one stands outside the shared work. What arises?"
+      ]
+    }
+  ],
+  "chars": {
+    "蠱": {
+      "senses": [
+        "worms bred in a vessel; decay",
+        "a wasting illness; a spell; to confuse"
+      ],
+      "parts": [
+        {
+          "c": "蟲",
+          "m": "crawling creatures (three 虫)"
+        },
+        {
+          "c": "皿",
+          "m": "a dish, a vessel"
+        }
+      ],
+      "story": "Three creatures over a dish. The early dictionary gives the body sense first, worms in the belly, and then quotes the Zuozhuan for the form: creatures in a vessel. Later lore tells of a poison called 蠱, made by sealing venomous creatures in a jar. That lore is later than the Zhouyi. In the hexagram the word holds three things: what spoils when left standing, an illness with a hidden cause, and, in the Ten Wings, the work that these call for.",
+      "shuowen": "腹中蟲也。《春秋傳》曰：“皿蟲爲蠱。”",
+      "shuowenEn": "Worms in the belly. The Spring and Autumn commentary says: 'Creatures in a vessel make 蠱.'"
+    },
+    "幹": {
+      "senses": [
+        "trunk of a tree; main post",
+        "to manage, to set straight; ability"
+      ],
+      "parts": [
+        {
+          "c": "倝",
+          "m": "sound"
+        },
+        {
+          "c": "干",
+          "m": "a pole, a stem"
+        }
+      ],
+      "story": "The Shuowen lists the word under its older form 榦, with the tree sign 木. It is the post set at each end of a rammed-earth wall, so that the wall is built true. The verb grew from the post: to bear the weight of a matter and keep it upright. Modern Chinese still uses 幹 for 'to do' and for a capable person, 幹才. The ten day-stems, 天干, are stems in the same sense.",
+      "shuowen": "築牆耑木也。从木倝聲。",
+      "shuowenEn": "The end posts for ramming a wall. From wood; 倝 gives the sound. (This is the entry for the older form 榦.)"
+    },
+    "裕": {
+      "senses": [
+        "ample, plentiful",
+        "roomy, easy; to be generous with"
+      ],
+      "parts": [
+        {
+          "c": "衤",
+          "m": "clothing"
+        },
+        {
+          "c": "谷",
+          "m": "valley; sound"
+        }
+      ],
+      "story": "Clothing and a valley: a garment with room in it. The Shuowen entry for 裕 itself quotes the Changes, a line from hexagram 35 in a wording a little different from the received text. So the first dictionary of Chinese went to this book for its example. In hexagram 18 the word is a verb with decay as its object, and the roominess becomes a risk.",
+      "shuowen": "衣物饒也。从衣谷聲。",
+      "shuowenEn": "Clothes and goods in plenty. From clothing; 谷 gives the sound."
+    }
+  }
+}

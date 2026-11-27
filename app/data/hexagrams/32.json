@@ -1,0 +1,405 @@
+{
+  "n": 32,
+  "name": {
+    "zh": "恆",
+    "py": "héng",
+    "en": "Lasting",
+    "literal": "constant, long-lasting; commonly explained from the moon's regular waxing"
+  },
+  "title": "Thunder and Wind Together",
+  "moment": "What began as a quick stirring settles into a way that continues; it lasts because it keeps moving, each ending a new beginning, like sun and moon.",
+  "judgment": {
+    "zh": "亨，无咎。利貞，利有攸往。",
+    "gloss": {
+      "0": "to flow through",
+      "3": "fault",
+      "5": "fitting",
+      "6": "to hold steady; a divining",
+      "10": "a place, somewhere",
+      "11": "to go"
+    },
+    "rendering": [
+      "[[Flowing through. No fault.|formula]]",
+      "Fitting to hold steady.",
+      "[[Fitting to have somewhere to go|go]]."
+    ]
+  },
+  "image": {
+    "zh": "雷風，恆；君子以立不易方。",
+    "rendering": [
+      "[[Thunder, wind|image-tw]]: [[Lasting|heng-name]].",
+      "",
+      "The cultivated one, in this way, [[stands and does not change direction|stand]]."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初六",
+      "zh": "浚恆，貞凶，无攸利。",
+      "gloss": {
+        "0": "to dredge, to dig deep, to scoop out",
+        "1": "lasting, constant",
+        "3": "to hold steady",
+        "4": "out of accord",
+        "7": "place",
+        "8": "fitting"
+      },
+      "rendering": [
+        "[[Dredging for the lasting|dredge]].",
+        "[[Holding steady: out of accord.|zhen-pattern]]",
+        "Nowhere is it fitting."
+      ],
+      "comment": "The first line is open, at the bottom of the wind trigram, whose quality is to enter. The firm fourth line answers it. It is the first day, and the line digs for the depth of the tenth year. The Small Image says 始求深也: \"at the start, it seeks the deep.\" Lasting cannot be dug out in advance. Holding to the digging makes it worse."
+    },
+    {
+      "label": "九二",
+      "zh": "悔亡。",
+      "gloss": {
+        "0": "regret",
+        "1": "gone, to fall away"
+      },
+      "rendering": [
+        "[[Regret falls away|line-two]]."
+      ],
+      "comment": "The second line is firm and central, and the open fifth line answers it. The text is two characters, with no image and no event. A firm line in an open place would usually carry some regret. Here it goes. The Small Image gives the reason in four characters: 能久中也, \"it is able to stay long in the center.\" This is the hexagram's quiet middle."
+    },
+    {
+      "label": "九三",
+      "zh": "不恆其德，或承之羞，貞吝。",
+      "gloss": {
+        "0": "not",
+        "1": "to make last, to keep constant",
+        "3": "the power within; character",
+        "5": "someone; perhaps",
+        "6": "to receive, to hold up, to present",
+        "8": "shame; (older) an offering of food",
+        "10": "to hold steady",
+        "11": "a narrowing"
+      },
+      "rendering": [
+        "Not making [[the power within|de]] last.",
+        "[[Someone presents it with shame|shame]].",
+        "Holding steady: a narrowing."
+      ],
+      "comment": "The third line is firm in a firm place, at the top of the wind trigram, next to the thunder above. It is in its correct place and it does not keep to it. This is the line that [[Confucius quotes|analects]]. The Small Image says 无所容也: \"there is no place that takes it in.\" What changes every day cannot be met by anyone."
+    },
+    {
+      "label": "九四",
+      "zh": "田无禽。",
+      "gloss": {
+        "0": "a field; a hunt",
+        "1": "without, no",
+        "2": "game: beasts and birds; a catch"
+      },
+      "rendering": [
+        "[[In the field, no game|field]]."
+      ],
+      "comment": "The fourth line is firm in an open place, the first line of the thunder trigram, the line that moves. The text is three characters. Someone hunts, and there is nothing there. The Small Image says 久非其位，安得禽也: \"long in a place that is not its own: how could game be had?\" Staying power is no use in the wrong ground. The line has no verdict word."
+    },
+    {
+      "label": "六五",
+      "zh": "恆其德，貞，婦人吉，夫子凶。",
+      "gloss": {
+        "0": "to make last",
+        "2": "the power within",
+        "4": "to hold steady; a divining",
+        "6": "wife, married woman",
+        "7": "person",
+        "8": "in accord",
+        "10": "husband, man",
+        "11": "child, son; master",
+        "12": "out of accord"
+      },
+      "rendering": [
+        "Making the power within last: holding steady.",
+        "[[For a wife, in accord.|wife-husband]]",
+        "For a husband, out of accord."
+      ],
+      "comment": "The fifth line is open and central, in the ruler's place, and it answers the firm second line. It does what line 3 did not: it keeps constant. Then the text divides the verdict in two. The same constancy fits one role and does not fit the other. In this hexagram, [[lasting is never a single rule|zhen-pattern]]."
+    },
+    {
+      "label": "上六",
+      "zh": "振恆，凶。",
+      "gloss": {
+        "0": "to shake, to rouse; (also) to lift up",
+        "1": "lasting, constant",
+        "3": "out of accord"
+      },
+      "rendering": [
+        "[[Shaking that lasts|shake]].",
+        "[[Out of accord|accord]]."
+      ],
+      "comment": "The top line is open, at the top of the thunder trigram and at the end of the hexagram's time. Thunder is movement, and the top is the extreme. What is constant here is the agitation itself. The Small Image says 振恆在上，大无功也: \"shaking as the constant, at the top: greatly without result.\" The first line dug too deep, and the last cannot be still."
+    }
+  ],
+  "notes": {
+    "heng-name": {
+      "kind": "gap",
+      "title": "恆: lasting",
+      "body": "恆 is \"constant, regular, long-lasting\". English words for it lean toward stillness: \"permanence\", \"duration\", \"constancy\". The Tuan defines the name as 久, \"long\", and then says how anything is long: 終則有始也, \"at the end there is a beginning.\" The examples are the sun, the moon, and the four seasons. None of them stays still. So 恆 is the lasting of a cycle. We write \"lasting\", a verb form. The lines then test the word: five of the six show a way that lasting goes wrong."
+    },
+    "heng-char": {
+      "kind": "etymology",
+      "title": "恆: heart, boat, moon",
+      "body": "The Shuowen defines 恆 as 常也, \"constant\", and explains the parts as a heart and a boat between two lines: 心以舟施，恆也, \"the heart carried across by the boat: that is 恆.\" Modern scholars commonly explain the early form differently: a crescent moon between two lines, the moon moving between its limits. The Book of Odes has 如月之恆, \"like the moon's waxing\". The two explanations give one picture. Something crosses steadily between two bounds, and that regular crossing is what \"constant\" means. On the written forms, see [[恒 and 恆|name-form]].",
+      "src": [
+        "Shuowen Jiezi, 二部",
+        "Shijing, \"Tian bao\""
+      ]
+    },
+    "name-form": {
+      "kind": "variant",
+      "title": "恒 and 恆; and a Han taboo",
+      "body": "The name is written 恆 here. 恒 is another printed form of the same character, and editions use both. The word has a larger history of substitution. 恆 was the personal name of Emperor Wen of Han, who reigned from 180 BCE, and Han scribes avoided it. They often wrote 常 in its place. The Mawangdui Laozi manuscripts, copied before the taboo took hold, are reported to have 恆 in passages where the received Laozi has 常. So an early reader met this word more often than the received classics show.",
+      "src": [
+        "Mawangdui silk manuscripts (as commonly reported)"
+      ]
+    },
+    "formula": {
+      "kind": "gap",
+      "title": "Four favorable phrases",
+      "body": "The judgment is unusually smooth: flowing through; no fault; fitting to hold steady; fitting to have somewhere to go. There is no condition and no warning. 貞 is our \"holding steady\", and in the oldest layer, a divining. Then the six lines say something else. Lasting is dug for too early, dropped, hunted in an empty field, split by role, and shaken. Only line 2 is at rest. The judgment gives the time as a whole. The lines give the six places where a person can stand in it. See [[貞 in the lines|zhen-pattern]]."
+    },
+    "go": {
+      "kind": "gap",
+      "title": "Lasting, and somewhere to go",
+      "body": "利有攸往, \"fitting to have somewhere to go\", is a strange phrase for a hexagram about constancy. A reader expects \"fitting to stay\". The Tuan picks out this phrase to explain: 利有攸往，終則有始也. Going on is how the end joins the next beginning. A river is constant because the water leaves. A marriage, in the Ten Wings reading of this figure, lasts because both people keep moving within it. The judgment sets \"hold steady\" and \"go\" side by side and does not treat them as opposed."
+    },
+    "image-tw": {
+      "kind": "image",
+      "title": "Thunder and Wind",
+      "body": "The Great Image belongs to the Ten Wings. The lower trigram is 巽, wind. The upper is 震, thunder. These are the two most restless trigrams, and the wing gives them the name Lasting. The Tuan says 雷風相與, \"thunder and wind give to each other\". In a storm they always come together. In the family of trigrams they are the eldest daughter and the eldest son. The image does not show a rock. It shows two moving things whose bond with each other does not move."
+    },
+    "stand": {
+      "kind": "wings",
+      "title": "立不易方",
+      "body": "立 is to stand. 不易 is \"not change\", and 易 is the word in the book's own title, the Changes. 方 is a direction, a place, a square, and a method. So the phrase is \"stands, and does not change direction\", or \"does not change his ground\", or \"his method\". The wing puts a person in the storm who keeps a bearing. This is not rigidity. A person can turn the whole body and keep the same north. It is Ten Wings ethics; the Zhouyi lines have a dredger and a hunter."
+    },
+    "dredge": {
+      "kind": "etymology",
+      "title": "浚恆",
+      "body": "The Shuowen defines 浚 as 杼也, \"to scoop out\": to dredge a channel or deepen a well. 浚恆 is two characters, \"dredge\" and \"lasting\". The line can read \"dredging for the lasting\", or \"deepening, made constant\". Both show effort that goes down hard at the very start. The lower trigram, wind, has the quality of entering, and the first line is its lowest point. We translate from the characters and the Small Image. For Legge's frame in this hexagram, see [[his fifth line|legge-frame]].",
+      "src": [
+        "Shuowen Jiezi, 水部"
+      ]
+    },
+    "zhen-pattern": {
+      "kind": "wordplay",
+      "title": "貞 against 恆",
+      "body": "貞, \"holding steady\", and 恆, \"lasting\", are near neighbors in meaning. A reader expects them to agree. In this hexagram 貞 appears four times: in the judgment, where it is fitting, and in lines 1, 3 and 5. Line 1: holding steady, out of accord. Line 3: holding steady, a narrowing. Line 5: holding steady, in accord for one and out of accord for the other. The text sets its own two words for firmness against each other. Holding to a thing is not the same as that thing lasting."
+    },
+    "line-two": {
+      "kind": "position",
+      "title": "悔亡: the shortest line",
+      "body": "Line 2 is one of the shortest line statements in the book: two characters. Hexagram 34, line 2, is of the same kind: 貞吉. The line names no act. The tradition reads it from position alone: a firm line at the center of the lower trigram, answered by the open center above. All three pairs of lines answer each other here, and the Tuan says so: 剛柔皆應. Yet only this line is settled. Lasting, where it works, has nothing to report."
+    },
+    "de": {
+      "kind": "gap",
+      "title": "德: the power within",
+      "body": "德 is usually translated \"virtue\". The English word now means moral merit. Early 德 is a stored charge of character: the quality in a person that others can feel and count on. The Shuowen entry for the older form 悳 says 外得於人，内得於己也: it \"obtains from others outside, and from oneself inside.\" We write \"the power within\". Lines 3 and 5 use the same three characters, 恆其德, once with \"not\". What is kept or not kept is this charge, not a rule of conduct.",
+      "src": [
+        "Shuowen Jiezi, 心部 (悳)"
+      ]
+    },
+    "shame": {
+      "kind": "etymology",
+      "title": "或承之羞",
+      "body": "或 is \"someone\" or \"perhaps\". 承 is to receive from above or to hold up to someone; the Shuowen says 奉也。受也. 羞 now means shame. The Shuowen gives an older sense: 進獻也, \"to present an offering\", from 羊, a sheep, which is what was offered. So the four characters can read \"someone presents an offering to it\". Bronze Age readings take them that way. The received reading is \"shame is handed to it\". We write \"presents it with shame\", and the verb keeps a trace of the dish held up.",
+      "src": [
+        "Shuowen Jiezi, 手部 and 丑部"
+      ]
+    },
+    "analects": {
+      "kind": "history",
+      "title": "Confucius quotes this line",
+      "body": "The Analects (13.22) cites a southern saying: a person without 恆 cannot be made even a shaman or a healer. It then quotes the third line word for word, 不恆其德，或承之羞, and the Master adds 不占而已矣: \"this is simply a case of not divining.\" The remark is brief, and readers differ on it. One reading: such a person need not consult the oracle, since the outcome is plain. It is one of the earliest quotations of a Zhouyi line as a saying about character.",
+      "src": [
+        "Analects 13.22"
+      ]
+    },
+    "field": {
+      "kind": "image",
+      "title": "田无禽",
+      "body": "田 is a field, and in early texts also the royal hunt, which was held in the fields. The Shuowen defines 禽 as 走獸緫名, \"the general name for running beasts\"; later it means birds. As a verb it means to catch. So the three characters say \"at the hunt, no catch\". Hexagram 7 has the reverse: 田有禽, \"in the field there is game.\" The hunter here may be skilled and patient. The line says nothing against the hunter. It says the ground is empty.",
+      "src": [
+        "Shuowen Jiezi, 禸部"
+      ]
+    },
+    "wife-husband": {
+      "kind": "pair",
+      "title": "婦人吉，夫子凶",
+      "body": "The woman and the man are in the Chinese, and we keep them. The line says that one and the same constancy is in accord for a wife and out of accord for a husband. The Small Image explains with the rules of its age: the wife follows one person to the end, and the husband must decide what is right. That is the later wing, and it ranks the two. The Zhouyi line can be heard another way. Constancy fits a role in a moment. Every person holds both roles at different times: the one who keeps to a way, and the one who must change it."
+    },
+    "shake": {
+      "kind": "variant",
+      "title": "振恆: shaking that lasts",
+      "body": "The line is 振恆，凶, and the Small Image quotes it so. The Shuowen defines 振 as 舉救也, \"to lift up and rescue\", and adds 一曰奮也, \"another sense: to shake, to rouse\". Some copies write 震, \"thunder, to quake\", the name of the upper trigram. We render \"shaking that lasts\". It can also be read \"shaking the lasting\": a constant that someone will not leave alone.",
+      "src": [
+        "Shuowen Jiezi, 手部"
+      ]
+    },
+    "accord": {
+      "kind": "gap",
+      "title": "吉 and 凶 in this hexagram",
+      "body": "吉 is \"in accord\": the act moves with the time. 凶 is \"out of accord\": it moves against. Neither is luck or sentence. The fifth line proves it more plainly than any note. One act, making the power within last, is 吉 and 凶 in the same breath, according to who stands where. The words measure fit. The two 凶 at the ends of the hexagram mark two misfits of timing: lasting forced at the start, and restlessness kept up at the end."
+    },
+    "tuan": {
+      "kind": "wings",
+      "title": "The Tuan: how things last",
+      "body": "The Tuan begins 恆，久也, \"Lasting is long.\" It lists the structure: firm above and open below, thunder and wind together, yielding and moving, all firm and open lines answering. Then: 天地之道，恆久而不已也, \"the way of sky and earth is lasting and long and does not stop.\" And 日月得天，而能久照，四時變化，而能久成: \"sun and moon have the sky and so can shine long; the four seasons change and so can long complete things.\" Change is the means of lasting. This is the Ten Wings layer."
+    },
+    "pair-xian": {
+      "kind": "pair",
+      "title": "恆 and 咸",
+      "body": "Turn this hexagram upside down and it becomes 31, 咸, Mutual Feeling. The Zagua wing gives each a word: 咸，速也；恆，久也. Quick, and long. The Xugua wing joins them through marriage: 夫婦之道不可以不久也，故受之以恆, \"the way of husband and wife cannot fail to be long.\" Feeling starts a bond and lasting carries it. Each needs the other. Lasting with no stirring in it is line 4, the empty field. Stirring with no lasting is line 3. The opposite figure, with every line changed, is 42, 益, Increase."
+    },
+    "legge-frame": {
+      "kind": "legge",
+      "title": "Legge here: virtue and evil",
+      "body": "Legge's version of this hexagram shows his frame plainly. Line 3: one \"who does not continuously maintain his virtue\". Line 5: \"In a wife this will be fortunate; in a husband, evil.\" \"Virtue\" and \"evil\" are the Victorian words for 德 and 凶. With them the fifth line becomes a moral law about the sexes. In the Chinese the same line says that one act fits one position and misses another."
+    },
+    "practice-daily": {
+      "kind": "practice",
+      "title": "One small thing, at the same hour",
+      "body": "Choose one very small act and do it at the same time each day for a week: a glass of water on waking, three slow breaths at the door. Do not deepen it. That is line 1's error. Do not vary it for interest. That is line 3. If nothing comes of it, ask line 4's question: is this the right field? Notice that the act is new each day. It lasts by being done again."
+    }
+  },
+  "lenses": {
+    "ground": "The lines are short and plain. Someone [[dredges|dredge]]. Regret goes. Someone does not keep to a way and is handed shame, or an offering. A hunt finds [[no game|field]]. A divining comes out one way for a wife and another for a husband. Something shakes. The character [[恆|heng-char]] is commonly explained from the moon, which the Zhou watched for their calendar and their rites. A Bronze Age reader may have heard in these lines a set of omens about whether a thing, once begun, would hold.",
+    "flow": "The Xugua wing gives the order: the way of husband and wife must be long, so after [[咸|pair-xian]] comes 恆. The quick stirring of 31 has become a household. Inside the figure the time runs from too early to too late. Line 1 wants depth on the first day. Line 2 rests in the middle. Line 3 lets go. Line 4 persists in the wrong place. Line 5 persists and finds that fit depends on role. Line 6 cannot stop moving. After this the book gives 33, 遯, Withdrawal: what lasts also knows when to step back.",
+    "inner": "Look for something that has been constant through the whole of today. The thoughts changed. The moods changed. The body moved from room to room. The Tuan says the sun and moon [[last by changing|tuan]]. So the constant thing is not found among the things that stay put. The noticing itself did not come and go with what it noticed. The Great Image calls it [[a direction|stand]]. A person can be blown about like wind and loud as thunder, and still face one way.",
+    "relating": "The Ten Wings read this figure as a long marriage: the eldest son and the eldest daughter, [[thunder and wind|image-tw]], each moving and each bound to the other. Any long bond meets the six lines. Someone demands depth too soon. Someone is inconstant. Someone works hard in a place where the relation has no life. The fifth line is the hardest. What one partner calls loyalty, [[the other role|wife-husband]] may need to break. The judgment still says: flowing through, no fault. Lasting includes all six.",
+    "practice": "Try [[one small act at the same hour|practice-daily]] for seven days. Alongside it, use the third line as a mirror once a day. Ask: what did I say I would keep to, and did I keep to it today? Do not add a judgment. The Analects reads that line as [[a matter of plain fact|analects]], with no need for an oracle. Then use the judgment: have somewhere to go. Pick the next step of the thing that is meant to last."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "六五 婦人吉，夫子凶",
+      "body": "Legge's fifth line reads: \"In a wife this will be fortunate; in a husband, evil.\" He follows the Small Image and the Song commentators, for whom a wife's rule is to follow and a husband's is to judge. His version is faithful to the commentary he used, and his plain wording shows the doctrine clearly. His \"evil\" turns a statement about fit into a moral verdict on a man."
+    },
+    {
+      "who": "wilhelm",
+      "on": "the name 恆",
+      "body": "Wilhelm's name is commonly cited as \"Duration\". His commentary takes care to separate it from standstill: duration is a movement that renews itself by fixed laws, like the heavenly bodies, and he reads the figure as the lasting union of marriage. This follows the Tuan closely and is fair to it. \"Duration\" is a word of measured time, and of physics. The Chinese word also has the moon in it, and the sense of a person others can rely on."
+    },
+    {
+      "who": "shaughnessy",
+      "on": "the written character",
+      "body": "Work on excavated manuscripts shows that the word 恆 was common in early texts and was later replaced by 常 in many places, because it was the personal name of a Han emperor. This school reads each manuscript's characters as written and does not assume the received form. For this hexagram the gain is a sense of how weighty the word was for early readers. The cost is that the manuscripts differ among themselves, and a reader gets several texts in place of one."
+    },
+    {
+      "who": "rutt",
+      "on": "九三 and 九四",
+      "body": "Bronze Age readings, such as Rutt's and Kunst's, take 羞 in line 3 as an offering of food and 田 in line 4 as a hunt. The lines then record ritual and hunting omens: an offering is presented; the hunt takes no game. On this view the hexagram is not an essay on constancy, and 恆 may be a term tied to the moon or to fixing an omen. The reading explains the odd verb 承. It cannot say why Confucius, a few centuries later, already heard the line as a saying about character."
+    }
+  ],
+  "questions": [
+    {
+      "id": "lasting-by-changing",
+      "claim": "What lasts does so by changing in a regular way, not by staying the same.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Name something in your life that has lasted. Has it stayed the same?",
+        "Hold the view of 咸 for a minute: only the fresh, quick stirring is real, and the rest is habit. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "constancy-fits-role",
+      "claim": "The same constancy is in accord in one position and out of accord in another.",
+      "prompts": [
+        "Do you agree, or is being constant simply right?",
+        "Where are you now the one who keeps to a way, and where the one who must change it?",
+        "Hold the opposite for a minute: a person of worth is the same in every role. What does that view protect?"
+      ]
+    },
+    {
+      "id": "depth-too-soon",
+      "claim": "Asking for depth at the start of a thing prevents the depth from coming.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "When did you last dredge on the first day: in a friendship, a practice, a job?",
+        "Hold the opposite: without a deep demand at the start, nothing serious begins. What arises?",
+        "Where does your view come from?"
+      ]
+    }
+  ],
+  "chars": {
+    "恆": {
+      "senses": [
+        "constant, regular, lasting",
+        "to make constant; (as a noun) constancy"
+      ],
+      "parts": [
+        {
+          "c": "忄",
+          "m": "heart"
+        },
+        {
+          "c": "亙",
+          "m": "to stretch across; commonly explained as a moon between two lines"
+        }
+      ],
+      "story": "The Shuowen sees a heart and a boat between two banks, crossing and recrossing. Modern scholars commonly see a moon between two lines in the early form. The moon is the natural emblem of something that changes shape every night and is utterly regular. The heart was added later, as commonly explained, and it moved the word from the sky to character. The simpler printed form 恒 is the same character.",
+      "shuowen": "常也。从心从舟，在二之閒上下。心以舟施，恆也。",
+      "shuowenEn": "Constant. From heart (心) and boat (舟), between two lines (二), above and below. The heart carried across by the boat: that is 恆."
+    },
+    "浚": {
+      "senses": [
+        "to dredge, to scoop out, to deepen",
+        "deep (of water)"
+      ],
+      "parts": [
+        {
+          "c": "氵",
+          "m": "water"
+        },
+        {
+          "c": "夋",
+          "m": "gives the sound"
+        }
+      ],
+      "story": "Water and a sound part. The Shuowen glosses it as scooping out. In the Mencius the word is used for deepening a well, in the story of the sage Shun, whose family covered the well over him while he dug. Dredging is honest work and it has its time. The first line puts it on the first day of a thing that is meant to last, and the Small Image says what is wrong: the start is not when depth is found.",
+      "shuowen": "杼也。从水夋聲。",
+      "shuowenEn": "To scoop out. From 水, with 夋 as the sound."
+    },
+    "羞": {
+      "senses": [
+        "to present food as an offering; a delicacy",
+        "shame, disgrace; shy"
+      ],
+      "parts": [
+        {
+          "c": "羊",
+          "m": "sheep: what is offered"
+        },
+        {
+          "c": "丑",
+          "m": "commonly explained as a hand; in the Shuowen also the sound"
+        }
+      ],
+      "story": "A sheep and, in the usual explanation, a hand that holds it up. The Shuowen defines the word as presenting an offering and says the sheep is what is brought. The sense \"shame\" came later, and a new character, 饈, was made for the food. The third line stands at the point where both are possible. The same act of holding something up before others is an offering or an exposure.",
+      "shuowen": "進獻也。从羊，羊，所進也；从丑，丑亦聲。",
+      "shuowenEn": "To present an offering. From 羊: a sheep is what is brought. From 丑, which is also the sound."
+    },
+    "禽": {
+      "senses": [
+        "beasts, game (early); birds (later)",
+        "to catch, to capture (= 擒)"
+      ],
+      "parts": [
+        {
+          "c": "今",
+          "m": "gives the sound"
+        },
+        {
+          "c": "禸",
+          "m": "an animal's track or body, in the Shuowen's analysis"
+        }
+      ],
+      "story": "The Shuowen calls it the general name for running beasts, and notes that its head resembles those of two other animal characters. Later usage divided the animal world: 禽 for birds, 獸 for beasts. The verb \"to capture\" was then written 擒, with a hand. In line 4 the word is both the animals and the catch. The field has neither.",
+      "shuowen": "走獸緫名。",
+      "shuowenEn": "The general name for running beasts."
+    }
+  }
+}

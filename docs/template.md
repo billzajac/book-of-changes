@@ -1,0 +1,78 @@
+# The template: one core, many texts
+
+This app is the second text built on the engine of the Tao Te Ching app
+(tao.tensor.group). It splits the code in two, so that the next text
+(Meditations is next; the full list is in `docs/TODO.md`) needs a new
+**text pack**, not a new app.
+
+## The split
+
+| Part | Where | Changes per text? |
+|---|---|---|
+| **Core** | `app/js/core/`, `app/css/core.css`, `app/sw.js`, `scripts/build-precache.mjs`, `scripts/check-core.mjs`, `worker/` | No. Copy it as it is. |
+| **Text pack** | `app/js/text/`, `app/js/views/`, `app/js/app.js`, `app/css/app.css`, `app/data/`, `sources/`, `scripts/` (other), `docs/translation-style.md`, `docs/creation-brief.md` | Yes. |
+
+`node scripts/check-core.mjs` fails if a core file imports from the pack or
+names this text. Keep it that way: when a core file needs to know something
+about the text, pass it in (see `configureNotes()` and `makeJournal()`).
+
+## What the core gives you
+
+- `core/ui.js`: `h()` (text only through `textContent`), `fill()` (skips null), toasts, the update banner, `keepAboveKeyboard()`.
+- `core/router.js`: `startRouter(routes)` and `registerServiceWorker()`.
+- `core/sheet.js`: the bottom sheet with a back stack, breadcrumbs, browser-history steps, pull-down and swipe-back. Pass a `key`; opening a key that is already open does not nest (the sheet blinks and says so), and a key deeper in the trail jumps back to it.
+- `core/markup.js` + `core/notes.js`: `[[visible text|noteId]]` marks, tappable Han characters with occurrence glosses, note and character sheets. Configure with `configureNotes({ kindLabel, getLexicon, charLinks })`.
+- `core/journal.js`: `makeJournal({ app, isUnit })`: entries, draws, tombstones, a merge that every device agrees on, export and import.
+- `core/theme.js`: light / dark / follows-the-phone, keyed by `<html data-app>`.
+- `sw.js` + `build-precache.mjs`: offline copy and the update flow.
+
+## What a text pack must provide
+
+1. **Sources.** Pinned, public-domain inputs and a script that fetches and
+   parses them (`scripts/fetch-sources.py` here). Write down what each source
+   is and its license in `docs/` and on the About page.
+2. **The unit.** What one page shows (a passage, a hexagram, a section) and
+   its number range. Register it in `text/pack.js`.
+3. **The draw.** A chance method that belongs to the text's own world, done
+   faithfully with `crypto.getRandomValues` and tested for its odds
+   (`text/cast.js`, `tests/hexagram.test.js`). The Tao app uses 64 sticks;
+   this app uses 49 yarrow stalks or three coins. Meditations could use
+   astragali or *sortes* (see `docs/TODO.md`).
+4. **A binding style guide and term table** (`docs/translation-style.md`):
+   one term per concept, the frames to avoid, the note kinds, the copyright
+   rules.
+5. **A creation brief and a checker** (`docs/creation-brief.md`,
+   `scripts/check-content.mjs`, `scripts/skeleton.mjs`): writers copy the
+   source text by script, never by hand, and the checker proves it.
+6. **Translator profiles** (`app/data/translators.json`): the frames the
+   new rendering is compared against. Quote only public-domain translations.
+7. **Views**: home/draw, the unit page, browse, journal, about, how.
+8. **Palette and fonts**: a new identity in `app/css/app.css` (the core reads
+   only the tokens), self-hosted fonts subset to the text's script.
+
+## Lessons carried over from the Tao app
+
+- Content is the product. Make the depth one tap away, and keep the
+  rendering quiet.
+- Write the checker before the content. Parallel writers drift; a checker
+  that verifies the source text, the marks, and the note kinds keeps 64 files
+  consistent.
+- Never let a writer type the source text. Generate the skeleton.
+- Model the physical act, then compute the exact odds. A yarrow split that may
+  fall anywhere with equal chance gives the wrong odds (6 at 0.83/16, not 1/16);
+  a split near the middle, as a hand makes, gives the classical ones. Enumerate
+  the odds exactly in a test before you trust an animation.
+- Hedge excavated readings ("reported"); verify every dictionary quote
+  against a pinned file.
+- Paired opposites are related, not ranked: every text has its own pairs.
+- Test at phone width (`scripts/dev/drive.mjs` drives headless Chrome at
+  390 px; `app/phone.html` is a dev frame, never precached).
+- Native `append()` prints `null`; use `h()` or `fill()`.
+- Run `npm run precache` after any change under `app/`.
+
+## Still in the Tao app only (port when needed)
+
+Passkey sync (`worker/sync.js`), anonymous analytics, the in-browser search
+model, Listen (audio), art galleries, stroke-order brushwork, the margin
+notes. Each is text-agnostic in principle; move it into `core/` when the
+second text needs it.

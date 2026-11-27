@@ -1,0 +1,380 @@
+{
+  "n": 34,
+  "name": {
+    "zh": "大壯",
+    "py": "dà zhuàng",
+    "en": "Great Vigor",
+    "literal": "the great is strong; great force; a body in its prime"
+  },
+  "title": "A Ram Butts the Hedge",
+  "moment": "Four firm lines push up from below, thunder over the sky: force at full strength, at the point where it finds its measure or gets caught.",
+  "judgment": {
+    "zh": "利貞。",
+    "gloss": {
+      "0": "fitting; the harvest cut",
+      "1": "to hold steady; to divine"
+    },
+    "rendering": [
+      "[[Fitting to hold steady|li-zhen]]."
+    ]
+  },
+  "image": {
+    "zh": "雷在天上，大壯；君子以非禮弗履。",
+    "rendering": [
+      "[[Thunder is above the sky|thunder-sky]]: Great Vigor.",
+      "[[The cultivated one|junzi]] does not tread",
+      "[[where the rites are not|fei-li]]."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初九",
+      "zh": "壯于趾，征凶，有孚。",
+      "gloss": {
+        "0": "strong, in full vigor; (some readings) to injure",
+        "2": "toes, foot",
+        "4": "to march, to go on campaign",
+        "5": "out of accord",
+        "8": "trust; a pledge; captives"
+      },
+      "rendering": [
+        "[[Vigor in the toes|toes]].",
+        "To march out: [[out of accord|xiong]].",
+        "There is [[trust|fu]]."
+      ],
+      "comment": "The beginning line is firm and at the bottom, and it wants to move. The force is in the part of the body that touches the ground, and nothing above directs it. A campaign from here goes against the time. The last two words are hard. The small image reads them as a trust that comes to its end. Force that only wants to go forward is used up quickly."
+    },
+    {
+      "label": "九二",
+      "zh": "貞吉。",
+      "gloss": {
+        "0": "to hold steady; to divine",
+        "1": "in accord"
+      },
+      "rendering": [
+        "Holding steady: [[in accord|ji]]."
+      ],
+      "comment": "This is one of the shortest line statements in the book: [[two characters|line-two]]. The line is firm, in the center of the sky trigram, and it answers the open fifth line. It has all the vigor of the figure and it adds nothing to it. The small image gives the reason in two words: because of the center. Strength that stays in the middle does not need to show itself."
+    },
+    {
+      "label": "九三",
+      "zh": "小人用壯，君子用罔，貞厲。羝羊觸藩，羸其角。",
+      "gloss": {
+        "0": "small",
+        "2": "to use",
+        "3": "vigor, force",
+        "8": "a net; or: not, none",
+        "11": "at the edge",
+        "13": "ram",
+        "15": "to butt, to gore",
+        "16": "hedge, fence",
+        "18": "thin, weak; here read 纍: to tie, to tangle",
+        "20": "horn"
+      },
+      "rendering": [
+        "The small person uses vigor;",
+        "the cultivated one uses [[the net|wang]].",
+        "Holding steady: [[at the edge|li]].",
+        "[[A ram butts the hedge|ram]]",
+        "and [[tangles its horns|lei]]."
+      ],
+      "comment": "The third line is firm in a firm place, at the top of the sky trigram: force on force. The text shows two ways to use this place and then calls the place itself dangerous. The ram is the picture of the first way. The ram is not wrong to be strong. It is caught because the horns and the hedge are of one kind: the harder the push, the tighter the hold."
+    },
+    {
+      "label": "九四",
+      "zh": "貞吉悔亡，藩決不羸，壯于大輿之輹。",
+      "gloss": {
+        "0": "to hold steady",
+        "1": "in accord",
+        "2": "regret",
+        "3": "to be gone",
+        "5": "hedge",
+        "6": "to break open, as a dike",
+        "8": "read 纍: to tangle",
+        "10": "vigor",
+        "12": "great",
+        "13": "cart box; cart",
+        "15": "the brace that ties the cart box to the axle"
+      },
+      "rendering": [
+        "Holding steady: in accord. [[Regret falls away|hui-wang]].",
+        "The hedge breaks open; no tangle.",
+        "Vigor in [[the axle-brace of the great cart|cart]]."
+      ],
+      "comment": "The fourth line is the first line of the thunder trigram and the last of the four firm lines. Above it are two open lines, and so the hedge has a gap. The force is now in a cart. It is carried at the axle and it bears a load. The firm line stands in an open place, and the tradition reads this as strength that does not insist. The way opens for this reason."
+    },
+    {
+      "label": "六五",
+      "zh": "喪羊于易，无悔。",
+      "gloss": {
+        "0": "to lose",
+        "1": "sheep, goat",
+        "2": "at, in",
+        "3": "a place name, Yi; or: ease; change",
+        "5": "there is no",
+        "6": "regret"
+      },
+      "rendering": [
+        "[[Losing the sheep at Yi|yi]].",
+        "No regret."
+      ],
+      "comment": "The fifth line is open, in the center of the upper trigram. The rams of the lines below are gone from this place. The old text may tell a story of a herd lost in a foreign land. The commentary tradition reads the loss as hardness that falls away in an easy moment. In the two readings the loss carries no regret. What goes was not needed in this place."
+    },
+    {
+      "label": "上六",
+      "zh": "羝羊觸藩，不能退，不能遂，无攸利，艱則吉。",
+      "gloss": {
+        "0": "ram",
+        "2": "to butt",
+        "3": "hedge",
+        "7": "to step back",
+        "11": "to go through, to follow on",
+        "14": "a place where",
+        "17": "hardship, difficulty",
+        "18": "then",
+        "19": "in accord"
+      },
+      "rendering": [
+        "A ram butts the hedge:",
+        "it cannot go back, it cannot go through.",
+        "Nothing here is fitting.",
+        "[[In hardship|jian]], then in accord."
+      ],
+      "comment": "The top line is open, at the end of thunder and at the end of the figure. The ram of the third line returns, and now it is completely stuck. The verdict turns in the last three words. When the difficulty is known as difficulty, the push stops and the horns can come free. The small image says the fault does not last long. From here the figure turns over into [[Withdrawing|pair]]."
+    }
+  ],
+  "notes": {
+    "li-zhen": {
+      "kind": "gap",
+      "title": "A Judgment of Two Words",
+      "body": "The whole judgment is 利貞. 利 shows grain and a blade: the harvest cut at the right time, and so \"fitting\". 貞 in Shang oracle bones means to divine, to test a matter. Later it means to be firm and steady. So the two words can be a diviner's note, \"a favorable divining\", or a counsel, \"it is fitting to hold steady\". The hexagram of the greatest force gets the shortest judgment. Power needs only one thing here: something to hold it steady."
+    },
+    "thunder-sky": {
+      "kind": "image",
+      "title": "Thunder above the Sky",
+      "body": "The lower trigram is 乾, the sky: three firm lines, full strength. The upper trigram is 震, thunder: sudden movement. In hexagram 24 thunder is inside the earth, at midwinter. Here thunder is above the sky itself, and it shakes the highest thing. The Great Image is a Ten Wings text, like [[the Tuan|tuan]]. It does not praise the noise. It asks at once what can give so much force a path, and its answer is the rites."
+    },
+    "junzi": {
+      "kind": "gap",
+      "title": "The Cultivated One (君子)",
+      "body": "君子 is \"a ruler's son\": a noble in the Western Zhou, and later a person of trained character. It is not \"the superior man\" of Legge, and the word carries no gender. In the third line the word stands in the old layer beside 小人, \"the small person\". There the pair may be simply nobles and commoners, who meet the same omen in different ways. In the Great Image it is the later ethical word."
+    },
+    "fei-li": {
+      "kind": "wings",
+      "title": "非禮弗履: Rites and Treading",
+      "body": "The Great Image says 非禮弗履: \"what is not ritual, do not tread\". 禮 (lǐ) is the rites: the shared forms that tell a person where to stand and when to move. 履 (lǚ) is to tread, and it is the name of hexagram 10. The two words are close in sound, and an old gloss explains one by the other. Analects 12.1 has four similar sentences: do not look, listen, speak, or move where there is no ritual. Great force is given a floor to walk on."
+    },
+    "toes": {
+      "kind": "position",
+      "title": "Vigor in the Toes",
+      "body": "The first line of a hexagram is often the foot. Here the force is in 趾, the toes or the foot: the lowest place, and the one that moves first. Hexagram 43, 夬, begins with almost the same words, \"vigor in the forward toes\". Some Bronze Age readings take 壯 as a loan for 戕, \"to injure\", and then the line shows a wounded foot before a march. In both readings the line shows a bad start for a campaign."
+    },
+    "xiong": {
+      "kind": "gap",
+      "title": "Out of Accord (凶)",
+      "body": "凶 is the opposite verdict to 吉. Legge writes \"evil\", and many others write \"misfortune\". The two words make the line a threat or a punishment. In this translation 凶 says only that the act goes against the time. Here the act is 征: an armed march, a campaign. The same march is in accord in other hexagrams. Nothing is wrong with the feet or with force. The time and the move do not agree."
+    },
+    "fu": {
+      "kind": "gap",
+      "title": "有孚: \"There Is Trust\"",
+      "body": "孚 in the received tradition is trust, sincerity, the thing that makes a pledge good. Bronze Age readings take it as 俘, captives taken in war. Both are bonds. After \"to march out is out of accord\" the two words are hard to place. Some read: this is certain. The small image reads 其孚窮也, \"its trust is used up\". The rendering keeps the bare statement and does not join it to the line before."
+    },
+    "ji": {
+      "kind": "gap",
+      "title": "In Accord (吉)",
+      "body": "吉 is usually \"good fortune\" in English. That makes it a thing a person receives. Here it says that an act moves with the time. This hexagram shows the difference well. Its force is the same in all four firm lines. The first line marches and is out of accord. The second line stays in the center and is in accord. The quantity of strength does not decide. The fit decides."
+    },
+    "line-two": {
+      "kind": "position",
+      "title": "The Second Line: Force in the Center",
+      "body": "Places two and five are the centers of the two trigrams. A firm line in the second place is not in its \"correct\" place, because even places are open places. But the tradition values the center more than correctness. The second line also answers the fifth, an open line in a firm place: each has what the other lacks. So the line with the plainest text has the best position among the four firm lines."
+    },
+    "wang": {
+      "kind": "gap",
+      "title": "罔: A Net, or \"None\"",
+      "body": "罔 is an old form of 網, a net. It is also a negative, \"there is none\". So 君子用罔 has two real readings. One: the cultivated one uses none, and does not use force. Legge takes this reading. Two: a net. Wang Bi's reading takes the net as a snare for the one who acts here. A plain literal reading is that the noble uses a net where the commoner uses force. The rendering keeps the image of the net and does not decide. The small image is as short as the line and does not decide."
+    },
+    "li": {
+      "kind": "gap",
+      "title": "At the Edge (厲)",
+      "body": "厲 is a whetstone, and so sharpness, danger close at hand. 貞厲 says that to hold steady here is itself at the edge. This is different from the judgment, where to hold steady is fitting. The Changes does not make one rule of steadiness. At the top of three firm lines, to hold a position hard is one more type of force. Legge's \"even with firm correctness the position would be perilous\" shows the same turn."
+    },
+    "ram": {
+      "kind": "image",
+      "title": "The Ram and the Hedge",
+      "body": "羝 is a male sheep or goat. 藩 is a hedge or a fence of woven stakes around a field or a pen. A ram charges with its head down and cannot see what is behind the first branches. The image is from the farm, and it is exact. The animal's best weapon is the thing that traps it. The picture comes two times in this figure, in the third line and in the top line. A Song explanation, which Zhu Xi records, is that the six lines, read as pairs, look like the trigram 兌, whose animal is the sheep."
+    },
+    "lei": {
+      "kind": "wordplay",
+      "title": "羸: Thin, Read as \"Tangled\"",
+      "body": "羸 (léi) means thin, weak, worn out. Commentators from the Han onward read it here as a loan for 纍 or 累, \"to tie, to bind\", and so the horns are caught. The plain sense also works: the ram wears out its horns. The character itself has 羊, \"sheep\", inside it, and so the eye sees the ram again in the word for its trouble. The fourth line turns the word over: 不羸, \"no tangle\"."
+    },
+    "hui-wang": {
+      "kind": "gap",
+      "title": "Regret Falls Away (悔亡)",
+      "body": "悔 is regret: the feeling after an act that did not fit. 亡 is \"to be gone, to be lost\". So 悔亡 says that a regret that was there is now gone. It is different from 无悔 in the fifth line, \"there is no regret\", where none arises at all. Legge writes \"occasion for repentance disappears\". \"Repentance\" brings in a Christian frame of wrong and pardon. The Chinese has only a feeling and its end."
+    },
+    "cart": {
+      "kind": "gap",
+      "title": "輹: The Axle-Brace",
+      "body": "The line ends 壯于大輿之輹: \"vigor in the 輹 of the great cart\". 輿 is the box of a cart, and so the cart. 輹 is commonly explained as the brace or block that ties the cart box to the axle. It is a small part, and the whole load rests on it. English has no common word for it, and \"axle-brace\" is our approximation. Legge reads \"wheel-spokes\", from a related character, 輻. The same part breaks loose in the second line of hexagram 26 and holds here."
+    },
+    "yi": {
+      "kind": "history",
+      "title": "Wang Hai at Yi",
+      "body": "易 means \"easy\" and \"change\", and [[Legge reads|legge]] \"in the ease of his position\". In 1929 the historian Gu Jiegang proposed a different reading. In old legend Wang Hai, an ancestor of the Shang kings, herded his animals in the land of Youyi (有易). The lord of Yi killed him and took his herds. The top line of hexagram 56 has \"losing the ox at Yi\". So the two lines may point to a story that Zhou readers knew. This reading is influential, but it is not certain.",
+      "src": [
+        "Gu Jiegang 1929"
+      ]
+    },
+    "jian": {
+      "kind": "gap",
+      "title": "艱: Hardship Known as Hardship",
+      "body": "艱 is difficulty, hard ground, hard times. 艱則吉 is three words: hardship, then, in accord. The grammar does not say who does what. Legge adds a mind: \"if he realise the difficulty\". A Bronze Age reading may take it as a plain result: a hard time, then a good outcome. The rendering keeps \"in hardship\" open. The two readings agree that the turn does not come from one more push."
+    },
+    "tuan": {
+      "kind": "wings",
+      "title": "The Tuan: The Great Are Strong",
+      "body": "The Tuan explains the name: 大者壯也, \"the great ones are strong\". \"The great\" is the usual term of the Wings for firm lines, and here they are four. Then: 剛以動，故壯, \"firm, and so it moves; therefore strong\". It ends with a large claim: 正大而天地之情可見矣, \"be straight and great, and the true state of sky and earth can be seen\". This is cosmology of the Ten Wings layer. The old line statements speak of toes, rams, and a cart."
+    },
+    "name": {
+      "kind": "variant",
+      "title": "The Name in the Silk Text",
+      "body": "壯 means strong, robust, in the prime of life. The Shuowen glosses it 大也, \"great\", and so the two characters of the name almost say the same thing two times. The Mawangdui silk manuscript is reported to write the name 泰壯, with 泰 for 大. The two words were close in sound and sense. In the third month's hexagram, 43, the lines use 壯 again. Vigor is a subject that the book returns to as the firm lines climb.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "months": {
+      "kind": "history",
+      "title": "The Second Month",
+      "body": "In the Han scheme of twelve \"sovereign\" hexagrams, one for each month, Great Vigor is the second month, the time of the spring equinox. Four firm lines have grown from below, and two open lines are left. The tradition says thunder first sounds in this month. The scheme is later than the Zhouyi. It shows the figure as a season: spring force that is necessary, short, and already on its way to become summer."
+    },
+    "pair": {
+      "kind": "pair",
+      "title": "Great Vigor and Withdrawing",
+      "body": "Turn the figure over and it is hexagram 33, 遯, Withdrawing. The four firm lines that push up here are there the four that step back. The top line shows the join: a ram that can do neither. Force without the ability to yield gets stuck. Yielding without force has nothing to keep whole. The line-by-line opposite is hexagram 20, 觀, Viewing: four open lines below that look up and do not push. Each figure is the missing half of the other."
+    },
+    "legge": {
+      "kind": "legge",
+      "title": "Legge's Ram-like Strength",
+      "body": "Legge's fifth line reads: \"one who loses his ram(-like strength) in the ease of his position\". The brackets show the work he does. The Chinese has \"lose sheep at 易\". He makes the sheep a quality of character and 易 a state of mind. The result fits the Song commentaries, which read each line as moral advice to an official. It also removes the animal and the place from the line."
+    }
+  },
+  "lenses": {
+    "ground": "The old text is a farm and a road. A foot that wants to march. A ram with its horns in a hedge. A hedge that breaks open. A great cart, strong where the box sits on the axle. Sheep lost at a place called Yi. And the ram again, stuck. [[The word 壯|name]] is in three of the line statements. The verdict words change from line to line, and the same force does not get the same result in two places. Some Bronze Age readings take 壯 as \"injure\", and then the foot and the cart are damaged and not strong.",
+    "flow": "Great Vigor comes after [[Withdrawing|pair]]. The Xugua, a Ten Wings text, says that things cannot withdraw forever. Force that was kept whole comes back in spring, and thunder is heard. But the figure does not end in triumph. It ends with a ram that cannot move. The firm lines have reached the fourth place, and after that the ground is open and force has nothing to push against. [[The second month|months]] passes. Vigor is one part of a turn, and it is not the purpose of the turn.",
+    "inner": "There is a strength that pushes and a strength that is simply present. The second line has two words and no image, and it is the calm middle of the figure. The ram shows what happens when force takes itself for a self that must win. The ram is not punished. The ram and the hedge make one knot. The knot loosens when the difficulty is fully known, and effort does not loosen it. Nothing has to be defeated.",
+    "relating": "In a team, the person with the most energy can become the ram: correct on the facts, loud, and stuck in the hedge of the resistance of the others. The third line offers a net and not a charge. Set up conditions, and let things come. The fourth line shows force put into a cart, where it carries something for many people. The fifth line shows that some hardness can simply be lost, and no one misses it.",
+    "body": "Stand and push hard against a wall. The shoulders lock and the breath stops: the ram's horns. Now keep the feet, let the force go down into the legs, and soften the arms. The strength is still there, and it is under the load like an axle and not at the point of contact. In martial practice this is the difference between stiff force and rooted force. The toes that grip to march are the first sign of the stiff type.",
+    "practice": "Today, catch one moment when the push meets a hedge: a door that does not open, a person who does not agree, a task that fights back. Before the second push, stop. Name it: this is hard. Feel where the body is locked. Then find out if there is a gap to the side, or a load to carry and not a wall to break."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "君子用罔",
+      "body": "Legge reads 罔 as a negative. The small man is \"one using all his strength\", and the superior man is \"one whose rule is not to do so\". This makes a clean moral contrast. The reading has a cost. 罔 is also a net, and the line goes on at once to a trapped animal. A reader of the Chinese sees net, hedge, and tangle together. Legge's English keeps only the moral."
+    },
+    {
+      "who": "rutt",
+      "on": "喪羊于易",
+      "body": "Bronze Age readings, such as Rutt's and Kunst's, follow Gu Jiegang and take 易 as the land of Youyi, where the Shang ancestor Wang Hai lost his herds. They see the Zhouyi as a text that quotes legends and songs its first users knew. This returns a story to a line that later readers made abstract. It gives less help to a reader who asks what a lost sheep means in the fifth place of this figure."
+    },
+    {
+      "who": "wilhelm",
+      "on": "the name",
+      "body": "Wilhelm's name for the figure is commonly cited as \"The Power of the Great\". His reading joins the line texts to the Great Image, so that true greatness is strength united with what is right. The reading sees the main worry of the commentary tradition about power. It gives the hexagram one moral voice. The six line statements, read alone, are closer to a farmer's proverbs about rams and carts."
+    }
+  ],
+  "questions": [
+    {
+      "id": "force-needs-form",
+      "claim": "Great strength is safe only when it has a form to move in.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Where does your view come from: a time when your force did harm, or a time when rules made you smaller?",
+        "Hold the opposite view for a minute, the view of Withdrawing: strength is kept whole when one steps back, and form does not keep it. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "ram-and-hedge",
+      "claim": "When I am stuck, the thing that holds me is usually my own push.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Think of one place where you can go neither back nor through. What are the horns? What is the hedge?",
+        "Hold the opposite view for a minute: some hedges must be broken, and only force can do it. What arises?",
+        "What changes when you say \"this is hard\" and stop?"
+      ]
+    },
+    {
+      "id": "losing-without-regret",
+      "claim": "Some strengths can be lost with no regret, because the moment no longer needs them.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "What hardness did you lose with age or ease? Do you miss it?",
+        "Hold the opposite view for a minute: each loss of force is a decline. What arises?"
+      ]
+    }
+  ],
+  "chars": {
+    "壯": {
+      "senses": [
+        "strong, robust, in the prime of life",
+        "great, large",
+        "(as a loan, in some readings) to injure"
+      ],
+      "parts": [
+        {
+          "c": "爿",
+          "m": "sound part (a plank, a bed)"
+        },
+        {
+          "c": "士",
+          "m": "a man of arms, an officer"
+        }
+      ],
+      "story": "The Shuowen gives one word for it: great. The meaning part is 士, in early times a fighting man, and so the character is about a body in its prime. In the old age-grades a man of thirty was called 壯. The word is about a season of life. It is not about virtue or rank. In this hexagram the four firm lines are that season. The two open lines above show the next season, already present.",
+      "shuowen": "大也。从士爿聲。",
+      "shuowenEn": "Great. From \"officer\"; 爿 gives the sound."
+    },
+    "羝": {
+      "senses": [
+        "ram",
+        "male goat"
+      ],
+      "parts": [
+        {
+          "c": "羊",
+          "m": "sheep, goat"
+        },
+        {
+          "c": "氐",
+          "m": "sound part"
+        }
+      ],
+      "story": "The Shuowen defines it as a male sheep. Sheep and goats were main herd animals of the Zhou people, who came from the western uplands, and sheep were used in sacrifice. A ram defends the flock by the charge. The Changes uses this animal as its picture of force that has one direction only. The character is rare outside this hexagram and a few early texts.",
+      "shuowen": "牡羊也。从羊氐聲。",
+      "shuowenEn": "A male sheep. From \"sheep\"; 氐 gives the sound."
+    },
+    "藩": {
+      "senses": [
+        "hedge, fence",
+        "a screen, a border territory"
+      ],
+      "parts": [
+        {
+          "c": "艹",
+          "m": "plants, grass"
+        },
+        {
+          "c": "潘",
+          "m": "sound part"
+        }
+      ],
+      "story": "The Shuowen glosses it as a screen. The \"plants\" sign on top shows that the first fence was a living hedge or a wall of woven branches. Later the word names the border states that screen the royal domain, and a 藩王 is a prince of such a border land. In this hexagram the hedge is the limit that force meets. In the fourth line the hedge is 決, broken open like a dike.",
+      "shuowen": "屏也。从艸潘聲。",
+      "shuowenEn": "A screen. From \"plants\"; 潘 gives the sound."
+    }
+  }
+}

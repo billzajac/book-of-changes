@@ -1,0 +1,335 @@
+{
+  "n": 60,
+  "name": {
+    "zh": "節",
+    "py": "jié",
+    "en": "Measure",
+    "literal": "a joint of bamboo; a segment, a limit, a rhythm, a season"
+  },
+  "title": "Sweet Measure, Bitter Measure",
+  "moment": "A time when flowing water meets its banks, and a limit either gives the flow a shape it can live in or presses until it cannot be kept.",
+  "judgment": {
+    "zh": "亨。苦節不可貞。",
+    "gloss": {
+      "0": "flowing through; an offering received",
+      "2": "bitter; hardship",
+      "3": "joint; measure, limit",
+      "5": "can, may",
+      "6": "to hold steady; a steady divining"
+    },
+    "rendering": [
+      "Flowing through.",
+      "[[Bitter measure|bitter-measure]] cannot be held steady."
+    ]
+  },
+  "image": {
+    "zh": "澤上有水，節；君子以制數度，議德行。",
+    "rendering": [
+      "[[Water above the lake|water-lake]]: Measure.",
+      "The cultivated one [[sets number and degree|number-degree]],",
+      "and weighs [[inner power|de]] and conduct."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初九",
+      "zh": "不出戶庭，无咎。",
+      "gloss": {
+        "1": "to go out",
+        "2": "a single-leaf door; the inner door",
+        "3": "courtyard"
+      },
+      "rendering": [
+        "Not going out past [[the inner door|door-gate]] and its yard.",
+        "No fault."
+      ],
+      "comment": "The beginning line is firm in a firm place, and the way ahead is closed by the firm second line. The small image says 知通塞也: \"it knows what is open and what is blocked\". To stay in at this point is not timidity. It is a reading of the moment. [[The Xici|speech]] takes the door as the mouth and the line as a teaching on when not to speak. The first joint of the bamboo is the one closest to the root, and it is the shortest."
+    },
+    {
+      "label": "九二",
+      "zh": "不出門庭，凶。",
+      "gloss": {
+        "2": "a two-leaf gate; the outer gate",
+        "3": "courtyard",
+        "5": "out of accord"
+      },
+      "rendering": [
+        "Not going out past [[the outer gate|door-gate]] and its yard.",
+        "Out of accord."
+      ],
+      "comment": "One character has changed, and the verdict has reversed. The second line is firm and central, and the line ahead of it is open: [[the way is clear|one-step-on]]. It has come as far as the outer court. To hold back now is to miss the hour. The small image is blunt: 失時極也, \"it misses the time, to the limit\". The same act that carried no fault one step earlier is out of accord here. Measure is not a rule about staying in. It is a matter of when."
+    },
+    {
+      "label": "六三",
+      "zh": "不節若，則嗟若，无咎。",
+      "gloss": {
+        "2": "a suffix: -like, in such a way",
+        "4": "then",
+        "5": "to sigh, to lament"
+      },
+      "rendering": [
+        "No measure, and then [[the sighing|sigh]].",
+        "No fault."
+      ],
+      "comment": "The third line is open in a firm place, at the top of the lake, where the water spills. It is the mouth of the lower trigram and it does not close. What follows is not punishment. It is a sigh, the body's own notice that something went past its bound. The small image asks 又誰咎也: \"who else is there to blame?\" The sigh is already the turn. A limit that was missed is felt, and the feeling is the beginning of measure."
+    },
+    {
+      "label": "六四",
+      "zh": "安節，亨。",
+      "gloss": {
+        "0": "at rest, at ease, settled",
+        "3": "flowing through"
+      },
+      "rendering": [
+        "[[Measure at rest.|at-rest]]",
+        "Flowing through."
+      ],
+      "comment": "The fourth line is open in an open place, at the foot of the water trigram, just under the firm fifth. It answers the firm beginning line. Everything about its position fits, and it does not strain. The small image says 承上道也: \"it takes up the way of the one above\". 安 is the word for a settled home. This is the limit that is no longer felt as a limit, as a riverbed is not felt by the river. Only this line repeats the judgment's first word."
+    },
+    {
+      "label": "九五",
+      "zh": "甘節，吉；往有尚。",
+      "gloss": {
+        "0": "sweet; pleasant to the taste",
+        "5": "going",
+        "7": "esteem; to honor; something added"
+      },
+      "rendering": [
+        "[[Sweet measure.|sweet]]",
+        "In accord.",
+        "Going [[meets with esteem|esteem]]."
+      ],
+      "comment": "The fifth line is firm, central, and correct, in the middle of the upper trigram. The small image gives only that: 居位中也, \"it dwells in the center of its place\". From the center a limit can be set that tastes good to the one who sets it and to those who live by it. The commentary tradition adds that this line keeps the measure itself before asking it of others. Then movement becomes possible: where the second line would not go out, this line goes and is welcomed."
+    },
+    {
+      "label": "上六",
+      "zh": "苦節，貞凶，悔亡。",
+      "gloss": {
+        "0": "bitter",
+        "3": "holding steady; a steady divining",
+        "4": "out of accord",
+        "6": "regret",
+        "7": "to be gone"
+      },
+      "rendering": [
+        "[[Bitter measure.|sweet-bitter]]",
+        "Holding steady: out of accord.",
+        "[[Regret falls away.|bitter-top]]"
+      ],
+      "comment": "The top line is open at the extreme of the water trigram, the image of danger. The words of the judgment come back. Measure has gone on past the center and has turned harsh. To hold it as a fixed course moves against the time; the small image repeats the Tuan, 其道窮也, \"its way is used up\". And yet the line closes with regret falling away. Bitter measure cannot be kept, and when it is no longer kept, nothing of it remains to regret."
+    }
+  ],
+  "notes": {
+    "bitter-measure": {
+      "kind": "gap",
+      "title": "苦節不可貞",
+      "body": "Five characters: \"bitter measure, not-can, 貞\". 貞 is to hold steady, and in the oldest layer to divine. So the phrase says that a harsh limit cannot be made a lasting course; or, as an omen, that under bitter restriction a divining is not favorable. The Tuan gives the reason: 其道窮也, \"its way runs out\". Note what the judgment does not say. It does not call limits bad or freedom good. It says \"flowing through\" first. The measure is what lets the flow go through. Only the bitter kind fails, and it fails by not lasting."
+    },
+    "water-lake": {
+      "kind": "image",
+      "title": "Water above the lake",
+      "body": "The lower trigram is 兌 ☱, the lake. The upper trigram is 坎 ☵, water. A lake holds what its banks allow. Water above it is rain, or a stream running in: if more comes than the basin holds, it runs over. So the lake is a natural measure. It does not refuse water and it does not keep all of it. The Great Image, a Ten Wings text, draws from this the human work of setting quantities. The Zhouyi lines use other pictures: a door, a gate, a sigh, and two tastes."
+    },
+    "number-degree": {
+      "kind": "wings",
+      "title": "制數度: number and degree",
+      "body": "制 is to cut to pattern, to institute. 數 is number. 度 is a standard of length, and any degree or rule. The Tuan sets the same thought in the widest frame: 天地節而四時成，節以制度，不傷財，不害民. \"Sky and earth keep measure and the four seasons come to be. Measure, used to set standards, does not waste goods and does not harm the people.\" The seasons are the model: the year is jointed like bamboo, and the solar terms are still called 節氣. This is the Ten Wings reading. It makes measure a property of the world before it is a restraint on a person.",
+      "src": [
+        "彖傳"
+      ]
+    },
+    "de": {
+      "kind": "gap",
+      "title": "德: inner power, not 'virtue'",
+      "body": "議德行 is \"to deliberate on 德 and conduct\". 德 is usually put as \"virtue\", which in English now means moral merit that earns praise. The older sense is closer to the Latin root: a power or potency that a person or thing has, which acts on others without force. A ruler's 德 draws people; a plant's 德 is how it heals. We write \"inner power\". The Great Image pairs it with 行, what one actually does. Measure is found by talking through both: what one is able to carry, and what one does."
+    },
+    "door-gate": {
+      "kind": "wordplay",
+      "title": "戶 and 門: one character apart",
+      "body": "Lines 1 and 2 are the same sentence with one character changed. 戶 is a door of one leaf: the door of a room, the inner door. 門 is a gate of two leaves: the entrance to the compound. The written forms show it: 門 is two 戶 facing each other. So the first line stays inside the inner court, and the second line has come out to the front court and stops at the street. The verdicts are opposite: 无咎, then 凶. The Zhouyi teaches timing here by the smallest possible change of words."
+    },
+    "speech": {
+      "kind": "wings",
+      "title": "The Xici on the closed door",
+      "body": "The Xici, one of the Ten Wings, quotes the beginning line and gives a comment as the Master's: 亂之所生也，則言語以為階。君不密則失臣，臣不密則失身. \"Where disorder is born, words are its steps. A ruler who is not discreet loses the minister; a minister who is not discreet loses life.\" So the inner door is the mouth, and not going out is keeping a matter close until it is ripe. This is one use of the line, made for court life. The line itself shows only a door and a yard.",
+      "src": [
+        "繫辭上"
+      ]
+    },
+    "one-step-on": {
+      "kind": "position",
+      "title": "Why the same act changes value",
+      "body": "The commentary tradition explains lines 1 and 2 by what stands ahead of each. Line 1 is firm, and the next line up is firm too: the road is shut, and staying in is correct. Line 2 is firm, and the next line up is open: the road is clear. Line 2 is also central, which usually helps, but it is firm in an open place and has no partner in the firm fifth. It stays in from habit. The small images mark the difference as knowledge of timing: 知通塞 for the first, 失時極 for the second."
+    },
+    "sigh": {
+      "kind": "gap",
+      "title": "不節若，則嗟若, and an unusual 无咎",
+      "body": "若 after a word makes it a manner: \"un-measured-ly, then sigh-ingly\". The two halves rhyme on the same suffix, like a saying. The end is 无咎. Elsewhere we render this \"no fault\": the act carries no blame. Here the small image reads it another way: 又誰咎也, \"then who is to blame?\" That is: no one else. Wang Bi and [[Legge|legge-regulations]] follow this, and Legge writes \"there will be no one to blame (but himself)\". The plain reading also works: one who sighs over the excess has already turned, and there is no fault."
+    },
+    "at-rest": {
+      "kind": "gap",
+      "title": "安: at rest in the limit",
+      "body": "安 shows a woman under a roof, and means settled, safe, at ease. 安節 is measure that one rests in. English words for limits lean toward strain: \"restraint\", \"discipline\", \"self-control\" all picture a force held back by a stronger force. 安 has no such struggle in it. It is how a person lives in a house with walls and does not think of the walls. The fourth line is the only line with 亨, the judgment's word. Flow goes through where the limit is at rest."
+    },
+    "sweet": {
+      "kind": "image",
+      "title": "Measure has a taste",
+      "body": "The lines do not call measure right or wrong. They call it 甘, sweet, and 苦, bitter. These are two of the five flavors of Chinese cooking and medicine. The Shuowen defines 甘 as 美也, \"fine-tasting\", and explains the graph as a mouth holding something. To judge by taste is to judge by the body of the one who has to swallow. A sweet limit is one that the whole situation takes in gladly. The words come from the kitchen, and they keep the hexagram on the ground.",
+      "src": [
+        "說文解字 甘部"
+      ]
+    },
+    "esteem": {
+      "kind": "gap",
+      "title": "往有尚",
+      "body": "往 is \"going\", movement onward and out. 尚 means to honor, to set above, and also \"to add to\". 往有尚 is \"going has esteem\" or \"going has something added\". The same word ends the judgment of hexagram 29: 行有尚. Some read 尚 as \"a match, a helper met on the way\". We render \"meets with esteem\" and note the range. What matters in this figure is the verb. After four lines about doors, staying, and settling, the fifth line goes. A limit that is sweet is one from which movement starts."
+    },
+    "bitter-top": {
+      "kind": "gap",
+      "title": "貞凶，悔亡: an odd pair of verdicts",
+      "body": "\"Out of accord\" and \"regret falls away\" rarely stand together. Readers settle it in three ways. One: bitter measure held fast is out of accord, but if it is given up, regret goes. Two, from Song commentators: the harsh course fails in the world, yet a person who erred on the side of strictness has less to regret than one who erred on the side of excess. Three, the oracle reading: two separate results noted side by side. We keep both verdicts as written and do not add \"but\" or \"if\". The Chinese gives no link."
+    },
+    "sweet-bitter": {
+      "kind": "pair",
+      "title": "Sweet and bitter",
+      "body": "甘 and 苦 are a pair, not a ranking. The same limit is sweet at one time and bitter at another: a fast, a budget, a vow. Bitter is also the taste of many medicines; the Shuowen defines 苦 as the name of a bitter herb. So bitter measure is not wrong in itself. The text says only that it cannot be held steady. It is for a turn of illness, not for a life. Sweet measure has its own turn: a limit that pleases everyone may stop being a limit, which is the third line. Each taste corrects the other."
+    },
+    "jie-name": {
+      "kind": "etymology",
+      "title": "The character 節",
+      "body": "The Shuowen defines 節 as 竹約也: \"the binding of bamboo\", the joint. The top of the character is bamboo. A bamboo stalk is hollow, and the joints are where it is closed. They make it strong enough to stand, and they divide it into segments of fitting length. From this one picture come many senses: a section, a season (節氣), a festival, a beat in music (節奏), a tally stick of authority (符節), economy (節約), and integrity under pressure (氣節). In all of them a limit is what gives a length its form.",
+      "src": [
+        "說文解字 竹部"
+      ]
+    },
+    "pair-jie-huan": {
+      "kind": "pair",
+      "title": "Measure and Dispersing; Measure and the Wanderer",
+      "body": "節 ䷻ is 渙 ䷺ turned over. The Zagua puts each in a word: 渙，離也；節，止也. \"Dispersing is parting; Measure is stopping.\" Water that only spreads is lost in the sand. Water that is only stopped goes stale; that is bitter measure. A river is both at once: banks and flow. Change every line of 節 and it is 旅 ䷷, the Wanderer, who has no door or gate to stay within. The one in the house needs to know how to leave it, as line 2 shows. The one on the road needs some measure to carry.",
+      "src": [
+        "雜卦傳"
+      ]
+    },
+    "legge-regulations": {
+      "kind": "legge",
+      "title": "Legge's 'regulations'",
+      "body": "Legge renders 節 as \"regulations\" throughout: the judgment speaks of regulations that are \"severe and difficult\", line 5 of a subject \"sweetly and acceptably enacting his regulations\". The word comes from the Tuan's 制度 and from the Song commentators, who read the figure as the art of government. It is one true sense. But \"regulations\" are written rules made by an authority for others. 節 is first a joint in a living stalk, a rhythm, a season. Legge's word hides the body in the lines: the sigh, and the two tastes."
+    }
+  },
+  "lenses": {
+    "ground": "The [[name|jie-name]] is a bamboo joint. The judgment says the offering goes through, and that a \"bitter\" joint or restriction will not serve for a steady divining. The lines are spare. Someone does not go out of the inner door; someone does not go out of the outer gate, and that is wrong. Someone keeps no measure and then sighs. Then three kinds of measure follow: settled, sweet, and bitter. Some Bronze Age readings take 節 here as a festival or a rule of rite. What is sure is the method: the same act is judged twice, and the difference is the time.",
+    "flow": "The Xugua says: 物不可以終離，故受之以節. Things cannot go on parting to the end, so there is Measure. The spreading water of [[渙|pair-jie-huan]] finds a basin. Inside the figure the limit ripens: it is kept by staying in (1), kept too long (2), missed and felt (3), lived in (4), enjoyed and moved from (5), and hardened into bitterness (6). The Xugua goes on: 節而信之, \"with measure there is trust in it\", and so 中孚, Inner Trust, follows. A limit that is kept is what makes a word reliable.",
+    "inner": "A limit is usually felt as something set against \"me\": a wall around a self that would otherwise be free. The fourth line shows another way to be in it. The riverbed is not against the river. The joint is not against the bamboo; it is the bamboo, at the place where it gathers strength. When a limit is [[at rest|at-rest]], there is no one inside it pushing out. Then the question of freedom changes. The line that is most at home in its measure is the only line that flows through.",
+    "relating": "Every shared life runs on measures: hours, money, what is said and what is kept back. The lines give a test for them, and it is [[taste|sweet]]. A sweet measure is one that the person who sets it also keeps, and that those who live under it can swallow. A bitter measure may be needed for a short time, as medicine is. Made permanent, it breaks, or the people under it do. And the third line is kind to the lapse: the sigh after excess is enough. Nobody needs to add blame.",
+    "body": "The body is jointed like bamboo. Stand and let the joints stack: ankles, knees, hips, each segment of the spine. A joint is where movement is possible because something is bounded. Then watch the breath. It has a natural measure, an inhale that ends by itself and a pause before the next. Do not lengthen it or hold it. Forced breath is bitter measure. The breath that sets its own length is the fourth line.",
+    "practice": "Pick one limit you now live under: a bedtime, a spending line, a rule about your phone, a promise. Taste it. Is it sweet, bitter, or absent? If it is bitter, ask whether it is medicine for a short time or a permanent law, and say when it ends. If it is absent and you are sighing, set one small, sweet measure for today only. Also check the two doors: is there something you are right to keep in, and something you are late in taking out?"
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "節",
+      "body": "Legge keeps the name Kieh and translates it as \"regulations\", with the bamboo joint mentioned in his notes as the root idea. He reads the figure as the ordering of a state and of personal conduct by fixed rules, which must not be \"severe and difficult\" or they \"cannot be permanent\". This shows the Tuan's reading well: measure as institution. It hides the lines' own language of taste and of doors, and it turns a rhythm found in bamboo and seasons into something enacted by an authority."
+    },
+    {
+      "who": "wilhelm",
+      "on": "節",
+      "body": "Wilhelm's name is commonly cited as \"Limitation\". He keeps the bamboo joint and the lake that can hold only so much, and reads limits as the ground of both thrift in ordinary life and firmness of character. He also stresses that limits must themselves be limited, which is the judgment's point about the bitter kind. This is close to the Chinese. The English word still leans toward what is taken away, where 節 also means the beat that makes music and the season that makes a year."
+    },
+    {
+      "who": "lynn",
+      "on": "无咎 in line 3",
+      "body": "Readings that follow Wang Bi, as Lynn's translation does, take the third line's 无咎 in the sense the small image gives it: there is no one else on whom to put the blame. The lapse and the lament belong to the same person. This is a rare case where the tradition reads the book's most common verdict against its usual meaning, and it shows how closely Wang Bi worked from the small images. The cost is that a line which may forgive the excess becomes a line that fixes the blame."
+    }
+  ],
+  "questions": [
+    {
+      "id": "limit-gives-form",
+      "claim": "A limit is what gives a flowing thing its form; without banks there is no river.",
+      "prompts": [
+        "Agree or disagree?",
+        "Where does your view of limits come from: a strict house, a loose one, a rule that saved you or hurt you?",
+        "Hold the opposite view for a minute, the view of Dispersing: the best thing is to let the banks dissolve. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "bitter-cannot-last",
+      "claim": "A harsh discipline cannot be kept for long, however right its aim.",
+      "prompts": [
+        "Agree or disagree? Think of a discipline you have kept or dropped.",
+        "Is there a bitter measure in your life now that you are holding as if it were permanent?",
+        "Hold the opposite view: what is worth doing is bitter, and sweetness is a sign of going soft. What arises?",
+        "How would you know the moment when medicine has done its work?"
+      ]
+    },
+    {
+      "id": "same-act-two-times",
+      "claim": "The same act can be faultless one day and out of accord the next; timing decides, not the rule.",
+      "prompts": [
+        "Agree or disagree?",
+        "Where are you still behind the inner door, and where are you waiting at the outer gate?",
+        "Hold the opposite view: a good rule holds at all times. What arises?"
+      ]
+    }
+  ],
+  "chars": {
+    "節": {
+      "senses": [
+        "a joint of bamboo; a knot, a node",
+        "a segment; a season; a festival; a beat in music",
+        "to limit, to economize; measure; integrity"
+      ],
+      "parts": [
+        {
+          "c": "竹",
+          "m": "bamboo"
+        },
+        {
+          "c": "即",
+          "m": "sound; as a word, 'to come close to'"
+        }
+      ],
+      "story": "The joint is where the hollow stalk closes. Without joints bamboo would fold; with them it bends and stands. Chinese took this as the picture for every useful division: of the year into solar terms, of music into beats, of a text into sections, of spending into what is enough. A person of 節 is one who keeps shape under pressure.",
+      "shuowen": "竹約也。从竹即聲。",
+      "shuowenEn": "The binding (joint) of bamboo. From bamboo; 即 gives the sound."
+    },
+    "甘": {
+      "senses": [
+        "sweet; pleasant to taste",
+        "willing, glad to"
+      ],
+      "parts": [
+        {
+          "c": "口",
+          "m": "mouth"
+        },
+        {
+          "c": "一",
+          "m": "a stroke inside: the thing held in the mouth"
+        }
+      ],
+      "story": "A mouth with something in it that it does not want to swallow yet. 甘 is one of the five flavors. It also means \"willingly\": what is sweet is what one takes gladly. Hexagram 19 line 3 has 甘臨, \"sweet approach\", and there it is not praised. Sweetness also has its time.",
+      "shuowen": "美也。从口含一。",
+      "shuowenEn": "Fine-tasting. From a mouth holding one thing."
+    },
+    "苦": {
+      "senses": [
+        "bitter",
+        "hardship, suffering; painstaking"
+      ],
+      "parts": [
+        {
+          "c": "艹",
+          "m": "plant"
+        },
+        {
+          "c": "古",
+          "m": "sound; as a word, 'old'"
+        }
+      ],
+      "story": "First the name of a bitter plant, then the taste, then every hardship. In Chinese medicine bitter drains heat and dries damp: it is the taste of many cures. That is the sense to keep in this hexagram. Bitter measure is a medicine, and the judgment says it is not a diet.",
+      "shuowen": "大苦，苓也。从艸古聲。",
+      "shuowenEn": "The 'great bitter' plant, 苓. From plant; 古 gives the sound."
+    }
+  }
+}

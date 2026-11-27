@@ -1,0 +1,381 @@
+{
+  "n": 63,
+  "name": {
+    "zh": "既濟",
+    "py": "jì jì",
+    "en": "Already Across",
+    "literal": "already; to ford a river, to cross over; to complete"
+  },
+  "title": "Rags Ready for the Leak",
+  "moment": "A time when the river has been crossed and every line stands in its place, and the only movement left is the one that begins to undo the order.",
+  "judgment": {
+    "zh": "亨小。利貞。初吉終亂。",
+    "gloss": {
+      "0": "flowing through; an offering received",
+      "1": "small; the small",
+      "4": "holding steady; a steady divining",
+      "6": "beginning",
+      "8": "end",
+      "9": "disorder, tangle"
+    },
+    "rendering": [
+      "[[Flowing through, for the small.|heng-xiao]]",
+      "Fitting to hold steady.",
+      "[[At the beginning, in accord. At the end, disorder.|begin-end]]"
+    ]
+  },
+  "image": {
+    "zh": "水在火上，既濟；君子以思患而豫防之。",
+    "rendering": [
+      "[[Water above fire|water-fire]]: Already Across.",
+      "The cultivated one thinks of trouble",
+      "and [[guards against it beforehand|forethought]]."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初九",
+      "zh": "曳其輪，濡其尾，无咎。",
+      "gloss": {
+        "0": "to drag, to pull back",
+        "2": "wheel",
+        "4": "to wet, to soak",
+        "6": "tail"
+      },
+      "rendering": [
+        "[[Dragging at the wheel.|wheel]]",
+        "[[The tail gets wet.|tail]]",
+        "No fault."
+      ],
+      "comment": "The beginning line is firm in a firm place, the first of six lines that are [[all in their correct places|all-in-place]]. The crossing has just been made, or is being made, and the first act is to hold the wheel back. The tail has touched the water; the body has not gone in. The small image says 義无咎也, \"by what is right there is no fault\". These same two phrases come back in the next hexagram, [[split between two lines|mirror]]. Here they stand together: braking, and a small wetting."
+    },
+    {
+      "label": "六二",
+      "zh": "婦喪其茀，勿逐，七日得。",
+      "gloss": {
+        "0": "wife, married woman",
+        "1": "to lose",
+        "3": "a carriage screen; (in a reported variant) a head ornament",
+        "6": "to chase",
+        "8": "seven",
+        "10": "to get, to get back"
+      },
+      "rendering": [
+        "The wife loses [[her carriage screen|screen]].",
+        "Do not chase it.",
+        "[[On the seventh day|seven-days]], it is back."
+      ],
+      "comment": "The second line is open, central, and correct, in the middle of the fire trigram. It answers the firm fifth line, and for now nothing comes of that. Something that allowed movement in the proper way has been lost. The text has a direct instruction: do not chase. The small image gives the reason: 以中道也, \"by the way of the center\". In a time when everything is in place, a loss is part of a cycle. What is not pursued returns when the round is complete."
+    },
+    {
+      "label": "九三",
+      "zh": "高宗伐鬼方，三年克之，小人勿用。",
+      "gloss": {
+        "0": "high, lofty",
+        "1": "ancestor; ancestral temple (高宗, the High Ancestor: temple name of the Shang king Wu Ding)",
+        "2": "to attack",
+        "3": "ghost; here it writes a name",
+        "4": "a region; a polity outside the king's domain (鬼方: the Gui lands, a northern people)",
+        "8": "to overcome",
+        "13": "do not",
+        "14": "to use, to employ"
+      },
+      "rendering": [
+        "[[The High Ancestor|gaozong]] attacks [[the Gui lands|gui-fang]].",
+        "Three years, and they are overcome.",
+        "[[Small people: do not use.|small-people]]"
+      ],
+      "comment": "The third line is firm in a firm place, at the top of the fire trigram, where the lower figure meets the water above. The line remembers a real war. A great king needed three years to finish it. The small image has one word for the result: 憊也, \"worn out\". Completion at this scale has a cost that the word \"victory\" hides. Then the line turns to what comes after: the work of keeping what was won is not for the narrow view."
+    },
+    {
+      "label": "六四",
+      "zh": "繻有衣袽，終日戒。",
+      "gloss": {
+        "0": "fine silk; (commonly read as 濡) wet, a leak",
+        "2": "clothing",
+        "3": "rags, wadding",
+        "5": "end; to the end of",
+        "6": "day",
+        "7": "to be on guard"
+      },
+      "rendering": [
+        "Seepage: there are [[rags|rags]] for it.",
+        "On guard to the end of the day."
+      ],
+      "comment": "The fourth line is open in an open place, the first line of the water trigram. The crossing has entered the water itself. The common reading is a boat: where water comes through the planks, old cloth is at hand to plug it. No leak is reported as a disaster and no verdict is given. The small image says 有所疑也, \"there is something to be wary of\". This is what completion looks like from the inside: a sound hull, and a watch that does not end at noon."
+    },
+    {
+      "label": "九五",
+      "zh": "東鄰殺牛，不如西鄰之禴祭，實受其福。",
+      "gloss": {
+        "0": "east",
+        "1": "neighbor",
+        "2": "to kill, to slaughter",
+        "3": "ox",
+        "5": "not",
+        "6": "to match, to be as good as (不如: does not match)",
+        "10": "the thin seasonal ancestral offering (spring or summer)",
+        "11": "sacrifice",
+        "13": "truly, in substance",
+        "14": "to receive",
+        "16": "blessing; the favor that comes back from an offering"
+      },
+      "rendering": [
+        "[[The neighbor to the east|two-neighbors]] kills an ox.",
+        "It does not match the western neighbor's spare offering,",
+        "which truly receives [[the blessing|blessing]]."
+      ],
+      "comment": "The fifth line is firm, central, and correct, in the ruler's place, at the center of the water. It ranks two offerings: the large one does not match the plain one. One is large: an ox. One is the plainest rite of the year. The small image puts the difference in a single word: 不如西鄰之時也, \"not as timely as the western neighbor\". At the height of completion, size has stopped being the measure. What is received depends on whether the act meets its time. The line does rank. It ranks by what is received, and it names no fault in the ox."
+    },
+    {
+      "label": "上六",
+      "zh": "濡其首，厲。",
+      "gloss": {
+        "0": "to wet, to soak",
+        "2": "head",
+        "4": "at the edge; danger"
+      },
+      "rendering": [
+        "[[The head gets wet.|head]]",
+        "At the edge."
+      ],
+      "comment": "The top line is open in an open place, correct like all the others, at the top of the water. The beginning line wet a tail. This line wets the head. Either the one who crossed has turned back into the river, or the water has risen past what was thought safe. The small image asks 何可久也: \"how can it last?\" The line says \"at the edge\", not \"out of accord\". Completion held to its end goes under, and the next figure begins from that water."
+    }
+  ],
+  "notes": {
+    "heng-xiao": {
+      "kind": "gap",
+      "title": "亨小: where to put the comma",
+      "body": "The four characters 亨小利貞 can be cut in two ways. 亨小，利貞: \"flowing through for the small; fitting to hold steady\". Or 亨，小利貞: \"flowing through; in small things, fitting to hold steady\". The text given here punctuates the first way, and the Tuan reads it so: 小者亨也, \"it is the small that flows through\". Some scholars think 小 belongs with the next phrase, or that the two characters were once in the other order, as in hexagram 57. In both readings a hexagram named for completion has a judgment that speaks of small things. The great crossing is done, and what is left is small work."
+    },
+    "begin-end": {
+      "kind": "wings",
+      "title": "初吉終亂, and the Tuan's one added word",
+      "body": "\"Beginning: in accord. End: disorder.\" 亂 is a tangle of threads; it is the usual word for a state in turmoil. The judgment of the hexagram of completion ends on it. The Tuan explains with one added word: 終止則亂，其道窮也. \"If at the end there is stopping, then disorder: its way is used up.\" The disorder does not come from the end as such. It comes from 止, stopping: treating what is complete as finished. This is the Ten Wings layer, and it is the key that the tradition used for the whole pair of hexagrams.",
+      "src": [
+        "彖傳"
+      ]
+    },
+    "water-fire": {
+      "kind": "image",
+      "title": "Water above fire",
+      "body": "The lower trigram is 離 ☲, fire. The upper is 坎 ☵, water. Fire moves up and water moves down, so here the two move toward each other and work on each other. The usual picture is a pot on a hearth: the water boils and food is cooked. It is a picture of balance that needs watching. If the water boils over, it puts the fire out. If the fire is too strong, the pot boils dry. Each of the two can end the other. That is why the Great Image, from the Ten Wings, speaks at once of trouble."
+    },
+    "forethought": {
+      "kind": "wings",
+      "title": "思患而豫防之",
+      "body": "思 is to think of; 患 is trouble, harm, anxiety. 豫 is \"beforehand\", and it is the name of hexagram 16. 防 is a dike, and to guard against. So: \"thinks of harm and dikes against it in advance\". This is not worry as a mood. A dike is built in the dry season, when the river is low and nothing looks wrong. The Great Image places the cultivated one at the moment of completion and gives that one a single task: care for the thing while it is whole. The fourth line shows the same care with its rags."
+    },
+    "all-in-place": {
+      "kind": "position",
+      "title": "Every line in its place",
+      "body": "In the line theory of the Ten Wings, a firm line is \"correct\" in places 1, 3, and 5, and an open line in places 2, 4, and 6. 既濟 ䷾ is the only hexagram of the sixty-four in which all six lines are correct. Each line also has its partner: 1 with 4, 2 with 5, 3 with 6, firm with open every time. The Tuan says 剛柔正而位當也, \"firm and open are right and the places fit\". Nothing needs to move. So any movement at all is a movement away from order. The most finished figure in the book is, for that reason, the least stable."
+    },
+    "wheel": {
+      "kind": "gap",
+      "title": "曳其輪",
+      "body": "曳 is to drag, to pull along behind. 輪 is a wheel. \"Drags its wheel\" can mean hauling a cart through the ford by the wheels, or holding a wheel back as a brake. The commentary tradition takes the second: at the start of a completed time, the fitting act is restraint. The Chinese has no driver; Legge adds one in brackets, \"(shows its subject as a driver)\". 其 is only \"its\". We leave the wheel and the tail without owners. The cart and the animal are in the same river."
+    },
+    "tail": {
+      "kind": "image",
+      "title": "Whose tail?",
+      "body": "The line does not name the animal. The next hexagram does: 小狐, a small fox, crossing a river, wets its tail. Readers carry that fox back to this line, and [[Legge|legge-brackets]] writes it in: \"(or as a fox) which has wet his tail\". A fox is said to carry its tail high when it crosses water; a wet tail is heavy. Here the wetting is slight and comes with braking, so there is no fault. In the next hexagram the same three characters, alone in the first line, bring a narrowing. One image has two values, depending on which side of the river it is on."
+    },
+    "mirror": {
+      "kind": "wordplay",
+      "title": "Phrases shared by the last two hexagrams",
+      "body": "The last two hexagrams are written from the same small stock of phrases. 曳其輪 and 濡其尾 are together in the first line of 63, and apart in lines 2 and 1 of 64. 伐鬼方 with 三年 is in line 3 of 63 and line 4 of 64. 濡其首 ends both. Because 64 is 63 turned upside down, line 3 of one is line 4 of the other, and the first line of one is the top of the other. The words follow the lines as they turn. A reader of the Chinese hears one poem said twice, the second time from the other bank."
+    },
+    "screen": {
+      "kind": "variant",
+      "title": "茀: screen, or hair ornament",
+      "body": "In the Shuowen, 茀 is a road so overgrown that one cannot pass. Commentators on this line take it otherwise: as the screen or curtain of a woman's carriage, without which she could not properly travel. So the loss stops a journey. Old commentaries are reported to give a variant, 髴, a head ornament or hairpiece, and the Mawangdui silk manuscript is reported to write 犮 (some transcriptions give 發, \"to send out\"), which scholars read as a loan for 髮, \"hair\", or for 髴. Then the wife loses her hair-piece. Both readings have a married woman who loses something needed to go out. The instruction is the same for both: do not chase.",
+      "src": [
+        "說文解字 艸部"
+      ]
+    },
+    "seven-days": {
+      "kind": "wordplay",
+      "title": "勿逐，七日得",
+      "body": "The same five characters stand in hexagram 51 line 2: lost goods, \"do not chase, on the seventh day they are got\". Hexagram 38 line 1 has a lost horse that comes back by itself, and the judgment of hexagram 24 says 七日來復, \"in seven days comes the return\". Seven is commonly explained by the six places of a hexagram: a thing that moves through all six arrives at the seventh step where it began. So \"seven days\" is a full round. The formula belongs to the diviner's stock. It answers the question: shall I go after what I lost?"
+    },
+    "gaozong": {
+      "kind": "history",
+      "title": "高宗: the High Ancestor",
+      "body": "高宗 is the temple name of Wu Ding, a king of the Shang who ruled, by the usual dating, in the later 13th century BCE. The earliest oracle-bone inscriptions come from his court, and they record many wars. Later tradition made him the model of a king who restored his house. The Zhouyi is a Zhou book, and here it recalls a Shang king with respect. The line is one of the few in the book with a named person and a datable event. Scholars use it, with the Di Yi lines of hexagrams 11 and 54, as evidence for the book's age."
+    },
+    "gui-fang": {
+      "kind": "gap",
+      "title": "鬼方: not a land of demons",
+      "body": "方 in Shang usage is a polity outside the king's own domain. 鬼方 is one of them: a people of the north or northwest, named in a few oracle-bone inscriptions; a Western Zhou bronze, the Xiao Yu ding, is reported to record a later war against them. 鬼 is the word for a ghost, and Legge writes \"the Demon region\". The name is probably a Chinese way of writing a foreign name, or an insult. We write \"the Gui lands\". The people at the edge of the map are not spirits. They are the ones against whom completion was measured, and it took three years."
+    },
+    "small-people": {
+      "kind": "gap",
+      "title": "小人勿用",
+      "body": "\"Small people, do not use.\" The same words end hexagram 7, the Army, at the moment when the war is over and lands are given out. 小人 in the Western Zhou was a commoner, a person without rank. In the later reading it is the narrow view in anyone: the one who takes a victory as a thing to be spent. Legge writes \"Small men should not be employed (in such enterprises)\". The line is terse and can be heard either way. It follows straight on the three years: after long effort, the danger is in who and what takes over."
+    },
+    "rags": {
+      "kind": "variant",
+      "title": "繻有衣袽",
+      "body": "This is a hard line. 繻 is fine coloured silk. 袽 is rags or wadding. Read as written, it could be \"fine silk has ragged clothes\": the best cloth ends as rags. Wang Bi and most later readers take 繻 as a loan for 濡, \"wet\", and see a boat: where it seeps, there are rags to stop the leak. The Shuowen entry for 繻 cites this very line as a guide to the sound: 讀若《易》“繻有衣”. So the wording is old. We render the boat reading and note the other. In both, something fine is next to something worn.",
+      "src": [
+        "說文解字 糸部"
+      ]
+    },
+    "two-neighbors": {
+      "kind": "history",
+      "title": "East and west",
+      "body": "From the Han on, commentators read the two neighbors as two houses. The east is the Shang, rich and near its end under its last king. The west is the Zhou of King Wen, small, in the Wei valley. The Shang kills oxen; the Zhou makes the 禴, the thin seasonal offering to the ancestors, in spring or summer by different early accounts, without a lavish slaughter of animals. If this is right, the line is the book's own comment on why the mandate moved. The line itself names no one. It is also a plain remark that any village would understand: the size of the gift does not decide what comes back."
+    },
+    "blessing": {
+      "kind": "gap",
+      "title": "福: what comes back",
+      "body": "福 is often put as \"happiness\" or as luck. In early ritual it is concrete. After an offering, the meat and wine that the ancestors have \"tasted\" are shared out, and that portion is the 福. More widely it is the favor that returns along the same path the offering went out on. So the line speaks of a circuit, not a prize. 實, \"solid, in fact\", says the western neighbor really receives it. Legge explains the difference by \"sincerity\", which the line does not mention. The small image explains it by timing."
+    },
+    "head": {
+      "kind": "position",
+      "title": "From tail to head",
+      "body": "The first line and the top line make a pair: 濡其尾, the tail is wet; 濡其首, the head is wet. In the line theory the bottom of a hexagram is its tail and the top is its head; the same picture is used in hexagrams 1 and 8. The top line here is correct in its place and still at the edge. It stands on the last point of the water trigram, the image of danger, with nowhere further to go. The same three characters are in the very last line of the book, where the head is wet with wine."
+    },
+    "nuclear": {
+      "kind": "position",
+      "title": "The other figure inside",
+      "body": "Han scholars read a second figure inside each hexagram: lines 2, 3, 4 make a lower trigram, and lines 3, 4, 5 an upper one. This is called the nuclear or interlocking figure (互卦). It is a method later than the Zhouyi and later than most of the Ten Wings. Apply it to 既濟: lines 2–4 are water, lines 3–5 are fire, and fire over water is 未濟. Apply it to 未濟 and the result is 既濟. Each of the last two hexagrams has the other folded inside it. Completion carries incompletion at its core, and the reverse."
+    },
+    "ji-name": {
+      "kind": "etymology",
+      "title": "既 and 濟",
+      "body": "既 is \"already, done\". The character is commonly explained as a person turning the head away from a food vessel: the meal is finished. 濟 has water on the left. The Shuowen lists it only as the name of a river; the common verb sense, in the Songs and the Documents, is to cross a river, to ferry over. From \"getting across\" come \"to succeed\", \"to complete\", and \"to help\" (to get someone across). So 既濟 is \"already forded\". The name is a traveler's word. It says where one stands in relation to a river, and a traveler meets more than one river.",
+      "src": [
+        "說文解字 水部"
+      ]
+    },
+    "pair-jiji-weiji": {
+      "kind": "pair",
+      "title": "Already Across and Not Yet Across",
+      "body": "The two are joined more tightly than any other pair. Turn 既濟 ䷾ over and it is 未濟 ䷿. Change every line and it is 未濟 again. Each holds the other as its [[inner figure|nuclear]]. In 既濟 every line is in place and the text speaks of leaks, wars, and a wet head. In 未濟 no line is in place and the text speaks of light and trust. The Zagua says 既濟，定也, \"Already Across is settled\". The settled is what can only come loose, and the unsettled is what can still move. The book puts 既濟 second to last and gives the last place to 未濟.",
+      "src": [
+        "雜卦傳"
+      ]
+    },
+    "legge-brackets": {
+      "kind": "legge",
+      "title": "Legge's brackets in 既濟",
+      "body": "Legge's version of this hexagram shows his method plainly. The first line gains two subjects in brackets, a \"driver\" and \"a fox\". The fourth gains a boat: \"rags provided against any leak (in his boat)\". The fifth gains a motive: the western neighbor's \"sincerity receives the blessing\". Each bracket is a commentary reading, mostly Cheng Yi's, set into the sentence. He is honest about it; the brackets are the proof. The effect is that a set of sharp, separate images becomes a lesson on caution addressed to an official."
+    }
+  },
+  "lenses": {
+    "ground": "The [[name|ji-name]] means \"already forded\". The lines are scenes around a crossing and after it. A wheel is held back and a tail is wet. A wife loses a carriage screen and is told not to chase it. A Shang king fights a border people for three years. There is seepage, and rags for it. Two neighbors make offerings, a large one and a spare one. A head goes under. The war and the offerings may be memories of the last Shang century, seen from the Zhou side. None of the lines celebrates.",
+    "flow": "The Xugua says 有過物者必濟: what goes past things must get across. After Small Passing comes the completed crossing. But the judgment already contains the turn: in accord at the beginning, disorder at the end. The lines go from braking (1) and not chasing (2), through the cost of the great work (3), to the leak watch (4), the spare offering (5), and the wet head (6). Then the figure turns over into [[未濟|pair-jiji-weiji]]. The book does not stop on the finished thing. It goes on to one more hexagram, which is unfinished.",
+    "inner": "Something in us wants to be done: the work finished, the self arranged, the far bank reached. This figure shows that moment exactly, [[with every line in place|all-in-place]], and shows that it is the most fragile moment there is. The trouble is not completion. The trouble is the idea that completion is a place to stand. The fourth line keeps watch all day without being afraid. The Tuan's word is [[stopping|begin-end]]. When no one stops to be the one who has arrived, \"already across\" is only the bank from which the next river is seen.",
+    "relating": "The finished project, the settled marriage, the team that finally works: these are 既濟. The lines give them four habits. Brake at the start of a success. Do not chase the small loss; let the round bring it back. After the long campaign, be careful who is put in charge. Keep rags by the hull. And the fifth line is a note about gifts between people: the timely, small gesture is received where the large display is not. Order between people is kept by small attentions.",
+    "body": "Water above, fire below: this is the body in good order, as Chinese medicine pictures it. Warmth sits low, in the belly, and coolness sits high, in the head. Sit and feel for that: is the head cool and the belly warm, or the reverse? Let the breath sink until the warmth gathers below the navel. Then notice that the balance is not held by effort. It is kept by small corrections, breath by breath, like a pot kept at a simmer.",
+    "practice": "Name one thing in your life that is finished and working. Today, do the fourth line for it: find the place where it seeps and put a rag there. Back up the file. Oil the hinge. Say the thanks that has gone unsaid in a settled friendship. Do it without alarm. Then name one small loss you have been chasing, and for seven days do not chase it."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "既濟",
+      "body": "Legge explains the name as the state when what was aimed at has been accomplished: the ship has crossed. He follows the commentators in reading every line as a warning to stay careful after success, and supplies the fox, the driver, and the boat in brackets. For the third line he writes \"the Demon region\". This shows the tradition's single lesson for the hexagram very clearly. It hides the texture of the Chinese, which never states the lesson and gives six separate pictures."
+    },
+    {
+      "who": "wilhelm",
+      "on": "既濟",
+      "body": "Wilhelm's name is commonly cited as \"After Completion\". The word \"after\" is a real insight: it places the reader past the peak, where the perfect order of the lines can only decline, and it makes the pairing with the last hexagram plain. He reads the time as one that calls for unbroken care in details. This follows the Tuan and the Great Image. \"Completion\" is more abstract than 濟, and it drops the river. The Chinese name does not say that anything is perfect. It says a ford has been crossed."
+    },
+    {
+      "who": "kunst",
+      "on": "高宗伐鬼方",
+      "body": "Bronze Age readings, such as Kunst's, Rutt's, and Field's, give the third line its full weight as history: a named Shang king, a named enemy, a count of years. They read the neighbors of line 5 against the same background of Shang and Zhou, and they take the tail, wheel, and head as omens seen at a ford. This school shows that the hexagram is a set of memories and signs before it is a teaching on completion. It has less to say about why these signs were placed in the one figure with every line correct."
+    }
+  ],
+  "questions": [
+    {
+      "id": "completion-is-fragile",
+      "claim": "The moment when everything is in its place is the least stable moment, because every change now leads away from it.",
+      "prompts": [
+        "Agree or disagree?",
+        "Where does your view come from: something finished that fell apart, or something finished that held?",
+        "Hold the opposite view for a minute, the view of Not Yet Across: nothing is ever in its place, and that is the good news. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "stopping-not-ending",
+      "claim": "Disorder does not come from reaching the end. It comes from stopping there.",
+      "prompts": [
+        "Agree or disagree?",
+        "Where have you stopped because something was done?",
+        "Hold the opposite view: a thing that is finished should be left alone. What arises?",
+        "What is the rag you could keep by the hull?"
+      ]
+    },
+    {
+      "id": "spare-offering",
+      "claim": "A small act that meets its time is received; a large act that misses its time is not.",
+      "prompts": [
+        "Agree or disagree? Find one case of each.",
+        "Which neighbor are you more often: the east or the west?",
+        "Hold the opposite view: the scale of a gift shows how much one cares. What arises?"
+      ]
+    }
+  ],
+  "chars": {
+    "既": {
+      "senses": [
+        "already; done, finished",
+        "since, now that",
+        "(in 既望) the days just after the full moon"
+      ],
+      "parts": [
+        {
+          "c": "皀",
+          "m": "the left side: commonly explained as a vessel of food"
+        },
+        {
+          "c": "旡",
+          "m": "the right side: commonly explained as a person turning the head away"
+        }
+      ],
+      "story": "The character is commonly explained as a person who has turned away from the food vessel: the eating is over. It marks a completed act, and in the calendar it marks the moon just past full, 既望. In the name of this hexagram it says the crossing is behind. The word has no promise in it about what is ahead."
+    },
+    "濟": {
+      "senses": [
+        "to cross a river, to ford, to ferry",
+        "to complete, to succeed",
+        "to help, to relieve; the name of a river"
+      ],
+      "parts": [
+        {
+          "c": "氵",
+          "m": "water"
+        },
+        {
+          "c": "齊",
+          "m": "sound; as a word, 'even, level, together'"
+        }
+      ],
+      "story": "The Shuowen gives only a river of this name. The living word is the verb: to get across water. From it Chinese has 救濟, relief, and 經濟, \"ordering the age and relieving the people\", the modern word for economy. To help is to get someone across. The last two hexagrams are named for one river.",
+      "shuowen": "水。出常山房子贊皇山，東入泜。从水齊聲。",
+      "shuowenEn": "A river. It rises at Mount Zanhuang in Fangzi, Changshan, and flows east into the Zhi. From water; 齊 gives the sound."
+    },
+    "亂": {
+      "senses": [
+        "tangled; disorder, turmoil",
+        "to throw into disorder",
+        "(in old texts, by reversal) to put in order; the closing section of a song"
+      ],
+      "parts": [
+        {
+          "c": "𤔔",
+          "m": "the left side: commonly explained as two hands at a tangle of silk on a frame"
+        },
+        {
+          "c": "乚",
+          "m": "the right side: a hooked stroke"
+        }
+      ],
+      "story": "The left side is commonly explained as hands working at tangled thread. That is why the word, in a few old texts, means both the tangle and the sorting of it, and why the coda of a song was called its 亂. The judgment's last word may hold that turn: the end is a tangle, and a tangle is where the next ordering starts."
+    }
+  }
+}

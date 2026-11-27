@@ -1,0 +1,350 @@
+{
+  "n": 50,
+  "name": {
+    "zh": "鼎",
+    "py": "dǐng",
+    "en": "The Cauldron",
+    "literal": "a bronze cooking vessel with three legs and two ears"
+  },
+  "title": "Yellow Ears, a Bar of Jade",
+  "moment": "After the old is stripped away, the new is cooked: raw things go into the vessel, fire works under it, and what comes out can be offered and shared.",
+  "judgment": {
+    "zh": "元吉，亨。",
+    "gloss": {
+      "0": "source; great, first",
+      "1": "in accord",
+      "3": "flowing through; an offering received; also to cook"
+    },
+    "rendering": [
+      "[[In accord at the source.|yuanji]]",
+      "[[Flowing through.|heng-cook]]"
+    ]
+  },
+  "image": {
+    "zh": "木上有火，鼎；君子以正位凝命。",
+    "rendering": [
+      "[[Fire above wood|wood-fire]]: [[the Cauldron|ding-vessel]].",
+      "The [[cultivated one|junzi]] sets the place right",
+      "and [[makes the mandate firm|settle-mandate]]."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初六",
+      "zh": "鼎顛趾，利出否，得妾以其子，无咎。",
+      "gloss": {
+        "1": "to turn over; the top of the head",
+        "2": "foot, toes",
+        "5": "to put out, to go out",
+        "6": "what is bad or stale; blocked",
+        "9": "a secondary wife; a woman servant",
+        "12": "child, son"
+      },
+      "rendering": [
+        "The cauldron turned over, feet up:",
+        "fitting, to get the [[stale dregs|dregs]] out.",
+        "A [[secondary wife is taken, with her child|second-wife]].",
+        "No fault."
+      ],
+      "comment": "The open line at the bottom is the feet of the vessel. A cauldron with its feet in the air looks like a disaster. The line reads it as cleaning: the old dregs fall out before the new cooking starts. The second picture works the same way. A low position brings something of worth, the child. The line does not rank the ways by which worth arrives."
+    },
+    {
+      "label": "九二",
+      "zh": "鼎有實，我仇有疾，不我能即，吉。",
+      "gloss": {
+        "2": "fruit; full, solid, real",
+        "4": "I, my; we, our",
+        "5": "a mate, a counterpart; also an enemy",
+        "7": "illness, affliction; to hate",
+        "12": "to come near, to reach",
+        "14": "in accord"
+      },
+      "rendering": [
+        "The cauldron holds something real.",
+        "[[My counterpart|counterpart]] is afflicted",
+        "and cannot come near me.",
+        "In accord."
+      ],
+      "comment": "A firm line in the center of the lower trigram: the belly of the vessel begins, and it is full. The word 我, \"my\", is in the Chinese here, so the line speaks with a voice. A full vessel draws others near, and nearness can spill it. The Small Image says: be careful where the fullness goes. The distance in this line protects what is cooking."
+    },
+    {
+      "label": "九三",
+      "zh": "鼎耳革，其行塞，雉膏不食，方雨虧悔，終吉。",
+      "gloss": {
+        "1": "ear; the lug of a vessel",
+        "2": "to change, to strip; hide",
+        "5": "to go, to move",
+        "6": "blocked, stopped up",
+        "8": "pheasant",
+        "9": "fat, rich meat",
+        "13": "just now, about to",
+        "14": "rain",
+        "15": "to wane, to lessen",
+        "18": "the end"
+      },
+      "rendering": [
+        "The cauldron: [[its ears are changed|ears-changed]].",
+        "Its going is blocked.",
+        "The [[fat of the pheasant|pheasant]] is not eaten.",
+        "[[Rain is just coming|rain]]: regret wears thin.",
+        "In the end, in accord."
+      ],
+      "comment": "A firm line at the top of the lower trigram, the middle of the belly. The food is ready and rich, but the ears are being changed, so nobody can lift the vessel and carry it to the table. Worth that cannot move is not yet worth. Then the weather turns. Rain cools the fire and the tension, and the block ends without force."
+    },
+    {
+      "label": "九四",
+      "zh": "鼎折足，覆公餗，其形渥，凶。",
+      "gloss": {
+        "1": "to snap, to break",
+        "2": "leg, foot",
+        "4": "to overturn, to spill",
+        "5": "the duke, the lord",
+        "6": "a stew of rice and meat",
+        "9": "form, shape, body",
+        "10": "soaked, drenched; glossy",
+        "12": "out of accord"
+      },
+      "rendering": [
+        "The cauldron breaks a leg.",
+        "[[The duke's stew is spilled.|too-heavy]]",
+        "[[Its form is drenched.|drenched]]",
+        "Out of accord."
+      ],
+      "comment": "The first line of the upper trigram, a firm line in an even place. In the first line the vessel turned over while it was empty, and that was cleaning. Here the vessel is full and it belongs to the duke, and the leg breaks under the load. The same event has the opposite sense. The measure is the fit between the load and the leg."
+    },
+    {
+      "label": "六五",
+      "zh": "鼎黃耳金鉉，利貞。",
+      "gloss": {
+        "1": "yellow, the color of the center",
+        "2": "ear, lug",
+        "3": "metal; in this age, bronze",
+        "4": "the bar that lifts a cauldron",
+        "6": "fitting",
+        "7": "to hold steady; a steady divining"
+      },
+      "rendering": [
+        "The cauldron: [[yellow ears|yellow-ears]],",
+        "a [[carrying bar|bar]] of bronze.",
+        "[[Fitting to hold steady.|ding-zhen]]"
+      ],
+      "comment": "The open line in the center of the upper trigram is the ears of the vessel. An ear is an empty ring, and the bar goes through the empty place. So the open line carries the whole weight, because it is open. The Small Image says that the center is the real content here. The firm bar and the open ear work as one grip."
+    },
+    {
+      "label": "上九",
+      "zh": "鼎玉鉉，大吉，无不利。",
+      "gloss": {
+        "1": "jade",
+        "2": "the bar that lifts a cauldron",
+        "4": "great",
+        "5": "in accord",
+        "8": "not",
+        "9": "fitting"
+      },
+      "rendering": [
+        "The cauldron: a carrying bar of [[jade|jade]].",
+        "Greatly in accord.",
+        "Nothing that is not fitting."
+      ],
+      "comment": "The firm line at the top is the bar itself. In most hexagrams the top line has gone too far. Here, and in the Well, the top line is the best one, because the work of a vessel is complete only when the food comes out at the top. Jade is hard and also smooth and cool. The Small Image calls it firm and open in measure."
+    }
+  ],
+  "notes": {
+    "ding-vessel": {
+      "kind": "history",
+      "title": "The Bronze Cauldron",
+      "body": "The 鼎 is the best-known bronze vessel of the Shang and Zhou: a deep bowl on three legs (some have four), with two upright ears. Meat for the ancestors was cooked in it and offered from it. Sets of cauldrons showed rank, and many carry cast inscriptions that record gifts and commands of the king. The Shuowen tells the legend that Yu the Great cast cauldrons from the metal of the nine regions. In later stories the nine cauldrons pass from dynasty to dynasty as the sign of the mandate.",
+      "src": [
+        "Shuowen Jiezi, 鼎部"
+      ]
+    },
+    "figure-picture": {
+      "kind": "image",
+      "title": "The Six Lines Draw the Vessel",
+      "body": "The Tuan begins: 鼎，象也, \"the Cauldron is a picture\". The commentary tradition reads the six lines as the vessel itself. The open line at the bottom is the legs. The three firm lines above it are the full belly. The open fifth line is the pair of ears. The firm top line is the carrying bar. Few hexagrams are read as a drawing of their own name. This reading belongs to the Ten Wings layer, but the line texts agree with it: feet, content, ears, bar."
+    },
+    "yuanji": {
+      "kind": "variant",
+      "title": "Three Words or Two?",
+      "body": "The judgment is 元吉，亨. The Tuan, when it repeats the judgment, says only 元亨, without 吉. For this reason Song commentators, Cheng Yi among them, are reported to treat the 吉 as a word that entered the text by mistake. We keep the received text and translate what stands there. With 吉, the judgment is one of the shortest and most open in the book: accord at the source, and the offering goes through."
+    },
+    "heng-cook": {
+      "kind": "wordplay",
+      "title": "亨: To Flow Through, to Offer, to Cook",
+      "body": "In early writing one character served for three later words: 亨 (to go through), 享 (to offer, to be received), and 烹 (to cook). The Tuan plays on all three in one passage: 以木巽火，亨飪也。聖人亨以享上帝，而大亨以養聖賢. \"Wood enters the fire: this is cooking. The sages cook to offer to the Lord on High, and cook greatly to feed the wise and able.\" In this hexagram the usual word of the judgment is also the plain work of the vessel."
+    },
+    "wood-fire": {
+      "kind": "image",
+      "title": "Wood Under Fire",
+      "body": "The lower trigram is 巽: wind, wood, and the act of entering. The upper trigram is 離: fire and brightness. Wood goes into the fire, and the fire is fed. The Shuowen entry for 鼎 quotes this reading of the hexagram: wood below pictures split wood for cooking. The Tuan adds an inner sense: 巽而耳目聰明, \"gentle entering, and the ears and eyes become clear\". The fire transforms the food, and the vessel stands between them and holds."
+    },
+    "junzi": {
+      "kind": "gap",
+      "title": "君子: The Cultivated One",
+      "body": "君子 first meant \"son of a ruler\", a noble. Later it meant a person who has cultivated the self. In the Great Images, the 君子 always does one act that copies the two trigrams. Here the act copies a vessel: stand in the right place and hold. We write \"the cultivated one\". Legge writes \"the superior man\", which adds a comparison with other people that the Chinese word does not make."
+    },
+    "settle-mandate": {
+      "kind": "wings",
+      "title": "To Make the Mandate Firm",
+      "body": "正位凝命 is the Great Image. 正位: to make the position correct, as a cauldron must stand level. 凝 is the word for a liquid that thickens and sets, as fat sets when a stew cools. 命 is a command, a mandate, and also a life. So the phrase can be read as public duty: to make the mandate firm. Later readers also took it as inner work: to let the life gather and set. Both readings come after the Zhouyi text."
+    },
+    "dregs": {
+      "kind": "gap",
+      "title": "否: The Stale Dregs",
+      "body": "否 here is read pǐ: what is bad, blocked, or spoiled. The same character is the name of hexagram 12, Standstill. In a cooking pot, 否 is the old residue. The line says that it is fitting to get it out, and the overturned vessel does exactly this. The Small Image says 未悖也: \"this is not yet against the order\". An event that looks like a fall can be the first step of the cooking."
+    },
+    "second-wife": {
+      "kind": "history",
+      "title": "妾: The Secondary Wife",
+      "body": "妾 is a woman of lower standing in a household: a secondary wife or a bondwoman. 得妾以其子 can mean \"gets a secondary wife together with her child\" or \"gets a secondary wife for the sake of a child\". The commentary tradition reads the second: a house without an heir gains one through her. The line reports a custom of its age and says \"no fault\". It does not say that the custom is right for all ages. The Small Image reads 以從貴: the low follows what is of worth."
+    },
+    "counterpart": {
+      "kind": "gap",
+      "title": "仇: Mate or Enemy",
+      "body": "仇 has two readings. Read qiú, it is a mate, a partner, the other half of a pair. Read chóu, it is an enemy. 疾 also has two senses: an illness, and hatred. So the middle of the line can say \"my partner is ill\" or \"my enemy hates me\". Legge takes the second: \"My enemy dislikes me\". We write \"counterpart\" and \"afflicted\" to keep both open. In each reading, somebody cannot come near, and the vessel stays full."
+    },
+    "ears-changed": {
+      "kind": "wordplay",
+      "title": "The Name of the Last Hexagram Returns",
+      "body": "The verb in 鼎耳革 is 革, the name of hexagram 49. Inside the Cauldron, the Hide comes back for a moment. The ears of the vessel are being stripped or changed, so the bar has nothing to pass through. The Small Image says 失其義也: the ear has lost its purpose. Change is the right act in hexagram 49. In the middle of the cooking, the same act blocks the way. The text reads an act by its moment."
+    },
+    "pheasant": {
+      "kind": "image",
+      "title": "Pheasant Fat",
+      "body": "雉膏 is the fat meat of the pheasant, a dish for a feast. In the 說卦 the trigram 離, the upper trigram here, has the pheasant as its animal. The best food is in the pot and nobody eats it. The line does not blame the food or the cook. It shows worth that waits, and that is one of the oldest themes of the book. It appears also in the Well: clean water that nobody drinks."
+    },
+    "rain": {
+      "kind": "gap",
+      "title": "Rain Is Just Coming",
+      "body": "方雨虧悔 is four words: just-now, rain, to wane, regret. 方 marks an event that is about to start. 虧 is used for the waning moon. The grammar is open. One reading: the rain comes and the regret grows less. Another reading: when the rain comes, there is a loss and a regret, and the end is still in accord. We take the first reading, with the commentary tradition. Rain in the Zhouyi is often the release of a tension between two sides."
+    },
+    "too-heavy": {
+      "kind": "wings",
+      "title": "The Great Treatise on the Broken Leg",
+      "body": "The 繫辭 quotes this line and attaches a saying to it, which tradition gives to Confucius: 德薄而位尊，知小而謀大，力小而任重，鮮不及矣. \"Thin in character and high in place, small in knowledge and large in plans, small in strength and heavy in load: few escape.\" The Treatise then says 言不勝其任也: \"this speaks of one who is not equal to the load\". This is a Ten Wings reading. The line itself shows only a kitchen accident in a lord's hall."
+    },
+    "drenched": {
+      "kind": "variant",
+      "title": "What Is Soaked?",
+      "body": "The line reads 其形渥, \"its form is soaked\": the vessel, or the person, is covered with the spilled stew. [[Legge reads the soaked form|legge-shame]] as a face red with shame. Some copies write 刑, \"punishment\", for 形, and some Han scholars are reported to read 其刑剭, \"the punishment is a heavy one\", a penalty for the officer who spilled the duke's meal. The characters sound alike. The two readings give a mess and a sentence. We translate the plain mess."
+    },
+    "yellow-ears": {
+      "kind": "image",
+      "title": "Yellow Ears",
+      "body": "Yellow is the color of the center in later Chinese thought, and this is the central line of the upper trigram. The ears of a bronze vessel are loops that stand up from the rim. They are the only place where a cauldron full of hot food can be held. 金 in the Bronze Age is metal in general and bronze in particular, not gold. New bronze is itself a bright yellow. So \"yellow ears\" may be a plain description before it is a symbol."
+    },
+    "bar": {
+      "kind": "etymology",
+      "title": "鉉: The Carrying Bar",
+      "body": "The Shuowen defines 鉉 by its use: 舉鼎也, \"it lifts the cauldron\". It adds that the Changes calls this thing 鉉, and the ritual books call it by another name. The bar goes through the two ears, and two people lift. The character has 金 (metal) and 玄 as the sound. A hot, heavy vessel cannot be moved without this simple tool. The last two lines of the hexagram are both about it.",
+      "src": [
+        "Shuowen Jiezi, 金部"
+      ]
+    },
+    "ding-zhen": {
+      "kind": "etymology",
+      "title": "The Cauldron and the Word 貞",
+      "body": "The Shuowen entry for 鼎 ends with a note on writing: 籒文以鼎爲貞字, \"the old Zhou script uses 鼎 for the word 貞\". Scholars of the oracle bones commonly explain that 貞, \"to divine\", was written with a form of the cauldron, and that the two words were close in sound. So the phrase 利貞 in this line stands inside its own picture. To divine, to hold steady, and to set a vessel level on three legs were once written with one sign.",
+      "src": [
+        "Shuowen Jiezi, 鼎部"
+      ]
+    },
+    "jade": {
+      "kind": "position",
+      "title": "Jade at the Top",
+      "body": "The top line is firm, in an even place. The Small Image explains the jade with the words 剛柔節也: \"firm and open are in measure\". Jade is as hard as metal, but it is cool to the hand and soft to the eye. In the Well (48) and in the Cauldron, the top line is the place where the content comes out, so the top is the completion. In most other hexagrams the top line shows a movement that has passed its limit."
+    },
+    "pair-hide": {
+      "kind": "pair",
+      "title": "The Cauldron and the Hide",
+      "body": "This hexagram is hexagram 49 革 turned upside down. The 雜卦 says 革，去故也；鼎，取新也: \"the Hide puts off the old; the Cauldron takes up the new\". The 序卦 says 革物者莫若鼎: \"nothing changes things as the cauldron does\". Raw becomes cooked, and it cannot go back. So the Cauldron is not rest after the overturning. It is the same change, done slowly and with a container. The opposite figure, line by line, is hexagram 3 屯, the first sprout in a hard beginning. The Well (48) and the Cauldron are commonly noted as the two hexagrams named for made things: one gives water, one gives cooked food."
+    },
+    "legge-shame": {
+      "kind": "legge",
+      "title": "Legge and the Fourth Line",
+      "body": "Legge renders 其形渥 in the fourth line as \"Its subject will be made to blush for shame.\" He follows the Song reading in which the soaked form is the face of the officer. His judgment is nine English words for three Chinese ones, in the future tense: \"Ting gives the intimation of great progress and success.\" He spells the vessel \"caldron\". The moral reading of line four is old and Chinese, from the Great Treatise. Legge did not invent it, but his \"subject\" makes every line a person."
+    }
+  },
+  "lenses": {
+    "ground": "A bronze cauldron stands on three legs over a wood fire. The lines go up the vessel: feet, belly, ears, bar. In each line something happens to it. The vessel is turned over and cleaned, it is filled, its ears are changed, its leg breaks, it gets a bronze bar, and then a bar of jade. The scene is a feast or an offering in a lord's hall. See [[the six lines draw the vessel|figure-picture]] and [[the bronze cauldron|ding-vessel]].",
+    "flow": "The moment comes from the Hide, where the old form was stripped off. Now the new material is in a container, and time and fire work on it. Cooking has an order: clean, fill, wait, carry, serve. Two lines show the order broken, by ears that cannot be gripped and by a leg that is too weak. From here the sequence goes to 震, Thunder: the 序卦 says that the eldest son is the keeper of the vessels. See [[the pair|pair-hide]].",
+    "inner": "The vessel does not cook. The fire cooks. The vessel holds, and by its holding the raw becomes food. A contemplative reading takes the person as the vessel: stable on its legs, empty in the ears, able to keep heat without a crack. Daoist inner alchemy later took 鼎, the cauldron, as a main term for the body in practice. The [[Great Image|settle-mandate]] says the same in two acts: stand level, and let the life gather and set. Nothing in this needs a self that stands apart and stirs.",
+    "relating": "A cauldron feeds many people, and it needs two people and a bar to lift it. The fifth line shows the point of contact: an empty ring and a firm bar. In a team, the one who holds the center is often the one with the open place, into which the strength of others can go. The fourth line shows the other case: a load taken by a leg that cannot carry it. The spill is on the whole hall.",
+    "body": "Stand on three points: the two feet and the breath low in the belly. A vessel with weight low and the top open does not fall over. Notice where the body grips to lift something heavy. The hands are hooks and the load hangs from the frame. The arms do not have to be hard. This is the bar through the ears."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "鼎折足，覆公餗",
+      "body": "Legge reads the fourth line as a lesson about an official who fails: the contents are \"designed for the ruler's use\", and the subject is \"made to blush for shame\". This follows the Great Treatise and the Song masters. It shows well how China used the line in political talk for two thousand years. It hides the plain kitchen picture, and the other old reading in which the last words name a punishment."
+    },
+    {
+      "who": "wilhelm",
+      "on": "鼎",
+      "body": "The Wilhelm and Baynes version keeps the plain name of the vessel, as almost every version does. Its reading follows the Tuan: the vessel is the offering of a civilization, and the food is for the worthy. Wilhelm had this from his teacher and from the late imperial commentaries. The reading shows the cauldron as culture. The six small accidents of the lines become stages in the life of a wise person at court."
+    },
+    {
+      "who": "cleary",
+      "on": "鼎",
+      "body": "The Daoist commentary of Liu Yiming, which Cleary translated, belongs to a tradition in which the cauldron and the furnace are standard terms of inner alchemy. In that school the vessel is the place in the person where the work of refining goes on, and fire and wood are stages of attention. This reading shows how exact the cooking image can become in practice. It is one later map, and it is not the Western Zhou scene."
+    }
+  ],
+  "questions": [
+    {
+      "id": "slow-fire",
+      "claim": "Real change is not the moment of overturning; it is the slow cooking that follows in a steady container.",
+      "prompts": [
+        "Agree or disagree?",
+        "Where does this view come from: are you by habit a keeper of fires, or one who overturns?",
+        "Hold the view of the Hide for a minute: nothing new can cook until the old is stripped off. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "empty-ear",
+      "claim": "The part that carries the most weight is the empty part: the ring that the bar passes through.",
+      "prompts": [
+        "Agree or disagree?",
+        "Where in your work are you the bar, and where the ear?",
+        "Hold the opposite view: only firm things carry. What does it explain, and what does it miss?",
+        "What load are you carrying on a leg that may be too thin?"
+      ]
+    }
+  ],
+  "chars": {
+    "鼎": {
+      "senses": [
+        "a bronze cauldron on three legs",
+        "a sign of the mandate (the nine cauldrons)",
+        "three parties in balance (later)"
+      ],
+      "parts": [
+        {
+          "c": "鼎",
+          "m": "a whole picture: the bowl, the ears, the legs"
+        }
+      ],
+      "story": "The character is a drawing of the thing, and the modern form still shows the bowl in the middle and the legs below. The Shuowen calls it a treasured vessel with three legs and two ears that brings the five flavors into harmony. The word \"harmony\" here is a cooking word first. Different tastes stay different and make one dish. Later Chinese thought used this kitchen sense of 和 for music, for a court, and for the world.",
+      "shuowen": "三足兩耳，和五味之寶器也。",
+      "shuowenEn": "Three legs and two ears: the treasured vessel that brings the five flavors into harmony."
+    },
+    "鉉": {
+      "senses": [
+        "the bar or hook that lifts a cauldron by its ears"
+      ],
+      "parts": [
+        {
+          "c": "金",
+          "m": "metal, bronze"
+        },
+        {
+          "c": "玄",
+          "m": "sound"
+        }
+      ],
+      "story": "A rare word for a plain tool. The Shuowen explains it by its work and cites this hexagram by name as the place where the word is used. The bar is the last part to be added and the first to be used when the food is ready. In the fifth line the bar is bronze, and in the top line it is jade. The vessel is the same in both lines. Only the way to lift it changes.",
+      "shuowen": "舉鼎也。《易》謂之鉉，《禮》謂之鼏。从金玄聲。",
+      "shuowenEn": "It lifts the cauldron. The Changes calls it 鉉; the Rites call it 鼏. From 金, with 玄 as the sound."
+    }
+  }
+}

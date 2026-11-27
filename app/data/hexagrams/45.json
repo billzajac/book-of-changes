@@ -1,0 +1,387 @@
+{
+  "n": 45,
+  "name": {
+    "zh": "萃",
+    "py": "cuì",
+    "en": "Gathering",
+    "literal": "to collect, to mass together; thick growth"
+  },
+  "title": "The King Comes to the Temple",
+  "moment": "The time when many come together around a center, as water collects on low ground, and the gathering is held by rite and by trust.",
+  "judgment": {
+    "zh": "王假有廟，利見大人，亨。利貞。用大牲吉，利有攸往。",
+    "gloss": {
+      "0": "king",
+      "1": "to arrive at, to draw near (= 格)",
+      "2": "(particle before a noun); to have",
+      "3": "ancestral temple",
+      "5": "fitting",
+      "6": "to see, to meet",
+      "7": "great",
+      "8": "person",
+      "10": "flowing through; offering",
+      "13": "hold steady",
+      "15": "to use",
+      "17": "sacrificial animal",
+      "18": "in accord",
+      "22": "a place (to go)"
+    },
+    "rendering": [
+      "[[The king comes to the temple|jia-miao]].",
+      "Fitting to see [[the great person|da-ren]]. Flowing through.",
+      "Fitting to hold steady.",
+      "",
+      "Using [[great victims|da-sheng]]: in accord.",
+      "Fitting to have somewhere to go."
+    ]
+  },
+  "image": {
+    "zh": "澤上于地，萃；君子以除戎器，戒不虞。",
+    "rendering": [
+      "[[The lake lies upon the earth|lake-earth]]: Gathering.",
+      "The cultivated one, by this,",
+      "[[sets the weapons in order|chu-rong]]",
+      "and keeps watch for what is not foreseen."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初六",
+      "zh": "有孚不終，乃亂乃萃，若號一握為笑，勿恤，往无咎。",
+      "gloss": {
+        "1": "trust",
+        "3": "end; to last to the end",
+        "5": "then; now ... now",
+        "6": "disorder, to scatter",
+        "8": "to gather",
+        "10": "as if; and then",
+        "11": "to cry out",
+        "13": "a grasp, a handful",
+        "15": "laughter",
+        "18": "to worry",
+        "20": "to go"
+      },
+      "rendering": [
+        "Trust, and not to the end:",
+        "[[now scattering, now gathering|luan-cui]].",
+        "A cry, and then [[one clasp of the hand|yi-wo]] makes laughter.",
+        "Do not worry.",
+        "Going: no fault."
+      ],
+      "comment": "An open line at the beginning, in a firm place. It answers the firm fourth line, and two other open lines stand in between. So its trust starts and does not hold. The group at the base forms and breaks up. The line does not judge the wavering. It shows the remedy, which is small: a cry, one hand taking another, and the mood turns to laughter. The instruction 'do not worry' is in the Chinese."
+    },
+    {
+      "label": "六二",
+      "zh": "引吉，无咎，孚乃利用禴。",
+      "gloss": {
+        "0": "to draw (a bow); to lead, to pull in",
+        "1": "in accord",
+        "4": "fault",
+        "6": "trust",
+        "7": "then",
+        "8": "fitting",
+        "9": "to use",
+        "10": "the simple seasonal offering"
+      },
+      "rendering": [
+        "[[Drawn in|yin]]: in accord.",
+        "No fault.",
+        "With trust, it is fitting to use [[the summer offering|yue]]."
+      ],
+      "comment": "An open line in an open place, at the center of the lower trigram. It answers the firm fifth line, the center of the gathering. It does not push toward that center. It is drawn, as an arrow is drawn back on the string, and it brings the two lines beside it along. The judgment used great victims. This line says that with trust the plain offering fits. Both are true in the same hexagram, each in its place."
+    },
+    {
+      "label": "六三",
+      "zh": "萃如，嗟如，无攸利，往无咎，小吝。",
+      "gloss": {
+        "0": "to gather",
+        "1": "(suffix) in the manner of",
+        "3": "to sigh",
+        "7": "a place",
+        "8": "fitting",
+        "10": "to go",
+        "12": "fault",
+        "14": "small",
+        "15": "a narrowing"
+      },
+      "rendering": [
+        "[[Gathering, sighing|ru]].",
+        "Nothing is fitting.",
+        "Going: no fault.",
+        "A small narrowing."
+      ],
+      "comment": "An open line in a firm place, at the top of the lower trigram. Its partner would be the top line, which is also open, so no answer comes from there. It wants to gather and has no one of its own. The sigh is the sound of that. The way out is to go up to the firm fourth line next to it. The 小象 approves: 上巽也, 'above, it yields and enters'. The cost is small."
+    },
+    {
+      "label": "九四",
+      "zh": "大吉，无咎。",
+      "gloss": {
+        "0": "great",
+        "1": "in accord",
+        "3": "no",
+        "4": "fault"
+      },
+      "rendering": [
+        "Greatly in accord.",
+        "No fault."
+      ],
+      "comment": "A firm line in an open place, at the bottom of the upper trigram. The three open lines of the earth trigram gather to it, and it stands just below the ruler's place. The 小象 says something unusual about it: [[the place does not fit|wei-budang]]. A minister who draws the people is in a risky seat. Read in this way, the accord has to be great for the fault to be absent. The line gathers for the center and does not keep what it gathers."
+    },
+    {
+      "label": "九五",
+      "zh": "萃有位，无咎。匪孚，元永貞，悔亡。",
+      "gloss": {
+        "0": "to gather",
+        "1": "to have",
+        "2": "seat, rank, position",
+        "7": "not (= 非)",
+        "8": "trust",
+        "10": "source",
+        "11": "long, lasting",
+        "12": "hold steady",
+        "14": "regret",
+        "15": "to be gone"
+      },
+      "rendering": [
+        "Gathering, [[with a seat|wei]].",
+        "No fault.",
+        "[[It is not trust|fei-fu]]:",
+        "at the source, holding steady for long.",
+        "Regret falls away."
+      ],
+      "comment": "The firm fifth line is central and in its correct place. It is the king of the judgment, and the gathering has a seat in it. Yet the line admits a gap. Some come for the seat, and the trust is not there. The 小象 says 志未光也, 'the aim is not yet bright'. The answer is not a command to trust. It is time: go back to the source, and hold steady for long. Then regret goes."
+    },
+    {
+      "label": "上六",
+      "zh": "齎咨涕洟，无咎。",
+      "gloss": {
+        "0": "to hold, to send; (with 咨) a sigh",
+        "1": "to sigh; a sigh",
+        "2": "tears",
+        "3": "mucus from the nose",
+        "5": "no",
+        "6": "fault"
+      },
+      "rendering": [
+        "[[Sighs, tears, and a running nose|ti-yi]].",
+        "No fault."
+      ],
+      "comment": "An open line at the top, in its correct place. It sits above the two firm lines and outside the gathering. Its partner, line three, is open too. Everyone has come together, and this one is alone at the edge of the feast. The line gives the grief in full and adds two words: no fault. The 小象 says the line is 'not at rest above'. A gathering has an outside, and grief there is no error."
+    }
+  ],
+  "notes": {
+    "cui-name": {
+      "kind": "etymology",
+      "title": "萃: thick growth",
+      "body": "萃 has the grass radical over 卒. The Shuowen glosses it 艸皃, 'the look of grass', which commentators explain as grass growing in a dense clump. From this comes the sense 'to gather, a collection'. The 彖 defines the name with 聚也, 'to assemble', and the Shuowen notes under 聚 that a village is called by that word. The Mawangdui silk manuscript is reported to write the name as 卒, without the grass. Our 'Gathering' keeps the growth sense: people come together as plants thicken, by many small arrivals.",
+      "src": [
+        "Shuowen, 萃 and 聚"
+      ]
+    },
+    "jia-miao": {
+      "kind": "history",
+      "title": "王假有廟: the king comes to the temple",
+      "body": "假 here is read as 格, 'to arrive, to draw near', a word used for the approach of both worshippers and spirits. 廟 is the hall where the tablets of the royal ancestors were kept. The Shuowen explains it as the place of the ancestors' likeness. The same four characters stand in the judgment of 渙 (59), Dispersing. So the king goes to the temple both when people gather and when they scatter. Many printed editions begin this judgment with a first 亨; the text used here does not. The Zhou state was held together by shared ancestors, and the rite made the gathering visible."
+    },
+    "da-ren": {
+      "kind": "gap",
+      "title": "大人: the great person",
+      "body": "大人 is literally 'big person'. In the Zhouyi it is someone of rank or weight whom it is fitting to see: a lord, an elder, a diviner. Later readers made it a person of great inner stature. Legge has 'the great man', and the Chinese has no gender here. In this hexagram the phrase follows the king at once, so many commentators take the two as one. The gathering needs a person at its center whom others can go and see. The fifth line shows that even this is not enough without trust."
+    },
+    "da-sheng": {
+      "kind": "history",
+      "title": "大牲: great victims",
+      "body": "牲 is an animal offered whole in sacrifice. The Shuowen glosses it 牛完全, 'an ox, entire'. 大牲 are the large animals, above all cattle, the most costly offering a Zhou court could make. The judgment says that using them is in accord. Compare 損 (41), where two bowls of grain are enough, and line two below, where the plain seasonal rite fits. The Changes has no fixed rule on rich and plain offerings. When many have gathered and the stores are full, the large offering is the one that matches the time."
+    },
+    "lake-earth": {
+      "kind": "image",
+      "title": "A Lake upon the Earth",
+      "body": "The lower trigram is 坤, the earth. The upper trigram is 兌, the lake. Water runs to the low place and collects. The earth holds it up and does not grasp it. The 彖 names the qualities: 順以說, 'yielding, and with gladness'. Compare 比 (8), Holding Together, where the upper trigram is 坎, running water, over the earth. There water soaks in. Here it stands as a lake with banks. A lake is a gathering with an edge, and so the Great Image thinks at once of the bank giving way."
+    },
+    "chu-rong": {
+      "kind": "wings",
+      "title": "除戎器，戒不虞",
+      "body": "This is the Great Image, a Ten Wings text. 除 normally means 'to remove'. Here it is commonly explained as 'to clear, to repair, to put in order'. 戎器 are weapons. 戒 is to be on guard. 不虞 is 'what was not reckoned on'. Where many people and much wealth collect, quarrels and raids follow. The Wings add this thought to a judgment that is all rite and accord. It is the cool half of the hexagram. A full lake needs its banks watched."
+    },
+    "luan-cui": {
+      "kind": "gap",
+      "title": "乃亂乃萃: now scattering, now gathering",
+      "body": "乃…乃… sets two things side by side: 'now this, now that', or 'then this, then that'. 亂 is disorder, a tangle. 萃 is the hexagram name. So the group is in turn a mess and a gathering. Legge reads it as cause and result, a failed sincerity that brings disorder into the union. The Chinese is flatter. It shows a crowd that forms and loosens before it has a center. The 小象 puts the wavering inside: 其志亂也, 'the aim is in a tangle'."
+    },
+    "yi-wo": {
+      "kind": "gap",
+      "title": "一握為笑: one clasp, and laughter",
+      "body": "握 is a grasp, and also a handful as a measure. The Shuowen glosses it 'to hold in the grip'. 一握為笑 is literally 'one grasp makes laughter'. The readings differ. A cry is answered by a clasp of hands, and tears become laughter. Or a whole handful of people, a small group, breaks into laughter. Or, less kindly, one is laughed at by the group. We take the first, which is the most common. The line turns in a single touch, and the next words are 'do not worry'."
+    },
+    "yin": {
+      "kind": "etymology",
+      "title": "引: drawn in",
+      "body": "引 has the bow 弓 and a single stroke. The Shuowen glosses it 開弓也, 'to draw a bow'. From this come the senses 'to pull, to lead, to stretch'. 引吉 has no subject and no object. It can be 'being drawn: in accord', 'drawing others: in accord', or even 'prolonged accord'. We write 'drawn in' and leave the direction open. The 小象 says 中未變也, 'the center has not changed'. The line can be pulled toward the fifth place without losing its own middle.",
+      "src": [
+        "Shuowen, 引"
+      ]
+    },
+    "yue": {
+      "kind": "history",
+      "title": "禴: the plain seasonal offering",
+      "body": "禴 is the name of one of the four seasonal offerings to the ancestors. Early sources differ on the season: some give summer, and some give spring, as Legge does. All agree that it was a simple offering, of vegetables or grain, when the stores were low. The fifth line of 既濟 (63) says that the eastern neighbor's ox is not equal to the western neighbor's 禴. The sentence 孚乃利用禴 stands here and again at the second line of 升 (46), the inverse of this hexagram."
+    },
+    "ru": {
+      "kind": "wordplay",
+      "title": "萃如，嗟如: a sound of sighing",
+      "body": "如 after a word makes it a manner: '-like, -ly'. The line sets two such words together, 萃如 嗟如, 'gathering-like, sighing-like'. The pattern is frequent in the Zhouyi, for example in 屯 (3) and 離 (30). It slows the line and gives it a swaying beat. 嗟 is itself the sound of a sigh. The grammar does not say that the gathering causes the sighing or the reverse. The two go on at once, and English must add a comma where the Chinese has a rhythm."
+    },
+    "wei": {
+      "kind": "gap",
+      "title": "萃有位: gathering with a seat",
+      "body": "位 is a place to stand at court, and so rank and position. 萃有位 can be 'the gathering has its seat', 'gathering those who hold rank', or 'one gathers by having the position'. All three touch the same point: at the fifth line the gathering has a formal center. The next words show the limit of a seat. A position can assemble people and cannot make them trust. Legge speaks of 'the place of dignity'. We keep the short word, which a reader can sit in."
+    },
+    "fei-fu": {
+      "kind": "gap",
+      "title": "匪孚，元永貞",
+      "body": "匪 is an old way to write 非, 'not'. 匪孚 is 'not trust': some are not trusting, or the trust is not real. The three words that follow, 元永貞, also stand in the judgment of 比 (8), Holding Together, the other hexagram about a center that draws people. There and here they are the reply to doubtful loyalty. 元 is the source, 永 is long, 貞 is steadiness. We render them in order without adding a verb. Legge makes it a duty of the ruler to improve 'his virtue'. The Chinese prescribes duration."
+    },
+    "ti-yi": {
+      "kind": "variant",
+      "title": "齎咨涕洟: sighs and tears",
+      "body": "The line reads 齎咨涕洟, and the 小象 quotes it so. Some copies write 資 for 咨. 齎咨 is commonly explained as a sound-word for sighing, and the usual meaning of 齎, 'to carry', does not apply. 涕 is tears. 洟 is mucus from the nose, as the Shuowen says plainly: 鼻液也. The Zhouyi does not tidy grief. Legge writes 'sighing and weeping' and leaves the nose out.",
+      "src": [
+        "Shuowen, 涕 and 洟"
+      ]
+    },
+    "wei-budang": {
+      "kind": "position",
+      "title": "Two Firm Lines, Four Open",
+      "body": "The hexagram has two firm lines, in the fourth and fifth places, and four open lines around them. The 彖 says 剛中而應, 'the firm is central and is answered': that is line five with line two. Line four is firm in an even place, so the 小象 says 位不當, 'the place does not fit'. Yet its text is the brightest in the hexagram. Commentators explain that the three open lines below gather to it first. The line next to the center does much of the gathering, and it must pass the gathering on."
+    },
+    "pair-sheng": {
+      "kind": "pair",
+      "title": "萃 and 升: Gathering and Rising",
+      "body": "Turn this hexagram over and it is 升 (46), Rising: wood growing up inside the earth. The 雜卦 puts the pair in one short line: 萃聚而升不來也, 'Gathering collects, and Rising does not come back'. One moves inward to a center. The other moves upward and away. The 序卦 joins them in time: things meet and then gather, and what has gathered goes up. Mass is needed before height, and height draws on the mass. The same sentence about the plain offering stands in the second line of both."
+    },
+    "pair-daxu": {
+      "kind": "pair",
+      "title": "萃 and 大畜: gathering and storing",
+      "body": "Change every line and this hexagram becomes 大畜 (26), Great Storing: the sky held inside the mountain. Both are about accumulation, from opposite sides. In 大畜 a firm force is held back and stored in one place. Here soft water and many people flow together of their own accord. One is restraint, and the other is attraction. A reading that praises only the open gathering forgets the bank and the weapon store. A reading that praises only storing forgets that people come to a center by gladness."
+    },
+    "tuan-qing": {
+      "kind": "wings",
+      "title": "What Gathers Shows What Is",
+      "body": "The 彖 ends: 觀其所聚，而天地萬物之情可見矣. 'Look at what gathers, and the real nature of sky and earth and the ten thousand things can be seen.' 情 is what a thing truly is and tends toward. The Wings make gathering a way of knowing. Things collect with their kind, as water finds low ground. To see what a person, a house, or a state has gathered around it is to see its nature. The 彖 of 咸 (31) and 恆 (32) close with nearly the same sentence, about feeling and about lasting."
+    },
+    "legge-cui": {
+      "kind": "legge",
+      "title": "Legge's Conditional Luck",
+      "body": "At line four Legge writes that 'if he be greatly fortunate, he will receive no blame'. The Chinese is four characters: 大吉，无咎. Legge turns the first pair into a condition for the second, because the Song commentators were uneasy about a minister who gathers the people. At line five he tells the ruler to see that '(his virtue) be great, long-continued, and firmly correct'. The bracket adds virtue. His reading is careful about the politics of the figure. It makes the lines conditional where they are plain statements."
+    },
+    "try-gather": {
+      "kind": "practice",
+      "title": "Look at What Has Gathered",
+      "body": "Stand in one room of the home, or open one folder, one calendar week, one list of recent messages. Do not tidy it. Look at what has collected there by itself. The 彖 says that what gathers shows the real nature of things. Ask what this heap says about what is drawing things in. Then ask the Great Image's question: where is the bank weak, and what unforeseen thing would this gathering not survive? Mend one small part of the bank."
+    }
+  },
+  "lenses": {
+    "ground": "[[The name|cui-name]] is a clump of grass, and so a crowd. The judgment is a state occasion. The king arrives at the ancestral temple, a great person is to be seen, and cattle are offered. Below this, the lines show the crowd from inside. People form up and break apart. There is a cry, a clasped hand, and laughter. One is drawn in, one sighs with no partner, and one weeps at the edge. The second line keeps the plain offering beside the royal one.",
+    "flow": "The 序卦 says that things meet and then gather, so 萃 follows 姤. A single meeting has become many. The moment is the forming of a center. The lower lines are still loose, the fourth line pulls them in, and the fifth gives them [[a seat|wei]]. What comes next is [[Rising|pair-sheng]]: the mass that has collected begins to go up. The Great Image marks the risk on the way. A gathering that does not watch its banks ends as a flood. The [[complement, 大畜|pair-daxu]], shows a store that is held by restraint.",
+    "inner": "Attention gathers as people do. It collects around a center, and the center is rarely chosen. The 彖 gives a method: [[look at what gathers|tuan-qing]], and what is real can be seen. No self stands apart and does the gathering. There is a low place, and things run to it. The fifth line adds a caution. A center with a seat and no trust has to wait at the source for a long time. The top line shows the part that is left outside, in tears, and without fault.",
+    "relating": "Every family feast and every team meeting has these six places. Someone wavers at the door. Someone is drawn in gladly. Someone has no partner and sighs. Someone does the real work of bringing people in and holds [[an awkward seat|wei-budang]]. Someone has the title. Someone is outside and crying. The hexagram calls none of them wrong. It asks for a shared rite, for [[trust more than rank|fei-fu]], and for a hand to the one who cries out. [[Legge|legge-cui]] reads the same lines as rules for a ruler and his minister.",
+    "practice": "Do [[Look at What Has Gathered|try-gather]]. Then, at the next gathering of any size, find the first line and the top line: the one who is unsure at the entrance and the one who is alone at the edge. Offer the first a hand. Do not try to stop the second from weeping. For the offering, ask whether today wants [[great victims|da-sheng]] or [[the plain rite|yue]]."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "大吉，无咎",
+      "body": "Legge joins the two phrases with a condition: the line's subject is in such a state that 'if he be greatly fortunate, he will receive no blame'. This follows Zhu Xi's worry that a strong minister near the throne, with the people gathered to him, is suspect unless the outcome is wholly good. The reading sees the tension in the position, which the 小象 also marks. It hides the plain form of the Chinese, which gives two verdicts and no 'if'."
+    },
+    {
+      "who": "kunst",
+      "on": "王假有廟 and 用大牲",
+      "body": "Bronze Age readings, such as Kunst's and Rutt's, take the judgment as a record of ritual: the king proceeds to the temple, a sacrifice of large animals is approved, and 亨 is the offering itself. The lines become scenes at or around the rite, including captives and wailing. These readings give the hexagram its sound and its smell. They treat the name mainly as a tag, and the later idea of gathering as a principle is left aside."
+    },
+    {
+      "who": "lynn",
+      "on": "九四 and 九五",
+      "body": "The Wang Bi tradition, which Lynn's translation follows, reads the hexagram as a question of who gathers whom. Two firm lines compete for four open ones. The fifth has the right place and the fourth has the nearness. So the fourth must be 'greatly in accord' to be blameless, and the fifth must work on trust. This gives a precise account of why the two lines are worded as they are. The temple and the victims become signs of the fifth line's rank."
+    }
+  ],
+  "questions": [
+    {
+      "id": "center-needs-trust",
+      "claim": "A seat can bring people together, but only trust held for a long time makes them a gathering.",
+      "prompts": [
+        "Agree or disagree?",
+        "Where does your view come from: a group held by a title, or one held by a bond?",
+        "Hold the view of Rising for a minute: do not gather, go up alone and do not look back. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "outside-no-fault",
+      "claim": "The one who weeps outside the gathering is without fault, and so is the gathering.",
+      "prompts": [
+        "Do you agree, or must someone be to blame?",
+        "When were you the top line? Who was at the center?",
+        "Hold the opposite: a good gathering leaves no one out. What arises?",
+        "Who is at the edge of a gathering you are in now?"
+      ]
+    }
+  ],
+  "chars": {
+    "萃": {
+      "senses": [
+        "dense growth of grass",
+        "to gather; a collection"
+      ],
+      "parts": [
+        {
+          "c": "艹",
+          "m": "grass, plants"
+        },
+        {
+          "c": "卒",
+          "m": "sound; also 'foot soldier, to finish'"
+        }
+      ],
+      "story": "The word began with plants and moved to people and things. Modern Chinese keeps it in 薈萃, a gathering of the finest, and 出類拔萃, to stand out from the clump. The picture under the hexagram is close growth: many stems from one patch of ground.",
+      "shuowen": "艸皃。从艸卒聲。",
+      "shuowenEn": "The look of grass. From 'grass'; 卒 gives the sound."
+    },
+    "廟": {
+      "senses": [
+        "ancestral temple",
+        "temple, shrine (later)"
+      ],
+      "parts": [
+        {
+          "c": "广",
+          "m": "a building open at the front"
+        },
+        {
+          "c": "朝",
+          "m": "court, morning audience; also the sound"
+        }
+      ],
+      "story": "The building radical covers the character for 'court'. A Zhou ruler held audience in the morning and served the ancestors in the same compound. The Shuowen says the hall holds the ancestors' likeness. Living and dead members of the line gathered in one place.",
+      "shuowen": "尊先祖皃也。从广朝聲。",
+      "shuowenEn": "The honored likeness of the first ancestors. From 'building'; 朝 gives the sound."
+    },
+    "洟": {
+      "senses": [
+        "mucus from the nose"
+      ],
+      "parts": [
+        {
+          "c": "氵",
+          "m": "water"
+        },
+        {
+          "c": "夷",
+          "m": "sound"
+        }
+      ],
+      "story": "A plain bodily word. Classical Chinese kept 涕 for tears and 洟 for the nose, and the pair 涕洟 is full weeping, the kind that cannot be hidden. Later 涕 took over the nose sense. The top line uses both words.",
+      "shuowen": "鼻液也。从水夷聲。",
+      "shuowenEn": "Fluid of the nose. From 'water'; 夷 gives the sound."
+    }
+  }
+}

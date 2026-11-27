@@ -1,0 +1,500 @@
+{
+  "n": 4,
+  "name": {
+    "zh": "蒙",
+    "py": "méng",
+    "en": "Young Unknowing",
+    "literal": "covered, dim; a twining plant; the young who do not yet know"
+  },
+  "title": "A Spring Under the Mountain",
+  "moment": "Water comes out under a mountain and does not yet know its course: not-knowing asks, an answer comes once, and the cover lifts in its own time.",
+  "judgment": {
+    "zh": "亨。匪我求童蒙，童蒙求我。初筮告，再三瀆，瀆則不告。利貞。",
+    "gloss": {
+      "0": "to flow through; an offering received",
+      "2": "not",
+      "3": "I, we",
+      "4": "to seek, to ask",
+      "5": "young; a servant",
+      "6": "covered; not yet knowing",
+      "8": "young",
+      "9": "covered; not yet knowing",
+      "10": "to seek, to ask",
+      "11": "I, we",
+      "13": "first",
+      "14": "to divine with yarrow stalks",
+      "15": "to tell, to answer",
+      "17": "a second time",
+      "18": "three; a third time",
+      "19": "a ditch; to muddy, to treat without respect",
+      "21": "to muddy",
+      "22": "then",
+      "23": "not",
+      "24": "to tell, to answer",
+      "26": "fitting",
+      "27": "to hold steady; to divine"
+    },
+    "rendering": [
+      "[[Flowing through.|frame]]",
+      "",
+      "[[Not I who seek|wo]] [[the young unknowing|tongmeng]]:",
+      "the young unknowing seeks me.",
+      "",
+      "[[The first casting|shi]]: an answer.",
+      "A second, a third: [[muddying|du]].",
+      "Muddied: no answer.",
+      "",
+      "Fitting to hold steady."
+    ]
+  },
+  "image": {
+    "zh": "山下出泉，蒙；君子以果行育德。",
+    "rendering": [
+      "[[Under the mountain a spring comes out|spring]]:",
+      "[[young unknowing|meng-name]].",
+      "So the cultivated one [[acts as fruit ripens|guo]]",
+      "and grows capacity."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初六",
+      "zh": "發蒙，利用刑人，用說桎梏，以往吝。",
+      "gloss": {
+        "0": "to release, as an arrow; to open",
+        "1": "cover; not-knowing",
+        "3": "fitting",
+        "4": "to use",
+        "5": "punishment; (as 型) a model",
+        "6": "person",
+        "8": "to use",
+        "9": "here read tuō: to take off",
+        "10": "fetters for the feet",
+        "11": "fetters for the hands",
+        "13": "with this, by this",
+        "14": "to go",
+        "15": "a narrowing"
+      },
+      "rendering": [
+        "[[The cover is lifted.|fameng]]",
+        "Fitting to use [[punishment on a person|xingren]],",
+        "to use it [[to take the fetters off|tuo]].",
+        "Going on with it: [[a narrowing|lin]]."
+      ],
+      "comment": "The first line is open and at the bottom of the water trigram: the dimmest place. The cover is first lifted here, and the means is hard. The line holds two acts that seem opposite. A person is punished, and fetters are removed. A limit that is set once can free a person from a worse bond. Then the line turns: to continue in this way is a narrowing. The hard means fits the first moment only."
+    },
+    {
+      "label": "九二",
+      "zh": "包蒙吉，納婦吉，子克家。",
+      "gloss": {
+        "0": "to wrap, to hold as a womb holds",
+        "1": "not-knowing",
+        "2": "in accord",
+        "4": "to take in, to receive",
+        "5": "wife",
+        "6": "in accord",
+        "8": "child, son",
+        "9": "to be able to carry",
+        "10": "household"
+      },
+      "rendering": [
+        "[[Wrapping|bao]] the unknowing: [[in accord|ji]].",
+        "Taking in a wife: in accord.",
+        "[[The child can carry the household.|kejia]]"
+      ],
+      "comment": "The second line is firm and at the center of the lower trigram. It is the one firm line among the lower places, and all the open lines turn toward it. Its act is to wrap: to hold not-knowing as a womb holds what is unformed. Three scenes follow one after another: holding, receiving a wife, a child who is able to carry the house. The line says 'in accord' twice. The firm line teaches from below and [[answers the fifth|fifth]]."
+    },
+    {
+      "label": "六三",
+      "zh": "勿用取女，見金夫，不有躬，无攸利。",
+      "gloss": {
+        "0": "do not",
+        "1": "to use, to act on",
+        "2": "to take; to take a wife (later written 娶)",
+        "3": "woman",
+        "5": "to see",
+        "6": "bronze, metal; wealth",
+        "7": "man, husband",
+        "9": "not",
+        "10": "to have, to keep",
+        "11": "the body, the person",
+        "13": "there is no",
+        "14": "a place where",
+        "15": "fitting"
+      },
+      "rendering": [
+        "[[Do not use this to take the woman.|jinfu]]",
+        "Seeing a man of bronze:",
+        "[[the body is not kept|bugong]].",
+        "Nothing here is fitting."
+      ],
+      "comment": "The third place is the top of the water trigram, an open line in a firm place and off center. The line is a marriage omen with a direct instruction. Someone sees a man of bronze, of wealth and shine, and the body is no longer held as one's own. The text does not say who sees. Not-knowing here is not an empty space. It is attention that has been caught by something bright."
+    },
+    {
+      "label": "六四",
+      "zh": "困蒙，吝。",
+      "gloss": {
+        "0": "hemmed in, as a tree inside walls",
+        "1": "not-knowing",
+        "3": "a narrowing"
+      },
+      "rendering": [
+        "[[Hemmed in|kun-trapped]], unknowing.",
+        "A narrowing."
+      ],
+      "comment": "The fourth place is an open line with open lines above and below it. It is the only open line that touches neither of the two firm lines. The small image says it alone is far from what is solid. Not-knowing that has no contact with anything firm closes in on itself. The verdict is light: a narrowing. The line does not say how this ends. It shows what the cover is like from inside, when nothing presses on it."
+    },
+    {
+      "label": "六五",
+      "zh": "童蒙，吉。",
+      "gloss": {
+        "0": "young; a child",
+        "1": "not-knowing",
+        "3": "in accord"
+      },
+      "rendering": [
+        "The young unknowing.",
+        "In accord."
+      ],
+      "comment": "The [[fifth place|fifth]] is the ruler's place and the center of the upper trigram. An open line holds it. This is the phrase from the judgment, with nothing added: the one who does not know and who asks. The highest place in the figure belongs to the learner. The line answers to the firm second line below, so asking and answering form one movement. Here the text gives its plain word of accord."
+    },
+    {
+      "label": "上九",
+      "zh": "擊蒙，不利為寇，利禦寇。",
+      "gloss": {
+        "0": "to strike",
+        "1": "not-knowing",
+        "3": "not",
+        "4": "fitting",
+        "5": "to act as, to be",
+        "6": "raider",
+        "8": "fitting",
+        "9": "to ward off, to guard against",
+        "10": "raider"
+      },
+      "rendering": [
+        "[[Striking|ji-strike]] the unknowing.",
+        "Not fitting to be the raider.",
+        "Fitting to [[ward off raiders|yukou]]."
+      ],
+      "comment": "The top line is firm and stands at the mountain's peak, the limit of the hexagram. The gentle means are used up, and the cover is struck. The line then measures the blow. A strike that takes something from the other is a raid, and that does not fit. A strike that guards against harm does fit. The same hand and the same force appear in both. What differs is which way the blow serves."
+    }
+  ],
+  "notes": {
+    "frame": {
+      "kind": "gap",
+      "title": "亨 … 利貞: The Frame of the Judgment",
+      "body": "This judgment begins with 亨 and ends with 利貞. They are three of the four words that open the book. 亨 was one word with 享, to offer and to be received, and we write 'flowing through'. 利 is 'fitting': grain and a blade, a harvest cut at the right time. 貞 is 'to hold steady', and in its oldest sense 'to divine'. Legge writes 'progress and success' and 'firm and correct'. The first word, 元, 'source', is absent here. Between the frame words stands the only speech in the first person in these opening hexagrams. Not-knowing flows through, the text says, when the asking comes [[from the one who does not know|wo]]."
+    },
+    "wo": {
+      "kind": "gap",
+      "title": "我: Who Says 'I'?",
+      "body": "The Zhouyi rarely says 'I'. Here 我 comes twice in eight characters. Our style adds no subjects to the text, and this one is in the Chinese. Who speaks? Three answers are old. The diviner speaks, or the oracle itself: I do not go out to find questions. The teacher speaks: the student must come. Or the firm second line speaks to the open fifth line, as the 彖 says: 志應也, 'their aims answer each other'. 我 can also be 'we'. The grammar sets a direction. The movement begins on the side of the not-knowing. Without that seeking, the answer has nowhere to land."
+    },
+    "tongmeng": {
+      "kind": "etymology",
+      "title": "童蒙: The Young Unknowing",
+      "body": "The Shuowen defines 童 as a male bond-servant: 男有辠曰奴，奴曰童, 'a man with a crime is called a slave, and a slave is called 童'. For 'a child' it uses the form 僮, as its quote of hexagram 26 shows. In the received Changes one character 童 serves for 'young': a young viewer in hexagram 20, a young ox in hexagram 26. So 童蒙 is the young one who is covered. Some readers keep the servant in view: a person with no standing. Legge writes 'the youthful and inexperienced'. We write 'the young unknowing' and leave open whether it is a person or a state.",
+      "src": [
+        "Shuowen Jiezi, 䇂部"
+      ]
+    },
+    "meng-name": {
+      "kind": "etymology",
+      "title": "蒙: A Plant, a Cover",
+      "body": "The Shuowen defines 蒙 as 王女也: the name of a plant. Later glossaries identify it as a dodder, a leafless vine that twines over other plants and covers them. Under the grass radical (艹) stands 冡, 'to cover'. From the cover come the other senses: dim, hidden, ignorant, to receive from above. English versions choose the last link in the chain: 'folly', 'ignorance', 'immaturity'. Each one makes the state a lack. The character shows something else: a living thing under a cover. What is covered is not missing. We write 'unknowing', and the notes keep the plant.",
+      "src": [
+        "Shuowen Jiezi, 艸部"
+      ]
+    },
+    "shi": {
+      "kind": "history",
+      "title": "筮: The Stalks",
+      "body": "The Shuowen defines 筮 as 《易》卦用蓍也: 'for the hexagrams of the Changes, one uses yarrow'. The character has bamboo (竹) above and, as the Shuowen says, an old form of 巫, a spirit-medium, below. The Zhou divined in two ways: by cracks in heated bone or shell (卜), and by counting stalks to get a hexagram (筮). This is one of two judgments in the book that name the stalk casting; hexagram 8 is the other. The text speaks here about its own use. The first casting is answered. To cast again and again on the same question is treated as an offense against the asking.",
+      "src": [
+        "Shuowen Jiezi, 竹部"
+      ]
+    },
+    "du": {
+      "kind": "etymology",
+      "title": "瀆: Muddying the Water",
+      "body": "The Shuowen defines 瀆 as 溝也: a ditch, a drain. With the water radical, the word is a channel of standing or dirty water. As a verb it means to foul, and to treat something without respect. So the judgment's word for the repeated question is a water word: the second and third asking stir up mud. This fits the [[Great Image|spring]], where a clear spring comes out under the mountain. Legge writes 'that is troublesome', which puts the fault in the teacher's patience. The Chinese puts it in the water. A question asked again does not get a second answer. It clouds the first.",
+      "src": [
+        "Shuowen Jiezi, 水部"
+      ]
+    },
+    "spring": {
+      "kind": "image",
+      "title": "Mountain Over Water",
+      "body": "The lower trigram is water (坎): a firm line between two open lines, a pit, a danger. The upper trigram is the mountain (艮): one firm line on top of two open lines, a stop. The 彖 reads the pair as 險而止, 'danger, and a halt': not-knowing stands still in front of what it cannot see. The Great Image reads the same pair as a scene: 山下出泉, at the foot of the mountain a spring comes out. The Shuowen calls 泉 水原也, 'the source of water'. New water is small and clear, and it has no course yet. It will find one by going downhill.",
+      "src": [
+        "Shuowen Jiezi, 泉部"
+      ]
+    },
+    "guo": {
+      "kind": "etymology",
+      "title": "果行: Fruit, and Resolve",
+      "body": "The Shuowen defines 果 as 木實也, 'the fruit of a tree', and says the form shows a fruit on top of a tree (木). From fruit come the senses 'result', 'really', and 'resolute': an act that comes all the way to its fruit. 果行 in the Great Image is usually translated 'resolute conduct'. Legge and others take it so. We write 'acts as fruit ripens' to show the picture under the word. A spring does not hesitate, and it does not hurry. Fruit comes when it is ripe. The image joins this to 育, to raise a child, and to [[德|de]]. Both words are about growth, not about force.",
+      "src": [
+        "Shuowen Jiezi, 木部"
+      ]
+    },
+    "de": {
+      "kind": "gap",
+      "title": "君子 and 德 in the Image",
+      "body": "The Great Image belongs to the Ten Wings. Its subject is the 君子: 'a lord's child', and by the time of the Wings a person formed by practice. We write 'the cultivated one', without rank or gender. Legge writes 'the superior man'. Its object is 德. Legge writes 'virtue', which in English is moral merit. Early 德 is the power a thing has by being fully what it is. The verb is 育, to rear, to bring up. So the phrase is closer to farming than to ethics. We write 'grows capacity'. In this hexagram the cultivated one is not the teacher of the young. The cultivated one is the spring."
+    },
+    "fameng": {
+      "kind": "gap",
+      "title": "發蒙: Lifting the Cover",
+      "body": "The Shuowen defines 發 as 䠶發也: to shoot, to let an arrow go. The character holds a bow (弓). From the release come the senses 'to open', 'to send out', 'to uncover'. 發蒙 is the first of the hexagram's [[five verbs|five-verbs]]: to release the cover. Legge writes 'the dispelling of ignorance', and many follow with 'enlightening' or 'developing'. Those words make the act slow and kind. The Chinese word is quick. Something is let go at once, as a bowstring is. The line then moves at once to punishment and fetters, which fits a sudden act better than a gentle one.",
+      "src": [
+        "Shuowen Jiezi, 弓部"
+      ]
+    },
+    "xingren": {
+      "kind": "gap",
+      "title": "利用刑人: Punishment, or a Model",
+      "body": "刑 is punishment, in the Zhou often a bodily one. 刑人 can be a verb and its object, 'to punish a person', or a noun, 'a punished person', a convict. The small image takes the verb: 以正法也, 'in order to set the law straight'. Some later readers take 刑 as 型, 'a mold, a model', since the two were written alike in early texts: fitting to give a person a pattern to follow. Legge keeps punishment and softens it by adding a purpose in brackets. We render the plain sense. The line does not praise punishment. Its last words limit it: going on with it is a narrowing."
+    },
+    "tuo": {
+      "kind": "wordplay",
+      "title": "用說桎梏: Speaking, Joy, Release",
+      "body": "說 is written with the speech radical and usually means 'to speak'. The Zhouyi also uses it for two other words that were later given their own forms: 悅 (yuè), 'pleased', and 脫 (tuō), 'to take off'. Here tradition reads tuō: to take off. The Shuowen defines the two objects exactly: 桎，足械也, wood on the feet, and 梏，手械也, wood on the hands. So: use it to remove the foot and hand fetters. A reader of the bare character hears all three senses at once: to speak, to be glad, to be let loose. The lifting of a cover has all three in it.",
+      "src": [
+        "Shuowen Jiezi, 木部"
+      ]
+    },
+    "lin": {
+      "kind": "gap",
+      "title": "以往吝: The Shuowen Quotes This Line",
+      "body": "吝 is our 'a narrowing'. The Shuowen defines it as 恨惜也, 'to resent and to begrudge', and then cites the Changes as its example: 易曰：以往吝. Those three characters are the end of this line. They are found nowhere else in the book in this form. So the oldest Chinese dictionary explains the word by this line. 以往 is 'to go on by means of this'. The means that fit the first moment, punishment and release, become a tight place when they become a method. 吝 is a light verdict. It marks a path that gets narrower. It comes again in line four.",
+      "src": [
+        "Shuowen Jiezi, 口部"
+      ]
+    },
+    "bao": {
+      "kind": "etymology",
+      "title": "包: The Womb",
+      "body": "The Shuowen explains 包 with a picture: 象人褢妊，巳在中，象子未成形也, 'it shows a person pregnant; 巳 is in the middle, and shows a child whose form is not yet complete'. So 包蒙 is to hold the unknowing as a body holds an unborn child. Legge writes 'exercising forbearance with the ignorant', which makes it patience with a fault. The image is warmer and more physical. What is wrapped is growing. An early commentator is reported to have read the word as 彪, 'brightly patterned', and most readers keep 包. The character 包 returns in hexagrams 11, 12, and 44.",
+      "src": [
+        "Shuowen Jiezi, 包部"
+      ]
+    },
+    "ji": {
+      "kind": "gap",
+      "title": "吉: In Accord",
+      "body": "The Shuowen says 吉 is 善也, 'good'. Legge writes 'good fortune', and most versions agree. That makes 吉 a prize that comes from outside. In a divination 吉 answers a narrower question: does this act, at this time, move with the way things are moving? We write 'in accord'. Its partner 凶, 'out of accord', does not occur in this hexagram at all. The verdicts here are 吉 three times and 吝, 'a narrowing', twice. Not-knowing is never called out of accord in these lines. It can be wrapped, it can be hemmed in, and at the fifth place, with no verb at all, it is in accord.",
+      "src": [
+        "Shuowen Jiezi, 口部"
+      ]
+    },
+    "kejia": {
+      "kind": "gap",
+      "title": "子克家: The Child Carries the House",
+      "body": "克 is 'to be able', and in early texts 'to bear a load' and 'to overcome'. 家 is the household: the family line, its land, and its rites. 子 is child or son. Legge writes 'a son able to (sustain the burden of) his family'. The small image explains by position: 剛柔接也, 'firm and open join'. The firm second line stands below the open fifth, as a grown child takes over the work of the house from the parent. The teaching goes upward. In this hexagram the one who knows is lower in rank than the one who learns."
+    },
+    "jinfu": {
+      "kind": "gap",
+      "title": "勿用取女: The Marriage Omen",
+      "body": "The received text reads 勿用取女, 'do not use this to take a woman in marriage', and the small image quotes it so. Some copies write 娶, 'to take a wife', for 取; 取 is the older writing of the same word. The same four characters stand in the judgment of hexagram 44. 金夫 is 'a metal man': in Zhou usage 金 is bronze, the metal of wealth and of ritual vessels. Legge writes 'a man of wealth' and reads the whole line as a warning against a woman who 'will not keep her person from him'. The Chinese gives no subject to 'sees'. The danger shown is not a woman. It is the pull of what shines on [[a self not yet held|bugong]]."
+    },
+    "bugong": {
+      "kind": "gap",
+      "title": "不有躬: The Body Not Kept",
+      "body": "躬 is the body, bent forward: one's own person. 不有躬 is 'not having the body': to lose hold of oneself. Legge gives it a moral and a gender: 'she will not keep her person from him'. The commentary tradition did the same, and used the line against a kind of woman. Three things are missing from the Chinese for that: 'she', 'from him', and the blame. Read in the frame of the hexagram, the line shows one form of not-knowing. Attention goes out to something bright, and the one who looks is no longer at home. The small image says only 行不順也: the action does not go with the grain."
+    },
+    "kun-trapped": {
+      "kind": "etymology",
+      "title": "困: A Tree Inside Walls",
+      "body": "The Shuowen analyzes 困 as 从木在囗中: a tree (木) inside an enclosure (囗). It is the name of hexagram 47. Something that grows is shut in on four sides. In this line the enclosure is made by position. The fourth line is open, the lines above and below it are open, and its partner at the first place is open too. The small image says 獨遠實也, 'it alone is far from what is solid'. In the Wings a firm line is 實, 'full', and an open line is 虛, 'empty'. That is a description of the line shapes, not a ranking. Here the open has nothing to meet.",
+      "src": [
+        "Shuowen Jiezi, 囗部"
+      ]
+    },
+    "fifth": {
+      "kind": "position",
+      "title": "The Second and the Fifth",
+      "body": "Places 2 and 5 are the centers of the two trigrams, and they answer each other when one is firm and one is open. In most hexagrams the fifth place is the ruler and the second is the minister. Here the fifth is an open line, the young unknowing, and the second is a firm line, the one who wraps. The 彖 reads the judgment's speech through this pair: the 'I' is the second line, and the one who seeks is the fifth. So the figure puts the learner on the seat of honor. The answer is central and low. The question is central and high."
+    },
+    "ji-strike": {
+      "kind": "gap",
+      "title": "擊蒙: Striking",
+      "body": "The Shuowen glosses 擊 as 攴也: to hit, to beat. It is the last of the [[five verbs|five-verbs]] and the hardest. Legge writes 'smiting the ignorant (youth)'. Some versions soften it to 'punishing' or 'disciplining'. The word is a blow, and the text does not hide it. The top line is firm, at the peak of the mountain trigram, where a movement is stopped. The line does not approve the blow and does not forbid it. It asks what the blow is for.",
+      "src": [
+        "Shuowen Jiezi, 手部"
+      ]
+    },
+    "yukou": {
+      "kind": "history",
+      "title": "為寇 and 禦寇: Raiders",
+      "body": "The Shuowen defines 寇 as 暴也: violence, an outrage. In the Zhouyi the word names armed raiders, the constant danger of a Western Zhou settlement. It appeared in hexagram 3, where a marriage party was taken for raiders. 禦寇 is to guard against them. The phrase 利禦寇 returns in hexagram 53. The line uses the hard fact of border life as a measure. To strike in order to take is to be the raider. To strike in order to protect is to hold the wall. Legge turns the second half around: 'warding off injury from him'. The Chinese does not say whose raiders, or whose wall.",
+      "src": [
+        "Shuowen Jiezi, 攴部"
+      ]
+    },
+    "five-verbs": {
+      "kind": "wordplay",
+      "title": "Five Ways to Meet a Cover",
+      "body": "Five of the six line statements begin with one word followed by 蒙. 發蒙: to release it. 包蒙: to wrap it. 困蒙: to be hemmed in by it. 童蒙: to be young in it. 擊蒙: to strike it. Only the third line breaks the pattern and has no 蒙 at all. The chant makes the hexagram a list of relations to not-knowing, not a definition of it. Two of the five are done from outside, by a firm line (wrap, strike). Two are lived from inside, by an open line (hemmed in, young). The first lifts the cover and does not say whose hand it is."
+    },
+    "tuan": {
+      "kind": "wings",
+      "title": "The 彖: Raising What Is Right",
+      "body": "This is the Ten Wings layer. The 彖 ends its comment with a line that shaped Chinese education: 蒙以養正，聖功也, 'in not-knowing, to nourish what is right: this is the work of a sage'. In later centuries a child's first schooling was called 蒙學, 'learning for the covered', and the first teacher was said to 啟蒙, 'open the cover'. The Wing also says the flowing-through of the judgment comes from 時中, 'hitting the center of the time'. Its reading is about teachers. The Zhouyi judgment may first have been about diviners and repeated questions. The two readings share the rule of the single answer."
+    },
+    "pair": {
+      "kind": "pair",
+      "title": "蒙 and 屯: Two Beginnings",
+      "body": "Turn this hexagram upside down and it is hexagram 3, the hard sprouting. There the trouble is to come into existence. Here the trouble is to come to know. The two are one figure, and each new thing passes through both. Inside this hexagram a second pair holds the judgment together: the one who asks and the one who answers. Legge's frame, and many after it, rank them as wise teacher and foolish pupil. The lines do not. The asker sits in the fifth place. The answer depends on the asking, and the text says so in the first person. Knowing and not-knowing arise as a pair. A cover is known only by what is under it."
+    },
+    "legge-note": {
+      "kind": "legge",
+      "title": "Legge's Third Line",
+      "body": "Legge renders line three: '(seems to say) that one should not marry a woman whose emblem it might be, for that, when she sees a man of wealth, she will not keep her person from him, and in no wise will advantage come from her.' His own first bracket, 'seems to say', is honest about the doubt. The rest follows the Song commentators, who read each open line in a firm place as a person out of place. A terse omen about a marriage becomes a portrait of a faithless woman. His 'ignorant' for 蒙 does similar work in the other lines. It names a defect where the character shows a cover."
+    }
+  },
+  "lenses": {
+    "ground": "The oldest sense of the name is a plant, a vine that covers what it grows on. The judgment is a diviner's rule, spoken as 'I': those who do not know come to me; I answer the first casting of the stalks; ask again and the answer is spoiled. The lines list household matters of a Western Zhou town. A punishment and the removal of fetters. A wife brought in. A child who can run the house. A marriage that should not be made. A blow, and raiders at the wall. [[Five lines|five-verbs]] hang on one word. The scene is a settlement where the young, the servants, and the newly arrived must be brought into the order of the house.",
+    "flow": "The moment follows hexagram 3. Something has been born, and now it does not know where it is. The process in the lines moves from hard to soft and back to hard. First the cover is lifted by a sharp act, and the line says not to continue so. Then not-knowing is wrapped and held. It can be drawn off by a bright thing, or shut in with nothing to touch. At the fifth place it simply asks, and that is in accord. At the top it is struck. The spring of the Great Image goes on to become a river: the next hexagram is about waiting at a river. See the [[pair|pair]].",
+    "inner": "The judgment gives a precise account of asking. A real question is asked once, from not-knowing, and it receives. The second and third asking do not come from not-knowing. They come from not liking the answer, and they [[muddy the water|du]]. A contemplative reader can watch this in the mind: the first clear seeing, and then the stirring that wants a different result. The fifth line gives the other half. Not-knowing, with nothing added, is in accord. It is the state in which anything can be learned. [[The Wings|tuan]] make the scene a school. The text's 'I' and its 'young unknowing' can also be read as two movements in one mind.",
+    "relating": "Read as teaching, the hexagram sets one condition: the learner comes to the teacher. Help that is pushed on someone who has not asked does not flow through. Read from the learner's side, it says: ask once, and work with what was said. Line two is the teacher's main skill, to hold what is unformed without haste. Line one and the top line are the hard means, and each is limited at once: punishment that goes on is a narrowing; a blow that takes is a raid. Line four is the person nobody reaches. [[Legge's third line|legge-note]] shows how easily a reading blames the one who does not know.",
+    "practice": "Choose one question you have asked more than once this month: of a friend, of a search engine, of this book. Find the first answer you received. Write it down as it was given. Do not ask again today. Notice the pull to ask a second and a third time, and what you hoped the new answer would say. Then find one thing you truly do not know, and say so aloud to one person, as the fifth line does, with nothing added."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "勿用取女，見金夫，不有躬",
+      "body": "Legge reads the line as counsel not to 'marry a woman whose emblem it might be', one who 'will not keep her person from' a man of wealth. He follows the Song reading of an open line in a firm place as a person without constancy. The reading sees a real marriage omen, and his bracket '(seems to say)' admits doubt. It hides that the Chinese names no one who sees and no one who is blamed, and it turns a state of caught attention into a type of woman."
+    },
+    {
+      "who": "wilhelm",
+      "on": "the name 蒙",
+      "body": "Wilhelm's name for this hexagram is commonly cited as 'Youthful Folly'. He takes care to say that the folly is that of youth and not of stupidity, and he reads the whole figure as the relation of teacher and pupil, after the Ten Wings. This sees what the Chinese tradition made of the hexagram: its charter for education. The word 'folly' still brings a judgment that 蒙 does not carry. A cover is not a foolish act. It also sets the teacher's view as the view of the text."
+    },
+    {
+      "who": "rutt",
+      "on": "蒙 as a plant",
+      "body": "Bronze Age readings, such as Rutt's, start from the Shuowen's gloss of 蒙 as a plant and take the hexagram's key word as the dodder, a parasitic vine. On this view the line statements are a string of omens about the plant: gathered, wrapped, bound, struck. The reading sees how concrete the oldest layer may be, and it explains the chant of one word through five lines. It gives up the link between the judgment's 'young unknowing' and the lines, which is the link every Chinese commentator kept."
+    },
+    {
+      "who": "lynn",
+      "on": "九二 and 六五",
+      "body": "Lynn translates the text with Wang Bi's commentary. Wang Bi's method reads the hexagram through the answer between the firm second line and the open fifth. The second line is the one who can dispel the dimness, and the fifth is the one who knows to seek it and does not rely on its own high place. This sees the structure that makes the learner the ruler of the figure. It reads the first-person judgment as the second line's voice, and leaves aside the diviner who may first have spoken it."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ask-once",
+      "claim": "A question asked once in real not-knowing is answered; asked again and again, it clouds its own answer.",
+      "prompts": [
+        "Do you agree or disagree? Find one case from your own life.",
+        "Where does your view come from: a teacher, a parent who would not repeat, a habit of checking?",
+        "Hold the opposite view for a minute: a first answer is only a first draft, and asking again is how one learns. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "learner-leads",
+      "claim": "The one who does not know, and asks, holds the central place; the one who answers serves.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Think of a time you taught, and a time you were taught. Who had the power in each?",
+        "Hold the opposite view for a minute, in the voice of hexagram 3: before anyone asks, someone must set up order. What arises?",
+        "Do you offer help that was not asked for? What does that protect in you?"
+      ]
+    },
+    {
+      "id": "striking",
+      "claim": "The same hard act can guard a person or rob a person; the difference is whom it serves.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Recall a hard word you gave or received. Was it a raid, or a wall against raiders?",
+        "Hold the opposite view for a minute: no blow teaches, and wrapping is the only way. What arises?",
+        "How do you tell, in the moment, which one you are doing?"
+      ]
+    }
+  ],
+  "chars": {
+    "蒙": {
+      "senses": [
+        "a twining plant (commonly identified as dodder)",
+        "to cover; covered, dim",
+        "young and not yet knowing; the name of hexagram 4",
+        "to receive (from above)"
+      ],
+      "parts": [
+        {
+          "c": "艹",
+          "m": "grass, plants"
+        },
+        {
+          "c": "冡",
+          "m": "to cover; also the sound"
+        }
+      ],
+      "story": "The Shuowen gives only the plant. The lower part by itself means 'to cover', and the senses of dimness and youth are commonly explained as growing from it. A reader of Chinese sees grass on top and a cover below. The word still means both today: 啟蒙 is 'to open the cover', the modern term for first schooling and for the Enlightenment.",
+      "shuowen": "王女也。从艸冡聲。",
+      "shuowenEn": "The plant 王女. From 艸; 冡 gives the sound."
+    },
+    "筮": {
+      "senses": [
+        "to divine by counting yarrow stalks",
+        "the stalks; the result of a casting"
+      ],
+      "parts": [
+        {
+          "c": "竹",
+          "m": "bamboo: stalks, counting rods"
+        },
+        {
+          "c": "巫",
+          "m": "a spirit-medium (the Shuowen gives an old form of it)"
+        }
+      ],
+      "story": "The Shuowen defines this character by the Changes itself. Yarrow stalks were sorted and counted to give six numbers, and the numbers gave a hexagram. The character joins the tool, a plant stalk, and the person who works between people and spirits. In this judgment the stalks speak once.",
+      "shuowen": "《易》卦用蓍也。从竹从𢍮。𢍮，古文巫字。",
+      "shuowenEn": "For the hexagrams of the Changes, yarrow is used. From 竹 and from 𢍮. 𢍮 is the old form of the character 巫."
+    },
+    "包": {
+      "senses": [
+        "to wrap, to contain",
+        "a womb; a bundle",
+        "to take on, to include"
+      ],
+      "parts": [
+        {
+          "c": "勹",
+          "m": "a body that bends around"
+        },
+        {
+          "c": "巳",
+          "m": "an unborn child"
+        }
+      ],
+      "story": "The Shuowen reads the character as a pregnant person with the child inside, not yet fully formed. That is the picture behind the second line. To wrap not-knowing is to give it a place to grow, and not to correct it. The Changes uses this word for holding melons, fish, and wasteland, as well as the young.",
+      "shuowen": "象人褢妊，巳在中，象子未成形也。",
+      "shuowenEn": "It shows a person pregnant. 巳 is in the middle, and shows a child whose form is not yet complete."
+    },
+    "瀆": {
+      "senses": [
+        "a ditch, a drain",
+        "a great river (in the old phrase 'the four 瀆')",
+        "to foul; to treat without respect"
+      ],
+      "parts": [
+        {
+          "c": "氵",
+          "m": "water"
+        },
+        {
+          "c": "賣",
+          "m": "sound"
+        }
+      ],
+      "story": "A water channel, and from the dirty water of a town ditch, the act of making something unclean. The judgment uses it for the second and third casting. The Great Image of the same hexagram shows a spring at the mountain's foot. Between the two stands the choice the judgment describes: water left clear, or water stirred.",
+      "shuowen": "溝也。从水賣聲。一曰邑中溝。",
+      "shuowenEn": "A ditch. From 水; 賣 gives the sound. Another sense: a drain inside a town."
+    }
+  }
+}

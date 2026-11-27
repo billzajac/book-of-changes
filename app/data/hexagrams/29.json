@@ -1,0 +1,458 @@
+{
+  "n": 29,
+  "name": {
+    "zh": "坎",
+    "py": "kǎn",
+    "en": "The Pit",
+    "literal": "a pit, a sunken place; the trigram of water in a gorge; doubled, \"pit upon pit\""
+  },
+  "title": "Water Comes, and Comes Again",
+  "moment": "Water runs into one sunken place and then another; it fills each only as far as needed and moves on, keeping its nature through the whole descent.",
+  "judgment": {
+    "zh": "習坎，有孚，維心亨。行有尚。",
+    "gloss": {
+      "0": "repeated, doubled; to practice",
+      "1": "pit",
+      "3": "there is",
+      "4": "trust; a bond; (early) captives",
+      "6": "a particle at the head of a clause: \"it is\", \"only\" (also written 惟); as a noun, a cord",
+      "7": "heart, the heart-mind",
+      "8": "to flow through",
+      "10": "to move, to go on",
+      "11": "to have; there is",
+      "12": "honor, esteem; something added above"
+    },
+    "rendering": [
+      "[[Pit after pit|xi-kan]]:",
+      "[[There is trust|trust]].",
+      "[[It is the heart|wei-xin]] that flows through.",
+      "[[Moving on has honor|shang]]."
+    ]
+  },
+  "image": {
+    "zh": "水洊至，習坎；君子以常德行，習教事。",
+    "rendering": [
+      "[[Water comes, and comes again|image-water]]: [[Pit upon Pit|xi-kan]].",
+      "",
+      "The cultivated one, in this way, keeps the power within constant in action",
+      "and [[practices the work of teaching|teaching]]."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初六",
+      "zh": "習坎，入于坎窞，凶。",
+      "gloss": {
+        "0": "repeated, doubled; to practice",
+        "1": "pit",
+        "3": "to enter",
+        "5": "pit",
+        "6": "a small pit inside a pit",
+        "8": "out of accord"
+      },
+      "rendering": [
+        "Pit upon pit.",
+        "Entering [[the pit within the pit|dan]].",
+        "[[Out of accord|accord]]."
+      ],
+      "comment": "The first line is open, at the bottom of the lower pit, with no partner above, since line 4 is open too. This is the lowest point of the figure: a hole in the floor of a hole. The Small Image says 失道凶也: \"the way is lost.\" The line describes a place and gives its verdict. It does not say that the one in it did wrong."
+    },
+    {
+      "label": "九二",
+      "zh": "坎有險，求小得。",
+      "gloss": {
+        "0": "pit",
+        "2": "steep, a narrow pass; danger",
+        "4": "to seek",
+        "5": "small",
+        "6": "to get, gain"
+      },
+      "rendering": [
+        "The pit has [[a sheer drop|xian]].",
+        "Seeking: [[a small gain|small-gain]]."
+      ],
+      "comment": "The second line is firm and central, the solid line in the middle of the lower pit. It is the water itself, between two banks. It is not out. The Small Image says 未出中也: \"not yet out of the middle.\" What the line offers is exact and modest. In a steep place, a small thing sought can be had. The large thing is not asked for."
+    },
+    {
+      "label": "六三",
+      "zh": "來之坎坎，險且枕，入于坎窞，勿用。",
+      "gloss": {
+        "0": "to come",
+        "1": "here a verb: to go",
+        "2": "pit",
+        "3": "pit",
+        "5": "steep",
+        "6": "and also",
+        "7": "a pillow; to rest the head on",
+        "12": "pit within a pit",
+        "14": "do not",
+        "15": "to use, to act"
+      },
+      "rendering": [
+        "Coming, going: [[pit, pit|kan-kan]].",
+        "Steep, and [[pillowed on it|pillow]].",
+        "Entering the pit within the pit.",
+        "Do not use."
+      ],
+      "comment": "The third line is open, at the top of the lower pit and directly under the upper one. One pit is behind and one is ahead. Every direction is a drop. The line repeats the words of line 1 and adds the book's plain instruction: 勿用. The Small Image says 終无功也: \"in the end, no result.\" This is a place for not acting."
+    },
+    {
+      "label": "六四",
+      "zh": "樽酒簋貳，用缶，納約自牖，終无咎。",
+      "gloss": {
+        "0": "a wine vessel, a flask (older form 尊)",
+        "1": "wine; millet ale",
+        "2": "a round vessel for offered grain",
+        "3": "two; a second, a companion piece",
+        "5": "to use",
+        "6": "an earthenware pot or jar",
+        "8": "to hand in, to pass in",
+        "9": "a cord, a bond, a pledge; simple, sparing",
+        "10": "from, through",
+        "11": "a lattice window cut in a wall",
+        "13": "in the end",
+        "14": "without",
+        "15": "fault"
+      },
+      "rendering": [
+        "[[A flask of wine, a bowl of grain beside it|wine-window]],",
+        "[[using a clay pot|vessels]].",
+        "[[The pledge passed in through the window|window]].",
+        "In the end, no fault."
+      ],
+      "comment": "The fourth line is open, in its correct place, the first line of the upper pit. It sits just under the firm fifth line, the ruler's place. In a tight time, the rite is cut down to almost nothing: a little wine, a clay pot, a window in place of a door. The Small Image says 剛柔際也 in most editions: \"the firm and the open meet.\""
+    },
+    {
+      "label": "九五",
+      "zh": "坎不盈，祗既平，无咎。",
+      "gloss": {
+        "0": "pit",
+        "1": "not",
+        "2": "to fill, to brim over",
+        "4": "only, just (as commonly read here); elsewhere \"to revere\"; the Shuowen quotes the line with 禔",
+        "5": "already",
+        "6": "level",
+        "8": "without, no",
+        "9": "fault"
+      },
+      "rendering": [
+        "The pit [[does not brim over|level]].",
+        "Only just level.",
+        "No fault."
+      ],
+      "comment": "The fifth line is firm, central, and in its correct place: the water in the middle of the upper pit. It has risen to the rim and no higher. The Tuan's phrase for the whole hexagram, 水流而不盈, \"water flows and does not pile up\", is this line. The Small Image says 中未大也: \"the center is not yet great.\" Level is enough."
+    },
+    {
+      "label": "上六",
+      "zh": "係用徽纆，寘于叢棘，三歲不得，凶。",
+      "gloss": {
+        "0": "to bind",
+        "1": "with, using",
+        "2": "a three-strand cord",
+        "3": "a two-strand rope; black rope",
+        "5": "to set down, to put",
+        "7": "thicket",
+        "8": "thorn bush, wild jujube",
+        "10": "three",
+        "11": "year, harvest",
+        "13": "to get",
+        "15": "out of accord"
+      },
+      "rendering": [
+        "[[Bound with three-strand cord and two-strand rope|bound]],",
+        "set down in the thorn thicket.",
+        "[[Three years without getting clear|three-years]].",
+        "Out of accord."
+      ],
+      "comment": "The top line is open, at the upper edge of the upper pit, riding on the firm fifth line. Water at this point has nowhere to run. The picture changes from a gorge to a jail: rope and a wall of thorns. The Small Image says 上六失道，凶三歲也. It is the second time this wing says \"the way is lost\". Lines 1 and 6, the two outer edges, share that phrase."
+    }
+  ],
+  "notes": {
+    "kan-name": {
+      "kind": "etymology",
+      "title": "坎: a sinking-in",
+      "body": "The Shuowen defines 坎 as 陷也: \"a sinking-in\", a place where the ground falls away. The parts are 土, earth, and 欠, which gives the sound. 坎 is a hole dug for a trap or a grave, a pit for offerings, a hollow in a road. As a trigram it is water: one firm line between two open lines, like a stream between banks. English names such as \"the abyss\" add horror and depth without a floor. A pit has a floor. That is why the lines can speak of a [[pit inside the pit|dan]].",
+      "src": [
+        "Shuowen Jiezi, 土部"
+      ]
+    },
+    "xi-kan": {
+      "kind": "gap",
+      "title": "習坎: the doubled pit",
+      "body": "Eight hexagrams are one trigram doubled. Only this one has an extra word with its name: 習坎. The judgment opens with these two characters, and the Tuan, the Image, and line 1 repeat them. 習 means \"repeated\" and also \"to practice\". The Shuowen says 數飛也, \"to fly again and again\", a young bird at its wings. So 習坎 is \"pit after pit\", and also \"practicing the pit\": getting to know danger by going through it twice.",
+      "src": [
+        "Shuowen Jiezi, 習部"
+      ]
+    },
+    "trust": {
+      "kind": "gap",
+      "title": "有孚: there is trust",
+      "body": "孚 in the received tradition is trust: an inner truthfulness that others can rely on. [[Legge|legge-defile]] writes \"sincerity\". Bronze Age readings take the same word as \"captives\", prisoners taken in war. We keep \"trust\" as our fixed term, and note that both senses are bonds. In this hexagram the two meet in an odd way. The judgment opens with 孚, and the top line ends with a person [[bound in rope|bound]]. The Tuan takes the trust from water: it 不失其信, \"does not lose its reliability\", however steep the course."
+    },
+    "wei-xin": {
+      "kind": "gap",
+      "title": "維心亨",
+      "body": "Three characters, and the first is the problem. 維 is a cord and \"to tie\". The Shuowen says 車蓋維也, the cords that hold a chariot's canopy. It is also a light particle in early Chinese, like \"it is\" or \"only\", and that is its usual work at the head of a clause before a noun. So the phrase reads \"it is the heart that flows through\", or \"only the heart flows through\". Legge reads it so: \"through which the mind is penetrating\". As a verb, 維心 would be \"binding the heart\". \"Tied to the heart\" would need 維于心, and the text does not say that. We follow the particle. In a pit the body cannot go where it wants. What can still flow is 心, the heart-mind.",
+      "src": [
+        "Shuowen Jiezi, 糸部"
+      ]
+    },
+    "shang": {
+      "kind": "gap",
+      "title": "行有尚",
+      "body": "尚 means \"above\", \"to add on top\", and from that \"to esteem\". 行有尚 says that moving on has something prized in it, or that movement meets with honor. The Tuan explains: 往有功也, \"going has a result.\" The sense is water's sense. Water in a gorge is not safe by staying. It is itself only while it moves. We write \"moving on has honor\". The English \"honor\" is a little grand. The Chinese is closer to \"it counts for something to keep going\"."
+    },
+    "image-water": {
+      "kind": "image",
+      "title": "Water Arriving Twice",
+      "body": "The Great Image belongs to the Ten Wings. Both trigrams are 坎, water. 洊 is \"again, one after another\": the stream arrives, and arrives again. The wing does not see danger here. It sees repetition. Water takes the shape of each place and goes on to the next, and so it never stops being water. The image treats the doubled pit as the model of something learned by repeating. Compare [[the name|xi-kan]], where 習 means both \"again\" and \"practice\"."
+    },
+    "teaching": {
+      "kind": "wings",
+      "title": "常德行，習教事",
+      "body": "The Great Image draws two things from flowing water. 常德行: to make constant the power within and the conduct that comes from it. 習教事: to practice the work of teaching. 習 is the word from the hexagram's own name. Teaching, on this reading, is like the stream: it arrives again and again, and the repeating is the method. This is Ten Wings ethics, a Warring States or Han reading. The Zhouyi lines have no teacher in them. They have a pit, a little wine, and a thorn hedge."
+    },
+    "dan": {
+      "kind": "etymology",
+      "title": "窞: the pit in the pit",
+      "body": "The Shuowen defines 窞 as 坎中小坎也: \"a small pit inside a pit.\" It then quotes this hexagram: 入于坎窞. The character has 穴, a cave or hole, on top. The word is rare outside this text. It appears in line 1 and again in line 3, with the same four characters each time. A reader hears the fall happen twice. The doubled hexagram has a doubled line, and inside the doubled pit there is one more hole.",
+      "src": [
+        "Shuowen Jiezi, 穴部"
+      ]
+    },
+    "xian": {
+      "kind": "gap",
+      "title": "險: steep",
+      "body": "險 is the Ten Wings' key word for this trigram. Its left side is a hill radical. The Shuowen says 阻，難也: \"blocked; hard going.\" It is a mountain pass, a sheer bank, a place where the footing is bad. \"Danger\" in English is a feeling about what may happen. 險 is the shape of the ground. [[The Tuan|tuan]] even praises it: 王公設險以守其國, \"kings and lords set up steep places to guard their states.\" Steepness is a fact of terrain, and it can be used.",
+      "src": [
+        "Shuowen Jiezi, 𨸏部"
+      ]
+    },
+    "small-gain": {
+      "kind": "position",
+      "title": "求小得: the firm line in the middle",
+      "body": "Each 坎 trigram has one firm line between two open ones. Lines 2 and 5 are those firm lines, and each is central. The Tuan says of them 乃以剛中也: the flowing-through comes \"from the firm in the center\". But the two centers do not answer each other, since both are firm. So each works alone, inside its own pit. Line 2 gets a small thing. Line 5 comes level. The hexagram gives its centers no victory. It gives them the next small measure."
+    },
+    "kan-kan": {
+      "kind": "wordplay",
+      "title": "坎坎",
+      "body": "The name is said twice in line 3: 來之坎坎. It can mean \"pit after pit\", in front and behind. It is also a sound. In the Book of Odes 坎坎 is the thud of an axe on wood and the beat of a drum. A Zhou listener would hear both: the place, and a dull repeated blow. Four of the six lines contain the word 坎, and line 3 has it three times. The text of this hexagram does what its name says. It keeps arriving at the same word.",
+      "src": [
+        "Shijing, \"Fa tan\" and \"Wan qiu\""
+      ]
+    },
+    "pillow": {
+      "kind": "variant",
+      "title": "險且枕",
+      "body": "枕 is a pillow, and as a verb, to rest the head on something. \"Steep, and pillowed\" is strange, and readers have tried several ways. One: resting on the danger, stuck and propped at once. Two: 枕 writes another word of similar sound, such as 沈, \"deep, sunk\"; old commentators and some manuscripts are reported to support readings of this kind. We keep the pillow and write \"pillowed on it\". The image is someone with no flat ground who lays the head down on the slope itself."
+    },
+    "wine-window": {
+      "kind": "variant",
+      "title": "Line 4: wine, bowl, clay pot",
+      "body": "The line reads 樽酒簋貳，用缶，納約自牖，終无咎, and the Small Image quotes the first four characters. The punctuation is disputed. One old division, kept in some copies, reads 尊酒簋，貳用缶: \"a flask of wine and a bowl; for the second, a clay pot.\" Those copies also write 尊, the older form of 樽, and 内 for 納. 貳 is \"two\" or \"a second, an assistant\". We read a second bowl set beside the wine. In either cut a clay pot is used: a plain vessel, not a bronze one. Legge translates the whole line.",
+      "src": [
+        "Received text (Wang Bi edition), as commonly printed"
+      ]
+    },
+    "vessels": {
+      "kind": "etymology",
+      "title": "簋 and 缶: plain vessels",
+      "body": "The Shuowen defines 簋 as 黍稷方器也, a vessel for millet at an offering. Bronze 簋 are among the finest Zhou ritual vessels. It defines 缶 as 瓦器, \"an earthenware vessel\", used to hold wine, and adds that the people of Qin beat it to keep time for songs. So the line sets a rite in clay. The offering is real and the equipment is poor. The same clay pot comes back in the next hexagram, where it is [[a drum|pair-li]] at sunset.",
+      "src": [
+        "Shuowen Jiezi, 竹部 and 缶部"
+      ]
+    },
+    "window": {
+      "kind": "gap",
+      "title": "納約自牖",
+      "body": "納 is to hand in. 自牖 is \"through the window\". The Shuowen calls 牖 an opening cut through a wall with a wooden lattice, and adds 牖，所以見日, \"a window is what lets one see the sun.\" 約 is the hard word. It means a cord, a bond, an agreement, and also \"simple, sparing\". So the phrase is \"the pledge handed in at the window\" or \"the simple things passed in\". Either way the door is not used. In a pit, light and help come through the small opening that exists.",
+      "src": [
+        "Shuowen Jiezi, 片部"
+      ]
+    },
+    "level": {
+      "kind": "gap",
+      "title": "坎不盈，祗既平",
+      "body": "The Shuowen defines 盈 as 滿器也, \"a full vessel\". 不盈 is \"not full to overflowing\". 既平 is \"already level\". Before it stands 祗, read by commentators as \"only just\" or \"just now\". The Shuowen quotes the line under another character, as 禔旣平, and glosses 禔 as 安福也, \"at peace and blessed\". The picture is water that has risen to the rim of the pit. At that point it can run on. Legge takes the first clause as \"not yet full\", a lack. We read it as water's habit: it levels and does not heap up.",
+      "src": [
+        "Shuowen Jiezi, 皿部"
+      ]
+    },
+    "bound": {
+      "kind": "history",
+      "title": "Rope and Thorns",
+      "body": "The Shuowen gives 徽 a second sense: 三糾繩也, \"a rope of three strands\". Old glosses call 纆 a two-strand rope. It defines 棘 as 小棗叢生者, \"the small jujube that grows in clumps\", a thorn bush. Commentators have long read the line as a prison scene: early jails are said to have been ringed with thorn hedges, and the bound person is set inside. Bronze Age readings connect it with war captives. It is the one line of the hexagram with no water in it.",
+      "src": [
+        "Shuowen Jiezi, 糸部 and 朿部"
+      ]
+    },
+    "three-years": {
+      "kind": "gap",
+      "title": "三歲不得",
+      "body": "\"Three years, not getting.\" The verb 得 has no object. Not getting out, or not getting what is sought, or, in Legge's version, not learning \"the course for him to pursue\". We write \"without getting clear\", which leans to release. 三歲 is three harvests, a long but counted time. Early sources describe graded terms for prisoners, and three years is the longest of them in some lists, as reported. The line shows a duration. It does not say \"forever\", and the next hexagram begins with light."
+    },
+    "accord": {
+      "kind": "gap",
+      "title": "凶: out of accord",
+      "body": "凶 is often translated \"evil\" or \"disaster\". In this translation it says that a position or an act runs against what the time allows. It is not a punishment. Here it falls on lines 1 and 6, the two outer open lines, the bottom of the lower pit and the far edge of the upper one. The Small Image uses the same words for both: 失道, \"the way is lost\". Water that has left its channel is still water. Its partner word 吉, \"in accord\", does not appear in this hexagram."
+    },
+    "tuan": {
+      "kind": "wings",
+      "title": "The Tuan: water keeps faith",
+      "body": "The Tuan defines the name: 習坎，重險也, \"the doubled pit is steepness twice over.\" Then it describes water: 水流而不盈，行險而不失其信, \"water flows and does not pile up; it moves through steep places and does not lose its reliability.\" It ends by praising the use of steep places by sky, earth, and kings: 坎之時用大矣哉, \"great indeed is the timely use of the Pit.\" This wing turns a place of danger into a quality of character. The Zhouyi lines stay closer to the hole in the ground."
+    },
+    "pair-li": {
+      "kind": "pair",
+      "title": "坎 and 離",
+      "body": "Change every line of this figure and it becomes 30, 離, fire doubled. Each is the same upside down, so they are partners by opposition. 坎 is firm inside and open outside: water, dark on the surface and solid at the center. 離 is open inside and firm outside: flame, bright at the edge and empty at the core. The Zagua wing says 離上而坎下也: fire goes up and water goes down. The Xugua wing joins them: 陷必有所麗, \"what sinks is sure to fasten on something.\" Each trigram holds the other's line at its heart. Together they close the Upper Canon."
+    },
+    "legge-defile": {
+      "kind": "legge",
+      "title": "Legge's \"defile\" and \"sincerity\"",
+      "body": "Legge calls 坎 \"the defile\", a narrow gorge, which is a good plain word. His judgment reads: \"shows the possession of sincerity, through which the mind is penetrating. Action (in accordance with this) will be of high value.\" \"Sincerity\" and \"mind\" come from the Song Neo-Confucian reading, where the firm center line is the true heart that danger cannot touch. That reading follows the Tuan closely. It gives the hexagram a hero with an inner life. The text shows trust, a heart, and water moving, and names no owner."
+    },
+    "practice-level": {
+      "kind": "practice",
+      "title": "Fill to level, then move",
+      "body": "Take one hard thing this week. Do not try to get out of it and do not try to fix all of it. Ask line 2's question: what small thing can be had here? Get that. Then ask line 5's question: is it level yet? When the present step is filled to its rim, and not higher, go to the next. Water does this without deciding to. Notice any wish to heap up extra effort as a guard against the next drop."
+    }
+  },
+  "lenses": {
+    "ground": "[[坎|kan-name]] is a hole in the ground. The Zhou dug pits to trap game, to hold prisoners, and to bury offerings, and the loess country of the north is cut by deep gullies that flood. The lines stay in that world: a hole within a hole, a sheer bank, a meal of wine and grain in clay passed [[through a window|window]], a captive tied and set among [[thorns|bound]]. The judgment opens with 孚, which early readers may have heard as \"captives\". Read that way, the hexagram is about people in pits.",
+    "flow": "The Xugua wing says 物不可以終過，故受之以坎: things cannot exceed to the end. After the overload of 28, where water closed over a head, comes the fall. Inside the figure the water moves down and through. Line 1 is the bottom. Line 2 gains a little. Line 3 has a pit on each side. Line 4 finds the window. Line 5 comes level. Line 6 is the place where movement stops. Then the figure turns inside out and becomes [[fire|pair-li]], which rises. Falling completely is how the rising starts.",
+    "inner": "In fear, the mind looks for the way out. The hexagram points to something else: what is still flowing. The body may be stuck, and the facts may be steep. 維心亨: [[it is the heart that flows through|wei-xin]]. This is not a brave thought laid over the fear. It is the plain observation that awareness is not itself in the pit. Water takes the shape of the hole and is not damaged by it. The firm line in the middle of each trigram is drawn exactly so, between two open lines.",
+    "relating": "Line 4 is the guide for helping someone in a bad place. Bring little. Bring it [[in plain vessels|vessels]]. Do not insist on the front door. Use the window that is open: a short message, a meal left on the step, ten minutes. The line says \"in the end, no fault\", not \"at once, relief\". And lines 2 and 5 show the other side. Each firm line works [[inside its own pit|small-gain]]. Two people in trouble at the same time may not be able to reach each other, and each can still come level.",
+    "body": "Breathe out fully and wait at the bottom of the breath. There is a small drop there, and often a small fear. That is the pit. Do not pull the next breath in. Let it arrive the way water arrives, filling from below to level, and no higher. Repeat. This is [[習|xi-kan]], practice by repetition. After some rounds the bottom of the breath stops feeling like a fall. For a trial in the day's work, see [[fill to level|practice-level]]."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "有孚，維心亨",
+      "body": "Legge writes that the figure \"shows the possession of sincerity, through which the mind is penetrating.\" He follows Cheng Yi and Zhu Xi: the firm line in the center of each trigram is the sincere heart, which no outer danger can block. He sees the structure of the trigram and reads it faithfully. His \"sincerity\" for 孚 and \"mind\" for 心 make the line a statement about a moral subject. The Chinese has no possessor: there is trust; a heart; a flowing through."
+    },
+    {
+      "who": "wilhelm",
+      "on": "the name 坎",
+      "body": "Wilhelm's name for the hexagram is commonly cited as \"The Abysmal\", with \"Water\" added. It became the standard English image: a bottomless depth and a test of the soul. His commentary is close to the Tuan: water shows how to behave in danger, by flowing on and staying true to itself. That teaching is real and old. The name is heavier than the character. 坎 is a pit with a floor, small enough to dig, and the lines can put a smaller pit inside it."
+    },
+    {
+      "who": "kunst",
+      "on": "孚 and the top line",
+      "body": "Bronze Age readings, such as Kunst's and Rutt's, take 孚 as captives and read the hexagram as a set of scenes around pits: trapping, imprisonment, and offerings set down in the earth. On this view the top line, with its ropes and thorn hedge, is the plainest line, and the judgment's opening words are about prisoners held. The reading explains why a text about water has almost no water in its lines. It gives up the long Chinese reading in which the same word means inner truthfulness."
+    },
+    {
+      "who": "lynn",
+      "on": "六四",
+      "body": "Wang Bi's reading, which Lynn translates, explains the fourth line by its neighbors. An open line in its right place sits next to the firm fifth line, and in a time of danger the two join directly, without ceremony. Plain wine, a plain bowl, a clay pot, and a pledge through the window are enough because the bond is real. This makes the line a small theory of sincerity under pressure. It depends on the punctuation and wording of the received text that Wang Bi used."
+    }
+  ],
+  "questions": [
+    {
+      "id": "through-not-out",
+      "claim": "In a steep place the way is through it, and the wish to be out of it adds a second pit.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Think of a hard stretch you came through. What kept flowing while the rest was stuck?",
+        "Hold the view of 離 for a minute: rise, fasten on something bright, be seen. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "small-gain",
+      "claim": "In real difficulty the right aim is small: one thing that can be had now.",
+      "prompts": [
+        "Do you agree, or does a hard time call for a large aim?",
+        "Where does your view come from: a parent, an illness, a rescue that worked or failed?",
+        "Hold the opposite for a minute: only a great hope carries a person out. What arises?"
+      ]
+    },
+    {
+      "id": "repetition-teaches",
+      "claim": "Danger met a second time is a teacher; the first time it is only danger.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "What have you learned only by going through it twice?",
+        "Hold the opposite: repeated falls wear a person down and teach nothing. What arises?",
+        "Which pit are you in for the second time now?"
+      ]
+    }
+  ],
+  "chars": {
+    "坎": {
+      "senses": [
+        "a pit, a hollow, a sunken place",
+        "the trigram of water; (doubled) a thudding sound"
+      ],
+      "parts": [
+        {
+          "c": "土",
+          "m": "earth"
+        },
+        {
+          "c": "欠",
+          "m": "to lack, to yawn; gives the sound"
+        }
+      ],
+      "story": "Earth, and a sound part that by itself means \"to be lacking\". A pit is earth with something missing. The Shuowen's one-word gloss, 陷, is \"to sink in, to fall into a trap\". In everyday Chinese the word survives in 坎坷, a rough road and a rough life, and in 心坎, the hollow of the chest, \"the bottom of the heart\". The body has its own pit, and the judgment speaks of the heart.",
+      "shuowen": "陷也。从土欠聲。",
+      "shuowenEn": "A sinking-in. From 土, with 欠 as the sound."
+    },
+    "習": {
+      "senses": [
+        "to fly again and again; to practice",
+        "repeated, doubled; a habit"
+      ],
+      "parts": [
+        {
+          "c": "羽",
+          "m": "feathers, wings"
+        },
+        {
+          "c": "白",
+          "m": "in the modern form \"white\"; the Shuowen gives a different lower part"
+        }
+      ],
+      "story": "Wings on top. The Shuowen defines the word as repeated flying: a fledgling beating its wings until it can fly. The first line of the Analects uses it: to learn something and at due times to 習 it. In the hexagram name 習坎 the word means \"doubled\", and the Great Image brings back the other sense with 習教事. A pit met twice is a pit practiced.",
+      "shuowen": "數飛也。",
+      "shuowenEn": "To fly again and again."
+    },
+    "窞": {
+      "senses": [
+        "a small pit inside a pit",
+        "a side-chamber in a pit"
+      ],
+      "parts": [
+        {
+          "c": "穴",
+          "m": "cave, hole"
+        },
+        {
+          "c": "臽",
+          "m": "a small trap-pit; also the sound"
+        }
+      ],
+      "story": "A hole-radical over an old word for a trap-pit. The Shuowen gives two senses: a pit within a pit, and \"entering from the side\", a recess off the main hole. It quotes this hexagram for the word. Hardly any other early text uses it. The character seems to live for these two lines, where the same four words fall twice.",
+      "shuowen": "坎中小坎也。从穴从臽，臽亦聲。《易》曰：“入于坎窞。”",
+      "shuowenEn": "A small pit inside a pit. From 穴 and 臽; 臽 is also the sound. The Changes says: \"entering the pit within the pit.\""
+    },
+    "棘": {
+      "senses": [
+        "thorn bush; wild jujube",
+        "thorny; urgent (later)"
+      ],
+      "parts": [
+        {
+          "c": "朿",
+          "m": "a thorn"
+        },
+        {
+          "c": "朿",
+          "m": "a thorn, written twice side by side"
+        }
+      ],
+      "story": "Two thorns side by side. The jujube tree, 棗, is written with the same thorn stacked one above the other: a tall tree. Set side by side they make the low bush that grows in clumps. The Shuowen says so directly. In the top line the thicket is a fence. Later Chinese kept the image: the examination halls were called the \"thorn enclosure\" because they were hedged to keep people in and out.",
+      "shuowen": "小棗叢生者。从並朿。",
+      "shuowenEn": "The small jujube that grows in clumps. From two 朿 side by side."
+    }
+  }
+}

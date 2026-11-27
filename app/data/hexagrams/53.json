@@ -1,0 +1,375 @@
+{
+  "n": 53,
+  "name": {
+    "zh": "漸",
+    "py": "jiàn",
+    "en": "Gradual Advance",
+    "literal": "to seep in, to soak by degrees; to advance step by step"
+  },
+  "title": "The Wild Goose Nears the Shore",
+  "moment": "Movement begins again after stillness, one resting place at a time, as a wild goose goes from the water to the heights and a marriage is made by stages.",
+  "judgment": {
+    "zh": "女歸吉，利貞。",
+    "gloss": {
+      "0": "woman, daughter",
+      "1": "to go to the home where one belongs; of a woman, to marry",
+      "2": "in accord",
+      "4": "fitting",
+      "5": "to hold steady; a steady divining"
+    },
+    "rendering": [
+      "[[A woman goes to her new home|woman-home]]: in accord.",
+      "Fitting to hold steady."
+    ]
+  },
+  "image": {
+    "zh": "山上有木，漸；君子以居賢德，善俗。",
+    "rendering": [
+      "[[A tree on the mountain|tree-mountain]]: [[Gradual Advance|jian-name]].",
+      "The cultivated one [[dwells in worth and character|dwell-worth]],",
+      "and makes the customs good."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初六",
+      "zh": "鴻漸于干，小子厲，有言，无咎。",
+      "gloss": {
+        "0": "the wild goose",
+        "1": "to advance by degrees",
+        "2": "to, at",
+        "3": "a riverbank, a shore",
+        "5": "small, young",
+        "6": "child, son",
+        "7": "at the edge",
+        "10": "words, talk",
+        "13": "fault"
+      },
+      "rendering": [
+        "[[The wild goose|goose]] advances, by degrees, to the [[bank|six-places]].",
+        "The [[young one|young-one]]: at the edge.",
+        "There is talk.",
+        "No fault."
+      ],
+      "comment": "The open line at the bottom. The goose comes out of the water to the first dry place, and it is not yet safe there. The youngest of the flock is the last and the most exposed. Others talk, as they talk about any beginner. The line says that this carries no fault. The first step of a slow movement always looks weak."
+    },
+    {
+      "label": "六二",
+      "zh": "鴻漸于磐，飲食衎衎，吉。",
+      "gloss": {
+        "3": "a great flat rock",
+        "5": "to drink",
+        "6": "to eat",
+        "7": "glad, at ease (doubled)",
+        "10": "in accord"
+      },
+      "rendering": [
+        "The wild goose advances, by degrees, to the flat rock.",
+        "Drinking and eating, [[at ease, at ease|at-ease]].",
+        "In accord."
+      ],
+      "comment": "The open line in the center of the lower trigram, [[in its correct place|right-places]]. The rock is firm and near the water. The goose eats and drinks, and the flock is glad. This is the first full rest on the way. The Small Image adds that the food is not eaten idly. The line does not hurry the bird on. A good resting place is part of the advance."
+    },
+    {
+      "label": "九三",
+      "zh": "鴻漸于陸，夫征不復，婦孕不育，凶；利禦寇。",
+      "gloss": {
+        "3": "high dry land, a plateau",
+        "5": "husband",
+        "6": "to march out on campaign",
+        "8": "to return",
+        "10": "wife",
+        "11": "to be with child",
+        "13": "to rear, to bring up",
+        "15": "out of accord",
+        "18": "to hold off, to defend against",
+        "19": "raiders"
+      },
+      "rendering": [
+        "The wild goose advances, by degrees, to the [[high dry land|dry-land]].",
+        "[[The husband marches out and does not return.|husband-wife]]",
+        "The wife is with child and does not rear it.",
+        "Out of accord.",
+        "Fitting to [[hold off raiders|raiders]]."
+      ],
+      "comment": "The firm line at the top of the lower trigram, the top of the mountain. Dry upland is no place for a water bird. The advance has gone one stage too far, too quickly, and the pair is broken: one goes and does not come back, and one cannot bring up what was begun. The last phrase turns the same force to its use. It is fitting for defense, not for a march."
+    },
+    {
+      "label": "六四",
+      "zh": "鴻漸于木，或得其桷，无咎。",
+      "gloss": {
+        "3": "a tree, trees",
+        "5": "perhaps; someone",
+        "6": "to get, to find",
+        "8": "a rafter; a flat, squared branch",
+        "11": "fault"
+      },
+      "rendering": [
+        "The wild goose advances, by degrees, to the trees.",
+        "Perhaps it finds [[a flat branch|flat-branch]].",
+        "No fault."
+      ],
+      "comment": "The open line at the base of the upper trigram, which is 巽: wood and wind. A goose has webbed feet and cannot grip a round branch. A tree is a poor perch for it. But there may be one flat branch, as flat as a rafter. The word \"perhaps\" is exact. In a place that does not suit, a small fit can be found, and that is enough for now."
+    },
+    {
+      "label": "九五",
+      "zh": "鴻漸于陵，婦三歲不孕，終莫之勝，吉。",
+      "gloss": {
+        "3": "a high hill, a ridge",
+        "5": "wife",
+        "6": "three",
+        "7": "year",
+        "9": "to be with child",
+        "11": "in the end",
+        "12": "nothing, no one",
+        "14": "to overcome, to prevail over",
+        "16": "in accord"
+      },
+      "rendering": [
+        "The wild goose advances, by degrees, to the hill.",
+        "The wife, [[three years without a child|three-years]].",
+        "In the end, nothing prevails over this.",
+        "In accord."
+      ],
+      "comment": "The firm line in the center of the upper trigram, in its correct place. The goose is high now, and the height brings a long wait. Three years is a long time in a marriage that is expected to give a child. The line does not blame the wife. It says that the bond outlasts the thing that stands against it. The slow way reaches its end here."
+    },
+    {
+      "label": "上九",
+      "zh": "鴻漸于陸，其羽可用為儀，吉。",
+      "gloss": {
+        "3": "high dry land; emended by some to a word for \"sky-road\" or \"hill\"",
+        "6": "feathers",
+        "7": "can, may",
+        "8": "to use",
+        "9": "to make, to serve as",
+        "10": "a rite; the proper form",
+        "12": "in accord"
+      },
+      "rendering": [
+        "The wild goose advances, by degrees, to the [[heights|heights-again]].",
+        "Its feathers can be used [[for the rite|feathers]].",
+        "In accord."
+      ],
+      "comment": "The firm line at the top. The goose has gone beyond every resting place, and only its feathers come back down, into the hands of the dancers at a rite. In most hexagrams the top line has gone too far. Here the excess becomes a gift. A course that was followed step by step leaves a pattern that others can use. The Small Image says: it cannot be disordered."
+    }
+  ],
+  "notes": {
+    "jian-name": {
+      "kind": "etymology",
+      "title": "漸: To Seep",
+      "body": "The character has the water sign 氵 and 斬 as its sound. The Shuowen lists 漸 as the name of a river. The common early sense is \"to soak, to moisten, to seep in\", and from this comes \"by degrees\". Water does not jump into cloth. It moves fiber by fiber. The Tuan glosses the name as 進, \"to advance\". We write \"advances, by degrees\" in each line, so that both the going and the slowness are heard six times, as in the Chinese.",
+      "src": [
+        "Shuowen Jiezi, 水部"
+      ]
+    },
+    "woman-home": {
+      "kind": "gap",
+      "title": "女歸: A Woman Goes Home",
+      "body": "歸 means \"to return, to go where one belongs\". The Shuowen defines it as the marriage of a woman. In the Zhou family order a bride moved to the house of her husband, and that house was called her true home. English \"marriage\" names an event between two people. 歸 names a journey of one of them. A Zhou marriage went by stages, with go-betweens, gifts, and set days. The judgment says that this slow form is in accord. It reports the custom of its age. It does not say that the custom is a rule for all ages.",
+      "src": [
+        "Shuowen Jiezi, 止部"
+      ]
+    },
+    "goose": {
+      "kind": "image",
+      "title": "The Wild Goose",
+      "body": "鴻 is a large wild goose. Geese come and go with the seasons, they fly in ordered lines, and they are commonly said to keep one mate. In the marriage rites recorded in the ritual books, a goose was the gift that the family of the groom sent at several of the stages. So the bird of the six lines and the marriage of the judgment belong to one picture. The goose is also a water bird: each line asks how far from the water it can go."
+    },
+    "six-places": {
+      "kind": "image",
+      "title": "Six Resting Places",
+      "body": "The goose comes to six places: the bank (干), the flat rock (磐), the high dry land (陸), the trees (木), the hill (陵), and the heights (陸 again). The order goes up and away from the water. The first two places are close to the home of the bird and are easy. The third is too dry. The fourth needs luck. The fifth is high and slow. The six lines of the figure are six stages of one flight, and each stage has its own verdict."
+    },
+    "song-form": {
+      "kind": "wordplay",
+      "title": "A Song in Six Stanzas",
+      "body": "Every line begins with the same four words, 鴻漸于, and one new place. Then comes a human matter. This is the form of the Book of Odes: an image from nature, and then the human case, with rhyme. In the reconstructed old sounds, scholars find that the place-word rhymes with the human statement in most lines: 干 with 言, 磐 with 衎, 陸 with 復 and 育, 木 with 桷, 陵 with 孕 and 勝. The Zhouyi here keeps a song, or was made in the manner of one. See [[the ode with the same goose|ode-goose]]."
+    },
+    "ode-goose": {
+      "kind": "history",
+      "title": "The Same Goose in the Odes",
+      "body": "Ode 159 of the Book of Odes (九罭) has these lines: 鴻飛遵渚 … 鴻飛遵陸，公歸不復. \"The wild goose flies along the islet … The wild goose flies along the dry land: the lord goes home and does not return.\" The third line here has 鴻漸于陸，夫征不復. The image, the place-word, and the rhyme-word are the same. The two texts draw on one stock of Western Zhou song. A goose over dry land was a known sign of a person who is away from the proper place."
+    },
+    "young-one": {
+      "kind": "gap",
+      "title": "小子: The Young One",
+      "body": "小子 is \"small child\". In Zhou texts it can be a boy, a young man of the noble class, a junior officer, or a humble word of a king for himself. [[Legge chooses|legge-officer]] \"a young officer\". In the picture of the flock it is the young goose, the last one at the bank. We write \"the young one\" and let both stand. The young one is at the edge and is talked about, and the line finds no fault."
+    },
+    "at-ease": {
+      "kind": "wordplay",
+      "title": "衎衎: A Doubled Word of Ease",
+      "body": "衎衎 is a doubled sound-word, glossed in old commentaries as glad, harmonious, at ease. Early Chinese song uses such pairs for a mood or a sound. Here the pair also suits the calls of feeding geese. The Small Image adds a moral: 不素飽也, \"they are not fed for nothing\". That is the Ten Wings layer, which wants the ease to be earned. The line itself only shows a flock on a rock, eating and content."
+    },
+    "dry-land": {
+      "kind": "gap",
+      "title": "陸: Land Without Water",
+      "body": "陸 is high, level, dry ground. For people it is the good land. For a water bird it is exposure: no water for escape, and no reeds for cover. The line reads the same place by the nature of the one who arrives there. This is a method of the whole book. No place is in accord or out of accord in itself. The verdict belongs to the meeting of a creature and a place at one time."
+    },
+    "husband-wife": {
+      "kind": "history",
+      "title": "The Campaign and the Child",
+      "body": "Two short statements: a husband goes on campaign and does not come back, and a wife conceives and does not rear the child. 不育 can mean a miscarriage, a child that dies, or a child that cannot be kept. The Zhouyi states such things flatly, as a record of what war does to a house. The Small Image reads blame into each half. The Zhouyi line gives a verdict on the moment, 凶, out of accord. It gives none on the woman or the man."
+    },
+    "raiders": {
+      "kind": "gap",
+      "title": "利禦寇: Fitting for Defense",
+      "body": "寇 are raiders or bandits. 禦 is to hold off. The same phrase ends hexagram 4, at the top line: 不利為寇，利禦寇, \"not fitting to act as a raider; fitting to hold off raiders\". In both places the text separates two uses of force. To march out here is out of accord. To guard is fitting. The Small Image says 順相保也: by going along with one another, people keep one another safe. The exposed flock closes its ranks."
+    },
+    "flat-branch": {
+      "kind": "image",
+      "title": "A Rafter for a Goose",
+      "body": "桷 is a squared roof-beam, a rafter. In a tree it is a branch as level as a beam. Old commentators explain the point: the foot of a goose is webbed and cannot hold a round branch. The Small Image says 順以巽也, \"it goes along, and is gentle\". 巽, the upper trigram, is the wind that enters by yielding. The line is one of the mildest in the book: a chance, a small fit, no fault."
+    },
+    "three-years": {
+      "kind": "gap",
+      "title": "Three Years, and What Prevails",
+      "body": "三歲不孕 is plain: three years with no pregnancy. 終莫之勝 is less plain: \"in the end, nothing overcomes it\". The \"it\" can be the wife, the marriage, or the wish for a child. Legge reads a child at last: \"the natural issue cannot be prevented\". The commentary tradition reads that nothing can come between the wife and the husband. We leave \"this\" open. In a society that measured a wife by her sons, the line calls the long wait \"in accord\"."
+    },
+    "heights-again": {
+      "kind": "variant",
+      "title": "The Same Place Twice?",
+      "body": "The top line repeats the place of line three, 陸. A climb that returns to an earlier station is odd, and 陸 does not rhyme with 儀 as the other lines rhyme. Song commentators are reported to change the word to 逵, read as the road of the clouds. Later philologists are reported to propose 阿, \"a high hill\", for the rhyme. We keep the received character and translate \"heights\", which the commentators' sense and the order of the climb both support. The text itself is not certain here."
+    },
+    "feathers": {
+      "kind": "history",
+      "title": "Feathers for the Rite",
+      "body": "儀 is a rite, a correct form, a model. Feathers were used in the dances and on the staffs and banners of Zhou ceremony. So the feathers of the goose \"can be used as the form\": they serve as ornaments of a rite, and by extension as a pattern for others. The bird is not caught in this line. The line names only what remains of the flight, and gives it the last \"in accord\" of the hexagram."
+    },
+    "tree-mountain": {
+      "kind": "image",
+      "title": "A Tree on a Mountain",
+      "body": "The lower trigram is 艮, the mountain, and the upper is 巽, wood and wind. A tree on a mountain grows slowly, because the ground is poor and the wind is strong. It is also seen from far. The Tuan reads the two trigrams by their qualities: 止而巽，動不窮也. \"Still, and gently entering: a movement that does not run out.\" The stillness of the last hexagram is under this one, as the base under a tree."
+    },
+    "dwell-worth": {
+      "kind": "wings",
+      "title": "To Dwell, and the Customs Change",
+      "body": "居賢德善俗 is the Great Image. 居 is to dwell. 賢 is ability and worth. 德 is the power of character in a person. 俗 is custom, the common way. 君子, the cultivated one, was first a ruler's son and later any person of cultivation. The sentence gives no order to the people. 善 is a verb here: to make good. A person dwells in a certain quality, and by that makes the customs around good, slowly, as water seeps. This is the Ten Wings idea of influence. We do not write \"virtue\", which now sounds like moral credit."
+    },
+    "right-places": {
+      "kind": "position",
+      "title": "Four Lines in Their Places",
+      "body": "The Tuan says 進得位, \"the advance gains its place\". In the position reading, open lines belong in even places and firm lines in odd places. Here lines two, three, four, and five all stand so, and line five is firm in the center of the upper trigram. The commentary tradition takes this as the sign of an orderly progress, like the stages of a wedding. The reading is from the Ten Wings and Wang Bi. Even so, line three, in a \"correct\" place, is the hardest line."
+    },
+    "pair-maiden": {
+      "kind": "pair",
+      "title": "The Slow Marriage and the Sudden One",
+      "body": "Hexagram 54 歸妹, Marrying the Maiden, is this hexagram turned upside down, and it is also its opposite, line for line. Few pairs in the book are joined in both ways. Both speak of marriage. Here the judgment says \"in accord\", and there it says \"marching out: out of accord\". The 雜卦 says 漸，女歸待男行也: \"the woman waits for the man to act\". The usual reading ranks them: the proper marriage and the improper one. But the two are one figure seen from two ends. Slowness has its own failure in line three, and the other hexagram has its own accord in the lines of the secondary wife."
+    },
+    "legge-officer": {
+      "kind": "legge",
+      "title": "Legge's Geese",
+      "body": "Legge keeps the geese and writes \"gradually approaching\" and \"gradually advanced\" in every line. For the human half he adds a bridge in brackets: \"(It suggests also the idea of) a husband\". This is honest. He saw that the line sets two pictures side by side with no link. But the bridge makes the goose a symbol and the husband the meaning. In the form of the old songs, the two halves do not stand in that order. They sound together."
+    }
+  },
+  "lenses": {
+    "ground": "Six short verses about a wild goose. It comes to the bank, the rock, the dry upland, the trees, the hill, and the heights. Each verse then names a human matter: a young one who is talked about, a meal, a husband lost in war, a wife and a child, feathers for a rite. The judgment speaks of a woman who goes to the house of her husband. See [[a song in six stanzas|song-form]] and [[the goose|goose]].",
+    "flow": "The moment follows Stilling. The 序卦 says that things cannot stop for ever, so advance comes, but it comes slowly, with the mountain still under it. The order of the lines is the order of [[six resting places|six-places]]. The danger is in the middle, at line three, where the advance leaves its own nature behind. After the top line, the book turns the figure over into [[Marrying the Maiden|pair-maiden]], where movement is quick and led by feeling.",
+    "inner": "Nothing in this hexagram arrives. The goose only comes to the next place. A contemplative reading takes this as a relief: there is no final state to reach, and each resting place is complete while it lasts. Slowness here is not patience as an effort, in which one part of a person holds another part back. It is the pace of a thing that grows, as a tree on a mountain grows. The grower and the growing are not two.",
+    "relating": "The judgment uses marriage, the slowest bond that its age knew: a matter of go-betweens, gifts, and seasons. In any bond, trust seeps in. It cannot be poured. Line three shows the cost of a jump: one partner goes far ahead, and the shared work is not brought up. Line five shows a long time with no result, and a bond that still holds. See [[what the Great Image says about influence|dwell-worth]].",
+    "practice": "Choose one thing that you want to move forward. Today, find only its next resting place: the flat rock, not the hill. Do that one stage, and then stop and eat. Tell nobody about the heights. Tomorrow, ask again where the next rock is. At the end of the week, look back at the places, and see if the slow way was slow."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "鴻漸于干，小子厲",
+      "body": "Legge keeps the birds: \"the wild geese gradually approaching the shore\". Then he fixes the human half as \"a young officer (in similar circumstances)\". The Song commentators read the hexagram as the right way for an official to rise at court, and Legge follows them. This shows a real use of the text in Chinese political life. It narrows 小子, which can also be a child, a youth, or the last bird of the flock."
+    },
+    {
+      "who": "rutt",
+      "on": "鴻漸于…",
+      "body": "Bronze Age readings, such as those of Kunst and Rutt, give weight to the form of this hexagram: one repeated opening, a ladder of places, and rhyme. They set it beside the Book of Odes and treat the six lines as a song, or as omen-verses made on the model of a song. This shows what the Ten Wings pass over, the sound. It leaves aside the later reading of the lines as an order of correct positions."
+    },
+    {
+      "who": "wilhelm",
+      "on": "漸",
+      "body": "The name commonly cited from the Wilhelm and Baynes version is a word for unfolding, with slow progress added in brackets. The reading follows the Tuan and the Great Image: a tree on a mountain, the formal steps of a marriage, the slow effect of a person of character on the customs. It joins the hexagram to one idea very well. The wild goose becomes an example of that idea, and its six places are heard less."
+    }
+  ],
+  "questions": [
+    {
+      "id": "slow-is-true",
+      "claim": "What is built by small stages holds; what is taken at one leap does not.",
+      "prompts": [
+        "Agree or disagree?",
+        "Where does this view come from: your patience, or your fear of a leap?",
+        "Hold the view of Marrying the Maiden for a minute: feeling moves first, and form follows later or never. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "place-and-creature",
+      "claim": "No place is right in itself; the same high ground is safety for one creature and exposure for another.",
+      "prompts": [
+        "Agree or disagree?",
+        "Where are you now a goose on dry land?",
+        "Hold the opposite view: a strong person does well in any place. What does it protect you from?",
+        "Which of the six places is yours this year?"
+      ]
+    }
+  ],
+  "chars": {
+    "漸": {
+      "senses": [
+        "to seep, to soak, to moisten",
+        "by degrees; to advance step by step",
+        "the name of a river (Shuowen)"
+      ],
+      "parts": [
+        {
+          "c": "氵",
+          "m": "water"
+        },
+        {
+          "c": "斬",
+          "m": "sound"
+        }
+      ],
+      "story": "The Shuowen gives only a river with this name, and its course to the sea. The living senses of the word in early texts are all about water that enters slowly: to wet, to steep, to flow into. From this comes the sense \"little by little\". The hexagram joins the wet and the slow in one bird: a water bird that leaves the water one place at a time.",
+      "shuowen": "水。出丹陽黟南蠻中，東入海。从水斬聲。",
+      "shuowenEn": "A river. It rises among the southern peoples south of Yi in Danyang and enters the sea in the east. From 水, with 斬 as the sound."
+    },
+    "歸": {
+      "senses": [
+        "to return, to go where one belongs",
+        "of a woman: to marry",
+        "to give back; to belong to"
+      ],
+      "parts": [
+        {
+          "c": "止",
+          "m": "a foot: to go, to stop"
+        },
+        {
+          "c": "帚",
+          "m": "a broom; the Shuowen takes it as 婦 (wife) shortened"
+        },
+        {
+          "c": "𠂤",
+          "m": "sound"
+        }
+      ],
+      "story": "The Shuowen defines the word by marriage first: a woman goes to her husband. It explains the form as a foot, a shortened sign for \"wife\", and a sound part. So for the Han dictionary, \"to return\" and \"to marry\" were one idea when the subject was a woman. The same word names the next hexagram, 歸妹. It also means simply \"to go home\", and the top line of this hexagram plays on that: the goose goes beyond every home.",
+      "shuowen": "女嫁也。从止，从婦省，",
+      "shuowenEn": "A woman marries. From 止 (foot), and from 婦 (wife) shortened."
+    },
+    "鴻": {
+      "senses": [
+        "the wild goose, the swan goose",
+        "great, vast (as in a great flood)"
+      ],
+      "parts": [
+        {
+          "c": "江",
+          "m": "sound; also \"the great river\""
+        },
+        {
+          "c": "鳥",
+          "m": "bird"
+        }
+      ],
+      "story": "The Shuowen names the bird with a compound, 鴻鵠, a great water bird. The character is a bird beside the word for a great river, which gives the sound and also suits the animal. Because the bird is large and flies high and far, 鴻 came to mean \"vast\". In later poetry the wild goose carries letters between people who are apart. The third line already has that sadness.",
+      "shuowen": "鴻鵠也。从鳥江聲。",
+      "shuowenEn": "The great goose. From 鳥, with 江 as the sound."
+    }
+  }
+}

@@ -1,0 +1,429 @@
+{
+  "n": 48,
+  "name": {
+    "zh": "井",
+    "py": "jǐng",
+    "en": "The Well",
+    "literal": "a well; the frame at a well's mouth"
+  },
+  "title": "The Town Moves, the Well Stays",
+  "moment": "The time when the source below is reached and brought up for everyone, while towns and people change around a well that stays.",
+  "judgment": {
+    "zh": "改邑不改井，无喪无得，往來井井。汔至亦未繘井。羸其瓶，凶。",
+    "gloss": {
+      "0": "to change, to move",
+      "1": "town, settlement",
+      "2": "not",
+      "4": "well",
+      "7": "to lose",
+      "9": "to gain",
+      "11": "to go",
+      "12": "to come",
+      "13": "well; to draw from a well",
+      "16": "almost; dried up",
+      "17": "to arrive",
+      "18": "also, yet",
+      "19": "not yet",
+      "20": "well rope",
+      "23": "to break; to snag; lean",
+      "25": "jar for drawing water",
+      "27": "out of accord"
+    },
+    "rendering": [
+      "[[The town is moved; the well is not moved|gai-yi]].",
+      "[[No losing, no gaining|wu-sang]].",
+      "Going and coming: [[the well, the well|jingjing]].",
+      "",
+      "Almost there, and [[the rope not yet out of the well|yu]]:",
+      "the jar [[is broken|lei]].",
+      "Out of accord."
+    ]
+  },
+  "image": {
+    "zh": "木上有水，井；君子以勞民勸相。",
+    "rendering": [
+      "[[Above wood, water|wood-water]]: The Well.",
+      "The cultivated one, by this,",
+      "[[works with the people and urges them to help one another|lao-min]]."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初六",
+      "zh": "井泥不食，舊井无禽。",
+      "gloss": {
+        "0": "well",
+        "1": "mud",
+        "2": "not",
+        "3": "to eat, to drink",
+        "5": "old",
+        "6": "well; (some read) pit trap",
+        "7": "no",
+        "8": "birds; animals; (some read) a catch"
+      },
+      "rendering": [
+        "The well is mud: no drinking.",
+        "[[An old well: no birds|qin]]."
+      ],
+      "comment": "An open line at the beginning, in a firm place. It is the floor of the well, where silt settles. No one drinks, and even the birds have stopped coming. The 小象 says 時舍也, 'the time has left it'. The line gives no verdict of fault. A well is not to blame for its mud. It is a state of neglect, and it is where [[the climb of the six lines|climb]] begins."
+    },
+    {
+      "label": "九二",
+      "zh": "井谷射鮒，瓮敝漏。",
+      "gloss": {
+        "0": "well",
+        "1": "valley, hollow",
+        "2": "to shoot (with a bow)",
+        "3": "a small fish, a minnow",
+        "5": "earthen jar",
+        "6": "worn out, broken",
+        "7": "to leak"
+      },
+      "rendering": [
+        "In the well's hollow, [[shooting at minnows|she-fu]].",
+        "The jar is worn and leaks."
+      ],
+      "comment": "A firm line in an open place, at the center of the lower trigram. There is water here, and life in it. Yet the fifth line above is also firm and gives no answer, and the 小象 says 无與也, 'no one joins it'. So the water serves only a small sport, and what is drawn runs out through the jar. The spring is good, and the means of raising it is the failure. Nothing reaches the top."
+    },
+    {
+      "label": "九三",
+      "zh": "井渫不食，為我心惻，可用汲，王明，並受其福。",
+      "gloss": {
+        "0": "well",
+        "1": "to dredge, to clear out",
+        "3": "to drink",
+        "5": "to make, to be",
+        "6": "I, my, our",
+        "7": "heart",
+        "8": "pain, an ache of pity",
+        "10": "can",
+        "11": "to use",
+        "12": "to draw water",
+        "14": "king",
+        "15": "bright, clear-sighted",
+        "17": "together, side by side",
+        "18": "to receive",
+        "20": "blessing"
+      },
+      "rendering": [
+        "The well is dredged, and no one drinks.",
+        "[[This is the ache in my heart|ce]].",
+        "It could be drawn from.",
+        "[[The king clear-sighted|wang-ming]]:",
+        "all together receive its blessing."
+      ],
+      "comment": "A firm line in a firm place, at the top of the lower trigram. The well has been cleaned and the water is fit, and still no one drinks. This is the one place in the hexagram where a voice says 'my'. The grief is for good water that is not used. The line answers the open top line, so the way up exists. What is missing is someone above who sees clearly. Then the gain would be shared."
+    },
+    {
+      "label": "六四",
+      "zh": "井甃，无咎。",
+      "gloss": {
+        "0": "well",
+        "1": "to line a well with brick or tile; the lining",
+        "3": "no",
+        "4": "fault"
+      },
+      "rendering": [
+        "The well is [[lined|zhou]].",
+        "No fault."
+      ],
+      "comment": "An open line in an open place, at the bottom of the upper trigram. The work turns from the water to the shaft. While the walls are repaired, no one can draw. The line gives nothing to others for the moment, and the text says there is no fault in that. The 小象 names it: 修井也, 'the well is being put in order'. The clear spring of the next line depends on this unseen work."
+    },
+    {
+      "label": "九五",
+      "zh": "井冽，寒泉食。",
+      "gloss": {
+        "0": "well",
+        "1": "clear and cold",
+        "3": "cold",
+        "4": "spring",
+        "5": "to drink"
+      },
+      "rendering": [
+        "The well is [[clear|lie]]:",
+        "a cold spring, and drinking."
+      ],
+      "comment": "The firm fifth line is central and in its correct place, in the middle of the water trigram. After the mud, the leak, the unused water, and the repair, the line is six plain characters. The water is clear and cold, and it is drunk. The text adds no verdict of accord, as if none were needed. The word 食, 'to drink', was denied in lines one and three. Here it is granted."
+    },
+    {
+      "label": "上六",
+      "zh": "井收勿幕，有孚元吉。",
+      "gloss": {
+        "0": "well",
+        "1": "to draw up, to gather in; the well's mouth",
+        "2": "do not",
+        "3": "to cover; a cloth cover",
+        "5": "there is",
+        "6": "trust",
+        "7": "source",
+        "8": "in accord"
+      },
+      "rendering": [
+        "The well is drawn from: [[do not cover it|shou]].",
+        "With trust: in accord at the source."
+      ],
+      "comment": "An open line at the top, in its correct place. In most hexagrams the top line has gone too far. Here it is the best line of the six, because a well is only complete at its mouth, where the water arrives. The instruction is a direct one in the Chinese: do not cover it. The 小象 says 大成也, 'a great completion'. The open line is itself the open mouth of the well."
+    }
+  ],
+  "notes": {
+    "jing-name": {
+      "kind": "etymology",
+      "title": "井: the frame of the well",
+      "body": "The character is a picture: two beams crossed by two beams, the timber frame at the mouth of a well. The Shuowen says 象構韓形, 'it shows the form of the joined well-frame'. It opens its entry with 八家一井, 'eight households, one well', a reference to the well-field scheme that the Mencius describes, in which eight families farmed around a shared central plot. Scholars doubt how far that scheme existed. It shows how the Chinese thought of the well: it is the center of a common life. No one owns it.",
+      "src": [
+        "Shuowen, 井"
+      ]
+    },
+    "gai-yi": {
+      "kind": "history",
+      "title": "改邑不改井",
+      "body": "邑 is a walled settlement. The early Chinese states moved their towns often, for war, flood, or policy, and the Zhouyi speaks of such moves in 益 (42). A well cannot be carried. The phrase is commonly read: the town can be relocated or reorganized, and the well stays where the water is. A second reading is 'change the town and do not change its wells', as advice. The 彖 explains the constancy by 剛中, the firm lines at the two centers. The human order shifts around a thing that depends on the ground."
+    },
+    "wu-sang": {
+      "kind": "pair",
+      "title": "无喪无得: no losing, no gaining",
+      "body": "喪 is to lose. 得 is to gain. The two words are a standing pair in the Zhouyi, as in 坤 (2), where friends are gained in one direction and lost in another. Here both are negated. A well in use does not fall when water is taken, and it does not rise when none is taken. Loss and gain are the terms of the two hexagrams 損 and 益, where what one side loses another side gains. The well stands outside that exchange. The source is not a stock that can be divided."
+    },
+    "jingjing": {
+      "kind": "wordplay",
+      "title": "往來井井",
+      "body": "The four characters are 'go, come, well, well'. The doubled 井 has been read in several ways. People go and come, and each draws from the well: the second 井 is a verb. Or those who go and those who come all find the well a well, unchanged. Later Chinese uses 井井 for 'orderly', as in 井井有條, from the regular grid of the character. We keep the bare repetition. The line sounds like the thing it describes, the same word met on the way out and on the way back."
+    },
+    "yu": {
+      "kind": "gap",
+      "title": "汔至亦未繘井: almost there",
+      "body": "汔 is glossed in the Shuowen as 水涸也, 'water dried up', and it is also used as 'nearly, almost'. 繘 is the well rope; the Shuowen gives 綆也, 'a well-rope'. Here it works as a verb. The usual reading is: the jar has almost arrived at the top, and the rope is not yet clear of the well. Another reading is: the well is nearly dry, and no one has yet let down a rope to dig it out. We follow the first. The 彖 comments 未有功也, 'there is not yet any result'.",
+      "src": [
+        "Shuowen, 汔 and 繘"
+      ]
+    },
+    "lei": {
+      "kind": "gap",
+      "title": "羸其瓶: the jar is broken",
+      "body": "羸 usually means 'lean, weak'. It stood for the lean pig in 姤 (44). In 大壯 (34) a ram butts a hedge and 羸其角, where the word is read as 'entangles its horns'. So here 羸其瓶 is the jar caught, overturned, or broken; commentators give all three. We write 'broken', which is the common reading. 瓶 is the earthen jar let down on the rope. The verdict 凶 is tied to this one moment. The water was reached and lifted, and it was lost in the last arm's length. The well itself is not at fault."
+    },
+    "wood-water": {
+      "kind": "image",
+      "title": "Wood Below, Water Above",
+      "body": "The lower trigram is 巽, wood and wind, whose action is to enter. The upper trigram is 坎, water. The 彖 says 巽乎水而上水, 'it enters the water and brings the water up'. Commentators see the wooden bucket or the well-sweep, a pole that dips and lifts. Others see a tree, which draws water up from its roots to its top. Both are ways in which what is low and hidden is raised without force. The 彖 adds 井養而不窮也: 'the well nourishes and is not used up'."
+    },
+    "lao-min": {
+      "kind": "wings",
+      "title": "勞民勸相",
+      "body": "This is the Great Image, a Ten Wings text. 勞民 is 'to labor the people': to set them to work, to work for them, or to comfort them in their work. All three are old readings. 勸相 is 'to urge mutual help'. A village well is dug, cleaned, and lined by common labor, and everyone draws from it. The Wings take this as a model for rule. We render 'works with the people', which sits between the readings. The image is of a shared thing kept up together. It does not show one person who provides."
+    },
+    "qin": {
+      "kind": "gap",
+      "title": "舊井无禽: no birds, no game",
+      "body": "禽 is birds, and in early texts any wild creature; it is also the old way to write 擒, 'to catch'. So an old well has no birds coming to drink. Or it has no animals at all. Some modern scholars read 井 here as 阱, a pit trap: 'an old pit catches no game'. That reading fits the hunting vocabulary of the next line. Legge has 'neither birds (nor other creatures) resort' to it. We write 'no birds', the first sense. In every reading, the wild things know before people do that the place is dead."
+    },
+    "she-fu": {
+      "kind": "gap",
+      "title": "井谷射鮒: shooting at minnows",
+      "body": "井谷 is 'the well's valley', taken as the hollow or the side-channel at the bottom of a well. 射 is to shoot with a bow. 鮒 is a small fish; the Shuowen says only 魚名, 'the name of a fish'. So someone shoots arrows at tiny fish in the bottom of a well. It is a picture of wasted aim. Legge reads 射 as water that shoots out through a hole toward the fish. The jar, written 瓮 here and 甕 in other editions, is 'worn and leaking'. Water and effort both go sideways."
+    },
+    "ce": {
+      "kind": "gap",
+      "title": "為我心惻: the ache in my heart",
+      "body": "惻 is glossed in the Shuowen as 痛也, 'pain'. It is the ache of pity. The Mencius later uses it for the feeling that arises when a child is seen about to fall into a well. 我, 'I, my, our', is in the Chinese; we did not add it. Who speaks? It may be the well, the one who cleaned it, the passer-by, or the diviner. Legge takes it as plural, 'our hearts'. The grammar allows a further reading: 'it makes my heart ache'. The Zhouyi rarely says 'my'. Here the unused water gets a voice.",
+      "src": [
+        "Shuowen, 惻"
+      ]
+    },
+    "wang-ming": {
+      "kind": "history",
+      "title": "王明: the king clear-sighted",
+      "body": "王明 is two words, 'king' and 'bright'. Most readers supply an 'if': were the king clear-sighted, all would share the blessing. The 小象 reads it as a seeking: 求王明, 'seek the king's clarity'. We leave the two words as they stand. The line has a famous later use. The historian Sima Qian quotes it, with small differences of wording, in his life of the poet Qu Yuan, the loyal minister whose ruler would not use him. Since then the dredged well has been the image of talent that is ready and left unused."
+    },
+    "zhou": {
+      "kind": "etymology",
+      "title": "甃: lining the well",
+      "body": "甃 has 瓦, 'fired clay, tile', as its meaning part. The Shuowen glosses it 井壁也, 'the wall of a well'. As a verb it is to line the shaft with brick or tile so that the earth does not fall in and foul the water. This is slow work, done from inside, and the well is out of use while it goes on. The line is three characters and a verdict. It is the plainest statement in the hexagram that care of the structure is part of giving water.",
+      "src": [
+        "Shuowen, 甃"
+      ]
+    },
+    "lie": {
+      "kind": "variant",
+      "title": "冽 and 洌: clear and cold",
+      "body": "The received text writes 冽, with the ice radical, 'piercing cold'. The Shuowen has the character with the water radical, 洌, glossed 水清也, 'the water is clear', and under it quotes this very line of the Changes. So about 100 CE the line was read with the sense 'clear'. The two forms give the two qualities of deep water, and the line names the cold itself with the next word, 寒. We write 'clear' for this character and let 寒泉 carry the cold.",
+      "src": [
+        "Shuowen, 洌"
+      ]
+    },
+    "shou": {
+      "kind": "gap",
+      "title": "井收勿幕: do not cover it",
+      "body": "收 is to gather in. For a well it is read as the drawing up of the water, as the winding of the rope, or as a noun, the mouth or cover-frame of the well. 幕 is a cloth; the Shuowen notes that a cover over a food tray is also called 幕. So: the well is drawn, or the well's mouth stands, and it is not to be covered. A covered well is kept clean and kept private. The line chooses open access. Then come the two words that began the book of 損: 有孚, 元吉."
+    },
+    "climb": {
+      "kind": "position",
+      "title": "Six Lines Up the Shaft",
+      "body": "The six lines rise through the well. Line one is the mud at the bottom. Line two is the hollow with small fish, and a leaking jar. Line three is cleaned water that no one draws. Line four is the wall. Line five is the cold spring. Line six is the mouth. The three open lines are the mud, the lining, and the mouth, the parts that hold. The three firm lines are water. Unlike most hexagrams, this one improves all the way up, and its top line is its best."
+    },
+    "pair-kun": {
+      "kind": "pair",
+      "title": "井 and 困: the well and the dry lake",
+      "body": "Turn this hexagram over and it is 困 (47), Hemmed In: a lake whose water has sunk below it. The 雜卦 says 井通而困相遇也, 'the Well goes through, and Hemmed In meets what blocks it'. The 序卦 says 困乎上者必反下: 'what is hemmed in above must turn back below'. The same water is in both figures. In 困 it is out of reach. In 井 a way down has been made. Neither hexagram is the happy one: the Well's judgment ends with a broken jar, and the judgment of 困 begins with 'flowing through'."
+    },
+    "pair-shihe": {
+      "kind": "pair",
+      "title": "井 and 噬嗑: the source and the bite",
+      "body": "Change every line and this hexagram becomes 噬嗑 (21), Biting Through: thunder and fire, a jaw that closes on an obstacle, the hexagram of law and penalty. That figure removes what stands between. This one removes nothing. It goes down to what is already there and lifts it. The two are complements. A common life needs a shared source and it needs decisions that cut. A community that has only the well cannot settle a dispute. A community that has only the bite has nothing to drink."
+    },
+    "jing-ge": {
+      "kind": "pair",
+      "title": "The Well and the Change That Follows",
+      "body": "The judgment says the well is not changed. The 序卦 then says 井道不可不革: 'the way of the well cannot go without renewal'. So the next hexagram is 革 (49), Skinning or Radical Change. The two statements fit together. The place of the water stays, and the shaft, the lining, the rope, and the jar must be remade again and again. Lines one and four show this. What is constant here depends on upkeep. It is a source that is kept open by change."
+    },
+    "de-di": {
+      "kind": "wings",
+      "title": "井，德之地也",
+      "body": "The 繫辭 lists nine hexagrams as stages in the work on 德, inner power. Of this one it says 井，德之地也: 'the Well is the ground of 德'. It adds 井，居其所而遷, 'the well stays in its place and yet moves outward', and 井以辯義, 'by the well one tells what is right'. This is the Ten Wings layer. The thought is that character, like a well, stays where it is and reaches others through what is drawn from it. In the same list, 困 comes just before, as the test."
+    },
+    "legge-jing": {
+      "kind": "legge",
+      "title": "Legge's Lesson in Government",
+      "body": "Legge reads the hexagram as a figure of good government, the supply that a state owes its people. At line three he writes 'If the king were (only) intelligent, both he and we might receive the benefit of it'. At the top line he adds: 'This suggests the idea of sincerity.' There he shows his method openly. 有孚 becomes an 'idea' that the image 'suggests', and no longer a statement inside the scene. His reading is close to the Great Image. It lets the Wings' moral cover the plain objects: the rope, the jar, the minnow."
+    },
+    "try-well": {
+      "kind": "practice",
+      "title": "Draw, Carry, Leave It Open",
+      "body": "Find one well in the present life: a thing that gives each time someone goes to it and is not made less. It may be a friend, a skill, a book, a walk, a practice of sitting. Go to it today and draw fully. Then check the judgment's warning: carry what was drawn the last arm's length, into the day, before the jar tips. Last, do the top line. Tell one person where this well is, and do not cover it."
+    }
+  },
+  "lenses": {
+    "ground": "[[The character|jing-name]] is the timber frame at a well's mouth. The judgment speaks in village facts. Towns are moved and wells are not. A well's level does not change with use. People go and come to it. Then comes the accident every drawer of water knows: the jar breaks just below the rim. The lines are an inspection of a well from bottom to top, with mud, minnows, a cleaned shaft, a new lining, cold water, and an open mouth. [[Legge|legge-jing]] turns the inspection into a lesson for rulers.",
+    "flow": "The well comes after the dry lake. The 序卦 says that what is hemmed in above must turn back below, and [[below is where the water was|pair-kun]]. Inside the hexagram [[the movement is upward|climb]], from neglect to use. It can fail at any level: silt, leaks, good water unused, a jar lost at the rim. What follows is [[Radical Change|jing-ge]], because a well lasts only if its parts are renewed. The moment is the reaching of a source, and the work of keeping the way to it open.",
+    "inner": "The judgment says [[no losing, no gaining|wu-sang]]. It describes something in experience that does not rise with success or fall with failure, and that is there on the way out and on the way back. The lines are honest about access to it. It can be silted up. It can be spent on small aims. It can be clear and still unused, and this is where the text [[says 'my heart'|ce]]. Nothing is added to the water at any stage. The work is all on the shaft, the rope, and the jar.",
+    "relating": "A well belongs to no household. The Great Image reads it as [[common work|lao-min]]: people dig and clean it together, and the Wings call it [[the ground of character|de-di]]. The third line is the pain of every group with unused good in it: the able person no one asks, the knowledge no one draws on. The line does not tell that person to push. It points upward, to the need for someone who sees. The top line states the rule for whatever is drawn: do not cover it.",
+    "body": "Drawing water is a whole-body act. The legs are set, the rope is let down hand over hand, there is a pause as the jar fills, and then comes the long even pull. The jar is lost in the last moment, when attention goes to the next thing. Try one slow breath as a draw: down, a pause at the bottom, an even rise, and care at the top. Notice whether the end of the breath is rushed.",
+    "practice": "Do [[Draw, Carry, Leave It Open|try-well]]. Then inspect one well as the lines do. Is there mud at the bottom that needs clearing? Is the jar leaking, so that effort drains away into small things? Is good water standing unused? Does the wall need a quiet day of repair, with nothing given out? The [[complement, 噬嗑|pair-shihe]], is for a different day, when something must be bitten through."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "井收勿幕，有孚元吉",
+      "body": "Legge renders the top line as water 'brought to the top, which is not allowed to be covered', and then writes: 'This suggests the idea of sincerity. There will be great good fortune.' He reads the open well as an emblem of a ruler's honest and unfailing care. The Song tradition does the same, and the reading honors the generosity of the line. It makes 孚 a concept that the scene points to. In the Chinese, trust is present at the well's mouth, as the water is."
+    },
+    {
+      "who": "kunst",
+      "on": "舊井无禽 and 井谷射鮒",
+      "body": "Bronze Age readings, such as Kunst's and Rutt's, attend to the hunting words in the first two lines. Some take 井 there as a pit trap, with no game caught in the old pit and fish shot in the hollow, and they treat the lines as a string of omens about wells and pits. These readings are alert to loan characters and to rhyme. The ordered ascent from mud to open mouth, which later readers saw as the design of the hexagram, matters less to them."
+    },
+    {
+      "who": "lynn",
+      "on": "改邑不改井",
+      "body": "The Wang Bi tradition, which Lynn's translation follows, takes the well as the image of what is constant: the settlement may change and the well keeps its nature, and it gives to all who come without being lessened. Each line is then judged by how near it is to delivering water, so the top line, which is usually excessive, is here the fulfilment. This reading explains the unusual shape of the hexagram very well. It has less interest in wells as places of work, accident, and repair."
+    },
+    {
+      "who": "hinton",
+      "on": "无喪无得",
+      "body": "Daoist-leaning readings, such as Hinton's, hear in the well the source that the Daodejing calls empty and never used up: a depth from which things arise and to which the drawing makes no difference. This is near our own reading of 'no losing, no gaining'. It sees the cosmological weight of a plain village object. It can pass quickly over the judgment's second half, where the rope is short and the jar breaks."
+    }
+  ],
+  "questions": [
+    {
+      "id": "source-unchanged",
+      "claim": "There is a source in life that neither success nor failure makes greater or less.",
+      "prompts": [
+        "Agree or disagree?",
+        "Where does your view come from: something you have tasted, or something you were told?",
+        "Hold the view of Hemmed In for a minute: the water is gone and there is only the aim. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "unused-good",
+      "claim": "Clear water that no one drinks is a real grief, and the remedy is clear sight above more than effort below.",
+      "prompts": [
+        "Do you agree?",
+        "Where are you the dredged well? Where are you the king who does not see?",
+        "Hold the opposite: what is good will always be found, so no one needs to look. What arises?",
+        "Whose water could you draw this week?"
+      ]
+    },
+    {
+      "id": "last-arms-length",
+      "claim": "Most of what is lost is lost in the last arm's length, after the hard part is done.",
+      "prompts": [
+        "Agree or disagree?",
+        "Recall a jar that broke at the rim. What took your attention away?",
+        "Hold the opposite: the beginning decides everything. What arises?"
+      ]
+    }
+  ],
+  "chars": {
+    "井": {
+      "senses": [
+        "a well",
+        "a grid; orderly; the well-field"
+      ],
+      "parts": [
+        {
+          "c": "井",
+          "m": "a picture: four crossed beams around the well's mouth"
+        }
+      ],
+      "story": "One of the clearest pictures in the script. Older forms have a dot in the middle, which the Shuowen explains as the jar. The shape gave its name to anything laid out in a grid of nine squares, and to the well-field scheme of the Mencius. The Shuowen adds a legend that a minister named Boyi first made wells.",
+      "shuowen": "八家一井，象構韓形。",
+      "shuowenEn": "Eight households, one well. It shows the form of the joined well-frame."
+    },
+    "繘": {
+      "senses": [
+        "a well rope",
+        "to let down or draw up a rope (as a verb)"
+      ],
+      "parts": [
+        {
+          "c": "糸",
+          "m": "silk, thread, cord"
+        },
+        {
+          "c": "矞",
+          "m": "sound"
+        }
+      ],
+      "story": "A rare character that survives mainly because of this judgment. The thread radical marks a rope. In the sentence it is used as an action: the rope has not yet come out of the well. A whole household's water depended on this object, which is not mentioned again in the hexagram.",
+      "shuowen": "綆也。从糸矞聲。",
+      "shuowenEn": "A well-rope. From 'thread'; 矞 gives the sound."
+    },
+    "汲": {
+      "senses": [
+        "to draw water from a well"
+      ],
+      "parts": [
+        {
+          "c": "氵",
+          "m": "water"
+        },
+        {
+          "c": "及",
+          "m": "to reach; also the sound"
+        }
+      ],
+      "story": "Water plus 'to reach'. To draw water is to reach it and bring it within reach of others. The third line says of the cleaned well 可用汲, 'it can be drawn from'. The word is still used in 汲取, 'to draw on' a source of learning or experience.",
+      "shuowen": "引水於井也。从水从及，及亦聲。",
+      "shuowenEn": "To pull water from a well. From 'water' and 'reach'; 及 also gives the sound."
+    },
+    "泉": {
+      "senses": [
+        "a spring",
+        "a source; coins (later)"
+      ],
+      "parts": [
+        {
+          "c": "白",
+          "m": "(a changed picture of the opening)"
+        },
+        {
+          "c": "水",
+          "m": "water"
+        }
+      ],
+      "story": "The Shuowen treats the old form as a picture of water coming out of an opening and running off as a stream. The fifth line calls the water of the well a 寒泉, a cold spring. The well is a shaft dug down to meet a spring. It does not hold water of its own.",
+      "shuowen": "水原也。象水流出成川形。",
+      "shuowenEn": "The source of water. It shows the form of water flowing out and becoming a stream."
+    }
+  }
+}

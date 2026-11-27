@@ -1,0 +1,397 @@
+{
+  "n": 23,
+  "name": {
+    "zh": "剝",
+    "py": "bō",
+    "en": "Stripping Away",
+    "literal": "to peel, to flay, to split off; to fall away in layers"
+  },
+  "title": "The Great Fruit Uneaten",
+  "moment": "Layer after layer comes away from below until one firm line is left at the top, a ripe fruit that holds the seed of the return.",
+  "judgment": {
+    "zh": "不利。有攸往。",
+    "gloss": {
+      "0": "not",
+      "1": "fitting",
+      "3": "to have; there is",
+      "4": "a place where; somewhere",
+      "5": "to go"
+    },
+    "rendering": [
+      "[[Not fitting to have somewhere to go.|not-fitting-go]]"
+    ]
+  },
+  "image": {
+    "zh": "山附地上，剝；上以厚下，安宅。",
+    "rendering": [
+      "[[The mountain rests on the earth|mountain-earth]]: Stripping Away.",
+      "[[Those above make thick what is below|thick-below]],",
+      "and the dwelling is at rest."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初六",
+      "zh": "剝牀以足，蔑貞凶。",
+      "gloss": {
+        "0": "to peel, to strip, to split off",
+        "1": "a bed, a sleeping platform",
+        "2": "by, at, with",
+        "3": "the foot, the leg",
+        "5": "to make nothing of; to wipe out",
+        "6": "to hold steady; a divining",
+        "7": "out of accord"
+      },
+      "rendering": [
+        "[[Stripping the bed|bed]], at the legs.",
+        "[[Steadiness is wiped out: out of accord.|mie-zhen]]"
+      ],
+      "comment": "The open line at the bottom. The stripping starts where no one looks: at the legs of the bed, under the one who sleeps. What holds things up goes first. The 小象 says 以滅下也, 'the lower part is done away with'. To hold steady has no ground here, because the ground is the thing that is going. The line marks a beginning and names it plainly."
+    },
+    {
+      "label": "六二",
+      "zh": "剝牀以辨，蔑貞凶。",
+      "gloss": {
+        "0": "to peel, to strip, to split off",
+        "1": "a bed, a sleeping platform",
+        "3": "to divide; here: the frame or joint of the bed",
+        "5": "to make nothing of; to wipe out",
+        "6": "to hold steady; a divining",
+        "7": "out of accord"
+      },
+      "rendering": [
+        "Stripping the bed, at [[the frame|frame]].",
+        "Steadiness is wiped out: out of accord."
+      ],
+      "comment": "An open line in the center of the earth trigram. The stripping has gone up one level, from the legs to the frame that joins them to the bed. The words of the verdict are the same as in line one. The 小象 says 未有與也, 'there is no one with it yet'. The fifth line does not answer it, and the firm line is far away. The process goes on with nothing against it."
+    },
+    {
+      "label": "六三",
+      "zh": "剝之，无咎。",
+      "gloss": {
+        "0": "to peel, to strip, to split off",
+        "1": "it, this",
+        "3": "no, without",
+        "4": "blame that comes back"
+      },
+      "rendering": [
+        "[[Stripping it.|strip-it]]",
+        "No fault."
+      ],
+      "comment": "The shortest line of the hexagram, and the only lower line without 'out of accord'. This open line is the one that answers the firm line at the top. It is in the middle of the stripping, and it is tied to the thing that is not stripped. The 小象 says that it parts from the lines above and below it. The same act, done from this place, carries no fault."
+    },
+    {
+      "label": "六四",
+      "zh": "剝牀以膚，凶。",
+      "gloss": {
+        "0": "to peel, to strip, to split off",
+        "1": "a bed, a sleeping platform",
+        "2": "by, at, with",
+        "3": "skin; soft flesh",
+        "5": "out of accord"
+      },
+      "rendering": [
+        "Stripping the bed, down to [[the skin|skin]].",
+        "Out of accord."
+      ],
+      "comment": "The first line of the mountain trigram. The bed has been stripped from the legs up, and now the stripping reaches the one who lies on it. The 小象 says 切近災也, 'it cuts close; calamity is near'. The text drops the words about steadiness here. It gives the bare verdict. This is the lowest point of the figure, and it is two lines away from the turn."
+    },
+    {
+      "label": "六五",
+      "zh": "貫魚，以宮人寵，无不利。",
+      "gloss": {
+        "0": "to string together, to thread",
+        "1": "fish",
+        "3": "by, through, as",
+        "4": "the palace, the inner house",
+        "5": "person, people",
+        "6": "favor, to be favored",
+        "10": "fitting"
+      },
+      "rendering": [
+        "[[Fish on a string.|fish]]",
+        "[[Favor, by way of the palace women.|palace]]",
+        "Nothing that does not fit."
+      ],
+      "comment": "The word 'stripping' is gone from this line. The open fifth line is in the ruler's place, next to the one firm line. It does not strip that line. It gathers the open lines below it in a row, like fish on a string, and turns them toward the firm line to receive from it. The same open lines that stripped now come in order. The line where the stripping would be complete is the line where it turns."
+    },
+    {
+      "label": "上九",
+      "zh": "碩果不食，君子得輿，小人剝廬。",
+      "gloss": {
+        "0": "large, great, full-grown",
+        "1": "fruit",
+        "3": "to eat",
+        "5": "lord",
+        "6": "child, son; master",
+        "7": "to get, to gain",
+        "8": "a cart; the box of a cart, the part that carries",
+        "12": "to peel, to strip, to split off",
+        "13": "a hut, a field shelter"
+      },
+      "rendering": [
+        "[[The great fruit is not eaten.|fruit]]",
+        "The cultivated one [[gets a cart|cart-missing]].",
+        "The small person [[strips the hut|hut]]."
+      ],
+      "comment": "The one firm line, at the top of the mountain. Everything under it has come away, and it remains: one large fruit on a bare branch. It is not eaten, so its seed is kept. Then the line shows two ways to meet this moment. One is carried. One pulls down its own roof. This firm line, when the figure turns over, is [[the first line of Return|pair-fu]]."
+    }
+  ],
+  "notes": {
+    "bo-name": {
+      "kind": "etymology",
+      "title": "剝: knife and carving",
+      "body": "The Shuowen defines 剝 as 裂也, 'to split', and explains the form: 从刀从彔。彔，刻割也, 'from knife and 彔; 彔 is to carve and cut'. The word is used for peeling bark, skinning an animal, shelling grain, and knocking fruit from a tree. All are acts that take an outer layer off and leave what was under it. The 彖 commentary glosses the name with itself, 剝，剝也, and the 雜卦 says 剝爛也, 'Stripping is over-ripeness, falling apart'. The word is not 'destroy'. Skinning and husking are how food and seed are got. English 'stripping' keeps that double sense.",
+      "src": [
+        "Shuowen, 刀部",
+        "雜卦傳"
+      ]
+    },
+    "not-fitting-go": {
+      "kind": "gap",
+      "title": "不利有攸往",
+      "body": "The whole judgment is five characters: not, fitting, have, somewhere, go. The text given here divides them as 不利。有攸往, with a stop after two words. The phrase is one formula, and it appears as one in other hexagrams, so we render it as one. It does not say that the time is bad. It says that this is not a time for a destination. The 彖 gives the fitting stance: 順而止之，觀象也, 'go along with it and stop; behold the figure'. The trigrams are earth, which goes along, and mountain, which stops. When things are falling away, to push toward a goal adds to the falling."
+    },
+    "mountain-earth": {
+      "kind": "image",
+      "title": "The mountain rests on the earth",
+      "body": "The lower trigram is 坤, earth: three open lines. The upper is 艮, mountain: one firm line over two open ones. The 象 commentary says 山附地上, 'the mountain is attached to the earth'. 附 is to lean on, to adhere. A mountain looks like the strongest thing there is. But it is only a height of the ground, and it wears down into the ground: rock to scree, scree to soil. In this picture the stripping is not an attack from outside. It is what a height does over time. The earth below receives everything that comes down."
+    },
+    "thick-below": {
+      "kind": "wings",
+      "title": "Thick below, a dwelling at rest",
+      "body": "The Great Image: 上以厚下，安宅. This is the only Great Image whose subject is 上, 'those above'. The others name the cultivated one, the early kings, or the ruler. 厚 is thick, and to make thick: to be generous to. 下 is what is below: the base, the people. 宅 is the dwelling. So the Wings do not read Stripping as a time to defend the top. They read it from the mountain's side. A height stands when its base is broad. In a time of wearing away, what the top can do is give downward. Then the house is at rest."
+    },
+    "bed": {
+      "kind": "image",
+      "title": "The bed",
+      "body": "牀 is a bed, a low platform of wood on legs for sleeping or sitting. Three lines strip it in order: at the legs (足), at the frame (辨), and at the skin (膚). The image is of the most private and trusted piece of support, the place where a person lies without guard. The stripping goes on under the sleeper and is not seen. The six lines of the figure can be seen as the bed itself: the one firm line is the platform, and the open lines are the space between the legs. Some modern readers take 牀 as a loan for another word; the bed is the received reading."
+    },
+    "mie-zhen": {
+      "kind": "gap",
+      "title": "蔑貞凶",
+      "body": "Three characters that readers cut in several ways. The Shuowen defines 蔑 as tired eyes without light. In common use it is 'to make nothing of, to slight', and it is close in sound and sense to 滅, 'to wipe out'. Reading one: 蔑貞，凶, 'steadiness is wiped out: out of accord'. We follow this, with Wang Bi. Reading two: 蔑，貞凶, 'slighted; the divining: out of accord'. Reading three, from some modern scholars, takes 蔑 as a loan for 夢, 'dream'. Legge writes of 'the destruction of (all) firm correctness'. The text may also say that to hold rigid during a stripping is itself out of accord.",
+      "src": [
+        "Shuowen, 𥄕部"
+      ]
+    },
+    "frame": {
+      "kind": "gap",
+      "title": "辨: where the bed is joined",
+      "body": "辨 means to divide or to tell apart; a knife stands in the middle of the character. As a part of a bed it is not a common word, and the meaning is taken from the order of the lines: after the legs and before the skin. Wang Bi explains it as the part above the legs. Others say the joint where leg meets platform, or the side rails. Some read it as the kneecap of the sleeper, by a loan. We write 'the frame'. Legge has the same. The line's sense does not depend on the carpentry. The stripping is one level higher."
+    },
+    "strip-it": {
+      "kind": "position",
+      "title": "Line three: the same act, no fault",
+      "body": "剝之，无咎: 'stripping it; no fault'. Some old texts are reported to lack 之. Line three is an open line among open lines, so it takes part in the stripping. But the third place answers the sixth, and the sixth is the one firm line. The 小象 says 失上下也: it 'loses', or leaves, the open lines above and below it. So the commentary tradition reads this as one who is inside the stripping and loyal to what remains. Read as a moment: in any falling away there is a point that is in touch with what does not fall. From there the falling is only falling."
+    },
+    "skin": {
+      "kind": "gap",
+      "title": "膚: the bed's surface, the sleeper's skin",
+      "body": "膚 is skin, and the soft flesh under it. 剝牀以膚 can be the 'skin' of the bed, its mat or top surface. It can also be the skin of the person on it. Most commentators take the second: the bed is gone, and the body is next. The same word is in hexagram 21, line two, where soft flesh is bitten. 剝 itself is the word for flaying, so 剝…膚 has a hard sound to a Chinese ear. [[Legge|legge-bo]] puts the body in brackets. We let 'the skin' stand without an owner, as the Chinese does. The 小象 calls it calamity that cuts close."
+    },
+    "fish": {
+      "kind": "image",
+      "title": "Fish on a string",
+      "body": "貫 is to thread things on a cord. It was used for strings of cowries and coins. 貫魚 is fish threaded through the gills, one after another, as they are carried home from the water. Fish are water creatures, and in the later yin-yang reading they stand for open lines. The five open lines of this hexagram, one above another, are the string of fish. The image changes what the five lines are. In lines one to four they were a force that strips. In line five they are a catch in good order, led by one cord. Nothing about the lines changed but their direction."
+    },
+    "palace": {
+      "kind": "gap",
+      "title": "以宮人寵",
+      "body": "宮人 are the people of the palace, and in practice the women of the ruler's inner house. 寵 is favor, the love of a superior. 以 is 'by', 'with', or 'as'. So: 'by the palace women, favor'; or 'favored in the way that palace women are'; or 'leading the palace women to be favored'. In the reading by positions, line five is the queen who brings the other women in order to the lord, the one firm line. The women are in the text and we keep them. The line does not rank them low. It is the one line of the figure where nothing fails to fit, and it is spoken of them."
+    },
+    "fruit": {
+      "kind": "image",
+      "title": "碩果不食",
+      "body": "碩 is large and full; the Shuowen gives its first sense as a large head. 果 is fruit, a picture of fruit on a tree. 不食 is 'not eaten'. It is late autumn in the scheme of months, and the leaves are stripped. One great fruit is still on the branch. Because no one eats it, it falls whole, and the seed goes into the earth. Later Chinese uses 碩果僅存, 'only the great fruit is left', for the last survivor of a kind. The Chinese word for the kernel of a fruit, 仁, is also the word for humaneness. Song thinkers loved this line for that reason.",
+      "src": [
+        "Shuowen, 頁部"
+      ]
+    },
+    "cart-missing": {
+      "kind": "variant",
+      "title": "君子得輿: a cart from below",
+      "body": "The line reads 碩果不食，君子得輿，小人剝廬. The 小象 quotes the middle words: 君子得輿，民所載也, 'the cultivated one gets a cart: carried by the people'. 輿 is the box of a cart, the part that carries. Some copies read 德車 for 得輿: 'the cultivated one's power is a cart'. 德 and 得 were close in sound and often stand for each other. The image is of being borne up from below. Earth is the lower trigram, and the 說卦 calls earth a great cart: 坤為地…為大輿."
+    },
+    "hut": {
+      "kind": "etymology",
+      "title": "廬: the field hut",
+      "body": "The Shuowen defines 廬 as 寄也。秋冬去，春夏居: 'a lodging. Left in autumn and winter; lived in during spring and summer.' It is the farmer's shelter in the fields for the working season. In the figure, the one firm line lies across the top like a roof over five open lines. 小人剝廬 has 小人 as the subject: the small person strips the hut. It is the last thing over one's own head. The 小象 says 終不可用也, 'in the end it cannot be used'. The same moment that carries one person leaves another without a roof, by that person's own hand.",
+      "src": [
+        "Shuowen, 广部"
+      ]
+    },
+    "three-times": {
+      "kind": "wordplay",
+      "title": "A verse that climbs, and then breaks",
+      "body": "Lines one, two, and four have one frame: 剝牀以足, 剝牀以辨, 剝牀以膚. The object climbs from the legs to the frame to the skin, and the verdict hardens from 蔑貞凶 to bare 凶. Line three interrupts with two words, 剝之. This is the Zhouyi's verse method: one phrase, repeated, with one word changed each time. Then the pattern stops. Line five has no 剝 at all, and it has fish. The top line uses 剝 once more, with a new object: the hut. The ear expects a fifth stripping of the bed, and it gets a turn."
+    },
+    "tuan-wax-wane": {
+      "kind": "wings",
+      "title": "Waning and waxing: the sky's movement",
+      "body": "The 彖 commentary says 柔變剛也, 'the open changes the firm'. It then adds 君子尚消息盈虛，天行也: 'the cultivated one honors waning and waxing, filling and emptying: this is the sky's movement'. 消 is to melt away; 息 is to breathe, to grow. The four words describe the moon and the year. The stripping is put on the same level as the tide and the season. 尚 is 'to esteem'. It does not mean 'to endure'. In the Ten Wings the fitting attitude to a time of loss is respect for the whole movement, of which this is the emptying half."
+    },
+    "small-grow": {
+      "kind": "legge",
+      "title": "小人長也: where the moral contest enters",
+      "body": "The 彖 explains the judgment with 小人長也, 'the small people are growing'. Here the Ten Wings equate the five open lines with 小人 and the one firm line with the cultivated one. Song commentators and Legge build on this: Legge's lines speak of 'overturning', 'overthrowing', 'destruction', and 'evil', and his notes describe small men who ruin the good. That is one layer's reading. The Zhouyi lines name a bed, fish, a fruit, a cart, and a hut. In this edition, open lines are not bad people. They are the open, receiving phase of things. In line five the same lines are the string of fish, and nothing fails to fit."
+    },
+    "ninth-month": {
+      "kind": "history",
+      "title": "The ninth month",
+      "body": "In the Han scheme of twelve month-hexagrams, 剝 is the ninth month of the Xia calendar: late autumn, about October. One firm line is left. Next is 坤 (2), six open lines, the tenth month. After that is 復 (24), the eleventh month and the winter solstice, with one firm line at the bottom. So between Stripping and Return the scheme puts a month with no firm line at all. Zhu Xi and others argued that the firm is never truly absent, and that it is being born through that whole month. The scheme is later than the Zhouyi. It gives the fruit a season."
+    },
+    "pair-fu": {
+      "kind": "pair",
+      "title": "Stripping Away and Return",
+      "body": "剝 and 復 (24) are one figure seen from two ends. Turn 剝 over, and the firm line at the top becomes the firm line at the bottom. The 序卦 says: 物不可以終盡，剝窮上反下，故受之以復. 'Things cannot be used up to the end. Stripping reaches its limit above and turns back below; so Return follows.' The 雜卦 says 剝爛也，復反也: 'Stripping is over-ripeness; Return is turning back.' The fruit must be fully ripe to drop, and it must drop to grow. Without the stripping there is no seed in the ground. To call 剝 the bad one and 復 the good one cuts one movement in half.",
+      "src": [
+        "序卦傳",
+        "雜卦傳"
+      ]
+    },
+    "pair-guai": {
+      "kind": "pair",
+      "title": "Stripping Away and Parting",
+      "body": "Change every line of 剝 and it is 夬 (43), Parting: five firm lines below and one open line at the top. The two are mirror images. In 剝 the open lines have risen and one firm line is about to go. In 夬 the firm lines have risen and one open line is about to go. A reader who cheers in 夬 and mourns in 剝 has taken a side. The book does not take one. Each figure shows a last line at the top, and in each the thing that leaves comes back at the bottom: after 夬 comes 姤 (44), as after 剝 comes 復."
+    },
+    "legge-bo": {
+      "kind": "legge",
+      "title": "Legge's 'overthrow'",
+      "body": "Legge translates 剝 in the lines as 'overturning' and 'overthrowing': 'one overturning the couch by injuring its legs'. An overthrow has an enemy and a victim. The Chinese verb is to peel or strip, and the lines do not say who does it. In line three he writes 'among the overthrowers', which makes a party of them. In the top line he has '(as) a great fruit which has not been eaten', and he keeps the fruit and the cart, to his credit. His 'superior man' and 'small men' at the end set the moral that his whole reading has prepared. See [[where that moral comes from|small-grow]]."
+    }
+  },
+  "lenses": {
+    "ground": "The name is [[a knife word|bo-name]]: to peel, to flay, to husk. The lines show [[a bed|bed]] that is stripped from the legs upward, to the frame, to the skin. Then come three other pictures: [[fish strung on a cord|fish]], the women of a palace, and at the top a great fruit, a cart, and [[a field hut|hut]]. In Bronze Age readings these are omens and notes with their verdicts. The first four lines are [[one verse|three-times]] that climbs. The harvest is in, the fields are bare, and the hut of the working season is taken down.",
+    "flow": "In 賁 (22) form rose and thinned to white. The 序卦 says that when adornment is carried to its end, the flowing through is used up, and so comes 剝. Now the surface itself comes away, from below. In the month scheme it is [[the ninth month|ninth-month]]. The lines go down into the stripping as far as the skin. At line five they turn and come in order. At the top one fruit remains. Then the figure turns over into [[復, Return|pair-fu]]. The 彖 calls the whole of it [[the sky's movement|tuan-wax-wane]].",
+    "inner": "Much that is called 'mine' is a layer: a role, a plan, a strength, a way of being seen. In this time the layers come off without being asked. The judgment says that this is [[not a time for a destination|not-fitting-go]]. The trigrams say: go along, and stop, and look. What is left when the stripping has gone through is not nothing. It is the fruit that was not eaten, and it was not made by effort. The one who is stripped and the stripping are one process, and the seed is in it.",
+    "relating": "In a family or a team, this is the time when supports fail from the bottom and few see it. The Great Image is addressed to [[those above|thick-below]]: make the base thick. Give downward. A top that guards itself is a mountain with no ground. Line five shows another turn. The many who seemed to wear the old order down come in a row, and they are received. The [[moral reading|small-grow]] sets the many against the one. The lines of the Zhouyi show them as fish on one string.",
+    "practice": "Find one thing today that is already falling away: a habit that no longer holds, a task no one needs, a claim you keep defending. Do not prop it up and do not push it over. Let it go at its own speed, and watch. Then look for the 'great fruit': the one thing in that area that is still whole. Do not use it up today. Leave it uneaten. This is the top line, and it is the first line of [[Return|pair-fu]]. See also [[the mirror figure|pair-guai]]."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "剝牀以足",
+      "body": "Legge writes 'one overturning the couch by injuring its legs', and then 'the destruction of (all) firm correctness, and there will be evil'. He follows the Song commentators, for whom the five open lines are small men who bring down the last good man. The reading has the 彖 behind it, and it served officials who lived through bad reigns. It makes an agent and a crime out of a verb that means to peel. It also leaves little room for line five, where the same five lines are in good order and everything fits."
+    },
+    {
+      "who": "lynn",
+      "on": "順而止之，觀象也",
+      "body": "Wang Bi, whom Lynn translates, puts the weight on the stance that the 彖 gives: go along and stop, by looking at the figure itself. Earth below goes along; mountain above stops. The cultivated one does not act against the time and is not carried off by it. On line five he reads the string of fish as the open lines brought in order, with the favor kept inside the palace so that the firm line is not harmed. This is the time-and-position reading. It shows that the hexagram has a way through it, and it still speaks in terms of small people."
+    },
+    {
+      "who": "kunst",
+      "on": "蔑貞凶",
+      "body": "Bronze Age readings, such as those of Kunst and Rutt, look for the diviner's formulas and the concrete act in these lines. 貞凶 is then the standard verdict, 'the divining: out of accord', and 蔑 must be explained apart from it. Some take it as 'slight' or 'nothing'. Some take it as a loan for 'dream', which would make the lines omens from dreams about a bed. These readings do not agree with each other on the bed itself. They show how unsure the plain sense of this old verse is, under the firm moral reading that later ages gave it."
+    }
+  ],
+  "questions": [
+    {
+      "id": "stripping-is-not-bad",
+      "claim": "What falls away in a time of stripping was a layer; the loss uncovers the seed and does not destroy it.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Where does your view come from: a loss that opened something, or one that only took?",
+        "Hold the view of 復, the paired hexagram, for a minute: only the return matters, and the stripping was the price. What arises?",
+        "Why is it worth knowing which half of the movement you favor?"
+      ]
+    },
+    {
+      "id": "no-destination",
+      "claim": "When things are falling away, it is fitting to have no destination: go along, stop, and look.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Where does the view come from: your past, your shadow?",
+        "Hold the opposite view: a falling time is exactly when a goal is needed. What arises?",
+        "Why is it worth knowing what you do when the ground goes?"
+      ]
+    },
+    {
+      "id": "thick-below",
+      "claim": "A height stays at rest by giving to what is below it, not by guarding its top.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Where does the view come from: a time you were above, or below?",
+        "Hold the opposite view: in a hard time the top must protect itself first. What arises?"
+      ]
+    }
+  ],
+  "chars": {
+    "剝": {
+      "senses": [
+        "to peel, to skin, to husk",
+        "to strip away; to wear off; to fall (of fruit)"
+      ],
+      "parts": [
+        {
+          "c": "彔",
+          "m": "to carve, to cut; also the sound"
+        },
+        {
+          "c": "刂",
+          "m": "knife"
+        }
+      ],
+      "story": "A knife beside a sign for carving. The dictionary gives 'to split'. The Book of Songs uses the word for knocking dates from the tree in the eighth month. That use is close to the fruit of the top line. The word covers acts that take a covering off: bark, hide, husk, shell. Modern Chinese keeps it in 剝削, 'to exploit', and in 剝皮, 'to skin'.",
+      "shuowen": "裂也。从刀从彔。彔，刻割也。彔亦聲。",
+      "shuowenEn": "To split. From knife and 彔. 彔 is to carve and cut; 彔 also gives the sound."
+    },
+    "碩": {
+      "senses": [
+        "large, great",
+        "full-grown, ripe; eminent"
+      ],
+      "parts": [
+        {
+          "c": "石",
+          "m": "stone; sound"
+        },
+        {
+          "c": "頁",
+          "m": "the head"
+        }
+      ],
+      "story": "A stone and a head. The first sense is a large head, and from that anything large of its kind: a great rat in a well-known song, a great man, a great fruit. It is a word of praise for size and fullness. The modern word for a master's degree, 碩士, uses it. In this line it describes the one fruit that the stripping leaves on the tree.",
+      "shuowen": "頭大也。从頁石聲。",
+      "shuowenEn": "A large head. From head; 石 gives the sound."
+    },
+    "廬": {
+      "senses": [
+        "a hut, a field shelter",
+        "a simple house; a mourner's hut"
+      ],
+      "parts": [
+        {
+          "c": "广",
+          "m": "a building open on one side"
+        },
+        {
+          "c": "盧",
+          "m": "sound; a vessel"
+        }
+      ],
+      "story": "A roof sign over a sound sign. The Shuowen's gloss holds a small calendar: the hut is used in spring and summer and left in autumn and winter. Farmers stayed in it to guard and work the fields. So a hut that is taken apart in the ninth month is in season. Later a 廬 is the plain shelter where a child mourned a parent, and a modest word for one's own home.",
+      "shuowen": "寄也。秋冬去，春夏居。从广盧聲。",
+      "shuowenEn": "A lodging. Left in autumn and winter; lived in during spring and summer. From 广; 盧 gives the sound."
+    },
+    "果": {
+      "senses": [
+        "fruit",
+        "result; indeed, truly; resolute"
+      ],
+      "parts": [
+        {
+          "c": "木",
+          "m": "tree"
+        },
+        {
+          "c": "田",
+          "m": "here: the round fruit drawn on the tree, not 'field'"
+        }
+      ],
+      "story": "A tree with a round thing at its top. The Shuowen says exactly this: it is a picture of fruit on the tree. From fruit comes the sense 'result', as in 結果 and 因果, cause and fruit, which Buddhist translators later used for the outcome of acts. In this line the fruit is a result that is not yet used. What is not eaten stays a seed.",
+      "shuowen": "木實也。从木，象果形在木之上。",
+      "shuowenEn": "The fruit of a tree. From tree; it pictures the shape of fruit on top of the tree."
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "book-of-changes",
+  "account_id": "cb08826ea543ac8c950a73d3a0b982b2",
+  "compatibility_date": "2026-11-01",
+  // Every request is a static file from ./app. Hash router: no SPA fallback, so a missing file is a real 404.
+  // app/.assetsignore keeps the dev phone frame out of the deploy.
+  "main": "worker/index.js",
+  "assets": { "directory": "./app", "binding": "ASSETS" },
+  "routes": [{ "pattern": "yijing.tensor.group", "custom_domain": true }]
+}

@@ -1,0 +1,402 @@
+{
+  "n": 27,
+  "name": {
+    "zh": "頤",
+    "py": "yí",
+    "en": "The Jaws",
+    "literal": "jaw, chin, cheeks; from that, to feed and to be fed"
+  },
+  "title": "Thunder Under the Mountain",
+  "moment": "A mouth opens between a still upper jaw and a moving lower jaw; what goes in and what comes out are watched, and feeding turns from taking toward giving.",
+  "judgment": {
+    "zh": "貞吉。觀頤，自求口實。",
+    "gloss": {
+      "0": "to hold steady; a divining",
+      "1": "in accord",
+      "3": "to watch closely",
+      "4": "the jaws; feeding",
+      "6": "self; from, of itself",
+      "7": "to seek",
+      "8": "mouth",
+      "9": "what fills; solid, real; fruit"
+    },
+    "rendering": [
+      "Holding steady: [[in accord|accord]].",
+      "",
+      "[[Watching the jaws|guan]],",
+      "and [[the mouth that seeks its own filling|kou-shi]]."
+    ]
+  },
+  "image": {
+    "zh": "山下有雷，頤；君子以慎言語，節飲食。",
+    "rendering": [
+      "[[Thunder under the mountain|image-jaws]]: the Jaws.",
+      "",
+      "The cultivated one, in this way, takes care with words",
+      "and keeps measure in drink and food."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初九",
+      "zh": "舍爾靈龜，觀我朵頤，凶。",
+      "gloss": {
+        "0": "to set aside, to let go",
+        "1": "you, your",
+        "2": "numinous, having spirit power",
+        "3": "turtle; the shell used to divine",
+        "5": "to watch",
+        "6": "I, me, my; we, our",
+        "7": "to hang like a flower cluster; to move",
+        "8": "jaw",
+        "10": "out of accord"
+      },
+      "rendering": [
+        "You set aside [[your numinous turtle|turtle]]",
+        "and [[watch my jaws at work|duo-yi]].",
+        "Out of accord."
+      ],
+      "comment": "The first line is firm, at the bottom, the moving line of the thunder trigram. It has its own store, the turtle. It leaves that and stares at another mouth. This is one of the few lines in the book with \"you\" and \"me\" in the Chinese. The Small Image says 亦不足貴也: \"this, too, is not worth prizing.\""
+    },
+    {
+      "label": "六二",
+      "zh": "顛頤，拂經，于丘頤，征凶。",
+      "gloss": {
+        "0": "the crown of the head; to turn over",
+        "1": "jaws, feeding",
+        "3": "to brush against, to go against",
+        "4": "the warp of a loom; the constant",
+        "7": "hill, mound",
+        "10": "to march, to go on campaign",
+        "11": "out of accord"
+      },
+      "rendering": [
+        "[[Jaws turned upside down|dian]].",
+        "[[Brushing against the warp|fu-jing]]:",
+        "[[to the hill, for the jaws|hill]].",
+        "Marching: out of accord."
+      ],
+      "comment": "The second line is open and central, but its partner in the fifth place is open too, so nothing answers it. It looks down to the firm first line for food, which turns the order over. Then it looks up to the hill, the firm top line. The Small Image says 行失類也: \"in going, it loses its kind.\" The line reaches in two directions and sets out on neither footing."
+    },
+    {
+      "label": "六三",
+      "zh": "拂頤，貞凶，十年勿用，无攸利。",
+      "gloss": {
+        "0": "to go against",
+        "1": "jaws, feeding",
+        "3": "to hold steady",
+        "4": "out of accord",
+        "6": "ten",
+        "7": "year, harvest",
+        "8": "do not",
+        "9": "to use, to act"
+      },
+      "rendering": [
+        "Jaws against the grain.",
+        "Holding steady: out of accord.",
+        "[[For ten years, do not use|ten-years]].",
+        "Nowhere is it fitting."
+      ],
+      "comment": "The third line is open in a firm place, at the top of the thunder trigram, where the moving is most restless. The top line answers it, and still the text is severe. Here holding steady does not help: to hold steady in a way of feeding that goes against feeding only sets it harder. The Small Image says 道大悖也: \"the way is greatly crossed.\""
+    },
+    {
+      "label": "六四",
+      "zh": "顛頤吉，虎視眈眈，其欲逐逐，无咎。",
+      "gloss": {
+        "0": "to turn over; the top",
+        "1": "jaws, feeding",
+        "2": "in accord",
+        "4": "tiger",
+        "5": "to look",
+        "6": "to gaze with the eyes near and the intent far",
+        "7": "to gaze with the eyes near and the intent far (doubled)",
+        "10": "wanting",
+        "11": "to chase",
+        "12": "to chase (doubled)",
+        "15": "fault"
+      },
+      "rendering": [
+        "Jaws turned upside down: in accord.",
+        "[[A tiger's gaze, fixed, fixed|tiger]];",
+        "its wanting, chasing, chasing.",
+        "No fault."
+      ],
+      "comment": "The fourth line is open, in its correct place, the first line of the mountain trigram. It opens with the same two characters as line 2 and gets the opposite verdict. It also looks down to the first line. But this line is in the upper jaw. Its looking down is a looking to give. See [[the lower and upper trigrams|pos-split]]. The Small Image says 上施光也: \"above spreads its light.\""
+    },
+    {
+      "label": "六五",
+      "zh": "拂經，居貞吉，不可涉大川。",
+      "gloss": {
+        "0": "to go against",
+        "1": "the warp; the constant",
+        "3": "to stay, to dwell",
+        "4": "to hold steady",
+        "5": "in accord",
+        "9": "to wade across",
+        "11": "river"
+      },
+      "rendering": [
+        "Brushing against the warp.",
+        "Staying, holding steady: in accord.",
+        "[[The great river cannot be crossed|river]]."
+      ],
+      "comment": "The fifth line is open in the ruler's place. The one in the center cannot feed the others from its own store. It leans on the firm line above it. That is against the usual order, and the line says so. Staying is in accord. The large crossing is left to the top line. The Small Image says 順以從上也: \"it yields and follows the one above.\""
+    },
+    {
+      "label": "上九",
+      "zh": "由頤，厲吉，利涉大川。",
+      "gloss": {
+        "0": "from; to depend on; the cause",
+        "1": "jaws, feeding",
+        "3": "the edge, danger",
+        "4": "in accord",
+        "6": "fitting",
+        "7": "to wade across"
+      },
+      "rendering": [
+        "[[What the jaws depend on|you-yi]].",
+        "At the edge: in accord.",
+        "Fitting to cross the great river."
+      ],
+      "comment": "The top line is firm, the upper jaw itself, the still line of the mountain. All four open lines draw on it. To be depended on is to stand at the edge, and the line says both: 厲, then 吉. The crossing that the fifth line could not make is fitting here. The Small Image says 大有慶也: \"there is great cause to celebrate.\""
+    }
+  ],
+  "notes": {
+    "yi-name": {
+      "kind": "gap",
+      "title": "頤: jaw, and feeding",
+      "body": "頤 is a body word: the jaw, the chin, the cheeks. The right side, 頁, is a head. From the body part comes the verb \"to feed, to nourish\", and the later sense \"to care for one's health\". English must pick one. \"Nourishment\" is an abstraction with no bone in it. \"Jaws\" has the bone and loses the care. We keep the jaws, since every line except the fifth names them, and let the notes carry the feeding. The Xugua wing glosses the name in one word: 頤者，養也."
+    },
+    "accord": {
+      "kind": "gap",
+      "title": "吉 and 凶 in this hexagram",
+      "body": "吉, \"in accord\", says an act moves with its time. 凶, \"out of accord\", says it moves against its time. Neither is reward or penalty. This hexagram lays the two words out in a clear pattern. The three lower lines all end in 凶. The three upper lines all have 吉. The text does not say that one group of lines is good. It shows two directions of one act. Feeding that grasps runs against the moment. Feeding that gives runs with it. See [[the two trigrams|pos-split]]."
+    },
+    "guan": {
+      "kind": "gap",
+      "title": "觀頤: who is watching?",
+      "body": "觀 is to look closely and steadily. The Shuowen says 諦視也. It is also the name of hexagram 20. The phrase 觀頤 has no subject and no mood. It can be a command (\"watch the jaws\"), a description (\"the jaws are watched\"), or a topic (\"as for watching the jaws\"). [[Legge|legge-nourish]] writes \"We must look at what we are seeking to nourish\" and adds \"we\" and \"must\". We write \"watching\", which leaves the watcher open. The reader is the one watching, and also the jaws.",
+      "src": [
+        "Shuowen Jiezi, 見部"
+      ]
+    },
+    "kou-shi": {
+      "kind": "gap",
+      "title": "自求口實",
+      "body": "Four characters: \"self\", \"seek\", \"mouth\", \"filling\". 實 is what is solid and real, and also fruit and grain. 口實 is food, what fills a mouth. In later Chinese the same two characters mean \"a pretext, something to talk about\", so the phrase can point at words as well as food. 自 can mean \"by oneself\" or \"of itself\". [[The Tuan|tuan]] reads the phrase as a test: 觀其自養也, \"watch how it feeds itself.\" The Zhouyi line gives no test. It sets the mouth and its seeking in view."
+    },
+    "image-jaws": {
+      "kind": "image",
+      "title": "The Figure Is a Mouth",
+      "body": "Look at the six lines: firm at the bottom, four open lines, firm at the top. It is a drawing of an open mouth, and readers have long seen it that way. The lower trigram is thunder (震), which moves. The upper is mountain (艮), which stays. In chewing, the lower jaw moves and the upper jaw is still. The Great Image, a Ten Wings text, then names the two things that pass through a mouth. Words go out, and drink and food come in. It asks for care with both."
+    },
+    "turtle": {
+      "kind": "history",
+      "title": "The Numinous Turtle",
+      "body": "Turtle shells were the highest tool of divination in the Shang and Western Zhou. A diviner drilled the plastron, applied heat, and read the cracks. A 靈龜 is a turtle with spirit power, and old lists rank turtles by size and use. The turtle also lives long on very little food, and later readers made that the point: an inner store that needs nothing from outside. Both senses work in the line. Someone holds a source of knowing, sets it aside, and stares at another's mouth."
+    },
+    "duo-yi": {
+      "kind": "gap",
+      "title": "朵頤, and \"you\" and \"me\"",
+      "body": "朵 is a hanging cluster of flowers. 朵頤 is a jaw that hangs or moves. Old glosses say \"to move\", so the phrase is chewing: \"watch my jaws work.\" Legge takes the hanging jaw as the watcher's own: \"look at me till your lower jaw hangs down.\" We follow the first reading. The line also has 爾, \"you\", and 我, \"me\". The Chinese does not say who speaks. Commentators have named the top line, the fourth line, or the diviner. We keep the pronouns and add no speaker."
+    },
+    "dian": {
+      "kind": "gap",
+      "title": "顛頤: upside down",
+      "body": "顛 is the crown of the head. As a verb it means to turn over, so that the top is at the bottom. 顛頤 is feeding turned over: the higher looks to the lower for food. The phrase opens line 2 and line 4. Line 2 ends [[out of accord|accord]] and line 4 is in accord. One phrase, two results. The Zagua wing uses the same word 顛 for the next hexagram: 大過，顛也. The two figures are tied by this word. See [[the pair note|pair-daguo]]."
+    },
+    "fu-jing": {
+      "kind": "gap",
+      "title": "拂經: against the warp",
+      "body": "The Shuowen defines 拂 as 過擊也, \"a blow in passing\": to brush against, and so to go against. It defines 經 as 織也, \"weaving\". 經 is the warp, the fixed long threads of a loom, and from that the constant rule and, later, a classic book. Legge writes \"contrary to what is regular and proper\". The image is physical. A hand moves across the set threads. The phrase stands in lines 2 and 5, the two center lines, and both look for food in an unusual direction.",
+      "src": [
+        "Shuowen Jiezi, 手部 and 糸部"
+      ]
+    },
+    "hill": {
+      "kind": "gap",
+      "title": "于丘頤: an unclear phrase",
+      "body": "Three characters: \"at\" or \"to\", \"hill\", \"jaws\". The traditional reading takes the hill as the firm top line, high and far away: the second line seeks food from the hill. The phrase can also be cut with the words before it: \"going against the constant at the hill.\" Bronze Age readings take the hill as a real place, perhaps a mound where offerings were set. We write \"to the hill, for the jaws\" and keep the word order. This is one of the lines we are least sure of."
+    },
+    "ten-years": {
+      "kind": "gap",
+      "title": "十年勿用",
+      "body": "勿用, \"do not use\", is a direct instruction, one of the few in the Zhouyi. It first appears in the bottom line of hexagram 1. \"Ten years\" is a full round number: a whole cycle, not a count. 年 in early Chinese is also the harvest. The line does not say that the trouble lasts ten years as a sentence passed. It says that this way of feeding has no use in it, however long it is held. Holding it steady is the very thing that is out of accord."
+    },
+    "tiger": {
+      "kind": "wordplay",
+      "title": "眈眈, 逐逐",
+      "body": "Two doubled words sit side by side. 眈眈 is the tiger's stare. The Shuowen defines 眈 as 視近而志遠, \"the eyes are near and the intent is far\", and quotes this line. 逐逐 is \"chase, chase\": wanting that follows wanting. The doubling makes the sound of steady hunger. The surprise is the verdict: no fault. The tiger's appetite is not blamed. In the upper trigram this wanting looks downward in order to feed others, and the text lets it be as strong as a tiger's.",
+      "src": [
+        "Shuowen Jiezi, 目部"
+      ]
+    },
+    "river": {
+      "kind": "gap",
+      "title": "Two verdicts on the river",
+      "body": "涉大川, \"crossing the great river\", is the book's phrase for a large and risky undertaking, and first a real ford. This hexagram uses it twice, in neighboring lines, with opposite answers. Line 5: it cannot be crossed. Line 6: fitting to cross. The lines are next to each other in one moment. The difference is where the food comes from. The fifth line depends. The top line is [[depended on|you-yi]]. The text does not rank them. Each answer fits its place."
+    },
+    "you-yi": {
+      "kind": "gap",
+      "title": "由頤",
+      "body": "由 is \"from\", \"by way of\", and \"to depend on\". 由頤 is two characters: \"from\" and \"jaws\". It can read \"the jaws depend on this one\", or \"feeding comes from here\", or \"following the jaws\". The traditional reading is the first: the top line is the source of feeding for the whole figure. We write \"what the jaws depend on\". The English needs a verb and a \"what\". The Chinese has only the relation. Hexagram 16 has a line of the same shape: 由豫."
+    },
+    "pos-split": {
+      "kind": "position",
+      "title": "Lower jaw, upper jaw",
+      "body": "The lower trigram is thunder: movement. Its three lines all end out of accord. The upper trigram is mountain: stillness. Its three lines are all in accord. The traditional reading says the lower lines seek food for themselves and the upper lines feed others. It is one mouth. A lower jaw without an upper jaw chews nothing. The two firm lines, 1 and 6, are the two jawbones. Line 1 moves and line 6 holds, and the bite needs both. The pattern shows two phases of one act. It does not show two kinds of people."
+    },
+    "tuan": {
+      "kind": "wings",
+      "title": "The Tuan: watch what is fed",
+      "body": "The Tuan turns the judgment into two questions. 觀其所養也: \"watch what it feeds.\" 觀其自養也: \"watch how it feeds itself.\" Then it widens the frame: 天地養萬物，聖人養賢，以及萬民, \"sky and earth feed the ten thousand things; the sage feeds the worthy, and so reaches the ten thousand people.\" It ends 頤之時大矣哉: \"great indeed is the time of the Jaws.\" This is the Ten Wings layer. The jaw of the old text has become a cosmos that feeds, with government inside it."
+    },
+    "pair-daguo": {
+      "kind": "pair",
+      "title": "頤 and 大過",
+      "body": "Turned upside down, this figure is unchanged: a mouth is a mouth from either side. So its partner is its opposite, with every line changed: 28, 大過, Great Exceeding. Here two firm lines hold four open ones, an empty mouth. There four firm lines sit between two open ones, a beam too heavy for its ends. Empty and overfull make one pair. The Xugua wing joins them: 不養則不可動，故受之以大過, \"without feeding there can be no moving.\" Feeding leads to weight, and weight leads back to need."
+    },
+    "legge-nourish": {
+      "kind": "legge",
+      "title": "Legge's \"proper aliment\"",
+      "body": "Legge's judgment reads: \"We must look at what we are seeking to nourish, and by the exercise of our thoughts seek for the proper aliment.\" The Chinese is seven characters with no \"we\", no \"must\", no \"thoughts\", and no \"proper\". He follows Cheng Yi and Zhu Xi, who read the hexagram as moral nourishment: feed what is right, by right means. That reading is the Tuan's, and it is a real part of the book's history. It moves the line from a mouth to a conscience."
+    },
+    "practice-mouth": {
+      "kind": "practice",
+      "title": "One meal, one sentence",
+      "body": "Take the Great Image as a trial for one day. At one meal, watch the jaw. Feel the lower jaw move and the upper stay. Notice the moment the wanting for the next bite arrives before this bite is done: that is 逐逐. Later, in one conversation, watch the same mouth before words leave it. Notice the wanting to speak. The image asks for care and measure. It does not ask for less food or fewer words."
+    }
+  },
+  "lenses": {
+    "ground": "[[頤|yi-name]] is the jaw. The text names it seven times. They show a turtle shell set aside, a hill, a tiger staring at prey, a river that cannot be crossed and then can. In the Western Zhou, who ate what was the visible order of the world: the ancestors were fed first, then the king, then each rank from the one above. Lines about jaws \"upside down\" and \"against the warp\" are about that order being crossed. The [[numinous turtle|turtle]] in line 1 is the diviner's own tool, here inside a divination text.",
+    "flow": "The Xugua wing sets the order: 物畜然後可養, \"when things are reared, they can be fed.\" After the storing of 26 comes the mouth. Inside the figure the movement runs from the lower jaw to the upper. The first line leaves its own store and stares. Lines 2 and 3 reach and fail. At line 4 the same reaching turns, and [[the tiger's wanting|tiger]] is without fault. At the top, the one who feeds stands at the edge. Then the figure fills completely and becomes [[大過|pair-daguo]], too much weight on the beam.",
+    "inner": "Watch wanting itself. The first line has enough and looks away from it, at another mouth. That movement, away from what is here toward what someone else has, is the whole lower trigram. The hexagram does not say that wanting is a fault. Line 4 wants like a tiger. What changes is the direction: [[grasping and giving|pos-split]] are the same jaws. And the watcher in 觀頤 is not outside the mouth. Watching the jaws is the jaws becoming still for a moment, the upper trigram appearing in the lower.",
+    "relating": "Every household and team has a feeding order: who provides, who depends, who is expected to ask and who must never ask. Lines 2 and 5 go [[against the warp|fu-jing]]. A parent leans on a child. A leader depends on an elder who holds no office. The text does not condemn it. For line 5 it says: stay, hold steady, and do not start the big crossing. The top line carries everyone, and the text names its danger first. Ask of any relation: who is the upper jaw here, and is that one fed?",
+    "body": "Put a hand on the jaw and chew. The lower jaw is the only part that moves; the skull stays. Many people hold the jaw tight through the day and through the night. Let the lower jaw hang by its own weight, the 朵 of [[line 1|duo-yi]], with the lips closed and the teeth apart. Breathe through the nose. When the jaw lets go, the neck and the belly often follow. For a longer trial, see [[one meal, one sentence|practice-mouth]]."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "觀頤，自求口實",
+      "body": "Legge expands the judgment into a sentence of duty: \"We must look at what we are seeking to nourish, and by the exercise of our thoughts seek for the proper aliment.\" He follows the Song commentators, for whom the hexagram is about nourishing virtue and nourishing the people. He sees correctly that the Tuan asks two questions, what is fed and how. His word \"aliment\" and his added \"must\" make an instruction out of a phrase that only says \"watching the jaws\"."
+    },
+    {
+      "who": "wilhelm",
+      "on": "the name 頤",
+      "body": "Wilhelm's name for the hexagram is commonly cited with a double form: the corners of the mouth, and providing nourishment. The double name keeps both the body part and the act, which a single English word cannot do. His commentary follows the tradition closely: the lower three lines feed themselves, the upper three feed others, and the measure of a person is what part of the self that person feeds. This makes the pattern of verdicts clear. It also reads the six lines as six kinds of person."
+    },
+    {
+      "who": "kunst",
+      "on": "靈龜 and the jaw lines",
+      "body": "Bronze Age readings, such as Kunst's and Rutt's, keep the jaw as a jaw. They take the turtle of line 1 as the divination shell and ask what omen a hanging or moving jaw would be. The moral scheme of self-feeding and other-feeding belongs, on this view, to the later commentaries. The reading recovers a concrete scene. It has less to say about why lines 2 and 4 share a phrase and differ in verdict."
+    },
+    {
+      "who": "ritsema",
+      "on": "顛 and 拂",
+      "body": "A concordance method gives each Chinese word one English word in every place. Applied here, it lets a reader see that 顛 in lines 2 and 4 is the same word, and that 拂 joins lines 2, 3, and 5. The pattern of the hexagram becomes visible without commentary. The cost is English that does not read as speech, and one fixed word cannot show that the \"upside down\" of line 2 runs against the moment and the \"upside down\" of line 4 runs with it."
+    }
+  ],
+  "questions": [
+    {
+      "id": "what-feeds",
+      "claim": "What a person takes in, through the mouth, eyes, and ears, becomes that person.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "What did you take in today, apart from food? Who chose it?",
+        "Hold the opposite view for a minute: what goes in matters little; a strong nature digests anything. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "own-turtle",
+      "claim": "Looking at what another has, a person stops using what is already in hand.",
+      "prompts": [
+        "Do you agree or disagree? Where did it last happen?",
+        "What is your \"numinous turtle\": a skill, a practice, a way of knowing that you set aside?",
+        "Hold the opposite: watching others eat is how anyone learns what is good. What arises?",
+        "Where does your view of envy come from?"
+      ]
+    },
+    {
+      "id": "feeding-others",
+      "claim": "The same hunger is out of accord when it grasps and in accord when it feeds others.",
+      "prompts": [
+        "Do you agree, or is that too neat?",
+        "Think of someone who feeds many people. Is that person fed?",
+        "Hold the view of 大過: carrying everyone is a beam that sags. What arises?"
+      ]
+    }
+  ],
+  "chars": {
+    "頤": {
+      "senses": [
+        "jaw, chin, cheeks",
+        "to feed, to nourish, to care for"
+      ],
+      "parts": [
+        {
+          "c": "頁",
+          "m": "head; the left side is the older form of the word, commonly explained as a picture of the chin"
+        }
+      ],
+      "story": "The right side is a head. The left side is commonly explained as an old picture of the chin or jaw, to which the head was added later to make the meaning plain. The word moved from the body part to its work: to chew, to feed, to nourish. In later Chinese 頤養 means to rest and care for one's health in old age, and the Summer Palace in Beijing is 頤和園, the garden of nourished harmony. The hexagram keeps the bone and the care together."
+    },
+    "眈": {
+      "senses": [
+        "to gaze steadily with far intent",
+        "(doubled) the stare of a tiger"
+      ],
+      "parts": [
+        {
+          "c": "目",
+          "m": "eye"
+        },
+        {
+          "c": "冘",
+          "m": "gives the sound"
+        }
+      ],
+      "story": "The Shuowen defines the word with a small portrait: the eyes are on something near while the mind is on something far. It then quotes line 4 of this hexagram. The phrase 虎視眈眈 passed into everyday Chinese as an idiom for watching something with greedy intent. In the line itself the stare carries no blame. The idiom took the tiger and dropped the verdict.",
+      "shuowen": "視近而志遠。从目冘聲。《易》曰：“虎視眈眈。”",
+      "shuowenEn": "Looking at what is near with the intent on what is far. From 目, with 冘 as the sound. The Changes says: \"a tiger's gaze, fixed, fixed.\""
+    },
+    "拂": {
+      "senses": [
+        "to brush past, to strike in passing",
+        "to go against, to cross"
+      ],
+      "parts": [
+        {
+          "c": "扌",
+          "m": "hand"
+        },
+        {
+          "c": "弗",
+          "m": "not; gives the sound"
+        }
+      ],
+      "story": "A hand, and the word \"not\" as the sound. The Shuowen's gloss is a glancing blow. From brushing past comes brushing off (dust from a sleeve) and going against (a rule, a wish). The hexagram uses the word three times, in lines 2, 3, and 5. It is a light word. The feeding in those lines does not smash the order. It rubs across it.",
+      "shuowen": "過擊也。从手弗聲。",
+      "shuowenEn": "To strike in passing. From 手, with 弗 as the sound."
+    },
+    "經": {
+      "senses": [
+        "the warp threads of a loom",
+        "the constant; a rule; a classic text; to pass through"
+      ],
+      "parts": [
+        {
+          "c": "糸",
+          "m": "silk thread"
+        },
+        {
+          "c": "巠",
+          "m": "gives the sound; commonly explained as threads stretched on a frame"
+        }
+      ],
+      "story": "On a loom the warp threads are set first and stay fixed, and the weft passes across them. So 經 came to mean what stays constant, and then the books that stay: the Changes itself is the 易經. In lines 2 and 5 the word is still close to the loom. To go against the 經 is to move a hand across the fixed threads.",
+      "shuowen": "織也。从糸巠聲。",
+      "shuowenEn": "Weaving. From 糸, with 巠 as the sound."
+    }
+  }
+}

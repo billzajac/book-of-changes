@@ -1,0 +1,48 @@
+// About: the translation's approach, the two layers of the book, the term table, the translators.
+import { h } from '../core/ui.js';
+import { getTranslators } from '../text/data.js';
+import { openTranslator } from './hexagram.js';
+
+const TERMS = [
+  ['吉', 'in accord', 'good fortune', 'Whether an act moves with the time. Not luck, not reward.'],
+  ['凶', 'out of accord', 'misfortune, evil', 'The act goes against the grain of the moment. Not sin, not punishment.'],
+  ['貞', 'holding steady', 'firm and correct; perseverance', 'In the oldest inscriptions the word means “to divine, to test”. Later it became a virtue.'],
+  ['亨', 'flowing through', 'success, penetrating', '亨 and 享 (“to offer, to be received”) were one word. The offering goes through.'],
+  ['君子', 'the cultivated one', 'the superior man', 'Once a lord’s son; then a person of cultivation. Not gendered, not a rank of souls.'],
+  ['陽 / 陰 lines', 'firm / open', 'strong / weak; male / female', 'Two ways of moving, each turning into the other. Neither is better.'],
+];
+
+export async function aboutView(sectionId) {
+  const tr = await getTranslators();
+  const root = h('article', { class: 'about' },
+    h('h1', { text: 'About this translation' }),
+    h('p', { class: 'lede', text: 'The Book of Changes is a book of moments. Each hexagram names a time, a configuration of forces already turning into the next. This rendering tries to keep it that way.' }),
+    h('section', {}, h('h2', { text: 'The frame we leave out' }),
+      h('p', { text: 'Most English versions were made inside a frame that is not in the Chinese: a moral contest of good and evil, a soul that stands apart from the world and is judged, a fate that is fixed, a God who rewards. Legge was a Victorian missionary and a careful scholar. Wilhelm wove the book into Song-dynasty moral philosophy, and Jung read it as a mirror of the psyche. Each frame sees something real. Each also adds words that the Chinese does not have.' }),
+      h('p', { text: 'Here, the person and the situation are one field. The lines often have no subject, so we add none. Firm and open lines are not ranked. The words for “in accord” and “out of accord” say whether an act moves with the time. Where English forces a choice, a note says so.' })),
+    h('section', {}, h('h2', { text: 'Six words, two ways' }),
+      h('div', { class: 'scroll-x' }, h('table', { class: 'terms' },
+        h('thead', {}, h('tr', {}, h('th', { text: 'Chinese' }), h('th', { text: 'Here' }), h('th', { text: 'Often' }), h('th', { text: 'Why' }))),
+        h('tbody', {}, TERMS.map(([z, ours, often, why]) => h('tr', {}, h('td', { lang: 'zh-Hant', text: z }), h('td', {}, h('b', { text: ours })), h('td', { class: 'muted', text: often }), h('td', { text: why }))))))),
+    h('section', {}, h('h2', { text: 'Two books in one' }),
+      h('div', { class: 'layers' },
+        h('div', { class: 'layer-card' }, h('h3', {}, 'The Zhouyi ', h('span', { lang: 'zh-Hant', text: '周易' })), h('p', { class: 'muted small', text: 'Western Zhou, commonly dated 9th–8th c. BCE' }),
+          h('p', { text: 'The names, the judgments, the line statements. A diviner’s book: omens, sacrifices, journeys, hunts, marriages, war, many lines in rhyme.' })),
+        h('div', { class: 'layer-card' }, h('h3', {}, 'The Ten Wings ', h('span', { lang: 'zh-Hant', text: '十翼' })), h('p', { class: 'muted small', text: 'Warring States to early Han' }),
+          h('p', { text: 'Commentaries that read the old text as cosmology and ethics. Tradition gives them to Confucius; modern scholars do not. The Great Image on each page comes from here.' }))),
+      h('p', { class: 'muted small', text: 'Each page marks which layer you are reading. Notes of kind “The Ten Wings” show what the commentary makes of a line; notes of kind “History” show the Bronze Age scene.' })),
+    h('section', { id: 'translators' }, h('h2', { text: 'The translators' }),
+      h('p', { text: 'Every note marked “Translators” compares a choice. We quote Legge (1882, public domain). Translators still in copyright are described in our own words, never quoted.' }),
+      h('ul', { class: 'tr-list' }, Object.entries(tr.translators).sort((a, b) => a[1].year - b[1].year).map(([id, p]) => h('li', {},
+        h('button', { type: 'button', class: 'tr-who', onclick: () => openTranslator(id, tr) }, h('span', { class: 'yr', text: String(p.year) }), ` ${p.name}`),
+        h('span', { class: 'chip', text: tr.schools[p.school]?.name || '' }))))),
+    h('section', {}, h('h2', { text: 'Sources' }),
+      h('ul', { class: 'small' },
+        h('li', { text: 'Chinese text: the received Zhouyi with the Ten Wings, from Wikisource (周易). The classical text is in the public domain.' }),
+        h('li', { text: 'Legge: The Yî King, Sacred Books of the East vol. 16 (Oxford, 1882). Hexagrams 1–31 from the Wikisource transcription; 32–64 from an OCR scan on archive.org, lightly cleaned.' }),
+        h('li', { text: 'Character data: Unicode Unihan; the Shuowen Jiezi (c. 100 CE).' }),
+        h('li', { text: 'The English renderings, notes, and commentary are new (2026).' }))),
+  );
+  if (sectionId) queueMicrotask(() => root.querySelector(`#${CSS.escape(sectionId)}`)?.scrollIntoView());
+  return root;
+}

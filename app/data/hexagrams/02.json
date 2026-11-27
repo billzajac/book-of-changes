@@ -1,0 +1,486 @@
+{
+  "n": 2,
+  "name": {
+    "zh": "坤",
+    "py": "kūn",
+    "en": "Earth Yielding",
+    "literal": "earth; to give way; to bear a crop"
+  },
+  "title": "Frost Underfoot, Ice to Come",
+  "moment": "Six open lines: the ground takes in what arrives, carries it, and brings it to an end, until the open itself grows hard and meets its other.",
+  "judgment": {
+    "zh": "元亨。利牝馬之貞。君子有攸往，先迷後得主。利西南得朋，東北喪朋。安貞，吉。",
+    "gloss": {
+      "0": "source; head; first",
+      "1": "to flow through; an offering received",
+      "3": "fitting",
+      "4": "female of an animal",
+      "5": "horse",
+      "7": "to hold steady; to divine",
+      "9": "lord",
+      "10": "child",
+      "12": "a place where",
+      "13": "to go",
+      "15": "ahead, first",
+      "16": "to lose the way",
+      "17": "behind, after",
+      "18": "to get, to find",
+      "19": "host, master, the one who leads",
+      "21": "fitting (it takes what follows: in the southwest)",
+      "22": "west",
+      "23": "south",
+      "25": "companions; a string of cowrie shells",
+      "27": "east",
+      "28": "north",
+      "29": "to lose",
+      "32": "at rest, settled",
+      "35": "in accord"
+    },
+    "rendering": [
+      "[[Source. Flowing through.|yuanheng]]",
+      "Fitting: [[the mare's steadiness|mare]].",
+      "",
+      "[[The cultivated one|junzi]] has [[somewhere to go|youwang]].",
+      "[[Ahead: lost. Behind: a lead is found.|xian-hou]]",
+      "",
+      "Fitting in [[the southwest: companions gained.|southwest]]",
+      "Northeast: companions lost.",
+      "",
+      "[[Settled and steady: in accord.|anzhen]]"
+    ]
+  },
+  "image": {
+    "zh": "地勢坤，君子以厚德載物。",
+    "rendering": [
+      "The lie of the earth: [[yielding|kun-name]].",
+      "So the cultivated one, with [[deep capacity|de]],",
+      "carries all things."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初六",
+      "zh": "履霜，堅冰至。",
+      "gloss": {
+        "0": "to tread on; a shoe",
+        "1": "frost",
+        "3": "hard",
+        "4": "ice",
+        "5": "to arrive"
+      },
+      "rendering": [
+        "Treading on [[frost|frost]]:",
+        "hard ice arrives."
+      ],
+      "comment": "The first open line is at the bottom, where things begin. A foot feels the first thin frost of autumn. The line then states what frost belongs to: the hard ice of winter. It gives no verdict and no order. It does not say that ice is bad. It shows how the open takes in a small sign and reads the whole season in it. The [[Ten Wings|frost-wings]] turn this into a lesson on causes."
+    },
+    {
+      "label": "六二",
+      "zh": "直方大，不習无不利。",
+      "gloss": {
+        "0": "straight",
+        "1": "square; a region, the land",
+        "2": "great",
+        "4": "not",
+        "5": "to repeat, to practice (a bird trying its wings)",
+        "6": "there is no",
+        "7": "not",
+        "8": "fitting"
+      },
+      "rendering": [
+        "[[Straight, square, great.|zhifangda]]",
+        "[[Unrehearsed|buxi]], and nothing is unfitting."
+      ],
+      "comment": "The second place is the center of the lower trigram, and an open line is [[in its own kind of place|second-place]]. This is the line where earth is most itself. Three words describe ground: it runs straight, it has four sides, it is wide. Nothing here has been practiced. The earth does not rehearse how to carry a seed. The line says that such unpracticed action fits everywhere. Its [[end word rhymes|rhyme]] with the other lines."
+    },
+    {
+      "label": "六三",
+      "zh": "含章，可貞。或從王事，无成有終。",
+      "gloss": {
+        "0": "to hold in the mouth, to contain",
+        "1": "a pattern, a finished piece",
+        "3": "can, may",
+        "4": "to hold steady; to divine",
+        "6": "perhaps; someone",
+        "7": "to follow",
+        "8": "king",
+        "9": "work, service",
+        "11": "there is no",
+        "12": "to complete; an achievement",
+        "13": "there is",
+        "14": "an end, a carrying through"
+      },
+      "rendering": [
+        "[[Pattern held within|hanzhang]]:",
+        "this can hold steady.",
+        "Perhaps following the king's work:",
+        "[[no achievement; there is completion|wucheng]]."
+      ],
+      "comment": "The third place is the top of the lower trigram, a place of exposure. The line answers with something kept inside: a pattern that does not need to be shown yet. Then it gives a second scene, with 'perhaps': service in someone else's work. The four last characters are a pair. No success is counted as one's own, and the work is carried to its end. The line does not rank these. Both are true of ground."
+    },
+    {
+      "label": "六四",
+      "zh": "括囊，无咎无譽。",
+      "gloss": {
+        "0": "to tie up, to bind",
+        "1": "a sack",
+        "3": "there is no",
+        "4": "fault",
+        "5": "there is no",
+        "6": "praise"
+      },
+      "rendering": [
+        "[[A sack, tied shut.|sack]]",
+        "No fault. No praise."
+      ],
+      "comment": "The fourth place is the first of the upper trigram, close to the center above and without a center of its own. The picture is one object: a sack with its mouth bound. Nothing gets out and nothing gets in. The verdict is exact. A closed sack earns no blame, and it earns no praise either. The line does not say whether to open it. It names a time when holding closed is the whole act."
+    },
+    {
+      "label": "六五",
+      "zh": "黃裳，元吉。",
+      "gloss": {
+        "0": "yellow, the color of soil",
+        "1": "the lower garment, a skirt",
+        "3": "source",
+        "4": "in accord"
+      },
+      "rendering": [
+        "[[A yellow lower garment.|yellow-skirt]]",
+        "[[In accord at the source.|yuanji]]"
+      ],
+      "comment": "The fifth place is the ruler's place and the center of the upper trigram. In Sky Moving a dragon flies here. In Earth Yielding the image is a garment: yellow, the color of soil, and worn below the waist. The highest place is held with the color of the middle and the garment of the lower body. The line gives the fullest verdict in the hexagram. Height and lowness are in one figure, and that is in accord at the source."
+    },
+    {
+      "label": "上六",
+      "zh": "龍戰于野，其血玄黃。",
+      "gloss": {
+        "0": "dragon",
+        "1": "to battle; (old gloss) to join",
+        "2": "at, in",
+        "3": "open country beyond the fields",
+        "5": "their",
+        "6": "blood",
+        "7": "dark, the black-red of the deep sky",
+        "8": "yellow, the color of soil"
+      },
+      "rendering": [
+        "[[Dragons battle in the open country.|dragons-battle]]",
+        "Their blood: [[dark and yellow|xuanhuang]]."
+      ],
+      "comment": "The top place is the limit of the open. Here the dragons of hexagram 1 return, and more than one. The scene is outside all fields and walls. The line gives no verdict. It gives two colors of blood, the color of sky and the color of earth, so both powers are wounded and both are mixed. The open, at its fullest, is as hard as ice, and it meets the firm. The next moment begins in this meeting."
+    },
+    {
+      "label": "用六",
+      "zh": "利永貞。",
+      "gloss": {
+        "0": "fitting",
+        "1": "long, lasting (a river's long flow)",
+        "2": "to hold steady; to divine"
+      },
+      "rendering": [
+        "Fitting: [[steadiness that lasts|yong-six]]."
+      ],
+      "comment": "This extra statement belongs to all six open lines together. When every line moves, Earth Yielding turns into Sky Moving. The text is three characters, and it repeats the judgment's two key words with one new one: lasting. The seventh statement of hexagram 1 took away the head. This one adds length. Open lines that all move do not stop being ground. What fits them is to stay steady through the whole change."
+    }
+  ],
+  "notes": {
+    "yuanheng": {
+      "kind": "gap",
+      "title": "元亨: The Same Opening",
+      "body": "Hexagrams 1 and 2 begin with the same two characters. 元 is the source, the head, what comes first. 亨 was one word with 享, to offer and to be received, and we write 'flowing through'. So the text does not give the sky a great opening and the earth a small one. Both moments are 'source' and both 'flow through'. The Ten Wings mark a difference in tone only: the 彖 says 大哉乾元, 'how great', of the sky's source, and 至哉坤元, 'how complete', of the earth's. The difference comes in the next phrase, with [[the mare|mare]]."
+    },
+    "mare": {
+      "kind": "gap",
+      "title": "利牝馬之貞: A Mare's Steadiness",
+      "body": "The Shuowen defines 牝 as 畜母也, 'the mother among livestock'. In hexagram 1 the formula was bare: 利貞. Here six characters fill it: fitting, female-horse's 貞. Readers divide. The commentary tradition reads a quality: the steadiness of a mare, who is strong, covers great distance, and moves with the herd. Bronze Age readings take 貞 as 'divination': a fitting result when the question is about a mare. Both agree on the grammar, and that matters. 利 and 貞 here are one phrase, not two virtues. The animal is a horse, not a cow or a sheep: the open is not slow or passive. It runs.",
+      "src": [
+        "Shuowen Jiezi, 牛部"
+      ]
+    },
+    "junzi": {
+      "kind": "gap",
+      "title": "君子 in the Judgment",
+      "body": "君子 is 'a lord's child': a noble in the Western Zhou, and later a person formed by practice. We write 'the cultivated one', without rank or gender. Legge writes 'the superior man'. In this judgment the word comes from the older layer. A noble has a journey to make, and the diviner says how it goes. In the Great Image the word belongs to the later layer, where it names a person who learns from the shape of the hexagram. It is the same word at two dates, and the app keeps one English term for both."
+    },
+    "youwang": {
+      "kind": "gap",
+      "title": "有攸往: Somewhere to Go",
+      "body": "有攸往 is a set phrase of the diviners: 'there is a place to go to'. It names a journey or an undertaking that is already planned. The question put to the oracle was often this: is it fitting to go? English versions add a will: 'has an undertaking', 'wishes to go somewhere'. Legge writes 'has to make any movement'. The Chinese says only that a destination exists. In this judgment the phrase sets up what follows. There is somewhere to go, and the way to get there is [[not to go first|xian-hou]]."
+    },
+    "xian-hou": {
+      "kind": "gap",
+      "title": "先迷後得主: Ahead and Behind",
+      "body": "The five characters are: first, lost, after, get, host. They can be read in space: one who goes in front loses the way, and one who goes behind finds a leader. They can be read in time: at first lost, later a host is found. Some editors also move the comma and read 後得主利, 'later, the host's gain'. Legge takes the first sense and tightens it: 'if he take the initiative, he will go astray; if he follow, he will find his (proper) lord'. That makes following a duty of rank. The line is about ground. Ground does not lead the rain. It finds its lead in what arrives."
+    },
+    "southwest": {
+      "kind": "history",
+      "title": "Southwest and Northeast",
+      "body": "The pair of directions returns in hexagrams 39 and 40. Two explanations are common. The historical one: the Zhou homeland lay in the west, its allies to the south and west, and the Shang power to the east and north. The later one, from the Ten Wings' map of the trigrams: the earth trigram sits in the southwest, with the other open trigrams, and the northeast belongs to the mountain. 朋 means 'companions'. In bronze inscriptions it is also a double string of cowrie shells, so some scholars read 'wealth gained, wealth lost'. The line does not call the loss bad. The 彖 says of the northeast: 乃終有慶, 'in the end there is cause for joy'."
+    },
+    "anzhen": {
+      "kind": "gap",
+      "title": "安貞，吉: Settled, Steady, In Accord",
+      "body": "安 shows a woman under a roof: at rest, at home. 貞 is to hold steady, and in the oldest sense to divine. 吉 is our 'in accord'. Most versions write 'good fortune', which makes 吉 a prize from outside. In a divination it answers one question: does this act go with the way the time is moving? Legge reads the phrase as a condition: 'If he rest in correctness and firmness, there will be good fortune.' The Chinese has no 'if' and no 'will'. It sets three words side by side. Being settled, holding steady, and being in accord are shown as one state."
+    },
+    "kun-name": {
+      "kind": "etymology",
+      "title": "坤: The Name",
+      "body": "The Shuowen says: 坤，地也。《易》之卦也。从土从申。'Kun is earth. It is a hexagram of the Changes. From soil (土) and 申.' The Great Image uses the name as a description: the lie of the land is 坤. The Ten Wings gloss the word as 順, to go along with, to follow the grain. We write 'yielding' for its two English senses. Ground gives way under a foot, and ground yields a crop. The Mawangdui silk text is reported to write the name as 川, 'river': another image of something that takes the shape of what it meets and still arrives.",
+      "src": [
+        "Shuowen Jiezi, 土部"
+      ]
+    },
+    "de": {
+      "kind": "gap",
+      "title": "德: Capacity, Not Merit",
+      "body": "The Great Image says 厚德: thick 德. Legge and most versions write 'virtue'. In English that word now means moral merit, a score. Early 德 is closer to the Latin sense of virtue: the power that a thing has by being what it is, and the pull it has on others. The earth's 德 is that it is thick enough to carry everything: mountains, rivers, the dead, the seed. The image asks for depth, not goodness. We write 'capacity'. The line is from the Ten Wings layer, where 德 is also on its way to an ethical sense, so both are present."
+    },
+    "frost": {
+      "kind": "image",
+      "title": "Frost Underfoot",
+      "body": "The Shuowen says of 霜: 喪也。成物者。'It is loss. It is what completes things.' The gloss plays on sound, since 霜 (shuāng) and 喪 (sāng) are close. Frost kills the tender plants, and frost finishes the year's growth. The first verb of the line is 履, to tread: the knowledge comes through the sole of the foot, before any thought. Most versions add a future tense: ice 'will come'. The Chinese says 至, 'arrives'. For the one who reads the frost, the ice is already on its way. The small image names the process: 陰始凝也, 'the open begins to congeal'.",
+      "src": [
+        "Shuowen Jiezi, 雨部"
+      ]
+    },
+    "frost-wings": {
+      "kind": "wings",
+      "title": "The Wings on Frost: Slow Causes",
+      "body": "This is the Ten Wings layer. The 文言 uses the frost line to speak of how disasters grow in a house or a state: 非一朝一夕之故，其所由來者漸矣, 'it is not the matter of one morning or one evening; what it comes from has built up slowly'. The passage turns an image of season into a teaching on moral cause, and it takes the ice as a harm to be stopped early. The Zhouyi line has no such judgment. Ice is what frost becomes. Both readings share one point: the small sign and the large result are one process, seen at two times."
+    },
+    "zhifangda": {
+      "kind": "gap",
+      "title": "直方大: Three Words for Ground",
+      "body": "直 is straight, 方 is square, 大 is great. The old Chinese picture of the world was a round sky over a square earth, so 'square' is the earth's own shape. The 文言 turns the words into ethics: straight within, square in dealings with others. Some Bronze Age readings take 方 as 'the outlying lands', as in hexagram 8, and read the phrase as a scene of travel through territories. Some scholars also doubt the third word, because 大 stands outside the [[rhyme|rhyme]] that ends the other lines. We keep three bare adjectives. English wants a noun for them to describe. The Chinese gives none."
+    },
+    "rhyme": {
+      "kind": "wordplay",
+      "title": "Six Lines on One Rhyme",
+      "body": "The image words of the six lines end on one sound. 霜 shuāng (frost), 方 fāng (square), 章 zhāng (pattern), 囊 náng (sack), 裳 cháng (garment), 黃 huáng (yellow). Modern Mandarin still carries it. Scholars of old Chinese place all six in one rhyme group. So the hexagram of earth is a single rhymed chant, and its objects come in a line: frost, land, pattern, sack, skirt, blood. Rhyme in the Zhouyi often marks old sayings that the diviners took over. No English version can keep this sound, and ours does not try."
+    },
+    "buxi": {
+      "kind": "gap",
+      "title": "不習: Unrehearsed",
+      "body": "The Shuowen defines 習 as 數飛也, 'to fly again and again': a young bird that practices with its wings. From this come 'to repeat' and 'to practice'. 不習 is 'not practiced'. Legge writes 'without repeated efforts'. Others say 'without purpose' or 'without learning'. A second old sense of 習 is to repeat a divination, so some Bronze Age readings take the phrase as 'no second casting is needed'. We write 'unrehearsed'. The earth has not trained to do what it does. This is the open line at its center, and its action comes before any method.",
+      "src": [
+        "Shuowen Jiezi, 習部"
+      ]
+    },
+    "hanzhang": {
+      "kind": "etymology",
+      "title": "含章: Pattern Held Within",
+      "body": "含 is to hold something in the mouth. The Shuowen defines 章 as 樂竟爲一章, 'when the music comes to its end, that is one 章': a finished movement of music, and from there any complete pattern, a design, a seal. So 含章 is a finished pattern kept in the mouth, not yet spoken. The same two characters return in hexagram 44. Legge writes 'keeping his excellence under restraint', which adds a man and a struggle. The image has no strain in it. The small image says the pattern comes out 以時, 'by its time'.",
+      "src": [
+        "Shuowen Jiezi, 音部"
+      ]
+    },
+    "wucheng": {
+      "kind": "wings",
+      "title": "无成有終: No Achievement, Completion",
+      "body": "成 and 終 both mean a finishing. 成 is an achievement that carries a name. 終 is the bare end of a process. The line says there is none of the first and there is the second. The 文言, in the Ten Wings, explains: 地道无成，而代有終也, 'the way of earth claims no achievement, and in another's place brings things to their end'. The same passage then ranks: this is the way of the wife and the minister. That ranking is the commentary's, from its own society. The line states a relation. Starting needs finishing. Hexagram 6 repeats the phrase 或從王事 and leaves out the last two words."
+    },
+    "sack": {
+      "kind": "image",
+      "title": "括囊: The Tied Sack",
+      "body": "The Shuowen glosses 括 as 絜也, to bind, and 囊 as 橐也, a sack. The image is a grain sack with its mouth tied. The 文言 reads it as a time when sky and earth close and the wise person hides, and takes the lesson to be caution in speech. The verdict has two halves: 无咎 and 无譽. 咎 is blame that comes back from an act, and 无咎 says there is none. 譽 is praise, and there is none of that either. The Zhouyi rarely pairs them. Together they mark an act that leaves no trace in the world's accounts.",
+      "src": [
+        "Shuowen Jiezi, 手部",
+        "Shuowen Jiezi, 㯻部"
+      ]
+    },
+    "yellow-skirt": {
+      "kind": "history",
+      "title": "黃裳: The Yellow Lower Garment",
+      "body": "The Shuowen calls 黃 地之色也, 'the color of earth', and writes 裳 in its older form 常, 下帬也, 'the lower skirt'. Zhou court dress had an upper garment (衣) and a lower one (裳). The Zuozhuan tells of a man named Nan Kuai, who planned a revolt, cast this line, and took it as a great sign. An adviser answered him: yellow is the color of the center, and the lower garment is the dress of the one below; the line fits a loyal matter and no other. The story shows how early readers already tied the verdict to the act, not to luck.",
+      "src": [
+        "Shuowen Jiezi, 黃部",
+        "Shuowen Jiezi, 巾部",
+        "Zuozhuan, Duke Zhao year 12"
+      ]
+    },
+    "yuanji": {
+      "kind": "gap",
+      "title": "元吉: In Accord at the Source",
+      "body": "元吉 joins the first word of the book, 元, to the word 吉. Legge writes 'great good fortune', and most versions follow: 元 as a measure of size, 吉 as luck. We keep 元 as 'source': the accord here is not large, it is at the root. The act and the time agree from the beginning. The phrase is rare enough to notice. Twelve hexagrams have it. In this one it comes at the fifth place with the plainest image in the figure, a garment. Hexagram 1 has no 元吉 at all."
+    },
+    "dragons-battle": {
+      "kind": "gap",
+      "title": "龍戰于野: Battle, or Joining",
+      "body": "The Shuowen defines 戰 as 鬬也, 'to fight'. In another entry it quotes this very line and adds: 戰者，接也, 'to battle here is to join'. The entry says that when the open reaches its limit, the firm is born. So an old reading takes the dragons' meeting as contact, even mating, and not only as war. Legge writes 'dragons fighting in the wild'. The 文言 says the open, at its peak, is taken for the firm, and so a fight must come. The line holds both senses. The two powers meet outside every settled place, and both bleed. Neither wins in the text.",
+      "src": [
+        "Shuowen Jiezi, 戈部",
+        "Shuowen Jiezi, 壬部"
+      ]
+    },
+    "xuanhuang": {
+      "kind": "wings",
+      "title": "玄黃: Dark and Yellow",
+      "body": "The Shuowen says 玄 is 黑而有赤色者, black with red in it: the color of the deep sky before dawn. 黃 is the color of soil. Legge writes 'purple and yellow'. The 文言, in the Ten Wings, reads the two colors as the two powers: 夫玄黃者，天地之雜也。天玄而地黃, 'dark-and-yellow is the mixing of sky and earth; sky is dark and earth is yellow'. Later Chinese uses 玄黃 as a name for the whole world. So the blood on the ground is not one side's loss. It is the two colors of everything, mixed.",
+      "src": [
+        "Shuowen Jiezi, 玄部"
+      ]
+    },
+    "yong-six": {
+      "kind": "history",
+      "title": "用六: The Seventh Statement",
+      "body": "Only hexagrams 1 and 2 have a seventh statement. 用六 is 'using the six': six is the number of an open line that moves. It is commonly explained as the text for a casting in which all six lines are moving sixes, so that the figure becomes hexagram 1. 永 pictures the long flow of a river, and 永貞 is steadiness over a long time, or in Bronze Age readings a divination about the long term. The small image says 以大終也, 'it ends in the great': the open, held to its end, turns into the firm. Compare the head that is absent in 用九."
+    },
+    "second-place": {
+      "kind": "position",
+      "title": "The Second Place",
+      "body": "Places in a hexagram count from the bottom. Odd places (1, 3, 5) are called firm places and even places (2, 4, 6) open places. A line is 'in its own kind of place' when an open line stands in an open place. Places 2 and 5 are the centers of the two trigrams. Line two of this hexagram is open, in an open place, at a center, and inside the earth trigram. Commentators since Wang Bi treat it as the line that holds the sense of the whole figure. Line five is also central, and there an open line sits in the ruler's place."
+    },
+    "pair": {
+      "kind": "pair",
+      "title": "坤 and 乾: The First Pair",
+      "body": "Hexagram 2 is hexagram 1 with every line changed. They are the only two pure figures. The 彖 says the sky's source 始, 'begins', the ten thousand things, and the earth's source 生, 'gives them birth'. Neither verb works without the other. Later readers ranked the pair: ruler and minister, husband and wife. The text of the lines does not. It shows what the open does that the firm cannot: read frost, hold a pattern, carry work to its end. It also shows the open's own limit. At the top the open grows hard and [[meets the dragons|dragons-battle]], as the firm in hexagram 1 goes too high. Each turns into the other when all its lines move."
+    },
+    "legge-note": {
+      "kind": "legge",
+      "title": "Legge: Strong and Weak",
+      "body": "Legge opens the seventh statement: '(The lines of this hexagram are all weak and divided, as appears from) the use of the number six.' In hexagram 1 the lines were 'strong and undivided'. The words 'weak' and 'strong' are his English for 柔 and 剛, which the Ten Wings use: soft and hard, as of materials. A soft thing is not a weak thing. Water is soft. Legge's judgment also turns a traveler's omen into a rule of rank, with a 'proper lord' to follow. His literal care still helps: his brackets show that 'proper' is his word, not the text's."
+    }
+  },
+  "lenses": {
+    "ground": "The characters show ground and the things of ground. A mare. A journey with a destination. Frost under a foot. Land that is straight, square, and wide. A pattern kept in the mouth. A sack tied shut. A yellow skirt. Then, in the open country, dragons that bleed in two colors. The [[six image words rhyme|rhyme]]. The judgment speaks like a diviner to a traveling noble: do not go in front; allies lie to the southwest. In the Bronze Age the earth was not an idea. It was the soil that took the seed and the dead, and the yellow loess of the Zhou homeland. The text gives it the same opening words as the sky.",
+    "flow": "The hexagram is a taking-in that becomes a carrying and then a hardening. It starts with the first cold sign. It moves through unforced action, kept pattern, closed storage, and a quiet center. At the top the open has gathered so much that it is solid, and it meets the firm in the wild. The seventh statement shows the turn: when all six lines move, Earth Yielding becomes Sky Moving, its [[pair|pair]]. So the yielding is not a fixed character. It is one phase of a cycle, and it holds winter and the meeting of dragons inside it. Reading a line is finding where in that cycle the moment stands.",
+    "inner": "Nothing in these lines strives. The foot feels frost and the knowledge is there. The second line acts without rehearsal. The third holds a pattern and does not display it. A contemplative reader can take this as a description of awareness before the will arrives: wide, level, and able to carry whatever comes. The text does not make this state the higher one. It shows the limit too. Openness that only gathers becomes ice, and meets its other with blood. What the last statement asks is not more yielding. It asks for steadiness that lasts through the turn. [[Legge's frame|legge-note]] calls these lines weak. The lines do not.",
+    "relating": "The judgment's short advice is about order in movement: in front, lost; behind, a lead appears. In a team this is the one who lets the situation speak first and then finishes what was started. The third line names the cost and the gain: no achievement under one's own name, and the work complete. Much of what holds a family or a group together is of this kind, and it goes uncounted. The fourth line is the time to say nothing. The top line is the warning to both sides: when the one who carries is never met, the meeting comes late, in the open, and both bleed.",
+    "body": "Stand and feel the soles of the feet. The first line begins there: treading. Let the weight go down through the legs into the floor, and notice that the floor answers with the same force. That is the image of the Great Image: thick ground that carries. Soften the knees. Let the breath out fully and wait for the in-breath to come unasked, unrehearsed. Do not hold the chest up. The hexagram's strength is in the lower body: the yellow garment is worn below the waist.",
+    "practice": "For one meeting or one conversation today, do not go first. Let the other person set the direction. Listen for the frost: the small sign in the first minute that tells where the talk is going. Then carry one thing to its end that someone else began, and do not mention that you did it. In the evening, notice what you feel about having no achievement to show."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "先迷後得主",
+      "body": "Legge writes: 'if he take the initiative, he will go astray; if he follow, he will find his (proper) lord'. He follows the Song reading, in which this hexagram is the way of the minister and the wife. His English is clear, and his bracket shows the added word. The reading sees the order that the commentary tradition found here. It hides the plain travel omen underneath, and it fixes a moment of following into a rule about who must always follow."
+    },
+    {
+      "who": "wilhelm",
+      "on": "the name 坤",
+      "body": "Wilhelm's name for this hexagram, commonly cited as 'The Receptive', made 坤 the second Western archetype of the book, the partner of his name for hexagram 1. He stresses that the two are complements and not enemies, which is true to the Ten Wings. But the pairing of an active principle with a receiving one brings a ranking that is hard to remove in English. The mare who runs, the unrehearsed action of line two, and the dragons at the top show an open power that also acts."
+    },
+    {
+      "who": "kunst",
+      "on": "利牝馬之貞",
+      "body": "Bronze Age readings, such as Kunst's and Rutt's, take 貞 as the act of divining and read the phrase as a record: a fitting result in a divination about a mare. On this view the judgment is a list of separate omens: for horse breeding, for a noble's journey, for dealings to the southwest. The reading sees the working manual of a Zhou diviner and removes the later gender doctrine in one step. It sets aside what the mare came to mean for every later Chinese reader: strength that moves with, not against."
+    },
+    {
+      "who": "shaughnessy",
+      "on": "the name 坤",
+      "body": "Shaughnessy translates the Mawangdui silk text, where the name of this hexagram is reported to be written 川, 'river' or 'flow', and where it is paired with a hexagram named with the character for a bolt or key. His work lets a reader see the first pair as two images, not two abstractions. Scholars do not agree on whether 川 is an older name or a variant way of writing the same word. The received name 坤 is the one all later commentary explains."
+    }
+  ],
+  "questions": [
+    {
+      "id": "behind-finds-the-way",
+      "claim": "The one who does not go first often finds the way that the leader misses.",
+      "prompts": [
+        "Do you agree or disagree? Find one case from your own life.",
+        "Where does your view come from: how you were raised, a time you led, a time you were not allowed to?",
+        "Hold the opposite view for a minute, in the voice of Sky Moving: someone must begin. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "no-achievement",
+      "claim": "Work can be complete and good with no one's name on it.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Recall work you finished that another person began or took credit for. What is left of that feeling?",
+        "Hold the opposite view for a minute: unclaimed work teaches others to take. What arises?",
+        "What does your need for praise, or your distrust of it, protect?"
+      ]
+    },
+    {
+      "id": "frost-and-ice",
+      "claim": "The first small sign already holds the whole season that follows.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "What frost are you treading on now, in your body, your work, or a relationship?",
+        "Hold the opposite view for a minute: a sign is only a sign, and seasons can be changed. What arises?",
+        "Do you tend to read too much into small signs, or too little? Where did you learn that?"
+      ]
+    }
+  ],
+  "chars": {
+    "坤": {
+      "senses": [
+        "the name of hexagram 2 and of the earth trigram",
+        "earth, ground",
+        "the yielding (Ten Wings gloss: 順)"
+      ],
+      "parts": [
+        {
+          "c": "土",
+          "m": "soil"
+        },
+        {
+          "c": "申",
+          "m": "to stretch out; the ninth of the twelve branches"
+        }
+      ],
+      "story": "The Shuowen explains the right side by the calendar system of its own time: the position of earth is at 申, the branch of the southwest. That matches the judgment's 'southwest'. The character is not found in the oldest inscriptions, and the silk manuscript is reported to write the name as 川, 'river'. The name the tradition kept shows soil, stretched out.",
+      "shuowen": "地也。《易》之卦也。从土从申。土位在申。",
+      "shuowenEn": "Earth. A hexagram of the Changes. From 土 and from 申. The position of earth is at 申."
+    },
+    "霜": {
+      "senses": [
+        "frost, hoarfrost",
+        "white, as of hair (later)"
+      ],
+      "parts": [
+        {
+          "c": "雨",
+          "m": "rain: weather that falls"
+        },
+        {
+          "c": "相",
+          "m": "sound (xiāng)"
+        }
+      ],
+      "story": "The Shuowen's gloss is a play on sound and a two-sided thought. Frost is loss, and frost is what brings things to completion. Grain ripens under the first frosts and the green world dies under them. The line in the Changes uses frost in the same way: an ending that is also a finishing, felt first through the foot.",
+      "shuowen": "喪也。成物者。从雨相聲。",
+      "shuowenEn": "Loss. That which completes things. From 雨; 相 gives the sound."
+    },
+    "牝": {
+      "senses": [
+        "female of an animal",
+        "a mare, a cow (with the animal's name)",
+        "a valley, a hollow (in later texts)"
+      ],
+      "parts": [
+        {
+          "c": "牛",
+          "m": "ox, cattle"
+        },
+        {
+          "c": "匕",
+          "m": "sound; also an old sign for the female"
+        }
+      ],
+      "story": "The Shuowen supports its entry with a line from the Changes: 'raising female cattle: in accord', the judgment of hexagram 30. So the dictionary itself ties the word to the book. In this hexagram the animal is a horse, the fastest and strongest animal the Zhou kept. The open power is pictured as a mother animal that covers ground.",
+      "shuowen": "畜母也。从牛匕聲。",
+      "shuowenEn": "The mother among livestock. From 牛; 匕 gives the sound."
+    },
+    "黃": {
+      "senses": [
+        "yellow",
+        "the color of soil; the color of the center"
+      ],
+      "parts": [
+        {
+          "c": "田",
+          "m": "field (the Shuowen's analysis)"
+        },
+        {
+          "c": "炗",
+          "m": "an old form of 光, light; also the sound"
+        }
+      ],
+      "story": "The Shuowen reads the character as field and light, and defines yellow by the ground. The soil of the Zhou homeland on the loess plateau is yellow, and so is the river that carries it. In the later scheme of five colors, yellow is the center. The fifth line dresses the ruler's place in this color, below the waist.",
+      "shuowen": "地之色也。从田从炗，炗亦聲。炗，古文光。",
+      "shuowenEn": "The color of earth. From 田 and from 炗; 炗 also gives the sound. 炗 is the old form of 光."
+    }
+  }
+}

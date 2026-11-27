@@ -1,0 +1,409 @@
+{
+  "n": 35,
+  "name": {
+    "zh": "晉",
+    "py": "jìn",
+    "en": "Advancing",
+    "literal": "to go forward, to rise; the sun coming up"
+  },
+  "title": "Brightness Comes Out over the Earth",
+  "moment": "The sun clears the horizon and climbs: an advance that is carried by welcome from above, and that hardens into horns at its top.",
+  "judgment": {
+    "zh": "康侯用錫馬蕃庶，晝日三接。",
+    "gloss": {
+      "0": "Kang, a place and title; also: peace, health",
+      "1": "lord, marquis",
+      "2": "to use; thereby",
+      "3": "read 賜: to grant, a gift from above",
+      "4": "horse",
+      "5": "to multiply, to breed; many",
+      "6": "a multitude",
+      "8": "daytime",
+      "9": "sun, day",
+      "10": "three",
+      "11": "to receive, to meet, to join"
+    },
+    "rendering": [
+      "[[The Lord of Kang|kang-hou]] is [[granted horses|xi-ma]],",
+      "[[many, a multitude|fan-shu]].",
+      "In one day, [[three audiences|three]]."
+    ]
+  },
+  "image": {
+    "zh": "明出地上，晉；君子以自昭明德。",
+    "rendering": [
+      "[[Brightness comes out over the earth|sunrise]]: Advancing.",
+      "The cultivated one, unaided,",
+      "makes [[the bright power|ming-de]] plain."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初六",
+      "zh": "晉如，摧如，貞吉。罔孚，裕无咎。",
+      "gloss": {
+        "0": "to advance, to rise",
+        "1": "-like; a suffix of manner",
+        "3": "to break, to push back",
+        "6": "to hold steady",
+        "7": "in accord",
+        "9": "there is no; a net",
+        "10": "trust",
+        "12": "ample, with room",
+        "14": "fault, blame"
+      },
+      "rendering": [
+        "[[Advancing, and thrown back|ru]].",
+        "Holding steady: [[in accord|ji]].",
+        "[[No trust yet|wang-fu]]:",
+        "with room, [[no fault|wu-jiu]]."
+      ],
+      "comment": "The beginning line is open and at the bottom of the earth trigram, far from the light. The first step forward is pushed back. The text does not call this failure. It gives a second verdict for the time before others have confidence: stay wide, and there is no fault. The small image says the line walks alone and has not yet received a charge."
+    },
+    {
+      "label": "六二",
+      "zh": "晉如，愁如，貞吉。受茲介福，于其王母。",
+      "gloss": {
+        "0": "to advance",
+        "3": "sorrow, worry",
+        "9": "to receive",
+        "10": "this",
+        "11": "great; armor; boundary",
+        "12": "blessing, the share of the sacrifice",
+        "16": "king",
+        "17": "mother"
+      },
+      "rendering": [
+        "Advancing, and grieving.",
+        "Holding steady: in accord.",
+        "This [[great blessing|jie-fu]] is received",
+        "from [[the king's mother|wang-mu]]."
+      ],
+      "comment": "The second line is open, central, and in its correct place, but no firm line answers it above. So the advance has sorrow in it. Then the help comes from a direction no one expected: from an ancestress, a woman of the royal line. The tradition points to the open fifth line, a ruler who is open. One open line recognizes another, and no contest is needed."
+    },
+    {
+      "label": "六三",
+      "zh": "眾允，悔亡。",
+      "gloss": {
+        "0": "the many, the crowd",
+        "1": "to assent; true, sincere",
+        "3": "regret",
+        "4": "to be gone"
+      },
+      "rendering": [
+        "[[The many assent|zhong-yun]].",
+        "Regret falls away."
+      ],
+      "comment": "The third line is at the top of the earth trigram. Earth is the many. The three open lines move as one body toward the light above them. The line is not in its correct place, and so there was regret. The regret goes because the advance is shared. The small image says the purpose of all is to move upward. No one in this line goes forward alone."
+    },
+    {
+      "label": "九四",
+      "zh": "晉如鼫鼠，貞厲。",
+      "gloss": {
+        "0": "to advance",
+        "1": "like",
+        "2": "a field rodent; the species is uncertain",
+        "3": "rat, rodent",
+        "5": "to hold steady",
+        "6": "at the edge"
+      },
+      "rendering": [
+        "Advancing like [[a field rat|shi-shu]].",
+        "Holding steady: [[at the edge|li]]."
+      ],
+      "comment": "The fourth line is firm, in an open place, at the bottom of the fire trigram. It is the only line in the way of the three open lines that rise from below. The text gives it the picture of a rodent in the grain: it gets ahead, it takes, and it fears the daylight. To hold this position is dangerous. The small image says simply that the place does not fit."
+    },
+    {
+      "label": "六五",
+      "zh": "悔亡，失得勿恤，往吉无不利。",
+      "gloss": {
+        "0": "regret",
+        "1": "to be gone",
+        "3": "to lose, loss",
+        "4": "to get, gain",
+        "5": "do not",
+        "6": "to worry, to take to heart",
+        "8": "to go",
+        "9": "in accord",
+        "12": "fitting"
+      },
+      "rendering": [
+        "Regret falls away.",
+        "[[Loss, gain: no worrying|shi-de]].",
+        "Going: in accord.",
+        "Nothing that is not fitting."
+      ],
+      "comment": "The fifth line is open, in the center of the fire trigram: the middle of the light, and the place of the ruler. It is the \"king's mother\" that the second line looks to. An open line in a firm place might bring regret, but the regret goes. The instruction is rare and direct: do not worry about gains and losses. The sun does not count them, and it goes on."
+    },
+    {
+      "label": "上九",
+      "zh": "晉其角，維用伐邑，厲吉无咎，貞吝。",
+      "gloss": {
+        "0": "to advance",
+        "2": "horn; a point",
+        "4": "only; to tie",
+        "5": "to use",
+        "6": "to strike, to attack",
+        "7": "town, settlement",
+        "9": "at the edge",
+        "10": "in accord",
+        "12": "fault",
+        "14": "to hold steady",
+        "15": "a narrowing"
+      },
+      "rendering": [
+        "[[Advancing with the horns|horns]].",
+        "Use this only to [[strike the town|fa-yi]].",
+        "At the edge; in accord; no fault.",
+        "Holding steady: [[a narrowing|lin]]."
+      ],
+      "comment": "The top line is firm, at the end of the advance. Nothing is left to rise into, and so the movement goes hard and becomes a point. The text allows one use for this hardness: order in one's own town. Four verdicts come one after another, and they do not agree. The line is in accord and narrow at the same time. From here the sun starts down, toward [[Brightness Wounded|pair]]."
+    }
+  ],
+  "notes": {
+    "kang-hou": {
+      "kind": "history",
+      "title": "The Lord of Kang",
+      "body": "Influential commentaries read 康 as a description: \"a lord who brings peace\". In the twentieth century Gu Jiegang and others identified the lord with a person: Kang Shu Feng, a younger brother of King Wu of Zhou, by tradition lord of Kang and then of Wei. A bronze vessel, the Kang Hou gui, attests the title. It does not prove this audience. If the reading is correct, the judgment recalls an event at the early Zhou court. [[Legge|legge]] follows the older reading.",
+      "src": [
+        "Gu Jiegang 1929",
+        "Kang Hou gui (British Museum)"
+      ]
+    },
+    "xi-ma": {
+      "kind": "gap",
+      "title": "錫: A Grant from Above",
+      "body": "錫 is the character for the metal tin. Here it is used for 賜, \"to give from above to below\": the gift of a king to a lord. Western Zhou bronze inscriptions record many such grants: horses, chariots, cloth, land, people. But the grammar is open. 用錫馬 can also be \"uses the horses that were granted\", and then the lord does something with the gift. The rendering takes the passive reading, as most commentators do."
+    },
+    "fan-shu": {
+      "kind": "gap",
+      "title": "蕃庶: Many, or Breeding",
+      "body": "蕃 is to grow thick and to multiply. 庶 is a multitude. Together they can be an adjective: the horses are very many. They can also be a verb: the lord uses the granted horses to breed a great herd. Bronze Age readings often take the second sense, and then 接 in the next phrase may be the mating of the animals, three times in a day. The rendering keeps the court scene. The stud farm is also in the Chinese.",
+      "src": [
+        "Kunst 1985"
+      ]
+    },
+    "three": {
+      "kind": "gap",
+      "title": "Three Times in One Day",
+      "body": "晝日 is the daylight part of the day. 三接 is \"three times received\" or \"three meetings\". In the commentary tradition the king receives the lord three times in one day, a sign of the highest favor. \"Three\" in old Chinese often means simply \"many times\". The rendering says \"three audiences\" and does not say who receives whom. The Chinese has no subject for 接, and no \"he\"."
+    },
+    "sunrise": {
+      "kind": "image",
+      "title": "Fire over Earth",
+      "body": "The lower trigram is 坤, the earth: three open lines, wide and yielding. The upper trigram is 離, fire, light, the sun. So the figure is the sun above the ground: morning. The [[Tuan|tuan]] says 明出地上, \"brightness comes out over the earth\", and the Great Image repeats the phrase. The sun does not fight the earth to rise. The earth turns toward it. To advance, in this picture, is to become visible."
+    },
+    "ming-de": {
+      "kind": "wings",
+      "title": "自昭明德: Shining of Itself",
+      "body": "The Great Image says 君子以自昭明德. 昭 is to make bright, to show. 明德 is \"bright 德\". 德 is often translated \"virtue\", but its older sense is the power or character of a thing, the quality by which it acts on others. 自 is \"by oneself\": the cultivated one is the agent, and no one else does it. The Great Learning opens with a similar phrase, 明明德. This is the Ten Wings layer, and its sense is ethical: the sunrise is a model for a person who makes an inner quality plain to see."
+    },
+    "ru": {
+      "kind": "wordplay",
+      "title": "The 如 Pairs",
+      "body": "The first two lines open with a pair of 如 phrases: 晉如摧如, 晉如愁如. 如 after a word makes it a manner or a look: \"advancing-like, broken-like\". The form is common in the Changes and gives the line a swing, as in a work song. English cannot keep it. The two halves are not \"first this, then that\" for certain. They can be simultaneous: an advance that is also a setback, an advance that is also grief."
+    },
+    "ji": {
+      "kind": "gap",
+      "title": "In Accord (吉)",
+      "body": "吉 is usually \"good fortune\". In this translation it says that an act moves with the time. The first two lines show why the difference matters. Each begins with a setback or with sorrow, and each says 貞吉: to hold steady is in accord. A favorable verdict can stand beside sorrow. \"In accord\" is the choice of this translation: it puts the weight on the fit of the act, and less on a result that arrives later."
+    },
+    "wang-fu": {
+      "kind": "gap",
+      "title": "罔孚, 裕: No Trust, and Room",
+      "body": "罔 is \"there is none\". 孚 is trust, the bond that makes others rely on a person. Bronze Age readings take 孚 as captives, and then the phrase reports that no captives were taken. 裕 is ample, wide, with something to spare. Most readers take it as a manner: be wide, do not press, and there is no fault. The line does not blame others for the missing trust. Trust has its own time to grow."
+    },
+    "wu-jiu": {
+      "kind": "gap",
+      "title": "No Fault (无咎)",
+      "body": "咎 is blame that comes back on an act. 无咎 says that this act carries none. It is a smaller verdict than 吉. It does not promise that things go well. It says that nothing here needs repair later. In the first line it is tied to a condition, 裕, room. In the top line it stands between \"in accord\" and \"a narrowing\". The verdict words of the Changes are a set of fine grades, and each has its own sense."
+    },
+    "jie-fu": {
+      "kind": "gap",
+      "title": "介福: The Great Blessing",
+      "body": "介 has several senses: armor, a boundary, alone, and \"great\". Here it is commonly explained as \"great\". 福 is blessing. In ritual language it is first the share of the sacrifice that returns to the living, the meat and wine that carry the favor of the ancestors. So the blessing in this line is not general good luck. It is a thing that comes down a family line from the dead to the living."
+    },
+    "wang-mu": {
+      "kind": "history",
+      "title": "The King's Mother",
+      "body": "王母 in early texts is a title for a grandmother, and in ritual use possibly a dead grandmother who receives sacrifice. It can also be read literally as the mother of the king. It is not the goddess Xiwangmu of later legend. Zhou ancestor rites honored women of the line with the men, and bronze inscriptions name them. Some later readings by line position identify her with the open fifth line. In each reading the source of the blessing is a senior woman."
+    },
+    "zhong-yun": {
+      "kind": "gap",
+      "title": "眾允: The Many Assent",
+      "body": "眾 is the many: the crowd, the people of a settlement, the troops. 允 is \"true, sincere\", and as a verb \"to assent, to trust\". So the two words say that the many give their trust, or that the many are true. The Chinese does not say to whom. Legge adds a subject who is \"trusted by all (around him)\". The line itself has no single figure. It has only the many, who agree."
+    },
+    "shi-shu": {
+      "kind": "gap",
+      "title": "鼫鼠: Which Animal?",
+      "body": "The line reads 晉如鼫鼠, \"advancing like a 鼫鼠\". It is an uncertain animal name, most often understood as a rodent of the fields. One old tradition calls it a creature with five skills and none complete. Others connect it with the \"big rat\" of Ode 113, which eats the farmers' grain. Legge writes \"marmot\". The rendering says \"field rat\". The small image explains the danger only by position: the place does not fit."
+    },
+    "li": {
+      "kind": "gap",
+      "title": "At the Edge (厲)",
+      "body": "厲 is a whetstone: grinding, sharpness, danger that is near. 貞厲 says that to hold steady in this place is at the edge. The fourth line and the top line both have 厲, and they are the two firm lines of the figure. In a hexagram where the advance belongs to the open lines, firmness is the exposed position. This is a fact about this moment. In other hexagrams the open lines stand at the edge."
+    },
+    "shi-de": {
+      "kind": "variant",
+      "title": "Loss and Gain",
+      "body": "The received text reads 失得勿恤: \"loss, gain: do not worry\". 失 is to lose, and 得 is to get. The Mawangdui silk text is reported to write 矢, \"arrow\", for 失, and then the phrase begins \"arrow obtained\". 恤 is to feel care or pity about something. The small image has 失得 also, so the received reading is old.",
+      "src": [
+        "Shaughnessy 1996"
+      ]
+    },
+    "horns": {
+      "kind": "image",
+      "title": "Advancing with the Horns",
+      "body": "角 is a horn, and so any hard point or corner. The top line of a hexagram is often the head or what is on the head. An advance that has reached the top can only go on as a thrust. The image links this figure to [[Great Vigor|vigor]], where a ram's horns are caught in a hedge. Here the horns are not caught. They are given one limited task. The text does not praise the hardness. It gives the hardness a small field."
+    },
+    "vigor": {
+      "kind": "wordplay",
+      "title": "Horns across Two Hexagrams",
+      "body": "Hexagram 34 has a ram that butts a hedge with its horns. Hexagram 35 ends with \"advancing its horns\". The compilers of the Zhouyi often set an image in one figure and let it return in the next. The two uses are different. In 34 the horns are force that is stuck. In 35 they are an advance at its limit, when the wide morning light has become one hard point."
+    },
+    "fa-yi": {
+      "kind": "history",
+      "title": "Striking the Town",
+      "body": "伐 is to attack with arms, a formal punitive strike. 邑 is a walled settlement and its land, the basic unit of Zhou rule. A lord held one or more. Most commentators read the town as the lord's own: the force is turned to order at home and not to conquest. The same idea occurs in hexagrams 15 and 43. 維 limits the action: \"only for this\". The small image is cool about it: 道未光也, \"the way is not yet bright\"."
+    },
+    "lin": {
+      "kind": "gap",
+      "title": "A Narrowing (吝)",
+      "body": "吝 is stinginess, a tight place, something a little shameful. As a verdict it is less than 凶 and worse than 无咎. The top line carries it together with \"in accord\" and \"no fault\". The act is correct, and to make a fixed position of it is narrow. Legge's usual word for 吝 is \"regret\", which hides the difference from 悔."
+    },
+    "tuan": {
+      "kind": "wings",
+      "title": "The Tuan: The Yielding Goes Up",
+      "body": "The Tuan glosses [[the name|name]] with one word: 晉，進也, \"Jin is to advance\". It then reads the trigrams: 順而麗乎大明, \"yielding, and attached to the great brightness\". And the lines: 柔進而上行, \"the yielding advances and moves upward\". In the Ten Wings this is the notable point of the figure. The lines that rise are the open lines, and the ruler in the fifth place is open too. Advance here does not belong to hardness."
+    },
+    "name": {
+      "kind": "etymology",
+      "title": "晉: The Sun Goes Up",
+      "body": "The Shuowen says 進也。日出萬物進, \"to advance; the sun comes out and the ten thousand things advance\". It then quotes this hexagram. The character has 日, the sun, at its base. The Mawangdui silk text is reported to write the name 溍, with a water sign. 晉 is also the name of a great state of the Spring and Autumn period, in modern Shanxi, but that name has no proved link to the hexagram.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "legge": {
+      "kind": "legge",
+      "title": "Legge's Peaceful Prince",
+      "body": "Legge's judgment has \"a prince who secures the tranquillity (of the people) presented on that account with numerous horses (by the king)\". He reads 康 as a quality and adds a reason, \"on that account\", and a giver, \"by the king\", in brackets. This is the Song reading, in which the judgment rewards good rule. Modern historical readings see a proper name here. The gift is the same in both readings. The moral cause is the part that Legge adds."
+    },
+    "pair": {
+      "kind": "pair",
+      "title": "Advancing and Brightness Wounded",
+      "body": "Turn the figure over and the sun is under the earth: hexagram 36, 明夷, Brightness Wounded. Sunrise and sunset are one movement, and each is already the start of the other. The lord who is received three times in a day and the prince who hides his light live in one world. The line-by-line opposite is hexagram 5, 需, Waiting. A reading that takes Advancing as pure success misses its top line, where the advance has already become horns."
+    }
+  },
+  "lenses": {
+    "ground": "The judgment is a court scene of the early Zhou. A lord, perhaps the brother of King Wu, receives a grant of horses and three audiences in a day. Or he breeds the horses into a great herd. The lines move from a first step that is pushed back, to a blessing from a royal ancestress, to the assent of the many. Then a rodent in the grain, a ruler who does not count gain and loss, and a strike on a town. The scenes are bronze-inscription matter: grants, ancestors, towns, and war.",
+    "flow": "The Xugua says that things cannot stay at full vigor forever, and so Advancing follows [[Great Vigor|vigor]]. The force of 34 finds a path here that is not a push: the earth turns, and the light rises. The three open lines of earth move up together. The advance is slow and has sorrow at its start, it is shared in the middle, and it is free of counting at the fifth place. At the top it becomes a point. The next figure is the same sun, going under.",
+    "inner": "The Great Image says that the cultivated one makes the bright power plain, unaided. The power is already bright, and the work is to show it. What rises in this hexagram is not a self that climbs over others. The second and fifth lines are open. They advance by being clear and unoccupied, as the morning sky is. The fifth line gives the test: loss and gain are not taken to heart. When the worry stops, the advance does not stop. It becomes easy.",
+    "relating": "New work in a group often goes as the first lines go. The first effort is pushed back, and trust is not yet there. The text says: stay wide, do not press. Help then comes from someone senior who sees the worth of the work, and then the many agree. The fourth line is the warning: the person who moves up by taking, and who must hide the taking. The top line shows the leader who has only hardness left. That hardness is for use at home, and only a little.",
+    "practice": "Tomorrow, watch the light come up, even for five minutes, through a window. See that nothing in the scene makes an effort. Then take one thing that is in progress, and for one day do the work without counting what it gains or costs. At evening, look to see if the work went worse, the same, or better without the count."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "康侯",
+      "body": "Legge takes 康 as a quality and writes of \"a prince who secures the tranquillity (of the people)\". This is the reading of the influential commentaries, and he gives it faithfully. It makes the judgment a general statement about good rulers and their reward. The identification with Kang Shu Feng was argued after Legge's time, when scholars read the Zhouyi beside bronze inscriptions and early history."
+    },
+    {
+      "who": "kunst",
+      "on": "錫馬蕃庶，晝日三接",
+      "body": "Bronze Age readings, such as Kunst's, take the Lord of Kang as a historical person and often read the second half as stock breeding: the granted horses multiply, and they mate three times in a day. This reading sees the wealth of a Zhou lord as a matter of herds and royal gifts, and it follows the grammar closely. It does not show how the scene became, for later readers, a picture of sunrise and of favor at court."
+    },
+    {
+      "who": "lynn",
+      "on": "受茲介福，于其王母",
+      "body": "Wang Bi's reading, which Lynn translates, stresses the second line's own conduct: it has no partner above, it stays central and steady, and its quality becomes known even in the dark. The \"mother\" is explained as one who stays within and completes that quality. Later readers used line positions to identify her with the fifth line. These readings see the logic of the figure. They turn a person of Zhou ancestor ritual into a term in a system."
+    }
+  ],
+  "questions": [
+    {
+      "id": "advance-by-yielding",
+      "claim": "The best advance is carried by openness and welcome, and force does not make it.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Where does your view come from: a time when you were lifted, or a time when you had to push?",
+        "Hold the opposite view for a minute: nothing rises unless someone drives it. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "loss-and-gain",
+      "claim": "Work goes better when loss and gain are not taken to heart.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Whose voice do you hear when you count: a parent, a rival, a fear?",
+        "Hold the opposite view for a minute, the view of Brightness Wounded: in a dark time each loss must be watched and the light hidden. What arises?",
+        "What is one thing you could do today without the count?"
+      ]
+    },
+    {
+      "id": "no-trust-yet",
+      "claim": "When others do not yet trust me, room helps more than proof.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "What do you do in the body when you are doubted: press forward, or go wide?",
+        "Hold the opposite view for a minute: trust must be claimed, or it never comes. What arises?"
+      ]
+    }
+  ],
+  "chars": {
+    "晉": {
+      "senses": [
+        "to advance, to go up",
+        "to rise in rank",
+        "name of an old state (Jin)"
+      ],
+      "parts": [
+        {
+          "c": "日",
+          "m": "sun"
+        },
+        {
+          "c": "臸",
+          "m": "in the Shuowen analysis, two forms of \"arrive\"; written 亚-like in the modern form"
+        }
+      ],
+      "story": "The Shuowen explains the character by the sunrise: the sun comes out and all things move forward. It then quotes the Changes for this hexagram. The modern form has the sun at the bottom and a pressed shape above it, the remains of the doubled part. In later Chinese 晉 is the usual word for promotion in office, 晉升. The hexagram has both senses: the light that rises, and the lord who is received at court.",
+      "shuowen": "進也。日出萬物進。从日从臸。",
+      "shuowenEn": "To advance. The sun comes out and the ten thousand things advance. From \"sun\" and from 臸."
+    },
+    "錫": {
+      "senses": [
+        "tin (the metal)",
+        "(loan for 賜) to bestow, to grant"
+      ],
+      "parts": [
+        {
+          "c": "金",
+          "m": "metal"
+        },
+        {
+          "c": "易",
+          "m": "sound part; also \"change, easy\""
+        }
+      ],
+      "story": "The character is the name of tin, the metal that is mixed with copper to make bronze. In the oldest texts and in bronze inscriptions it also writes the verb \"to grant\", which later got its own character, 賜, with the cowrie-shell sign for wealth. A grant from the king was the event that a bronze vessel was cast to record. So a word about metal writes the gift, and the gift was recorded in metal."
+    },
+    "眾": {
+      "senses": [
+        "the many, a crowd",
+        "the common people; the troops"
+      ],
+      "parts": [
+        {
+          "c": "目",
+          "m": "the upper part: written as an eye lying on its side; in older forms commonly explained as the sun"
+        },
+        {
+          "c": "乑",
+          "m": "three persons"
+        }
+      ],
+      "story": "The lower part is three people side by side, and three stands for many. The upper part is commonly explained as the sun in the oldest forms, and later it was written as an eye. If that is correct, the character shows people who work under the sun, the laborers of a settlement. In hexagram 35 the many are the three lines of the earth trigram, which stand under the light of the fire trigram."
+    }
+  }
+}

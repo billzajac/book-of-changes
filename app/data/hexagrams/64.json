@@ -1,0 +1,386 @@
+{
+  "n": 64,
+  "name": {
+    "zh": "未濟",
+    "py": "wèi jì",
+    "en": "Not Yet Across",
+    "literal": "not yet; to ford a river, to cross over; to complete"
+  },
+  "title": "The Small Fox, Almost Across",
+  "moment": "A time in mid-river when nothing stands in its settled place, every line has somewhere to go, and the far bank is close and not reached.",
+  "judgment": {
+    "zh": "亨。小狐汔濟，濡其尾，无攸利。",
+    "gloss": {
+      "0": "flowing through; an offering received",
+      "2": "small, young",
+      "3": "fox",
+      "4": "nearly; (of water) run low",
+      "5": "to cross a river",
+      "7": "to wet, to soak",
+      "9": "tail",
+      "12": "a place, anywhere",
+      "13": "fitting"
+    },
+    "rendering": [
+      "Flowing through.",
+      "[[The small fox|fox]], [[almost across|qi]],",
+      "gets its tail wet.",
+      "[[Nowhere is this fitting.|nowhere-fitting]]"
+    ]
+  },
+  "image": {
+    "zh": "火在水上，未濟；君子以慎辨物居方。",
+    "rendering": [
+      "[[Fire above water|fire-water]]: Not Yet Across.",
+      "The cultivated one takes care to [[tell things apart|sort-things]],",
+      "so that each dwells in its own quarter."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初六",
+      "zh": "濡其尾，吝。",
+      "gloss": {
+        "0": "to wet, to soak",
+        "2": "tail",
+        "4": "a narrowing; a tight place"
+      },
+      "rendering": [
+        "[[The tail gets wet.|tail-first]]",
+        "A narrowing."
+      ],
+      "comment": "The beginning line is open in a firm place, at the bottom of the water trigram: [[the first of six lines out of place|none-in-place]]. The fox of the judgment is here at the near bank, and its tail is already in the water. In the previous hexagram the same wetting came with a brake and carried no fault. Here there is no brake. The small image says 亦不知極也, \"it too does not know the limit\". A narrowing is not a failure. The crossing has started heavy."
+    },
+    {
+      "label": "九二",
+      "zh": "曳其輪，貞吉。",
+      "gloss": {
+        "0": "to drag, to hold back",
+        "2": "wheel",
+        "4": "holding steady; a steady divining",
+        "5": "in accord"
+      },
+      "rendering": [
+        "[[Dragging at the wheel.|mirror]]",
+        "Holding steady: in accord."
+      ],
+      "comment": "The second line is firm in an open place, in the center of the water. It is not in a correct position, and it is in accord. The small image explains: 中以行正也, \"it is central, and so its movement is right\". The wheel is held back in the middle of the danger. The line has a partner in the open fifth and could rush to it. It does not. When nothing is settled, the power to wait in mid-stream is what makes the far bank possible."
+    },
+    {
+      "label": "六三",
+      "zh": "未濟，征凶，利涉大川。",
+      "gloss": {
+        "0": "not yet",
+        "1": "across; to cross",
+        "3": "to march out, to go on campaign",
+        "4": "out of accord",
+        "7": "to wade, to ford",
+        "9": "river"
+      },
+      "rendering": [
+        "[[Not yet across.|wei-name]]",
+        "Marching out: out of accord.",
+        "[[Fitting to cross the great river.|line3-paradox]]"
+      ],
+      "comment": "The third line is open in a firm place, at the top of the water trigram: the last of the river, with the fire trigram just ahead. It is the only line that speaks the hexagram's name. Then it says two things that seem to cancel each other. To march out against something moves against the time. To cross the great river fits. The small image notes only that the place does not fit. At the hinge of the figure, force is wrong and the crossing is right."
+    },
+    {
+      "label": "九四",
+      "zh": "貞吉，悔亡，震用伐鬼方，三年有賞于大國。",
+      "gloss": {
+        "6": "to shake, to quake; thunder; (possibly) a personal name",
+        "7": "thereby; to use",
+        "8": "to attack",
+        "9": "ghost; here it writes a name",
+        "10": "a region; a polity outside the king's domain (鬼方: the Gui lands, a northern people)",
+        "15": "reward",
+        "17": "great",
+        "18": "state, realm (some copies write 邦)"
+      },
+      "rendering": [
+        "Holding steady: in accord. Regret falls away.",
+        "[[A shaking|zhen]], and so the attack on [[the Gui lands|gui-fang]].",
+        "Three years, and there are rewards from [[the great realm|da-guo]]."
+      ],
+      "comment": "The fourth line is firm in an open place, the first line of the fire trigram. The river is behind it. This is the same war as in the previous hexagram, seen from the other side. There the line stood at the end of the effort and spoke of exhaustion. Here the line stands at the start of the upper trigram and speaks of reward. The small image says 志行也: \"the aim is carried out\". Long effort that would wear out a finished world gives a direction to an unfinished one."
+    },
+    {
+      "label": "六五",
+      "zh": "貞吉，无悔，君子之光，有孚，吉。",
+      "gloss": {
+        "0": "holding steady; a steady divining",
+        "1": "in accord",
+        "4": "regret",
+        "9": "light, radiance",
+        "12": "trust"
+      },
+      "rendering": [
+        "Holding steady: in accord. No regret.",
+        "[[The light of the cultivated one.|light]]",
+        "There is trust. In accord."
+      ],
+      "comment": "The fifth line is open in a firm place, the hollow center of the fire. It is the ruler's place, and an open line holds it. By the rule of positions it is wrong. The line says \"in accord\" twice, and \"no regret\", and it speaks of light. The small image adds 其暉吉也: \"its glow is in accord\". Flame is bright because its center is empty. In the figure where nothing is in place, the open center is what shines, and trust gathers to it."
+    },
+    {
+      "label": "上九",
+      "zh": "有孚于飲酒，无咎，濡其首，有孚失是。",
+      "gloss": {
+        "1": "trust",
+        "3": "to drink",
+        "4": "wine, fermented drink",
+        "9": "to wet, to soak",
+        "11": "head",
+        "15": "to lose",
+        "16": "this; what is so, what is right"
+      },
+      "rendering": [
+        "[[There is trust in the drinking of wine.|wine]]",
+        "No fault.",
+        "[[The head gets wet.|wet-head]]",
+        "There is trust, [[losing this|lose-this]]."
+      ],
+      "comment": "The top line is firm in an open place, at the top of the fire. This is the last line of the Zhouyi. The river is not crossed. There is wine, and trust, and no fault. Then the head goes under, as it did at the end of the previous hexagram, and the last words say that trust loses something. The small image hears a lesson in it, 亦不知節也, \"it too does not know measure\". The line itself does not close. [[The book stops here, on \"not yet\".|ends-on-not-yet]]"
+    }
+  ],
+  "notes": {
+    "fox": {
+      "kind": "image",
+      "title": "The small fox",
+      "body": "狐 is the fox. The Shuowen calls it an uncanny animal and adds 鬼所乘之, \"ghosts ride on it\". Foxes were said to cross frozen rivers with care, listening for water under the ice; that lore is later than this text. The judgment has a 小狐, a small or young fox ([[Legge's \"young fox\"|legge-young-fox]]), which the commentary tradition reads as one without the strength or the caution of an old one. It gets nearly over. The Tuan says of this point 未出中也, \"it has not yet come out of the middle\". This is the only animal in the last two hexagrams, and it does not arrive.",
+      "src": [
+        "說文解字 犬部",
+        "彖傳"
+      ]
+    },
+    "qi": {
+      "kind": "gap",
+      "title": "汔: almost",
+      "body": "汔 is a rare word. The Shuowen defines it as 水涸也, \"the water has run dry\", and adds a second sense. Commentators on the Changes gloss it as 幾, \"nearly\": 汔濟 is \"nearly across\". The same sense is in the judgment of hexagram 48, 汔至亦未繘井: the well is nearly reached, the rope is not yet let down, and the jug breaks. That phrase has 汔 and 未 together, as this hexagram does. With the Shuowen sense the fox crosses at low water, where the crossing looked easy. We render \"almost across\". The whole weight of the hexagram is on this small word: not far from the bank, and not on it.",
+      "src": [
+        "說文解字 水部"
+      ]
+    },
+    "nowhere-fitting": {
+      "kind": "gap",
+      "title": "亨, and 无攸利",
+      "body": "The judgment opens with 亨, \"flowing through\", and closes with 无攸利, \"there is no place where it is fitting\". Both are meant. The Tuan gives each a reason. Flowing through, because 柔得中也, \"the open line holds the center\" (line 5). Nothing fitting, because 不續終也, \"it does not carry through to the end\". So the time is open and moving, and one way of acting in it gains nothing: the way of the small fox, which spends itself before the last stretch. The phrase is about that crossing. It is not a verdict on the moment."
+    },
+    "fire-water": {
+      "kind": "image",
+      "title": "Fire above water",
+      "body": "The lower trigram is 坎 ☵, water. The upper is 離 ☲, fire. Fire rises and water sinks, so in this order they move apart and do not work on each other. Nothing is cooked. That is the Great Image's picture of \"not yet\". It is the exact reverse of the previous figure, where water sat over the fire. The reverse can also be read with hope. Two things that have not met still have their whole meeting ahead of them. The pot of the previous figure had only two ways left to go, boiling over or boiling dry."
+    },
+    "sort-things": {
+      "kind": "wings",
+      "title": "慎辨物居方",
+      "body": "慎 is care. 辨 is to tell apart, to distinguish. 物 is things, beings. 居方 is \"to dwell in a quarter\": each in its own region or direction. The Great Image gives the cultivated one this work because, in this figure, nothing is in place. Before anything can be joined, it has to be seen for what it is, fire as fire and water as water. This is the opposite of the previous Image, which guarded a finished order. Here the order is still to be found, and the first act is to look carefully."
+    },
+    "none-in-place": {
+      "kind": "position",
+      "title": "No line in its place, every line answered",
+      "body": "In 未濟 ䷿ the firm lines stand in places 2, 4, and 6, and the open lines in 1, 3, and 5. By the rule of the Ten Wings, all six are out of place. It is the only hexagram of which this is true. Yet each line has its partner: 1 with 4, 2 with 5, 3 with 6, open with firm each time. The Tuan says it in one sentence: 雖不當位，剛柔應也, \"although the places do not fit, firm and open respond to each other\". Every line has a reason to move and a line to move toward. This is the fullest potential in the book."
+    },
+    "tail-first": {
+      "kind": "wordplay",
+      "title": "The same wet tail, a different verdict",
+      "body": "濡其尾 appears three times in the last two hexagrams: in the first line of 63 with \"no fault\", in the judgment of 64 with \"nowhere fitting\", and here with \"a narrowing\". The picture is the same each time, and the place decides its value. In 63 the tail was wet by one who had already crossed and was braking. Here it is wet at the start of a crossing still to be made, in the lowest line of the water. The small image uses the word 極, \"limit, ridgepole\": this line does not yet know how far its strength goes."
+    },
+    "mirror": {
+      "kind": "wordplay",
+      "title": "The wheel, again",
+      "body": "曳其輪 stood in the first line of the previous hexagram, joined to the wet tail. Here the two phrases have come apart: the tail is in line 1 and the wheel is in line 2. Because 未濟 is 既濟 turned over, the shared phrases move as the lines move: the war against the Gui lands goes from line 3 to line 4, and the wet head stays at the top of each. In 63 the brake was a precaution after success. In 64 it is patience in mid-river, and the line calls it in accord."
+    },
+    "wei-name": {
+      "kind": "etymology",
+      "title": "未: not yet",
+      "body": "Chinese has two common words for \"not\". 不 denies. 未 says \"not so far\", and leaves the door open. The Shuowen explains 未 through the sixth month and the taste of ripening things, and says the graph shows 木重枝葉, a tree with doubled branches and leaves: growth in full leaf, before the fruit. The explanation belongs to Han number lore, but the picture suits the name. 未濟 does not mean \"failed to cross\". It means the crossing is under way. The book could have ended on 既, \"already\". It ends on 未.",
+      "src": [
+        "說文解字 未部"
+      ]
+    },
+    "line3-paradox": {
+      "kind": "gap",
+      "title": "Out of accord to march, fitting to cross",
+      "body": "The line says 征凶 and then 利涉大川. Both are forms of going forward, and they get opposite verdicts. Zhu Xi suspected that a 不 had dropped out, so that the line once said \"not fitting to cross\". No surviving version is certain to have it. Other readers keep the text. 征 is a campaign, movement by force against an enemy. 涉 is wading, movement through a danger that is nobody's enemy. At the edge of the water trigram one cannot fight the river. One can cross it. We keep both phrases as they stand."
+    },
+    "zhen": {
+      "kind": "gap",
+      "title": "震: a shaking, or a name",
+      "body": "震 is to shake, to quake. It is thunder, and the name of hexagram 51. In 震用伐鬼方 it comes before 用, \"thereby, to use\". The commentary tradition reads it as an adverb of force: roused like thunder, one attacks. Some modern scholars take 震 as the name of a commander, perhaps a Zhou leader fighting for the Shang; that is a proposal, not a known fact. We render \"a shaking\" and leave it without a subject. The line that enters the fire trigram begins with a jolt, and a three-year effort comes out of it."
+    },
+    "gui-fang": {
+      "kind": "history",
+      "title": "The same war, from the other side",
+      "body": "Hexagram 63 line 3 says that the High Ancestor, a Shang king, attacked the Gui lands and overcame them in three years. This line has the same enemy and the same three years, with no king named, and it ends in rewards \"from the great\". A common modern reading is that the two lines show one campaign from two positions: the king who commands, and an ally or vassal who fights and is paid. Later records are reported to tell of Zhou leaders fighting northern peoples for the Shang. The pairing is certain. The history behind it is partly guessed."
+    },
+    "da-guo": {
+      "kind": "variant",
+      "title": "大國: the great state",
+      "body": "The line ends 三年有賞于大國: \"in three years there are rewards from the great state\". 大國, \"great state\", is how the early Zhou spoke of the Shang, and they called themselves the \"small state\". Some copies write 邦 for 國. 邦 was the older word for a state. Under the Han it was commonly avoided as the personal name of the founder, Liu Bang, and 國 often took its place. Legge has \"from the great kingdom\". If the usual history is right, this line is the Zhou remembering a time when it earned its place under another house's rule."
+    },
+    "light": {
+      "kind": "image",
+      "title": "君子之光",
+      "body": "光 is light, radiance, glory. The upper trigram 離 is fire and brightness, and its middle line is open: a flame is hollow at the core. The fifth line is that open middle. This is the only line in the last two hexagrams that speaks of light. It stands in the hexagram where everything is out of place, at the seat of the ruler, held by an open line. Completion had its ox and its spare offering. Incompletion has this: a brightness that does not come from having arrived. The small image calls it 暉, the glow around the sun."
+    },
+    "wine": {
+      "kind": "gap",
+      "title": "有孚于飲酒",
+      "body": "\"There is trust in drinking wine.\" 酒 is fermented grain drink, the drink of offerings and feasts. Hexagram 5, Waiting, has a kindred line: waiting with wine and food, in accord. So one reading is a feast held while the outcome is still open: trust shown as ease. Bronze Age readings, with 孚 as captives, see a victory feast after the war of line 4. In both the cup is raised before the crossing is done. The line says \"no fault\". The book does not ask for worry on the near bank. It asks, in the next phrase, about the head."
+    },
+    "wet-head": {
+      "kind": "wordplay",
+      "title": "Two wet heads",
+      "body": "濡其首 ends hexagram 63 and nearly ends hexagram 64. In 63 the head goes under river water, and the word is \"at the edge\". Here the context is wine. The small image joins them: 飲酒濡首，亦不知節也, \"drinking wine and wetting the head: this too is not knowing measure\". 節 is the name of hexagram 60. So the one who has crossed and the one who has not can drown in the same way: by going on past the point. The finished and the unfinished share one danger, and the text gives it one image."
+    },
+    "lose-this": {
+      "kind": "gap",
+      "title": "有孚失是: the last words",
+      "body": "The last four characters of the Zhouyi's line text are 有孚失是. 是 is \"this\", and also \"what is so, what is right\". So: \"there is trust, losing this\". 失 is an active verb with 是 as its object. Or: \"having trust, one loses what is right\". Or, joined to the wet head: \"trust then misses the mark\". The grammar does not decide, and we do not add a link. Our English keeps \"this\" as the Chinese does. It is a strange ending for a book: no summary and no blessing. A cup, a wet head, trust still present, and a small word that points at something and says it has slipped away."
+    },
+    "ends-on-not-yet": {
+      "kind": "wings",
+      "title": "Why the book ends here",
+      "body": "The Xugua, the Ten Wings text on the order of the hexagrams, closes with this sentence: 物不可窮也，故受之以未濟終焉. \"Things cannot be used up; so it is followed by Not Yet Across, and there it ends.\" The makers of the sequence had a figure with every line in place, and they put it second to last. A book of change that closed on completion would deny its own subject. So the last figure is the one in which every line can still move. After it there is no sixty-fifth hexagram. The reader's next cast can only go back into the sixty-four, and the last line sends the reader there.",
+      "src": [
+        "序卦傳"
+      ]
+    },
+    "pair-weiji-jiji": {
+      "kind": "pair",
+      "title": "Not Yet Across and Already Across",
+      "body": "未濟 ䷿ is 既濟 ䷾ turned over, and it is also 既濟 with every line changed. Only three other pairs in the book are joined in both ways: 泰 and 否, 隨 and 蠱, 漸 and 歸妹. Each also holds the other in its inner trigrams. In 既濟 all is in place and the lines speak of leaks and exhaustion. In 未濟 nothing is in place and the lines speak of light, trust, and reward. Neither is the better state. Completion without the \"not yet\" inside it stops, and the Tuan says stopping is disorder. Incompletion without a far bank is only drifting. The fox needs both: a river, and somewhere to be going."
+    },
+    "legge-young-fox": {
+      "kind": "legge",
+      "title": "Legge's unfinished state",
+      "body": "Legge renders the judgment with a full scene in brackets: \"(We see) a young fox that has nearly crossed (the stream), when its tail gets immersed. There will be no advantage in any way.\" His notes read the hexagram as a time when the affairs of the state are not yet set right, and the lines as officers who must work with caution to remedy it. So \"not yet\" is a defect waiting for correction, and the fifth line shows \"the brightness of a superior man\". The Chinese is less sure that the unfinished is a defect."
+    },
+    "last-step": {
+      "kind": "practice",
+      "title": "The last stretch",
+      "body": "The small fox is almost across when its tail goes in. Most crossings are lost there: the last page, the last mile, the last week of a long effort, when the bank is in sight and attention lets go. Choose one thing that is nearly done. Before you finish it, stop for three breaths and feel that it is not yet done. Then do the last part at the speed of the middle part. Notice the wish to be already across. The wish is the weight on the tail."
+    }
+  },
+  "lenses": {
+    "ground": "A young [[fox|fox]] tries a river and wets its tail close to the far side: an omen, and a bad one for whatever was asked. The lines then use the same pieces as the previous hexagram: a wet tail, a wheel held back, the war against the Gui lands with its three years, a wet head. Two things are new. One is light, in the fifth line. The other is a wine feast at the top. If the war lines recall real service under the Shang, the hexagram may hold a Zhou memory of the years before its own crossing.",
+    "flow": "The Xugua says things cannot be used up, and so [[the sequence ends on 未濟|ends-on-not-yet]]. The lines go from a heavy start (1) to patience in mid-river (2). At the top of the water the name is spoken, and force is set apart from crossing (3). In the fire trigram the mood turns: effort is rewarded (4), an open center gives light (5), and there is trust and wine (6). Then the head is wet and the text breaks off. [[Completion|pair-weiji-jiji]] is the previous hexagram and also the next one. Nothing in the sequence comes after it.",
+    "inner": "\"Not yet\" is usually felt as lack: not yet healed, not yet wise, not yet arrived. The figure turns that around. Here [[nothing is in its place and everything responds|none-in-place]]. The fifth line is an open line in the ruler's seat, and it is the only place in these last two hexagrams where the text says light. A mind that is not settled can still move, hear, and answer. There is no one standing on the far bank to compare with. The crossing itself is the life. The book ends its teaching with an unfinished sentence, and that is the teaching.",
+    "relating": "Most of what matters between people is 未濟: the child not yet grown, the quarrel not yet mended, the work half built. The lines give it a method. Do not start heavy (1). Be able to wait in the middle (2). Do not make a campaign of it; cross, do not attack (3). Stay with long effort (4). Lead from an open center and people will trust the light (5). Share the wine before the end, and keep your head (6). People who can be unfinished together do not need to have arrived.",
+    "body": "Fire above, water below: the head is hot and the feet are cold. It is the common state of a person who thinks too much, and the reverse of the previous figure. Notice it without fixing it. Feel the heat in the face and eyes, and the cool in the legs. Let the breath go lower by itself, and let the feet get heavy. Do not force the order. The two are apart and they respond; the Tuan says so. Warmth goes down when it is given time, as a fox finds the shallow line across.",
+    "practice": "Write a list of three things in your life that are \"not yet\". For each one, write one line: what is already responding, though nothing is in place? Then take [[the last stretch|last-step]] of one nearly finished thing and do it slowly. In the evening, share a drink of anything with someone, before the day's work is fully done, and stop at one cup. Leave the last line of today's journal entry unfinished on purpose."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "未濟",
+      "body": "Legge explains the name as the state in which things are not yet completed, the reverse of the previous figure. He reads the six lines as six officers at work on an unsettled kingdom, and he fills in the scene of the judgment: \"(We see) a young fox that has nearly crossed (the stream)\". This keeps the pairing with the previous figure clear and gives each line a role. His frame treats the unfinished as a fault to be remedied, where the Chinese name says only \"not yet\"."
+    },
+    {
+      "who": "wilhelm",
+      "on": "未濟",
+      "body": "Wilhelm's name is commonly cited as \"Before Completion\", the twin of his name for hexagram 63. \"Before\" gives the figure hope: he reads a time of transition from disorder toward order, like spring after winter, and stresses that the book closes on a beginning. This is close to the Xugua and to our own reading. The name still measures the hexagram by a completion that is to come. The Chinese name does not look ahead to a result. It says only where the traveler is: not yet over the water."
+    },
+    {
+      "who": "hinton",
+      "on": "the ending of the book",
+      "body": "Readings in the Daoist line, of which Hinton's is a recent example, take the last pair as a statement about the nature of change. The process has no final state, and the one who moves in it is part of the movement. On this view the unfinished ending is not a literary accident. It is the cosmology of the book, shown in its form. This sees the same thing we stress here. Its risk is to turn the fox, the war, and the wine cup into pure ideas, when they are also a wet animal, a border war, and a feast."
+    },
+    {
+      "who": "kunst",
+      "on": "震用伐鬼方",
+      "body": "Bronze Age readings, such as Kunst's and Rutt's, read the fourth line with line 3 of the previous hexagram as two records of one war, and they note the possibility that 震 is a person. The \"great state\" that gives the reward is then the Shang, and the one rewarded an early Zhou leader. This sets the last hexagram in the decades before the conquest: the Zhou had not yet crossed. The reading is historical and partly conjecture. It gives \"not yet\" a date, and it leaves the wider sense to the commentaries."
+    }
+  ],
+  "questions": [
+    {
+      "id": "not-yet-is-open",
+      "claim": "To be unfinished is not a lack; it is the state in which everything can still move and respond.",
+      "prompts": [
+        "Agree or disagree?",
+        "Where does your view come from: praise for finishing, shame at being unfinished, a time when an open question saved you?",
+        "Hold the opposite view for a minute, the view of Already Across: only what is completed is real; the rest is talk. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "almost-across",
+      "claim": "Most crossings are lost close to the far bank, when the end is in sight and care lets go.",
+      "prompts": [
+        "Agree or disagree? Find one case of your own.",
+        "What does your attention do when a thing is almost done?",
+        "Hold the opposite view: the last stretch looks after itself, and the danger is at the start. What arises?",
+        "What is nearly done in your life now, and how heavy is the tail?"
+      ]
+    },
+    {
+      "id": "no-far-bank",
+      "claim": "The book ends on 'not yet' because there is no final bank; completion and incompletion keep turning into each other.",
+      "prompts": [
+        "Agree or disagree?",
+        "Is there a far bank you are living for? Where did that picture come from?",
+        "Hold the opposite view: some things truly end, and it is evasion to deny it. What arises?",
+        "If nothing is ever finally across, what changes in how you do today's work?"
+      ]
+    }
+  ],
+  "chars": {
+    "未": {
+      "senses": [
+        "not yet",
+        "the eighth of the twelve earthly branches",
+        "(in the Shuowen) taste, the ripening of the sixth month"
+      ],
+      "parts": [
+        {
+          "c": "木",
+          "m": "tree"
+        },
+        {
+          "c": "一",
+          "m": "an added stroke: commonly explained as extra branches"
+        }
+      ],
+      "story": "A tree with one more layer of branches: leaf, and no fruit so far. As a negative, 未 differs from 不 as \"not yet\" differs from \"not\". It always implies a time after. The last hexagram is named with it, and so the last name in the book looks forward.",
+      "shuowen": "象木重枝葉也。",
+      "shuowenEn": "It pictures a tree with doubled branches and leaves."
+    },
+    "狐": {
+      "senses": [
+        "fox"
+      ],
+      "parts": [
+        {
+          "c": "犭",
+          "m": "dog; the animal sign"
+        },
+        {
+          "c": "瓜",
+          "m": "sound; as a word, 'gourd'"
+        }
+      ],
+      "story": "The fox is clever, doubtful, and at home at the edges of villages and graveyards, which is why the Shuowen links it with ghosts. It appears twice in the Zhouyi's text: three foxes taken in the hunt (hexagram 40) and this small one in the river. Its caution became a saying, 狐疑, \"fox-doubt\". The fox of the last hexagram has too little of it at the start, or too little strength at the end.",
+      "shuowen": "䄏獸也。鬼所乘之。",
+      "shuowenEn": "An uncanny animal. Ghosts ride on it."
+    },
+    "汔": {
+      "senses": [
+        "nearly, almost",
+        "(of water) dried up, run low"
+      ],
+      "parts": [
+        {
+          "c": "氵",
+          "m": "water"
+        },
+        {
+          "c": "乞",
+          "m": "sound; written 气 in the Shuowen"
+        }
+      ],
+      "story": "A rare word, alive mainly in two lines of the Changes: the well that is nearly reached (48) and the fox that nearly crosses (64). Both times \"nearly\" is where the thing goes wrong. The Shuowen gives the water sense: a stream run dry.",
+      "shuowen": "水涸也。或曰泣下。从水气聲。",
+      "shuowenEn": "Water run dry. Some say: tears falling. From water; 气 gives the sound."
+    }
+  }
+}

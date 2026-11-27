@@ -1,0 +1,370 @@
+{
+  "n": 14,
+  "name": {
+    "zh": "大有",
+    "py": "dà yǒu",
+    "en": "Great Having",
+    "literal": "great + to have, there is; abundance; a rich harvest"
+  },
+  "title": "Fire High in the Sky",
+  "moment": "One open line in the high place gathers five firm ones: much comes to what does not grasp, and the fullness asks to be carried and offered.",
+  "judgment": {
+    "zh": "元亨。",
+    "gloss": {
+      "0": "source; first, great",
+      "1": "the offering goes through"
+    },
+    "rendering": [
+      "[[At the source, flowing through|yuan-heng]]."
+    ]
+  },
+  "image": {
+    "zh": "火在天上，大有；君子以遏惡揚善，順天休命。",
+    "rendering": [
+      "[[Fire in the sky above|fire-sky]]: [[Great Having|name-you]].",
+      "The cultivated one, by this,",
+      "[[holds back what is foul and lifts up what is fine|foul-fine]],",
+      "and goes with the sky's good command."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初九",
+      "zh": "无交害，匪咎，艱則无咎。",
+      "gloss": {
+        "0": "no, without",
+        "1": "to cross, to meet, to have dealings",
+        "2": "harm",
+        "4": "not (as 非)",
+        "5": "fault",
+        "7": "hardship, hard ground",
+        "8": "then"
+      },
+      "rendering": [
+        "[[No dealings with harm|no-harm]].",
+        "This is no fault.",
+        "[[In hardship, then no fault|hardship]]."
+      ],
+      "comment": "The beginning line is firm, at the bottom, and far from the open fifth line. It has no partner above. Great Having begins with a 无, a 'no'. At the start of plenty, nothing has crossed yet with what harms: no rivals, no envy, no waste. The line adds a condition. If the plenty is held as a hard thing, with the care that hard ground needs, then no fault comes. The small image only repeats the first three characters."
+    },
+    {
+      "label": "九二",
+      "zh": "大車以載，有攸往，无咎。",
+      "gloss": {
+        "0": "great, big",
+        "1": "cart",
+        "2": "by means of, for",
+        "3": "to load, to carry",
+        "5": "there is",
+        "6": "a place where (old word)",
+        "7": "to go",
+        "10": "fault"
+      },
+      "rendering": [
+        "[[A great cart for the load|cart]].",
+        "[[Somewhere to go|somewhere]].",
+        "No fault."
+      ],
+      "comment": "The second line is firm and central, and the open fifth line answers it. It is the cart under the plenty. What is had must be borne and moved, or it spoils where it lies. The small image says: piled at the center, it does not fail (積中不敗也). The line has both a load and a place to go. Great Having, in this line, is a thing in motion."
+    },
+    {
+      "label": "九三",
+      "zh": "公用亨于天子，小人弗克。",
+      "gloss": {
+        "0": "duke, lord",
+        "1": "to use; thereby",
+        "2": "here as 享: to make an offering, to feast",
+        "3": "to, at",
+        "4": "sky",
+        "5": "son",
+        "7": "small",
+        "8": "person",
+        "9": "not",
+        "10": "to be able"
+      },
+      "rendering": [
+        "[[A duke|duke]] [[makes an offering|heng-xiang]] to [[the Son of the Sky|tianzi]].",
+        "The small person is not able to."
+      ],
+      "comment": "The third line is firm in a firm place, at the top of the lower trigram. It has much and stands just under the upper trigram. The picture is a great lord who brings what he has to the king. What is had goes up as an offering. The line then says that the small person can not do this. The small image is harder: for the small person it is harm (小人害也). The same wealth, kept, turns on its keeper."
+    },
+    {
+      "label": "九四",
+      "zh": "匪其彭，无咎。",
+      "gloss": {
+        "0": "not (as 非)",
+        "1": "its, their",
+        "2": "(uncertain) the sound of a drum; swelling, fullness, show",
+        "5": "fault"
+      },
+      "rendering": [
+        "[[No great show of it|peng]].",
+        "No fault."
+      ],
+      "comment": "The fourth line is firm in an open place, and it stands next to the open fifth line, the center of the figure. It is the place of the minister who is close to the ruler and has much. The line says only: not its fullness, not its noise. The small image praises the clear sight in this (明辨晰也). To be full and near the center, and not to sound the drum, is no fault."
+    },
+    {
+      "label": "六五",
+      "zh": "厥孚交如，威如；吉。",
+      "gloss": {
+        "0": "its, their (old word for 其)",
+        "1": "trust; pledge; captives",
+        "2": "to cross, to meet, to exchange",
+        "3": "-like (makes a describing word)",
+        "5": "awe, dread, majesty",
+        "8": "in accord"
+      },
+      "rendering": [
+        "[[Their trust, crossing and meeting|jue-fu]].",
+        "[[Awe in it|awe]].",
+        "In accord."
+      ],
+      "comment": "This is [[the one open line|open-fifth]], central and in the ruler's place. It has all five firm lines because it is open to them. What holds them is 孚, trust that goes both ways. The line adds 威, awe. The small image says the awe is in accord because it is easy and unguarded (易而无備也). The force of this line is that it has no defenses. Nothing is piled up between it and the others."
+    },
+    {
+      "label": "上九",
+      "zh": "自天祐之，吉无不利。",
+      "gloss": {
+        "0": "from",
+        "1": "sky",
+        "2": "help, protection from a higher power",
+        "3": "this one, it",
+        "5": "in accord",
+        "6": "nothing, none",
+        "7": "not",
+        "8": "fitting"
+      },
+      "rendering": [
+        "[[From the sky, help comes to it|sky-help]].",
+        "In accord.",
+        "Nothing that is not fitting."
+      ],
+      "comment": "The top line is firm and stands above the open fifth line. The top place often shows a thing gone too far. Here the fullest verdict in the hexagram stands at the top. Commentators explain it by the line's stance: it is firm, and it bows to the open line below it. The fullness does not spill, because at its top it still follows. See [[having and not having|pair-have]]."
+    }
+  ],
+  "notes": {
+    "name-you": {
+      "kind": "etymology",
+      "title": "大有: there is, greatly",
+      "body": "有 is 'to have' and also 'there is'. Chinese does not split the two. So 大有 is 'great having' and 'there is, in a great way'. It needs no owner. In the Spring and Autumn Annals 大有年 is a year of very rich harvest. The Shuowen gives 有 a strange gloss: 不宜有也, 'what ought not to be there', and cites an eclipse; it reads the parts as moon (月) and hand (又). The top part is a hand. The lower part is commonly explained by modern scholars as meat (肉) and not moon: a hand that holds meat.",
+      "src": [
+        "Shuowen Jiezi",
+        "Chunqiu"
+      ]
+    },
+    "yuan-heng": {
+      "kind": "gap",
+      "title": "元亨: two words",
+      "body": "The whole judgment is two characters. 元 is the head, the first, the source. 亨 is the offering that goes through. Together they are the first half of the four-word formula 元亨利貞, which opens hexagram 1. Legge writes 'there will be great progress and success'. That adds a future tense and a prize. We write 'at the source, flowing through'. Only a few hexagrams have a judgment this short. Nothing is added: no 利, no 貞, no warning. The lines then supply the cares that the judgment leaves out."
+    },
+    "fire-sky": {
+      "kind": "image",
+      "title": "Fire above the sky",
+      "body": "This is the Ten Wings layer. The lower trigram is 乾, sky. The upper trigram is 離, fire and light: the sun. Fire in the sky above is the sun at its height, and everything under it can be seen. That is the Wings' sense of 'great having': to have much is first to have light on much. In hexagram 13 the same two trigrams stand the other way, fire under sky, and the fire climbs. Here it has arrived. The Tuan says of the figure: 應乎天而時行, it answers the sky and moves with the time."
+    },
+    "foul-fine": {
+      "kind": "wings",
+      "title": "遏惡揚善 and the sky's command",
+      "body": "The Great Image says 遏惡揚善，順天休命. 惡 is the ugly, the hateful, the bad. 善 is the good and the well done. 遏 is to stop gently; the Shuowen says 微止也. 揚 is to lift up. This is one of the plainly moral sentences of the Wings, and Legge's tradition puts 'evil' and 'good' here. We write 'foul' and 'fine', since both Chinese words are also words of taste and skill. Note the logic. Under full light, both show. 休命 is the 'fine' or 'restful' command; 命 is what the sky gives, and takes back.",
+      "src": [
+        "Shuowen Jiezi",
+        "Great Image"
+      ]
+    },
+    "no-harm": {
+      "kind": "gap",
+      "title": "无交害",
+      "body": "Three characters: no, cross, harm. 交 pictures crossed legs; the Shuowen says 交脛也. It is to cross, to meet, to exchange. Two readings follow. 'No contact with what harms': the line has not yet met harm. Or 'no harm in the meeting, no harming each other'. Legge takes the first: 'no approach to what is injurious'. The word 交 comes back in line five, 厥孚交如, where trust crosses. So the hexagram has two crossings. At the bottom, none with harm. At the center, a full one of trust.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "hardship": {
+      "kind": "etymology",
+      "title": "艱: hard ground",
+      "body": "The Shuowen defines 艱 as 土難治也: soil that is hard to work. So the word for hardship is a farmer's word. 艱則无咎 is 'hard, then no fault'. It can be read as a condition: if it is treated as hard. Or as a fact: when there is hardship. Legge chooses the first: 'Let there be a realisation of the difficulty'. Hexagram 11, line three, has 艱貞无咎 in the same sense. Plenty that is held like hard ground, with effort and attention, stays without fault.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "cart": {
+      "kind": "variant",
+      "title": "大車以載: the great cart",
+      "body": "The line reads 大車以載: a great cart, to carry with. Some copies write 轝, a fuller form, for 車. The 大車 was the heavy ox cart for goods, as distinct from the light horse chariot of war. 載 is to load and to ride; the Shuowen says 乘也. The picture is plain: the plenty has a vehicle that is equal to it. The image of the load comes also at the top of hexagram 9.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "somewhere": {
+      "kind": "gap",
+      "title": "有攸往: somewhere to go",
+      "body": "攸 is an old word that was already rare in classical prose; it works like 所, 'the place where'. 有攸往 is 'there is a place to go'. The phrase is a set formula of the diviner and comes many times in the book, most often after 利, fitting. Legge turns it into a sentence about any direction: 'In whatever direction advance is made'. The Chinese is smaller. It says that there is a 'toward'. In this line the first word of the formula, 有, is also the name of the hexagram. Having, here, has a direction."
+    },
+    "duke": {
+      "kind": "history",
+      "title": "A duke, the king, and a real divining",
+      "body": "This line is quoted in the Zuozhuan, the old chronicle. In the 25th year of Duke Xi (635 BCE in the usual count), the lord of Jin had the yarrow stalks cast before he went to the aid of the Zhou king. The result is given as Great Having changing to hexagram 38, which points to this third line, and the diviner reads: in accord; the duke is feasted by the Son of the Sky. It is one of the earliest records of the line in use. The diviner reads 亨 as a feast that the king gives, not one that the duke brings.",
+      "src": [
+        "Zuozhuan, Xi 25"
+      ]
+    },
+    "heng-xiang": {
+      "kind": "wordplay",
+      "title": "亨 as 享: the offering",
+      "body": "In the judgment 亨 is 'flowing through'. In line three the same character is read as 享 (xiǎng): to offer food to a spirit or a lord, and to receive such an offering. The early script did not separate them. So this hexagram shows the two faces of one word. The judgment has the result: it goes through. The line has the act: a duke, a king, a feast. The grammar of 用亨于 is open, as [[the old record|duke]] shows: the duke offers to the king, or the duke is feasted by the king."
+    },
+    "tianzi": {
+      "kind": "gap",
+      "title": "天子: the Son of the Sky",
+      "body": "天子 is the title of the Zhou king. The usual English is 'Son of Heaven'. 'Heaven' in English is a place where a God lives and where the good go. 天 is the sky: the high, bright power that covers everything and that gives and withdraws the mandate to rule. In Western Zhou texts it has a will: it judges, favors, and is angered. It is not a place where souls go. We write 'sky' for 天 across the book, and so 'the Son of the Sky' here. The title makes a claim of kinship: the king stands to the sky as a son who serves."
+    },
+    "peng": {
+      "kind": "variant",
+      "title": "匪其彭",
+      "body": "The line reads 匪其彭，无咎: 'not its 彭'. Some copies write 尫, 'bent, lame', in its place. 彭 is one of the unsolved words of the book. The Shuowen says 鼓聲也, the sound of a drum; the character has a drum (壴) and strokes for the beats. From that comes the sense of something big, swelling, loud. Wang Bi read it as 旁, 'the side', that is, the neighbor's power in line three. Others read 'pomp' or 'fullness'. Legge has 'keeping his great resources under restraint'. We render the drum sense: no great show.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "jue-fu": {
+      "kind": "translators",
+      "title": "厥孚交如",
+      "body": "厥 is an old word for 其, 'its, their'; it marks an early layer of language. 孚 is trust, or in Bronze Age readings captives. 交 is to cross, and 如 makes it a describing word: 'crossing-like'. The commentary tradition reads trust that goes out and comes back, the ruler's and the people's. Legge has 'sincerity ... reciprocated'. Bronze Age readings see captives with arms crossed and bound, and then 威如 is their terror, or the terror they are made to feel. The grammar is the same as in 有孚攣如 at hexagram 9, line five. We render trust, and name the other scene here."
+    },
+    "awe": {
+      "kind": "gap",
+      "title": "威如: awe",
+      "body": "威 is the power to cause dread and respect: majesty, awe. 威如 is 'awe-like'. English wants to know who feels it and who causes it. Legge makes it a duty of the ruler: 'Let him display a proper majesty'. The Chinese has no 'let him' and no display. The small image says the opposite of display: 易而无備, at ease and without defenses. So the awe is not put on. It is what trust without a guard looks like from outside. The line also comes at the top of hexagram 37, as 有孚威如."
+    },
+    "open-fifth": {
+      "kind": "position",
+      "title": "The open line in the ruler's place",
+      "body": "The figure has one open line, in the fifth place, and five firm lines. The fifth is the ruler's place, central in the upper trigram. An open line there is not in its 'correct' place by the odd-even rule. The Tuan, a Ten Wings text, passes over that and says: 柔得尊位，大中而上下應之. The open one gets the place of honor, the great center, and above and below answer it. This is the meaning of the name for the Tuan. The one that 'has greatly' is the open one. It has the five because it is empty at the center.",
+      "src": [
+        "Tuan zhuan"
+      ]
+    },
+    "sky-help": {
+      "kind": "wings",
+      "title": "自天祐之: help from the sky",
+      "body": "The line reads 自天祐之，吉无不利. Some copies write 佑 or 右 for 祐. 祐 is help; the Shuowen says 助也, and the character has the altar sign (示). The Xici, a Ten Wings text, quotes this line three times and explains it: 天之所助者順也，人之所助者信也. What the sky helps is what goes along with it; what people help is what can be trusted. So in the Xici the help is not a favor to a chosen person. It is what going-along meets. The line itself is older, and its 天 is the Western Zhou power that does favor and help. Legge writes 'help accorded to him from Heaven'. The Chinese 之 is 'it' or 'this one', with no gender.",
+      "src": [
+        "Shuowen Jiezi",
+        "Xici zhuan"
+      ]
+    },
+    "pair-have": {
+      "kind": "pair",
+      "title": "Having and not having",
+      "body": "有, to have, there is, has a partner that is always near it: 无, to lack, there is not. The hexagram named Great Having opens its first line with 无, and its best verdict ends with 无不利. The figure itself says the same. The five firm, full lines are 'had' by the one open, empty line. If having is read alone, it becomes a store to guard, and line three says that the small person is harmed by that. Fullness holds through emptiness, and what is had stays by going out: on a cart, as an offering. The figure turned over is hexagram 13, People Together: the open line below, among people. With every line changed it is hexagram 8, 比, where one firm line draws five open ones. Much and little, full and open, each is the place where the other gathers."
+    }
+  },
+  "lenses": {
+    "ground": "大有 is what a Zhou farmer called a very good harvest. The judgment is two words: source, and the offering goes through. The lines show what is done with plenty. It is kept clear of harm. It is loaded on a big ox cart with a place to go. A duke takes it up to the king as an offering, or sits at the king's feast. A full man near the center keeps his drum quiet. Trust crosses between ruler and ruled, and there is awe. At the top, help comes from the sky.",
+    "flow": "The time before is People Together (hexagram 13). Where people meet in the open, things gather; the Xugua, a Ten Wings text, says that things must come to those who are at one with people. So Great Having follows. Within it the plenty rises line by line and is passed upward each time: carried, offered, kept quiet, met with trust. What comes next is hexagram 15, Modesty. The Xugua gives the reason in one sentence: one who has what is great can not be full. The mountain goes under the earth.",
+    "inner": "To have a lot, of goods, of skill, of attention from others, brings a quiet question: whose is it? The hexagram does not answer 'mine' and does not answer 'not mine'. It shows an open line at the center, and the five full lines stand around it. What is had is there because something is open. A person who feels this does not need to guard the store and does not need to give a show of giving it away. The cart moves. The offering goes up. At the top, the full line still looks down to the open one.",
+    "relating": "In a group this is the leader who holds the center by being easy to reach. Line five has no defenses, and people feel awe before it, which is different from fear. Around that center, each strong member has a task. One keeps clear of the first rivalries. One carries. One hands the credit upward. The one closest to the leader does not make a noise about what he or she has. Watch for the small-person turn in line three: the gift that can not be passed on becomes a harm.",
+    "practice": "Count one thing that you have a lot of today: time, money, knowledge, a good name. Give it a cart and a place to go before night. Move some of it toward a person or a task. Then note the stance of the top line: when you stood highest today, what did you still follow?"
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "自天祐之",
+      "body": "Legge writes: 'shows its subject with help accorded to him from Heaven. There will be good fortune, advantage in every respect.' Three things are added: a subject, a 'him', and a capital H. Legge was a missionary, and in his other works he argued that the early Chinese 上帝 is the God he knew. His 'Heaven' here is close to Providence. The Xici's own gloss is cooler: the sky helps what goes along with it. His version keeps the line's high tone, and it brings in a giver that the line does not name."
+    },
+    {
+      "who": "wilhelm",
+      "on": "大有",
+      "body": "Wilhelm's name for the hexagram is commonly cited as 'Possession in Great Measure'. 'Possession' gives the having an owner, and his reading asks how a person of wealth and power stays modest and blameless. This fits the Tuan's picture of a gentle ruler in the place of honor. It hides the plain sense of 有 as 'there is', and the farm sense of the name as a great harvest: plenty that happens in a field and a year before it belongs to anyone."
+    },
+    {
+      "who": "redmond",
+      "on": "公用亨于天子",
+      "body": "Bronze Age readings, such as Redmond's and Rutt's, place line three in the social world of the Western Zhou: lords of rank, a king who is called son of the sky, and feasts and offerings that bind them. In that school 亨 is here the concrete rite, and 孚 in line five is often captives, a form of wealth in that world. This shows what 'great having' was made of in the Bronze Age: grain, carts, people, and standing at court. It leaves out the Tuan's idea that the open line has the most."
+    }
+  ],
+  "questions": [
+    {
+      "id": "open-center-has",
+      "claim": "The one who holds the most is the one who is open and unguarded at the center.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Where does your view come from: something you kept by letting go, or lost by not guarding it?",
+        "Hold the opposite view for a minute: what is not guarded is taken. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "plenty-must-move",
+      "claim": "Plenty stays without fault only when it is carried somewhere and offered.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "What do you have now that has no cart and no place to go?",
+        "Hold the view of hexagram 8, the opposite figure: seek closeness first, and let having follow or not. What arises?",
+        "What would it mean for you to be the small person of line three?"
+      ]
+    }
+  ],
+  "chars": {
+    "有": {
+      "senses": [
+        "to have, to hold",
+        "there is, there are",
+        "a rich harvest (in 大有, 有年)"
+      ],
+      "parts": [
+        {
+          "c": "又",
+          "m": "a right hand"
+        },
+        {
+          "c": "月",
+          "m": "moon in the Shuowen; commonly explained today as 肉, meat"
+        }
+      ],
+      "story": "A hand with something in it. The Shuowen read the lower part as the moon and thought of an eclipse: a thing that 'is there' when it ought not to be. Modern scholars commonly see a piece of meat in the hand. In both cases 有 is not an abstract word. It is a hand and a thing. Chinese then uses the same word for 'there is', so that having needs no owner.",
+      "shuowen": "不宜有也。《春秋傳》曰：“日月有食之。”从月又聲。",
+      "shuowenEn": "What ought not to be there. The Spring and Autumn commentary says: 'The sun and moon had an eclipse.' From moon; 又 gives the sound."
+    },
+    "彭": {
+      "senses": [
+        "the sound of a drum",
+        "big, swelling, in full force",
+        "a surname"
+      ],
+      "parts": [
+        {
+          "c": "壴",
+          "m": "a drum on its stand"
+        },
+        {
+          "c": "彡",
+          "m": "strokes: the beats, the sound going out"
+        }
+      ],
+      "story": "A drum, and three lines for the sound that leaves it. The Shuowen keeps this first sense. In the Book of Songs the doubled word 彭彭 describes chariot teams in full strength. In line four the reader must decide what 'not its 彭' means, and the old commentators gave at least three answers. The drum is the oldest of them.",
+      "shuowen": "鼓聲也。从壴彡聲。",
+      "shuowenEn": "The sound of a drum. From drum; 彡 gives the sound."
+    },
+    "載": {
+      "senses": [
+        "to load, to carry on a cart",
+        "to ride",
+        "a year; to record (later)"
+      ],
+      "parts": [
+        {
+          "c": "車",
+          "m": "cart, chariot"
+        },
+        {
+          "c": "𢦔",
+          "m": "sound"
+        }
+      ],
+      "story": "The cart sign with a sound part. The Shuowen glosses it 'to ride, to mount'. In the Changes the word marks what a vehicle can bear: the load honored at the top of hexagram 9, and the great cart of this hexagram. Plenty is measured here by what can be carried, not by what is piled.",
+      "shuowen": "乘也。从車𢦔聲。",
+      "shuowenEn": "To ride, to load. From cart; 𢦔 gives the sound."
+    }
+  }
+}

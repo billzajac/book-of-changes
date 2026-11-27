@@ -1,0 +1,459 @@
+{
+  "n": 1,
+  "name": {
+    "zh": "乾",
+    "py": "qián",
+    "en": "Sky Moving",
+    "literal": "to rise and come out; the sky's tireless motion; (another reading, gān) dry"
+  },
+  "title": "Dragon Hidden, Dragon Flying",
+  "moment": "Six firm lines: a power rises from deep water to open sky, each place its own time, until the height itself begins to turn.",
+  "judgment": {
+    "zh": "元亨。利貞。",
+    "gloss": {
+      "0": "source; head; first; great",
+      "1": "to flow through; an offering received",
+      "3": "fitting; sharp; a harvest",
+      "4": "to hold steady; to divine, to test"
+    },
+    "rendering": [
+      "[[Source|yuan]]. [[Flowing through|heng]].",
+      "[[Fitting|li]] to [[hold steady|zhen]]."
+    ]
+  },
+  "image": {
+    "zh": "天行健，君子以自強不息。",
+    "rendering": [
+      "The [[sky|tian]] moves, [[unflagging|jian]].",
+      "So [[the cultivated one|junzi]]",
+      "grows strong from within, without pause."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初九",
+      "zh": "潛龍勿用。",
+      "gloss": {
+        "0": "under water; hidden",
+        "1": "dragon: rain power that rises from water",
+        "2": "do not",
+        "3": "to use, to act on"
+      },
+      "rendering": [
+        "[[Dragon|long]] under water.",
+        "[[Do not use|wuyong]]."
+      ],
+      "comment": "The first firm line lies at the bottom, under five others. The power is whole, and the time for it has not come. The line does not blame the dragon for hiding. Deep water is where a dragon winters. The one instruction in the line is short: do not use. It names no person, and it gives no reason. The [[six places|six-places]] are six times, and this is the first."
+    },
+    {
+      "label": "九二",
+      "zh": "見龍在田，利見大人。",
+      "gloss": {
+        "0": "to see; (xiàn) to appear",
+        "3": "field, farmland",
+        "5": "fitting",
+        "6": "to see, to meet",
+        "7": "great",
+        "8": "person"
+      },
+      "rendering": [
+        "Dragon [[seen|xian]] in the field.",
+        "Fitting to see [[the great person|daren]]."
+      ],
+      "comment": "The dragon is out of the water and on farmed ground, where people can see it. The second place is the center of the lower trigram. The power is now visible, but it has no office yet. The same character says 'appear' and 'see', so the line holds a meeting from both sides: one shows, one looks. The line does not say who the great person is. Line five repeats the phrase from the other center."
+    },
+    {
+      "label": "九三",
+      "zh": "君子終日乾乾，夕惕若；厲，无咎。",
+      "gloss": {
+        "0": "lord",
+        "1": "child, son",
+        "2": "to the end of",
+        "3": "day",
+        "4": "active; the hexagram's own name",
+        "7": "dusk",
+        "8": "alert, wary",
+        "9": "-like (makes a word of manner)",
+        "11": "at the edge; a whetstone",
+        "13": "there is no",
+        "14": "fault, blame that comes back"
+      },
+      "rendering": [
+        "The cultivated one, all day, [[active, active|qianqian]];",
+        "at dusk, still alert.",
+        "[[At the edge|li-edge]]. [[No fault|wujiu]]."
+      ],
+      "comment": "The third place is the top of the lower trigram: the end of one stage, and not yet the next. No dragon is named here. A person stands in the dragon's place and works through the day, and stays watchful at night. The line holds two verdicts together and does not cancel either one. The place is at the edge, and the act carries no fault. Alertness is how the edge is walked."
+    },
+    {
+      "label": "九四",
+      "zh": "或躍在淵，无咎。",
+      "gloss": {
+        "0": "perhaps; someone",
+        "1": "to leap",
+        "2": "at, in",
+        "3": "a deep pool, whirling water",
+        "5": "there is no",
+        "6": "fault"
+      },
+      "rendering": [
+        "[[Perhaps a leap|huo]], in the deep.",
+        "No fault."
+      ],
+      "comment": "The fourth place is the bottom of the upper trigram. The threshold has been crossed, and the footing is new. The line names no subject: something may leap, and the deep is still there beneath it. A leap that falls back is not a failure here. The verdict is the same for the leap and for the return to the pool. The moment tests the air before the flight of line five."
+    },
+    {
+      "label": "九五",
+      "zh": "飛龍在天，利見大人。",
+      "gloss": {
+        "0": "to fly",
+        "1": "dragon",
+        "2": "at, in",
+        "3": "sky",
+        "5": "fitting",
+        "6": "to see, to meet",
+        "7": "great",
+        "8": "person"
+      },
+      "rendering": [
+        "Dragon flying in the sky.",
+        "Fitting to see the great person."
+      ],
+      "comment": "The fifth place is the center of the upper trigram, and a firm line is in its own kind of place. The dragon is where rain comes from. The words about the great person are the same as in line two. From below, the great person is someone to go and see. From here, the great person is also seen by all. The line gives no word of accord. The image is the verdict."
+    },
+    {
+      "label": "上九",
+      "zh": "亢龍，有悔。",
+      "gloss": {
+        "0": "too high; the neck, stretched",
+        "1": "dragon",
+        "3": "there is",
+        "4": "regret"
+      },
+      "rendering": [
+        "Dragon [[too high|kang]].",
+        "There is regret."
+      ],
+      "comment": "The top place has nowhere higher to go. The same rising that was right in line five now passes the mark. The line does not call the dragon bad. It says that this height holds regret. Regret in the Changes is a turning point: the first sign that a movement has reached its end and starts to come back. The small image says it plainly: what is full cannot last."
+    },
+    {
+      "label": "用九",
+      "zh": "見羣龍无首，吉。",
+      "gloss": {
+        "0": "to see; to appear",
+        "1": "a flock, a herd",
+        "2": "dragon",
+        "3": "there is no",
+        "4": "head; leader",
+        "6": "in accord"
+      },
+      "rendering": [
+        "[[A flock of dragons appears, none the head|no-head]].",
+        "[[In accord|ji]]."
+      ],
+      "comment": "This [[extra line|yong-nine]] belongs to all six firm lines together. When every line moves, Sky Moving turns into Earth Yielding. The picture is many dragons at once, and no one of them is first. After the dragon that went too high, this is the only line in the hexagram that says 'in accord'. Full power is in accord when it does not put itself at the head."
+    }
+  ],
+  "notes": {
+    "yuan": {
+      "kind": "etymology",
+      "title": "元: Source",
+      "body": "The Shuowen defines 元 as 始也: 'a beginning'. The character is commonly explained as a person with the head marked, and 'head' is one of its senses in early texts. From 'head' come 'first' and 'great'. English versions choose between these: 'great', 'supreme', 'originating', 'primal'. We write 'source' because a source is not a past event. Water is at its source now. 元 opens the [[four-word formula|formula]] and returns in 元吉, 'in accord at the source'.",
+      "src": [
+        "Shuowen Jiezi, 一部"
+      ]
+    },
+    "heng": {
+      "kind": "gap",
+      "title": "亨: Flowing Through",
+      "body": "亨 (hēng) and 享 (xiǎng) were one word in the early script. 享 means to make an offering and to have it received. So 亨 is at the same time a rite and a result: the offering reaches the spirits, and the way is open. 'Success' keeps only the result and adds a winner. 'Penetrating' is Legge's word. We write 'flowing through' because it keeps the movement in both directions: something is given, and something answers. Bronze Age readings translate 亨 directly as 'an offering'."
+    },
+    "li": {
+      "kind": "etymology",
+      "title": "利: Fitting",
+      "body": "利 is grain (禾) beside a blade (刂). The Shuowen says 銛也, 'sharp', and adds a quote from the Ten Wings: 利者，義之和也, 'fitness is the harmony of what is right'. The picture is a harvest: the grain is cut when it is ripe, not before and not after. 'Advantage' and 'profit' turn this into gain for one party. 'Fitting' keeps the timing. In the Zhouyi 利 almost always comes before an act: fitting to hold steady, fitting to see the great person, fitting to cross the great river.",
+      "src": [
+        "Shuowen Jiezi, 刀部"
+      ]
+    },
+    "zhen": {
+      "kind": "history",
+      "title": "貞: Holding Steady, and Divining",
+      "body": "The Shuowen defines 貞 as 卜問也: 'to ask by divination'. On the Shang oracle bones 貞 is the word that opens the question put to the cracked bone or shell: to test a proposal. That is the Bronze Age sense, and many scholars read it in the Zhouyi too: 利貞 is 'a fitting divination'. The Ten Wings read 貞 as 正, 'correct', and later readers as 'firm'. We write 'holding steady' and keep the old sense in view. A divining is itself a way of holding a question steady until it answers. See the [[four-word formula|formula]].",
+      "src": [
+        "Shuowen Jiezi, 卜部"
+      ]
+    },
+    "formula": {
+      "kind": "translators",
+      "title": "元亨利貞: Four Words, Two Readings",
+      "body": "These four characters open the book, and translators split over them more than over any other line. The commentary tradition, after the [[Ten Wings|four-virtues]], reads four separate qualities of the sky. Legge follows it: 'great and originating, penetrating, advantageous, correct and firm'. Bronze Age readings take two phrases: 元亨, a great offering received, and 利貞, a fitting divination. Hexagram 2 supports the two-phrase reading, because there the text says 利牝馬之貞, where 利 and 貞 clearly belong to one phrase. The text given here also punctuates it as two. We keep the four words visible and let the second pair join: 'Fitting to hold steady.'"
+    },
+    "four-virtues": {
+      "kind": "wings",
+      "title": "The Four Virtues",
+      "body": "This note is about the Ten Wings, not the Zhouyi. The 文言 commentary on this hexagram reads the formula as four powers: 元者，善之長也；亨者，嘉之會也；利者，義之和也；貞者，事之幹也. 'The source is the head of what is good. Flowing through is the meeting of what is fine. Fitness is the harmony of what is right. Steadiness is the trunk of all work.' Later readers matched the four to spring, summer, autumn, and winter. As a reading of the old divination formula it is late. As a picture of one process in four phases, it is how China read these words for two thousand years."
+    },
+    "tian": {
+      "kind": "gap",
+      "title": "天: Sky",
+      "body": "The Shuowen says 天 is 顛也。至高無上: 'the crown of the head; the highest, with nothing above'. 天 is the visible sky, and it is also the power that the Zhou kings said gave them the mandate to rule. English 'Heaven' brings a place where the dead go and a God who lives there. Neither is in 天. In Western Zhou royal texts 天 has a will: it grants and withdraws the mandate, judges, and is angered. Later thinkers, and the Great Image here, treat it as the regular turning of the sky. We write 'sky', and in compounds 'sky and earth'. In the Great Image the sky does one thing: it moves (行).",
+      "src": [
+        "Shuowen Jiezi, 一部"
+      ]
+    },
+    "jian": {
+      "kind": "wordplay",
+      "title": "健 and 乾: Strength That Does Not Tire",
+      "body": "The Great Image does not use the hexagram's name. Nearly every other Great Image states the name. Here the text says 健 (jiàn), 'strong, tireless', where we expect 乾 (qián). Many scholars take the two as near in sound in old Chinese and as one word in two forms. The Mawangdui silk text is [[reported|jian-variant]] to write the name with a third related character. So the sky's 'strength' in this line is not force against something. It is the quality of a movement that does not stop: the daily turn of the sky."
+    },
+    "jian-variant": {
+      "kind": "variant",
+      "title": "鍵: The Name on the Silk",
+      "body": "The Mawangdui silk manuscript (buried 168 BCE) is reported to write this hexagram's name as 鍵 (jiàn), a door bolt or key, and the name of hexagram 2 as 川, 'river'. Scholars differ on what this shows. One view: 鍵 is only a sound loan for 乾 or 健. Another view: the bolt and the river are an older pair of images, something firm that enters and something open that flows. Either way, the names 乾 and 坤 were not the only way the first two hexagrams were written in early China."
+    },
+    "junzi": {
+      "kind": "gap",
+      "title": "君子: The Cultivated One",
+      "body": "君子 is literally 'a lord's child'. In the Western Zhou it named a person of noble family. By the time of the Ten Wings it named a person formed by practice, of any birth. The Great Images use it in this later sense, 53 times in 64 hexagrams. Legge writes 'the superior man', which adds rank and gender and a hint of looking down. The Chinese has neither 'superior' nor 'man'. We write 'the cultivated one'. In line three the word belongs to the older layer, and may still mean a noble."
+    },
+    "long": {
+      "kind": "image",
+      "title": "龍: The Dragon",
+      "body": "The Chinese dragon is not the monster that a Western hero kills. The Shuowen calls it 鱗蟲之長, 'the chief of the scaled creatures', and says: 春分而登天，秋分而潛淵, 'at the spring equinox it climbs the sky; at the autumn equinox it dives into the deep'. It lives in water, rises with the rain clouds, and returns. Some modern scholars also read the six lines as the year's path of the Dragon constellation, which lies under the horizon in winter and stretches across the sky in summer; [[亢|kang]] is the name of one of its star groups. Both readings show a power that moves with the season.",
+      "src": [
+        "Shuowen Jiezi, 龍部"
+      ]
+    },
+    "wuyong": {
+      "kind": "gap",
+      "title": "勿用: Do Not Use",
+      "body": "勿用 is one of the few direct instructions in the Zhouyi. It has no subject and no object. English wants both: who does not use what? Legge writes 'It is not the time for active doing', which is a fair gloss and no longer a command. Other versions say 'do not act'. The Chinese is harder and more open. It may be the diviner's verdict on the question asked: do not act on this. It may be about the dragon: this power is not for use now. We keep the two bare words."
+    },
+    "xian": {
+      "kind": "wordplay",
+      "title": "見: To See, To Appear",
+      "body": "見 is written twice in this line. Classical Chinese used one character for 'to see' (jiàn) and 'to appear, to be seen' (xiàn; later written 現). The first 見 is read 'appear': the dragon shows itself in the field. The second is read 'see': fitting to see the great person. The character does not separate the one who looks from the one who shows. That fits the line. An appearing needs an eye, and a seeing needs something that has come out. The same doubled 見 returns in the [[last line|no-head]]."
+    },
+    "daren": {
+      "kind": "gap",
+      "title": "大人: The Great Person",
+      "body": "大人 is 'big person': in the Western Zhou a person of rank, someone with the standing to decide a matter. 利見大人, 'fitting to see the great person', is a set phrase of the diviners and occurs in several hexagrams. It may once have meant simply: go and get an audience. The 文言, a Ten Wings commentary, makes the great person a sage whose power matches sky and earth. The line allows a third reading, because 見 also means [[to appear|xian]]: fitting for the great person to be seen. We keep the phrase plain and do not say who it is."
+    },
+    "qianqian": {
+      "kind": "wordplay",
+      "title": "乾乾: The Name, Doubled",
+      "body": "The hexagram's name appears in the line statements only here, and it appears twice: 乾乾. Chinese doubles a word to make a word of manner, as in English 'on and on'. So the line shows what 乾 looks like in a person: active through the whole day, and again active. The next phrase ends in 若, another marker of manner: 惕若, 'alert-like'. Legge fills the line out to 'active and vigilant all the day, and in the evening still careful and apprehensive'. The Chinese is seven characters. The small image reads the doubling as 反復道也: going over the way, again and again."
+    },
+    "li-edge": {
+      "kind": "etymology",
+      "title": "厲: At the Edge",
+      "body": "The Shuowen defines 厲 as 旱石也, a dry stone: a whetstone. From the stone come the senses 'to grind', 'to sharpen', 'harsh', and 'danger'. Most versions write 'danger' or 'peril'. We write 'at the edge' to keep the stone in the word. A blade on a whetstone is in a risky place and is also getting its edge. 厲 in the Zhouyi is not a verdict that things end badly. It often stands beside [[no fault|wujiu]], as it does here: the place is sharp, and the act can still be clean.",
+      "src": [
+        "Shuowen Jiezi, 厂部"
+      ]
+    },
+    "wujiu": {
+      "kind": "gap",
+      "title": "无咎: No Fault",
+      "body": "The Shuowen defines 咎 as 災也, 'calamity', and analyzes the character as 从人从各。各者，相違也: a person and 'each', where 'each' means going against one another. 咎 is harm that comes back from an act: blame, a debt. 无咎 says the act leaves no such debt. Legge writes 'no mistake' or 'no error', which moves the matter into a person's judgment. The Chinese is about the act in its moment. 无咎 is a modest verdict. It does not promise gain. It says the way is clear of blame.",
+      "src": [
+        "Shuowen Jiezi, 人部"
+      ]
+    },
+    "huo": {
+      "kind": "gap",
+      "title": "或: Perhaps, Someone, Something",
+      "body": "或 means 'perhaps', and also 'someone' or 'some'. The line has no other subject. English must add one, and the versions differ: the dragon leaps; he leaps; someone leaps. Legge adds the dragon in brackets and then turns the leap into a look: 'as if he were leaping up, but still in the deep'. We write 'perhaps a leap' to keep the line as open as it is. The uncertainty is the content. At this place a rise is possible, and so is a return, and the line gives [[no fault|wujiu]] to both."
+    },
+    "kang": {
+      "kind": "etymology",
+      "title": "亢: The Stretched Neck",
+      "body": "The Shuowen defines 亢 as 人頸也, 'a person's neck', and says the form shows the neck's vessels. From a neck held high come the senses 'high', 'stiff', 'excessive'. Legge writes 'exceeding the proper limits'. Others write 'arrogant', which makes the line a moral lesson about pride. The image is simpler: a neck stretched as far as it goes. 亢 is also the name of a star group in the Dragon constellation, as the dictionaries record. For readers who take [[the dragon|long]] as stars, this line is the dragon's neck at its highest in the sky, just before it begins to sink. The verdict is 有悔, regret is present. Legge writes 'occasion for repentance', which brings in a judge and a wrong. 悔 has neither. It is the feeling that a movement has passed its time.",
+      "src": [
+        "Shuowen Jiezi, 亢部"
+      ]
+    },
+    "no-head": {
+      "kind": "gap",
+      "title": "羣龍无首: Dragons With No Head",
+      "body": "The four characters allow two pictures. In one, the dragons have no leader: a flock in which none goes first. In the other, the dragons' heads are not seen: bodies in cloud. Legge reads a third thing, an act: 'If the host of dragons (thus) appearing were to divest themselves of their heads, there would be good fortune'. The small image, from the Ten Wings, takes the first sense: 天德不可為首也, 'the sky's power cannot be made the head'. In hexagram 8 the same two words, 无首, are out of accord. There a gathering has no center. Here full power has no need of a first place."
+    },
+    "yong-nine": {
+      "kind": "history",
+      "title": "用九: The Seventh Statement",
+      "body": "Only hexagrams 1 and 2 have a seventh statement. 用九 is 'using the nine': nine is the number of a firm line that moves. It is commonly explained as the text for a casting in which all six lines are moving nines, so that the whole figure turns into hexagram 2. The Zuozhuan, a history of the 4th century BCE, cites this statement as 'Qian's Kun' (乾之坤), which supports that reading. The Mawangdui silk text is reported to write 迵九 where we have 用九. Scholars read 迵 as 'to pass through all': the nines throughout."
+    },
+    "ji": {
+      "kind": "gap",
+      "title": "吉: In Accord",
+      "body": "The Shuowen says 吉 is 善也, 'good', and writes it with 士 and 口. Most English versions write 'good fortune' or 'auspicious'. Both make 吉 a thing that arrives from outside, as luck or as a reward. In a divination 吉 answers a narrower question: does this act, at this time, go with the way things are moving? We write 'in accord'. Its partner is 凶, 'out of accord'. Neither word judges a person. This hexagram says 吉 only once, in the last statement, where the dragons have no head.",
+      "src": [
+        "Shuowen Jiezi, 口部"
+      ]
+    },
+    "six-places": {
+      "kind": "position",
+      "title": "Six Places, Six Times",
+      "body": "A hexagram is read from the bottom up. The lower three lines are the inner trigram and the upper three the outer. Here both are the trigram of sky. The 彖 commentary (Ten Wings) says of this figure: 六位時成，時乘六龍以御天, 'the six places are completed each in its time; in time one rides the six dragons to drive across the sky'. So the six lines are not six dragons of different rank. They are one power at six times: under water, in the field, at work, at the leap, in flight, and past the height."
+    },
+    "rhyme": {
+      "kind": "wordplay",
+      "title": "The Dragon Lines Rhyme",
+      "body": "The line statements of this hexagram have the shape of a song. Four of the key words end the image phrases: 田 (field), 淵 (the deep), 天 (sky), and also 人 (person). Scholars of old Chinese sound commonly place these four in rhyme with one another. The dragon moves through them in order: field, deep, sky. Modern Mandarin still keeps part of the sound: tián, yuān, tiān. Readers of the Bronze Age school take this as a sign that the lines began as a rhymed saying about the dragon's year, which diviners later cut into six statements."
+    },
+    "pair": {
+      "kind": "pair",
+      "title": "乾 and 坤: The First Pair",
+      "body": "Hexagram 1 is six firm lines and hexagram 2 is six open lines. Each is the other with every line changed. They are the only two pure figures, and the other 62 are mixtures of them. The Ten Wings call them the gate of the Changes. It is easy to rank them: sky above earth, ruler above subject, male above female. The text does not need that ranking. Sky begins and earth completes, and a beginning that nothing completes is nothing. Each ends by turning toward the other: here the [[dragons lose their head|no-head]], and in hexagram 2 dragons battle in the open country. Sky Moving alone goes [[too high|kang]]."
+    },
+    "legge-note": {
+      "kind": "legge",
+      "title": "Legge's Brackets",
+      "body": "Legge renders the first line: 'In the first (or lowest) line, undivided, (we see its subject as) the dragon lying hid (in the deep). It is not the time for active doing.' The Chinese is four characters. The brackets are honest: they mark each word he added. But they also add a 'subject', a man whom the dragon stands for, in every line. With that, six pictures of one power in time become six pieces of advice to a gentleman. Legge's 'undivided' and 'divided' are plain names for the line shapes. He also calls the firm lines 'strong' and the open lines 'weak', and we do not."
+    }
+  },
+  "lenses": {
+    "ground": "The characters show a dragon's year. It lies under water. It is seen on farmland. It leaps in a deep pool. It flies in the sky. It goes too high. In the middle, in line three, a noble works all day and stays alert at dusk. The judgment is a four-word [[formula|formula]] that the diviners used in many hexagrams: an offering received, a divining that fits. The [[lines rhyme|rhyme]]. In a Western Zhou village the dragon meant rain. It rose from rivers and pools in spring, when the fields needed water. This old layer has no word about virtue or about a creator. It watches a power come out of hiding at the right time.",
+    "flow": "The hexagram is a rising. Each line is a stage, and no stage can be skipped or held. The hidden time feeds the visible time. The visible time must pass through work and an uncertain leap before flight. Flight does not last either: the top line is the same rising, continued past its use. The seventh statement shows where the whole figure goes. When all six lines move, it becomes Earth Yielding, its [[pair|pair]]. So the moment that looks like pure strength holds its own turning inside it. Reading a line is reading where in the rise the moment stands. [[Legge's version|legge-note]] turns the stages into advice to one man.",
+    "inner": "No line says who the dragon is. The reader is not told to be the dragon, or to master it. The power in the six lines is not owned by anyone. It is hidden, it shows, it works, it leaps, it flies, it overreaches. A person who sits with these lines may notice the same movements in attention and in will. The hidden time is not a lack. The height is not a prize. The last statement shows many dragons and no head: energy without a central 'I' that claims to steer it. That is the one place where the text says [[in accord|ji]].",
+    "relating": "Lines two and five both say: fitting to see the great person. One is spoken from the field and one from the sky. In a team or a family, the person with visible power and the person with rising power need to see each other. Each is the great person for the other. Line three is the middle rank: long days, close attention, a sharp place, and no fault in it. The top line shows a leader who has risen past the reach of anyone's word. The remedy in the text is not a better leader. It is a flock with no head.",
+    "practice": "Take one piece of work that matters now, and ask which of the six times it is in: under water, in the field, at the long day of work, at the leap, in flight, or past the height. Ask only about the time, not about worth. Then take line one seriously for one day. Choose one thing you have the power to do, and do not use it. Do not explain this to anyone. In the evening, as in line three, look back with attention: what did the unused power do while it stayed under water?"
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "元亨利貞",
+      "body": "Legge writes: 'what is great and originating, penetrating, advantageous, correct and firm'. He follows the Ten Wings and the Song masters, who read four qualities. He gives 貞 two English words because the commentary glossed it two ways, as 正 (correct) and 固 (firm). His reading shows how the formula became the base of a moral cosmology. It hides the older use of the same four words as a diviner's formula, which recurs in five other hexagrams (it opens four of them), most of which have no link to the sky."
+    },
+    {
+      "who": "wilhelm",
+      "on": "乾 and 貞",
+      "body": "Wilhelm reads the text and the Ten Wings as one book. His name for this hexagram, commonly cited as 'The Creative', made 乾 an archetype for Western readers: a first cause that acts on a passive world. His commonly cited word for 貞, 'perseverance', turns the diviner's test into an effort of will. His reading sees a real thing: the Chinese tradition did take this hexagram as the pattern of tireless self-renewal. It hides the fact that 乾 has no object. The sky moves. It does not make anything out of nothing."
+    },
+    {
+      "who": "kunst",
+      "on": "元亨。利貞。",
+      "body": "Bronze Age readings, such as Kunst's and Rutt's, take the opening as two short records in the language of Western Zhou diviners. 亨 is read as 享: an offering, or the offering received. 貞 is the act of divining. The sense is close to: a great offering; a divination that fits. This reading sees the rite behind the words and explains why the formula recurs in hexagrams that have nothing to do with the sky. It sets aside, by design, the four-virtue reading that shaped two thousand years of Chinese thought."
+    },
+    {
+      "who": "shaughnessy",
+      "on": "the name 乾",
+      "body": "Shaughnessy translates the Mawangdui silk text, which is reported to write the name as 鍵, a bolt or key, and to place the hexagrams in a different order, built on the trigrams. His work shows that the name and the sequence we know were one form of the text among others in the second century BCE. It does not settle which form is older. Readers who want the received text, on which Wang Bi and all later commentators worked, must look elsewhere."
+    }
+  ],
+  "questions": [
+    {
+      "id": "hidden-is-not-less",
+      "claim": "Power that stays hidden until its time is as complete as power in full flight.",
+      "prompts": [
+        "Do you agree or disagree? Find one case from your own life.",
+        "Where does your view come from: a family rule, an old failure, a fear of being overlooked?",
+        "Hold the opposite view for a minute, in the voice of Earth Yielding: nothing is complete until something receives it. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "no-head",
+      "claim": "A group is most in accord when no one in it needs to be the head.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Think of a group you know well. Who needs to be first, and what does that cost the group?",
+        "Hold the opposite view for a minute: hexagram 8 says a gathering with no head is out of accord. What arises?",
+        "Where in you does the wish to lead, or the wish to be led, come from?"
+      ]
+    },
+    {
+      "id": "height-turns",
+      "claim": "Every rise holds its own turning point, and regret is the first sign of it.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Recall a time you went one step past the right height. What told you?",
+        "Hold the opposite view for a minute: some rises have no limit. What arises?",
+        "What do you do with regret: obey it, hide it, or read it?"
+      ]
+    }
+  ],
+  "chars": {
+    "乾": {
+      "senses": [
+        "the name of hexagram 1 and of the sky trigram (qián)",
+        "to rise, to come out upward",
+        "dry (gān)"
+      ],
+      "parts": [
+        {
+          "c": "倝",
+          "m": "sound; the sun rising among banners (commonly explained)"
+        },
+        {
+          "c": "乙",
+          "m": "a shoot bending up through the soil"
+        }
+      ],
+      "story": "The Shuowen explains the character with a plant: 乙 is a shoot that reaches the air. Its sound part 倝 is commonly explained as dawn light. So the written word for the sky's power holds a sprout and a sunrise, two things that come up without being pushed. The second reading, gān, 'dry', is the common word today. Some scholars link the two senses: what the sun reaches dries.",
+      "shuowen": "上出也。从乙，乙，物之達也；倝聲。",
+      "shuowenEn": "To come out upward. From 乙; 乙 is a thing breaking through. 倝 gives the sound."
+    },
+    "龍": {
+      "senses": [
+        "dragon",
+        "a rain and river power",
+        "the Dragon constellation of the eastern sky"
+      ],
+      "parts": [
+        {
+          "c": "立",
+          "m": "top left of the modern form; the Shuowen takes it as a short form of 童, for sound"
+        },
+        {
+          "c": "月",
+          "m": "the Shuowen takes it as 肉, flesh"
+        }
+      ],
+      "story": "The Shuowen describes a creature of pairs: it can be dark or bright, tiny or huge, short or long. It climbs the sky in spring and dives into the deep in autumn. This is the animal of the six lines: one being that is hidden and shown, low and high, by season. It is not a monster to be killed. Farmers prayed to it for rain.",
+      "shuowen": "鱗蟲之長。能幽，能明，能細，能巨，能短，能長；春分而登天，秋分而潛淵。",
+      "shuowenEn": "The chief of the scaled creatures. It can be dark, can be bright, can be fine, can be vast, can be short, can be long. At the spring equinox it climbs the sky; at the autumn equinox it dives into the deep."
+    },
+    "元": {
+      "senses": [
+        "source, beginning",
+        "head",
+        "first, great"
+      ],
+      "parts": [
+        {
+          "c": "一",
+          "m": "one (the Shuowen's analysis)"
+        },
+        {
+          "c": "兀",
+          "m": "a person, high and level at the top"
+        }
+      ],
+      "story": "The Shuowen analyzes 元 as 'one' above 兀. Many modern scholars see a person with the head marked. Both analyses point to what comes first. In the Zhouyi 元 stands before 亨 and before 吉. It is never an event in the past. It marks a moment or an act as close to where things begin.",
+      "shuowen": "始也。从一，从兀。",
+      "shuowenEn": "A beginning. From 一 and from 兀."
+    },
+    "貞": {
+      "senses": [
+        "to divine, to put a question to the oracle",
+        "steady, firm",
+        "correct (Ten Wings gloss: 正)"
+      ],
+      "parts": [
+        {
+          "c": "卜",
+          "m": "a crack in a heated bone: to divine"
+        },
+        {
+          "c": "貝",
+          "m": "a cowrie shell: a gift (the Shuowen's analysis)"
+        }
+      ],
+      "story": "The Shuowen reads the character as divination plus a cowrie, the gift brought to the diviner. It also records a second opinion: the lower part is a short form of 鼎, a cauldron, for the sound. On Shang bones the word opens the question. 'Steady' and 'correct' are later senses. A reader of the Zhouyi can hear both: the asking, and the staying with what was asked.",
+      "shuowen": "卜問也。从卜，貝以爲贄。一曰鼎省聲。京房所說。",
+      "shuowenEn": "To ask by divination. From 卜, with 貝 as the gift presented. Another view: 鼎, shortened, gives the sound. So Jing Fang explained it."
+    }
+  }
+}

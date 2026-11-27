@@ -1,0 +1,391 @@
+{
+  "n": 28,
+  "name": {
+    "zh": "大過",
+    "py": "dà guò",
+    "en": "Great Exceeding",
+    "literal": "the great + to pass, to go past the mark, to exceed"
+  },
+  "title": "The Ridgepole Sags",
+  "moment": "Four firm lines crowd the middle and the two ends are open; the load is past what the beam bears, so something unusual must move, and soon.",
+  "judgment": {
+    "zh": "棟橈，利有攸往，亨。",
+    "gloss": {
+      "0": "the ridgepole, the top beam of a house",
+      "1": "bent wood; to sag, to bend",
+      "3": "fitting",
+      "5": "a place, somewhere",
+      "6": "to go",
+      "8": "to flow through"
+    },
+    "rendering": [
+      "[[The ridgepole sags|ridgepole]].",
+      "[[Fitting to have somewhere to go|go]].",
+      "Flowing through."
+    ]
+  },
+  "image": {
+    "zh": "澤滅木，大過。君子以獨立不懼，遯世无悶。",
+    "rendering": [
+      "[[The marsh closes over the trees|image-marsh]]: Great Exceeding.",
+      "",
+      "The cultivated one, in this way, [[stands alone and is not afraid|alone]],",
+      "withdraws from the age and is not downcast."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初六",
+      "zh": "藉用白茅，无咎。",
+      "gloss": {
+        "0": "a mat laid under offerings; to lay under",
+        "1": "to use",
+        "2": "white",
+        "3": "cogon grass, a reed-grass",
+        "6": "fault"
+      },
+      "rendering": [
+        "Underneath, [[a mat of white grass|white-grass]].",
+        "No fault."
+      ],
+      "comment": "The first line is open, at the very bottom, under four firm lines. It is the root end of the beam. The line answers great weight with the softest thing: grass laid on the ground before the vessels are set down. The Small Image says 柔在下也: \"the open is underneath.\" The care is small and it is in the right place."
+    },
+    {
+      "label": "九二",
+      "zh": "枯楊生稊，老夫得其女妻，无不利。",
+      "gloss": {
+        "0": "withered, dried out",
+        "1": "poplar, willow",
+        "2": "to grow, to put out",
+        "3": "a new shoot from the root or stump",
+        "5": "old",
+        "6": "man, husband",
+        "9": "young woman",
+        "10": "wife"
+      },
+      "rendering": [
+        "[[The withered poplar|poplar]] puts out [[a shoot at the root|shoot]].",
+        "[[The old man gets his young wife|two-marriages]].",
+        "Nothing is unfitting."
+      ],
+      "comment": "The second line is firm and central, and it rests on the open first line. The old tree draws on the wet ground and grows again from below. The match is uneven and the text approves it fully: 无不利. The Small Image says 過以相與也: \"exceeding, they give to each other.\" Growth from the root can go on."
+    },
+    {
+      "label": "九三",
+      "zh": "棟橈，凶。",
+      "gloss": {
+        "0": "ridgepole",
+        "1": "to sag",
+        "3": "out of accord"
+      },
+      "rendering": [
+        "The ridgepole sags.",
+        "[[Out of accord|accord]]."
+      ],
+      "comment": "The third line is firm in a firm place, at the top of the lower trigram. The judgment's image returns, and here it gets a verdict. This line presses down on the open first line, the end that cannot carry it. See [[the two middle lines|sag-arch]]. The Small Image says 不可以有輔也: \"it cannot be given support.\" More firmness here adds weight."
+    },
+    {
+      "label": "九四",
+      "zh": "棟隆，吉。有它吝。",
+      "gloss": {
+        "0": "ridgepole",
+        "1": "to rise, to arch up; ample",
+        "3": "in accord",
+        "6": "other, something else; (old sense) snake, harm",
+        "7": "a narrowing, a tight place"
+      },
+      "rendering": [
+        "The ridgepole arches up.",
+        "In accord.",
+        "[[There is something else|other]]: a narrowing."
+      ],
+      "comment": "The fourth line is firm in an open place, the first line of the upper trigram. The same beam now curves upward. A firm line in an open place has some give in it. The Small Image says 不橈乎下也: \"it does not sag toward what is below.\" The last phrase keeps the moment honest: the arch holds, and one more thing would narrow it."
+    },
+    {
+      "label": "九五",
+      "zh": "枯楊生華，老婦得其士夫，无咎无譽。",
+      "gloss": {
+        "0": "withered",
+        "1": "poplar",
+        "2": "to put out",
+        "3": "flowers",
+        "5": "old",
+        "6": "wife, married woman",
+        "9": "a young man, unmarried man",
+        "10": "husband",
+        "13": "fault",
+        "15": "praise"
+      },
+      "rendering": [
+        "The withered poplar [[puts out flowers|parallel]].",
+        "The old woman gets her young husband.",
+        "No fault, no praise."
+      ],
+      "comment": "The fifth line is firm and central, under the open top line. It mirrors line 2. There the tree grew from the root; here it flowers at the tip. A flower is the end of a cycle and uses the tree's last sap. The text gives its most even verdict: 无咎无譽. The Small Image asks 何可久也: \"how can it last?\" The line itself does not blame."
+    },
+    {
+      "label": "上六",
+      "zh": "過涉滅頂，凶，无咎。",
+      "gloss": {
+        "0": "to go past; too far",
+        "1": "to wade across",
+        "2": "to put out, to drown, to close over",
+        "3": "the crown of the head",
+        "5": "out of accord",
+        "8": "fault"
+      },
+      "rendering": [
+        "[[Wading too far: the water closes over the crown|crown]].",
+        "Out of accord.",
+        "[[No fault|xiong-wujiu]]."
+      ],
+      "comment": "The top line is open, above four firm lines, the tip end of the beam. The name word 過 appears here for the only time in the lines. The crossing goes on past the depth of a standing person. The line gives two verdicts side by side. The act runs against the moment, and the act carries no fault. The Small Image agrees: 不可咎也."
+    }
+  ],
+  "notes": {
+    "daguo": {
+      "kind": "gap",
+      "title": "大過: Great Exceeding",
+      "body": "過 is to pass by, to go past a mark, and so \"too much\" and \"a mistake\". 大, \"great\", is also the Ten Wings' word for firm lines. The Tuan reads the name that way: 大者過也, \"the great ones are in excess.\" Four firm lines stand between two open ones. English names choose a tone: a fault (\"great error\"), a mass (\"preponderance\"), or a heroic act (\"great surpassing\"). The Chinese holds all three. We write \"exceeding\", a plain verb form with no blame in it. The small partner is 62, 小過."
+    },
+    "ridgepole": {
+      "kind": "etymology",
+      "title": "棟橈: the ridgepole sags",
+      "body": "The Shuowen defines 棟 as 極也: the ridge, the highest timber of a roof, on which every rafter rests. It defines 橈 as 曲木, \"bent wood\". A ridgepole is held at its two ends. The hexagram draws it: four firm lines for the heavy middle, one open line at each end. The Tuan says 本末弱也, \"root and tip are weak\". That is the wing's word, and [[Legge follows it|legge-weak]]. We say the two ends are open lines, and the middle has more than the ends can bear.",
+      "src": [
+        "Shuowen Jiezi, 木部"
+      ]
+    },
+    "go": {
+      "kind": "gap",
+      "title": "Why \"fitting to go\"?",
+      "body": "The judgment sets a sagging roof beside two favorable phrases, and gives no \"but\". English expects one: \"the beam sags, yet go.\" The Chinese only places the three statements in a row. One way to hear it: under a failing roof, staying is the one thing that does not fit. The Tuan adds 乃, \"only then\": 利有攸往，乃亨. Flowing through comes with the going. The hexagram does not treat the excess as a state to hold. It treats it as a short time that asks for movement. See [[the Tuan|tuan]]."
+    },
+    "image-marsh": {
+      "kind": "image",
+      "title": "Marsh Over the Trees",
+      "body": "The Great Image belongs to the Ten Wings. The lower trigram is 巽, wind and also wood. The upper is 兌, the marsh or lake. Water normally feeds trees from below. Here it stands above them: a flood. 滅 is to put out a fire, and to drown or cover over. The same word returns in the top line, where [[the water closes over a head|crown]]. The image takes the hexagram as a time when the ordinary relation of things is under water."
+    },
+    "alone": {
+      "kind": "wings",
+      "title": "獨立不懼，遯世无悶",
+      "body": "The Great Image answers the flood with a person. 獨立不懼 is \"standing alone, not afraid\". 遯世无悶 is \"withdrawing from the age, without gloom\". The second phrase also appears in the Wenyan wing on the hidden dragon of hexagram 1. The two halves point in different directions. One stands in the water and one leaves. The wing does not choose between them. Both are responses that exceed the ordinary, which is what the time asks. This is Ten Wings ethics. The Zhouyi lines show a beam, a tree, and a ford."
+    },
+    "white-grass": {
+      "kind": "history",
+      "title": "A Mat of White Grass",
+      "body": "The Shuowen defines 藉 as 祭藉也, \"a mat for sacrifice\". 茅 is a tough white-plumed grass. In early rites, bundles of it were laid under offerings and used to strain the wine. The Xici wing comments on this line: 苟錯諸地而可矣，藉之用茅，何咎之有？慎之至也. \"To set the thing on the ground would do. To lay grass under it: what fault could there be? It is the height of care.\" The grass is a slight thing, the wing says, and its use can be weighty.",
+      "src": [
+        "Shuowen Jiezi, 艸部",
+        "Xici zhuan, part 1"
+      ]
+    },
+    "poplar": {
+      "kind": "image",
+      "title": "The Withered Poplar",
+      "body": "楊 is a poplar or a willow, a tree of riverbanks and wet ground. The Shuowen says only 木也, \"a tree\". Such trees are known for growing again from a stump or a cut branch. The hexagram's upper trigram is the marsh, and the tree stands in it. 枯 is dried and withered. So the image has an old tree, too much water, and new growth in the wrong season. Lines 2 and 5 use it twice, and [[the two lines are built as a pair|parallel]].",
+      "src": [
+        "Shuowen Jiezi, 木部"
+      ]
+    },
+    "shoot": {
+      "kind": "gap",
+      "title": "稊: a shoot at the root",
+      "body": "稊 in the dictionaries is a weed grass, like darnel. In this line the old commentators read it as a new shoot from the root or stump of the tree, and some editions are reported to write a different character with the tree or grass radical. We follow the commentators: \"a shoot at the root\". The sense matters for the pair. Line 2 grows low, from the root, near the open first line. Line 5 grows high, in flowers, near the open top line."
+    },
+    "two-marriages": {
+      "kind": "pair",
+      "title": "Two Uneven Marriages",
+      "body": "Line 2: an old man gets a young wife. Line 5: an old woman gets a young husband. The women and men are in the Chinese, and we keep them. The verdicts differ: \"nothing is unfitting\" and \"no fault, no praise\". The Small Image on line 5 adds 亦可醜也, \"it is also something to be ashamed of\". That is the later wing, and it ranks the two. The Zhouyi line does not shame anyone. Its own difference is in the tree: a shoot can become a tree, and a flower ends a season. Each marriage is the other seen from the opposite end of the beam."
+    },
+    "sag-arch": {
+      "kind": "position",
+      "title": "Lines 3 and 4: sagging and arching",
+      "body": "The two middle lines carry the beam image. Line 3 is firm in a firm place, and its partner is the open top line. It sags. Line 4 is firm in an open place, and its partner is the open first line. It arches. The tradition explains it by place: firm on firm is rigid and breaks downward, and firm on open has spring. The figure is the same top to bottom, so the two lines mirror each other. One beam bends both ways. Which way it bends depends on what the firmness rests in."
+    },
+    "other": {
+      "kind": "gap",
+      "title": "有它吝",
+      "body": "Three characters: \"there is\", 它, \"a narrowing\". 它 is \"other, something else\". Its oldest sense is a snake, and in early divination \"is there 它?\" asks \"is there harm coming?\" Legge reads it through line positions: if the fourth line \"looks for other (help but that of line one)\". We write \"there is something else\". The line may mean an extra load, an outside trouble, or a divided aim. 吝 is a tight place, the feeling of a path narrowing. It is less than 凶."
+    },
+    "parallel": {
+      "kind": "wordplay",
+      "title": "枯楊生稊, 枯楊生華",
+      "body": "Lines 2 and 5 match word for word. Each opens with 枯楊生 and one changed word: 稊, shoot, and 華, flower. Each goes on with 老, \"old\", a spouse, and 得其, \"gets\". Only the sexes change places. Each ends with a double negative: 无不利, 无咎无譽. The two lines are the second from the bottom and the second from the top, so the wording mirrors the shape of the hexagram. The form looks like a pair of folk sayings, set at matching places on purpose."
+    },
+    "crown": {
+      "kind": "gap",
+      "title": "過涉滅頂",
+      "body": "過涉 is \"wading past\", going on beyond the fordable depth. 滅 is \"to put out, to end\"; the Shuowen says 盡也. 頂 is the top of the head; the Shuowen says 顚也, the same word 顛 that names \"upside down\" in hexagram 27. So the line is concrete: the water is over the head. Legge adds \"with extraordinary (boldness)\", which makes it a hero's act. The Chinese gives no motive. Someone had to cross, or chose to. The line shows only how deep it was.",
+      "src": [
+        "Shuowen Jiezi, 水部 and 頁部"
+      ]
+    },
+    "xiong-wujiu": {
+      "kind": "gap",
+      "title": "凶 and 无咎 together",
+      "body": "The top line says 凶 and then 无咎. If 凶 meant \"evil\" or \"punishment\", the pair would contradict itself. In our terms it does not. 凶, \"out of accord\", says the act runs against what the moment can bear: the wader goes under. 无咎, \"no fault\", says no blame comes back on the act. A person can do the thing that had to be done, and be lost in doing it, and the book marks both. This line is one of the clearest proofs that the verdict words are not moral grades."
+    },
+    "accord": {
+      "kind": "gap",
+      "title": "吉 and 凶: with and against the moment",
+      "body": "吉 is \"in accord\": the act moves with its time. 凶 is \"out of accord\": it moves against. In this hexagram the two words fall on two lines that share one image. The ridgepole [[sags in line 3 and arches in line 4|sag-arch]]. The beam and the load are the same. The verdict follows the direction of the bend. Neither word is a reward or a sentence. The top line then shows 凶 standing next to [[no fault|xiong-wujiu]]."
+    },
+    "tuan": {
+      "kind": "wings",
+      "title": "The Tuan: the time of Great Exceeding",
+      "body": "The Tuan explains the name, 大者過也, and the beam, 本末弱也. Then it finds the way through: 剛過而中，巽而說行, \"the firm exceeds and yet holds the center; yielding and glad, it acts.\" Lines 2 and 5 are firm and central. The two trigrams give \"yielding\" (巽) and \"glad\" (兌). It closes 大過之時大矣哉: \"great indeed is the time of Great Exceeding.\" The wing does not call the excess a fault. It calls it a time, and a large one. This is the Ten Wings layer, read from structure."
+    },
+    "pair-yi": {
+      "kind": "pair",
+      "title": "大過 and 頤",
+      "body": "This figure reads the same upside down, so its partner is its opposite with every line changed: 27, 頤, the Jaws. There two firm lines frame four open ones, an empty mouth to be fed. Here four firm lines sit inside two open ones, a full middle with nothing at the ends. The Zagua wing says 大過，顛也: \"Great Exceeding is toppling.\" Emptiness and overload are two ends of one swing. The Xugua wing gives what follows: 物不可以終過，故受之以坎, \"things cannot exceed to the end\", and so comes the Pit."
+    },
+    "legge-weak": {
+      "kind": "legge",
+      "title": "Legge: \"a beam that is weak\"",
+      "body": "Legge renders 棟橈 as \"a beam that is weak\", and the top line as wading \"with extraordinary (boldness)\". The first choice follows the Tuan's 弱 and the Song habit of calling open lines weak and firm lines strong. But 橈 means bent, and the beam in the picture is not weak. It is overloaded. His bracket in line 4, about looking for \"other (help but that of line one)\", shows the method: each obscure word is solved by a rule of line positions. The rule explains, and the snake-word 它 goes quiet."
+    },
+    "practice-ends": {
+      "kind": "practice",
+      "title": "Check the two ends",
+      "body": "Find one thing in the week that is heavy in the middle: a project, a schedule, a household. Do not look at the middle. Look at the two ends, where it rests. Who or what is the open line at the bottom, and at the top? Then try line 1. Put one soft, careful thing under the load: a rest day before the deadline, a question to the person who carries the most. The line promises only \"no fault\". That is what it is for."
+    }
+  },
+  "lenses": {
+    "ground": "A house, a tree, and a river. [[The ridgepole|ridgepole]] is the highest timber of a Zhou house, and when it bends the roof comes down. A [[poplar|poplar]] by the water is nearly dead and grows again. Two marriages cross the usual ages. Grass is laid under ritual vessels. Someone wades a ford and the water goes over the head. The diviner's world is close: building, marrying, sacrificing, crossing. Each scene has something past its normal measure, which is the plain sense of [[過|daguo]].",
+    "flow": "The Xugua wing sets the order: 不養則不可動，故受之以大過. After the feeding of 27 comes movement, and too much of it. Inside the figure the weight builds toward the center and the lines answer in pairs. The bottom lays grass. Line 2 regrows from the root. Line 3 sags, and line 4 arches. Line 5 flowers. The top goes under. Then the figure falls into [[the Pit|pair-yi]], hexagram 29: water over the head becomes water on every side. The excess was a crest, and a crest does not stay.",
+    "inner": "There are times when the usual measure does not apply, and a person knows it. The grief is larger than the day. The task is larger than the strength. The hexagram does not say to restore balance first. It says [[go|go]]. The Great Image gives the inner posture: [[alone and not afraid|alone]], out of step with the age and not sour about it. The top line adds the hard part. The act can be without fault and still go under. Not needing the result to prove the act is the freedom in this figure.",
+    "relating": "In a family or a team, this is the time when the strong middle has outgrown its supports. Four capable people and nobody at the edges. Or one person who carries the roof. Lines 3 and 4 give [[the test|sag-arch]]: does the strength rest on something with give in it? The two marriages show another answer. Uneven pairings, old with young, are how a tired structure gets new growth. The text approves one fully and declines to judge the other. It leaves [[the ranking|two-marriages]] to later readers.",
+    "body": "Stand and let the spine be the beam. The middle of the body, the chest and belly, is heavy. The two ends are the feet and the crown of the head. Notice whether the middle sags onto the low back, as in line 3. Now soften the soles of the feet, as if they stood on [[a mat of grass|white-grass]], and let the crown rise a little. The middle arches without effort, as in line 4. For a trial outside the body, see [[the two ends|practice-ends]]."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "棟橈 and 上六",
+      "body": "Legge writes \"a beam that is weak\" and, at the top, wading \"with extraordinary (boldness)\" until the water hides the head: \"There will be evil, but no ground for blame.\" He follows the Song reading in which the hexagram describes extraordinary measures in extraordinary times. He sees the moral puzzle of the top line clearly and keeps both verdicts. His word \"evil\" for 凶 makes the puzzle sharper than it is in Chinese, where the word says the crossing fails and does not judge the one who wades."
+    },
+    {
+      "who": "wilhelm",
+      "on": "the name 大過",
+      "body": "Wilhelm's name is commonly cited as \"Preponderance of the Great\". \"The great\" is the firm lines, as in the Tuan, and \"preponderance\" is weight. The name is exact about the structure: a heavy middle on ends that cannot bear it. His commentary treats the time as a crisis that calls for unusual action and inner independence, following the Great Image. The Latin weight-word is abstract. The Chinese 過 is a verb of motion: something has gone past."
+    },
+    {
+      "who": "lynn",
+      "on": "lines 2 and 5",
+      "body": "In Wang Bi's reading, which Lynn translates, the two marriage lines turn on what each firm line is next to. The second line is beside the open first line and can draw on it, so the old tree shoots. The fifth is beside the open top line, which is at its end and has nothing to give, so there are only flowers. This explains the two verdicts from the structure alone. It keeps the reading inside the diagram. The village scene behind the sayings is not its subject."
+    },
+    {
+      "who": "rutt",
+      "on": "the poplar sayings",
+      "body": "Bronze Age readings, such as Rutt's and Kunst's, hear lines 2 and 5 as rhymed folk sayings: a nature image first, then a human case, the same two-part shape as many songs in the Book of Odes. On this view the diviners quoted sayings that people already knew and attached verdicts to them. The reading shows the oral life of the text. It does not ask why the two sayings sit at mirror places in a figure that is the same from both ends."
+    }
+  ],
+  "questions": [
+    {
+      "id": "past-the-measure",
+      "claim": "Some moments ask for an act that goes past the normal measure, and balance would be the wrong answer.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "When did you last go well past your usual limit? Was it a beam arching or a beam sagging?",
+        "Hold the view of 頤 for a minute: measure what goes in and what comes out, every day. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "no-fault-and-lost",
+      "claim": "An act can fail completely and still carry no fault.",
+      "prompts": [
+        "Do you agree, or does failure always show an error somewhere?",
+        "Think of someone who went under doing what had to be done. How do you speak of that person?",
+        "Hold the opposite: results are the only honest judge. What does that view protect?",
+        "Where does your view come from?"
+      ]
+    },
+    {
+      "id": "soft-under-heavy",
+      "claim": "Under the heaviest load, the most useful thing is small, soft, and careful.",
+      "prompts": [
+        "Do you agree or disagree? Name one case.",
+        "Who lays the grass in your household or team? Is it noticed?",
+        "Hold the opposite: heavy loads need hard supports. What arises?"
+      ]
+    }
+  ],
+  "chars": {
+    "過": {
+      "senses": [
+        "to pass, to cross, to go past",
+        "to exceed; too much; a fault, a mistake"
+      ],
+      "parts": [
+        {
+          "c": "辶",
+          "m": "walking, movement along a road"
+        },
+        {
+          "c": "咼",
+          "m": "gives the sound"
+        }
+      ],
+      "story": "The radical is walking. The first sense is motion: to pass a place, to go by. From passing a mark comes \"too much\", and from that comes \"a fault\". Modern Chinese keeps all of these: 過 marks past experience in grammar, and 過錯 is a fault. In the hexagram name the motion sense is still live. The top line uses it for a real crossing, 過涉, wading on past the depth. The fault sense is the one the text holds back."
+    },
+    "棟": {
+      "senses": [
+        "the ridgepole of a house",
+        "(later) a main beam; a pillar of the state"
+      ],
+      "parts": [
+        {
+          "c": "木",
+          "m": "wood, tree"
+        },
+        {
+          "c": "東",
+          "m": "east; gives the sound"
+        }
+      ],
+      "story": "The Shuowen defines the ridgepole with the word 極, the utmost point, which is also the word for the pole of the sky. The ridge is the limit of the house. Later Chinese speaks of able ministers as 棟樑, \"ridgepoles and beams\" of the state. That figure of speech looks back to images like this one. In the hexagram the beam is only a beam, and the question is what its two ends rest on.",
+      "shuowen": "極也。从木東聲。",
+      "shuowenEn": "The ridge, the utmost point. From 木, with 東 as the sound."
+    },
+    "橈": {
+      "senses": [
+        "bent wood; to bend, to sag",
+        "(later) an oar; to yield, to wrong"
+      ],
+      "parts": [
+        {
+          "c": "木",
+          "m": "wood"
+        },
+        {
+          "c": "堯",
+          "m": "gives the sound"
+        }
+      ],
+      "story": "A two-character definition in the Shuowen: bent wood. The word is a carpenter's word. Under the character 久 the Shuowen quotes an old craft text about testing timber \"to observe its 橈\", how it bends under load. So the judgment's two characters, 棟橈, are a workshop report. They say what the wood is doing. They do not say that the wood is bad.",
+      "shuowen": "曲木。从木堯聲。",
+      "shuowenEn": "Bent wood. From 木, with 堯 as the sound."
+    },
+    "藉": {
+      "senses": [
+        "a mat laid under offerings",
+        "to lay under; to lean on, to rely on; a pretext"
+      ],
+      "parts": [
+        {
+          "c": "艹",
+          "m": "grass"
+        },
+        {
+          "c": "耤",
+          "m": "gives the sound"
+        }
+      ],
+      "story": "Grass on top, and a sound part below. The Shuowen's first sense is the ritual mat. Its second sense is loose grass lying about, the source of the phrase 狼藉, \"in disorder\". The verb \"to rely on\" grows from the mat: what a thing rests on. Line 1 uses the oldest sense. Before the heavy bronzes of the middle lines, there is a layer of grass.",
+      "shuowen": "祭藉也。一曰艸不編，狼藉。从艸耤聲。",
+      "shuowenEn": "A mat for sacrifice. Another sense: grass not woven together, \"strewn about\". From 艸, with 耤 as the sound."
+    }
+  }
+}

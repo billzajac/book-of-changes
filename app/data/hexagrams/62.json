@@ -1,0 +1,361 @@
+{
+  "n": 62,
+  "name": {
+    "zh": "小過",
+    "py": "xiǎo guò",
+    "en": "Small Passing",
+    "literal": "the small goes past; a small excess; a small overstep"
+  },
+  "title": "The Flying Bird Leaves Its Call",
+  "moment": "A time when the small side has the weight, and a slight overstep in small things fits, while height and large undertakings move against the moment.",
+  "judgment": {
+    "zh": "亨。利貞。可小事，不可大事。飛鳥遺之音，不宜上宜下，大吉。",
+    "gloss": {
+      "5": "can, may",
+      "6": "small",
+      "7": "matters, affairs, service",
+      "14": "to fly",
+      "16": "to leave behind",
+      "18": "sound, call",
+      "21": "to suit, to be right for",
+      "22": "up, to go up",
+      "24": "down, to come down"
+    },
+    "rendering": [
+      "Flowing through. Fitting to hold steady.",
+      "[[Small matters can be done; great matters cannot.|small-great]]",
+      "[[The flying bird leaves its call behind.|bird-call]]",
+      "[[Up does not suit. Down suits.|up-down]]",
+      "Greatly in accord."
+    ]
+  },
+  "image": {
+    "zh": "山上有雷，小過；君子以行過乎恭，喪過乎哀，用過乎儉。",
+    "rendering": [
+      "[[Thunder above the mountain|thunder-mountain]]: Small Passing.",
+      "The cultivated one [[goes a little past|three-excess]]:",
+      "in conduct, toward respect;",
+      "in mourning, toward grief;",
+      "in spending, toward thrift."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初六",
+      "zh": "飛鳥以凶。",
+      "gloss": {
+        "0": "to fly",
+        "1": "bird",
+        "2": "by, with, thereby",
+        "3": "out of accord"
+      },
+      "rendering": [
+        "A bird in flight, and [[by that|yi]]: out of accord."
+      ],
+      "comment": "The beginning line is open, at the foot of the mountain, the trigram of keeping still. It answers the firm fourth line in the thunder above, and it is drawn upward at once. The judgment has said that down suits. The lowest line, the place of the nest, takes to the air first. The small image says 不可如何也: \"nothing can be done about it\". No blame is given. A small thing went up too early, and the line notes where that tends."
+    },
+    {
+      "label": "六二",
+      "zh": "過其祖，遇其妣；不及其君，遇其臣；无咎。",
+      "gloss": {
+        "0": "to pass, to go past",
+        "2": "grandfather; male ancestor",
+        "4": "to meet",
+        "6": "grandmother; female ancestor",
+        "9": "to reach",
+        "11": "lord",
+        "15": "minister, servant"
+      },
+      "rendering": [
+        "[[Passing the grandfather, meeting the grandmother.|ancestress]]",
+        "Not reaching the lord, meeting the minister.",
+        "No fault."
+      ],
+      "comment": "The second line is open, central, and in its correct place. It shows two movements. One goes past its mark and meets someone else. The other falls short of its mark and meets someone else. In both the meeting is with the open, receiving figure, not the firm one: the ancestress, the minister. The small image says 臣不可過也, \"the minister is not to be passed\". Overshoot and shortfall both arrive somewhere that fits. For a small time, this is the model line."
+    },
+    {
+      "label": "九三",
+      "zh": "弗過防之，從或戕之，凶。",
+      "gloss": {
+        "0": "not (with an object implied)",
+        "2": "to guard against; a dike",
+        "5": "to follow; from behind",
+        "6": "someone; perhaps",
+        "7": "to strike, to kill"
+      },
+      "rendering": [
+        "[[Not passing: guarding against it.|line-three]]",
+        "From behind, someone may strike.",
+        "Out of accord."
+      ],
+      "comment": "The third line is firm in a firm place, at the top of the mountain. It is one of the two firm lines, [[the body of the bird|bird-shape]], and the open lines are many around it. It is correct and it is strong, and in this time those are not protections. The small image only sighs: 凶如何也, \"out of accord: how bad?\" Whether the line fails to go far enough in caution, or stands guard and is struck anyway, the firm is exposed when the small has the weight."
+    },
+    {
+      "label": "九四",
+      "zh": "无咎，弗過遇之。往厲必戒，勿用永貞。",
+      "gloss": {
+        "5": "to meet",
+        "8": "going",
+        "9": "at the edge; danger",
+        "10": "must, surely",
+        "11": "to be on guard",
+        "15": "long, lasting",
+        "16": "holding steady; a steady divining"
+      },
+      "rendering": [
+        "No fault.",
+        "[[Not passing: meeting it.|guo-yu]]",
+        "Going is at the edge; [[there must be watchfulness|must]].",
+        "Do not use: holding steady for long."
+      ],
+      "comment": "The fourth line is firm in an open place, the first line of the thunder. Its firmness is softened by where it stands, and the line opens with \"no fault\". It does not go past. It meets what comes. Movement onward is at the edge. Then comes a rare instruction: no long holding to one course. The small image says 終不可長也, \"in the end it cannot last\". In a small time a fixed stance is one more large thing, and what fits is to meet each moment as it comes."
+    },
+    {
+      "label": "六五",
+      "zh": "密雲不雨，自我西郊，公弋取彼在穴。",
+      "gloss": {
+        "0": "dense",
+        "1": "clouds",
+        "3": "rain",
+        "5": "from",
+        "8": "the fields outside a city",
+        "10": "the duke",
+        "11": "to shoot with a corded arrow",
+        "12": "to take",
+        "15": "hole, cave, burrow"
+      },
+      "rendering": [
+        "[[Dense clouds, no rain, from our western fields.|clouds]]",
+        "The duke [[shoots with a corded arrow|corded-arrow]]",
+        "and takes the one in the hole."
+      ],
+      "comment": "The fifth line is open in the ruler's place, central but not in a correct position. The clouds are thick and nothing falls: the small can gather, and it cannot complete the large thing. The small image says 已上也, \"already too high\". So the duke aims low. He shoots with an arrow on a cord, and takes a creature that is in its hole, not one in flight. The line gives no verdict. It shows the ruler's place doing a small thing well."
+    },
+    {
+      "label": "上六",
+      "zh": "弗遇過之，飛鳥離之，凶，是謂災眚。",
+      "gloss": {
+        "1": "to meet",
+        "2": "to pass",
+        "7": "to leave; (read as 罹 or 羅) to be caught, a net",
+        "14": "disaster from outside",
+        "15": "an eye disease; a fault of one's own"
+      },
+      "rendering": [
+        "Not meeting: passing it.",
+        "The flying bird [[is caught|net]].",
+        "Out of accord.",
+        "This is called [[harm from without and harm from within|zai-sheng]]."
+      ],
+      "comment": "The top line is open at the top of the thunder, the highest place in a figure that says up does not suit. The fourth line's words are turned around: it met and did not pass; this line passes and does not meet. The bird of the beginning line comes back, and its flight ends. The small image says 已亢也, \"already overreaching\", the word used for the dragon at the top of hexagram 1. The small has gone past what a small thing can pass."
+    }
+  ],
+  "notes": {
+    "small-great": {
+      "kind": "gap",
+      "title": "可小事，不可大事",
+      "body": "\"Can: small matters. Cannot: great matters.\" The Tuan explains by the lines: 柔得中，是以小事吉也, \"the open lines hold the centers, so small matters are in accord\"; 剛失位而不中，是以不可大事也, \"the firm lines have lost their place and are not central, so great matters cannot be done\". In the Changes \"small\" is the open line and \"great\" is the firm. This is not a ranking of worth. It is a statement of which side has the weight now. Four open lines surround two firm ones. A small time is good for small things, and the judgment calls that \"greatly in accord\".",
+      "src": [
+        "彖傳"
+      ]
+    },
+    "bird-call": {
+      "kind": "gap",
+      "title": "飛鳥遺之音",
+      "body": "\"Flying bird leaves it sound.\" 遺 is to leave behind, to drop, and also to hand down as a gift or a message. The bird has gone over. What stays with those on the ground is the call. So one reading is about lateness and smallness: only the trace is within reach. Another makes the call a message sent down: do not go up, come down. Bronze Age readings take the phrase as a bird omen, of the kind diviners watched for. We render the plain picture. The sound falls; that is the direction the judgment then names."
+    },
+    "bird-shape": {
+      "kind": "image",
+      "title": "The figure as a bird",
+      "body": "The Tuan says 有飛鳥之象焉: \"there is the image of a flying bird in it\". Look at the six lines: ䷽. The two firm lines in the middle are the body. The two open lines on each side are the wings, spread. This is one of the few places where a Ten Wings text reads a hexagram as a drawing. It explains why the bird appears in the judgment and in the first and last lines, which are the wing tips. It also sets the figure beside its partner: [[中孚|pair-xiaoguo-zhongfu]] is the egg, firm outside and hollow within."
+    },
+    "up-down": {
+      "kind": "gap",
+      "title": "不宜上宜下",
+      "body": "The word is 宜, \"to suit, to be right for\", not the usual 利, \"fitting\". It is used of a rite done at its proper time. The Tuan gives the direction a reason: 上逆而下順也, \"upward goes against the grain, downward goes with it\". This is not a rule that low is better than high. In hexagram 46 the whole movement is upward and in accord. Here the bird is small, its sound falls, and the weight of the figure is with the open lines. For this moment, the fitting direction is toward the ground."
+    },
+    "thunder-mountain": {
+      "kind": "image",
+      "title": "Thunder above the mountain",
+      "body": "The lower trigram is 艮 ☶, the mountain, keeping still. The upper is 震 ☳, thunder, movement. Thunder heard on a mountain top is close and loud, and it is higher than thunder usually seems: it has gone a little past its place. That is the Great Image's reading of the name. The two trigrams also pull apart: the mountain stays and the thunder moves off. The firm lines sit at their meeting point, back to back, with nothing central to hold. The Zhouyi lines use birds, ancestors, clouds, and a hunt, not thunder."
+    },
+    "three-excess": {
+      "kind": "wings",
+      "title": "Three small oversteps",
+      "body": "The Great Image: 行過乎恭，喪過乎哀，用過乎儉. \"In conduct, pass toward respect. In mourning, pass toward grief. In spending, pass toward thrift.\" Each is an excess, and each is an excess on the low side: more deference than the rite asks, more sorrow, less display. This is how the Ten Wings read \"up does not suit, down suits\" as conduct. It is a fine point. The text does not ask for the exact mean. It says that in a small time the fitting error is the modest one."
+    },
+    "yi": {
+      "kind": "gap",
+      "title": "以凶: 'by that, out of accord'",
+      "body": "以 is a small word: \"by means of, with, because of, and so\". 飛鳥以凶 is \"flying bird, by-that, out of accord\". [[Legge|legge-exceeding]] fills the gap with a story: the bird is \"(and ascending) till the issue is evil\". The Chinese has no \"till\". The flight and the verdict are set side by side with one particle between. As a bird omen it may mean simply: a bird flies over; unfavorable. As a line in its place it marks the lowest and most open position, where staying would suit and rising does not."
+    },
+    "ancestress": {
+      "kind": "history",
+      "title": "祖 and 妣",
+      "body": "祖 is a grandfather or male ancestor; 妣 is a grandmother or female ancestor, to whom Shang and Zhou houses made their own offerings. Commentators read the scene as the ancestral hall: one passes the place of the grandfather and comes before the grandmother. In line terms, the open second line goes past the firm lines 3 and 4 and meets the open fifth. The second pair is court life: not reaching the lord, one meets the minister. The line holds 過, \"passing\", and 不及, \"not reaching\", together. The Analects later joins the two in a saying: 過猶不及, \"to pass is like not reaching\".",
+      "src": [
+        "論語 先進"
+      ]
+    },
+    "guo-yu": {
+      "kind": "wordplay",
+      "title": "過 and 遇: passing and meeting",
+      "body": "The two verbs carry the hexagram. 過 is to go past; 遇 is to meet. They are close in sound and both are written with the \"walking\" sign. Three lines turn them over like tiles: line 3 弗過防之, line 4 弗過遇之, line 6 弗遇過之. Line 4 and line 6 are exact mirrors: \"not passing, meeting it\" and \"not meeting, passing it\". The first has no fault and the second is out of accord. The hexagram's name praises a kind of passing, and its lines prefer meeting. The lesson is in the swap: a small overstep is one that still meets what is there."
+    },
+    "line-three": {
+      "kind": "gap",
+      "title": "弗過防之: two ways to cut it",
+      "body": "The four characters can be read as two phrases, \"not passing; guard against it\", or as one, \"not going far enough in guarding against it\". Legge takes the second: \"taking no extraordinary precautions against danger\". Then the line says that a small excess of caution was needed and was not given. The first reading is harder: the firm line holds back and defends, and still someone strikes from behind. 從 can mean \"following, from the rear\" or \"if one goes along\". We render the first reading and keep the phrases short and separate, as the Chinese does."
+    },
+    "must": {
+      "kind": "gap",
+      "title": "必戒 and 勿用永貞: the text's own instructions",
+      "body": "We do not add \"must\" or \"should\" to lines. Here they are in the Chinese. 必 is \"must, surely\"; 戒 is to be on guard. 勿用 is the book's formula for \"do not use\", as in the first line of hexagram 1. What is not to be used is 永貞, \"long holding steady\", which other hexagrams call fitting (利永貞). So the same act is advised in one moment and set aside in another. Legge softens it: \"There is no occasion to be using firmness perpetually.\" The Chinese is shorter and plainer."
+    },
+    "clouds": {
+      "kind": "wordplay",
+      "title": "A line borrowed from hexagram 9",
+      "body": "密雲不雨，自我西郊 is, word for word, the judgment of hexagram 9, Small Taming. Both hexagrams have 小, \"small\", in the name, and in both something gathers and does not yet break. The 西郊 is the open country west of a city. Tradition takes \"our west\" as the Zhou homeland near Mount Qi, west of the Shang, and reads the line as King Wen's time of waiting. That is tradition, not something the line says. What the line says is weather: clouds from the west, thick, and no rain."
+    },
+    "corded-arrow": {
+      "kind": "history",
+      "title": "弋: the arrow on a cord",
+      "body": "弋 is a way of fowling. A light arrow is tied to a long silk cord, so that the bird, once hit or tangled, can be pulled in and the arrow kept. It is a method for taking game at close range, not a feat of archery. Here the 公, the duke, uses it on a creature 在穴, \"in a hole\" or cave. Commentators take the one in the hole as the open second line, the fifth line's counterpart below. The high place reaches down, by a thread, for a small and hidden thing. That is what the fifth place can do in a small time."
+    },
+    "net": {
+      "kind": "gap",
+      "title": "飛鳥離之: leaves, or is netted",
+      "body": "離 most often means \"to leave, to part\". It is also the name of hexagram 30, where the Ten Wings gloss it as \"to cling\". And it is used for 罹, \"to fall into\", and 羅, a bird net. So 飛鳥離之 can be \"the flying bird leaves it\", gone too far to be met, or \"the flying bird is caught in it\". Many commentators choose the net, and the Songs use 離 this way of birds and fish in nets. We render \"is caught\". Legge chooses the other: \"a bird flying far aloft\". Both end the same way: the flight that began in line 1 has no good landing."
+    },
+    "zai-sheng": {
+      "kind": "gap",
+      "title": "災眚",
+      "body": "Two words for harm. 災 is written with fire: flood, fire, drought, harm that arrives from outside. 眚 is written with an eye: first an illness that clouds the sight, then an error of one's own making. Commentators from the Han on gloss the pair as harm from the sky and harm from oneself. The same pair ends hexagram 24, at the top line, where a return is missed. English \"calamity\" keeps only the first half. The line says both arrive together. When the small passes its limit, the outer event and the inner blur are one occurrence."
+    },
+    "guo-name": {
+      "kind": "etymology",
+      "title": "The character 過",
+      "body": "The Shuowen defines 過 as 度也: \"to cross, to go over\", as one crosses a river or a measure. The left part is the sign for walking. From \"going past\" come the senses \"to exceed\", \"too much\", and \"a fault\": the modern word for a mistake, 過失, is a going-past. The hexagram name 小過 can be heard in three ways: the small ones go past (the open lines outnumber the firm); a small excess; a small fault. The text plays on all three and does not settle. A step past the line is how one finds where the line was.",
+      "src": [
+        "說文解字 辵部"
+      ]
+    },
+    "pair-xiaoguo-zhongfu": {
+      "kind": "pair",
+      "title": "Small Passing, Inner Trust, and Great Passing",
+      "body": "小過 ䷽ is the same figure upside down, so its partner is its opposite: change every line and it is 中孚 ䷼. One is open outside and firm inside, a bird with its wings out. The other is firm outside and open inside, the egg. The Xugua links them: 有其信者必行之, \"one who has trust must act on it\", and so there is passing. The name also pairs it with 大過 ䷛, Great Passing (28), where four firm lines crowd the middle and the ridgepole sags. Small and great excess are not good and bad. Each is the right fault for one time. Held too long, Great Passing ends with water over the head, and Small Passing with the bird caught.",
+      "src": [
+        "序卦傳"
+      ]
+    },
+    "legge-exceeding": {
+      "kind": "legge",
+      "title": "Legge's small excesses",
+      "body": "Legge takes the name to mean exceeding in small things, and reads the figure as advice for an age when \"small\" men have the upper hand: one may then depart a little from what is ordinarily right, in small things, to keep what is essential. His lines speak of \"the exigency of his situation\". This follows the Tuan and Cheng Yi. It is a subtle ethical reading, and it is clearly the Ten Wings layer. It turns \"small\" into a judgment on persons."
+    }
+  },
+  "lenses": {
+    "ground": "Much of this text is about birds. A bird flies over and leaves its cry; a bird flies and the omen is bad; at the end a bird is caught or lost. Watching birds was a common way of reading the moment in the early world, and Bronze Age readings take these lines as such omens. Between them are a visit to the ancestral hall, a warning of attack from behind, [[rainless clouds from the west|clouds]], and a duke fowling with a corded arrow. The [[name|guo-name]] means going past: an excess, or a fault, of the small kind.",
+    "flow": "The Xugua says that one who has trust acts on it, and acting goes a little past. So 小過 follows [[中孚|pair-xiaoguo-zhongfu]]: the egg has hatched, and the small bird flies. The lines begin with a flight that is too early (1), find the fitting near-miss (2), expose the firm (3), learn to meet and not to fix (4), aim low from a high place (5), and end with the flight that goes past meeting (6). The Xugua continues: 有過物者必濟, what goes past things must get across. The next figure is 既濟, Already Across.",
+    "inner": "There is a wish to do the large thing: to settle a matter for good, to rise above it. This figure says the moment is small, and it asks for no heroics. The call of the bird comes down; attention follows it down, to what is near. In practice this is care for details with no claim attached. [[Meeting, not passing|guo-yu]], is the heart of it: being met by this cup, this step, this sentence. The top line shows the cost of the other way, which is not punishment. It is only no longer meeting anything.",
+    "relating": "In a small time, large gestures between people misfire. The grand apology, the full reorganization, the final talk go over the other person's head like the bird. The second line gives the model: aim for one person, meet another, and let that be enough. The [[Great Image|three-excess]] gives the direction of error: a little too courteous, a little too moved, a little too sparing. The third line is for the strong one in the group. Strength and correctness do not protect when the weight is elsewhere, and the back is open.",
+    "body": "The judgment says down suits. Stand and let the weight go down: out of the raised shoulders, out of the chest, into the soles. The mountain is the lower trigram; the legs keep still. The thunder is above; the arms and voice can move. Small movements only: a finger, a wrist, the eyes. Notice how much is felt in a small range once the large effort stops. A bird lands by lowering itself onto the branch, and it does not need to stop flying first.",
+    "practice": "Today, choose the small version of one thing you had planned large. Send three lines, not the long letter. Take one drawer, not the whole room. In one meeting, err a little toward courtesy. Also notice one moment of going past without meeting: eating without tasting, answering without hearing. Go back and meet it. And if a matter keeps gathering like cloud and will not rain, leave it. Take the small thing that is within reach."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "小過",
+      "body": "Legge keeps the name Hsiao Kwo and explains it as small excesses, or exceeding in small things. He follows the Song reading closely: when the times do not allow great action, the wise person may go slightly beyond the usual measure in humility and care. For the first line he supplies a narrative, the bird \"(and ascending) till the issue is evil\". This gives a clear moral shape to a difficult text. It hides how much of the text is omen and song, and it adds persons where the Chinese has a bird."
+    },
+    {
+      "who": "wilhelm",
+      "on": "小過",
+      "body": "Wilhelm's name is commonly cited as \"Preponderance of the Small\", made to pair with his name for hexagram 28. He starts from the count of the lines: four open against two firm, with the open ones outside. He reads a time for modesty and conscientious attention to small duties, with the bird as a warning against soaring. This keeps the structure and the pairing visible. \"Preponderance\" is a word about weight on a scale, and it drops the sense of motion in 過: passing by, and missing."
+    },
+    {
+      "who": "rutt",
+      "on": "飛鳥",
+      "body": "Bronze Age readings, such as Rutt's and Kunst's, treat the bird lines as ornithomancy: a diviner's records of what a passing bird or its cry portended. On this view \"the flying bird leaves its call\" is an observed sign, and the directions \"not up, down\" may once have described the bird or the response to it. The reading restores a real practice of the Western Zhou and explains why bird lines frame the text. It leaves the play of 過 and 遇 across three lines without much account."
+    }
+  ],
+  "questions": [
+    {
+      "id": "small-time-small-things",
+      "claim": "Some times fit only small things, and doing a small thing well is then the whole of right action.",
+      "prompts": [
+        "Agree or disagree?",
+        "Where does your view come from: praise for large achievement, or a time when a small act mattered most?",
+        "Hold the opposite view for a minute, the view of Great Passing: some moments need the ridgepole lifted, whatever the risk. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "modest-error",
+      "claim": "When some error is certain, the fitting error is the modest one: a little too careful, too courteous, too sparing.",
+      "prompts": [
+        "Agree or disagree?",
+        "Which way do you usually overstep: toward more display or toward less?",
+        "Hold the opposite view: modest errors are a way of hiding. What arises?",
+        "Where did you pass by something today without meeting it?"
+      ]
+    }
+  ],
+  "chars": {
+    "過": {
+      "senses": [
+        "to pass, to cross, to go by",
+        "to exceed; too much",
+        "a fault, an error"
+      ],
+      "parts": [
+        {
+          "c": "辶",
+          "m": "walking, movement along a road"
+        },
+        {
+          "c": "咼",
+          "m": "sound"
+        }
+      ],
+      "story": "A walking word. One passes a place, passes a limit, and so \"passes\" into error. In the modern language it also marks experience: to have \"passed\" a thing is to have done it. Two hexagrams carry the word, 28 and 62, great and small. Neither treats excess as plain wrong; each asks which excess the time can bear.",
+      "shuowen": "度也。从辵咼聲。",
+      "shuowenEn": "To cross over. From walking; 咼 gives the sound."
+    },
+    "遇": {
+      "senses": [
+        "to meet, to come upon",
+        "to be received; to treat"
+      ],
+      "parts": [
+        {
+          "c": "辶",
+          "m": "walking"
+        },
+        {
+          "c": "禺",
+          "m": "sound"
+        }
+      ],
+      "story": "To meet without having arranged it. In the Zhouyi 遇 is nearly always a good sign: a master met in a lane (38), rain met on the road (43). In this hexagram it is the partner of 過. To pass is to keep one's own line; to meet is to be stopped by what is there."
+    },
+    "眚": {
+      "senses": [
+        "an eye disease that clouds sight",
+        "a fault of one's own making",
+        "an eclipse (in old usage)"
+      ],
+      "parts": [
+        {
+          "c": "生",
+          "m": "sound; as a word, 'to grow'"
+        },
+        {
+          "c": "目",
+          "m": "eye"
+        }
+      ],
+      "story": "Something grown over the eye. From dim sight it came to mean a mistake one walks into oneself, as against 災, harm that falls from outside. The Changes uses the pair twice, at the top of 24 and here, both times where a turn was missed."
+    }
+  }
+}

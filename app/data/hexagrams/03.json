@@ -1,0 +1,478 @@
+{
+  "n": 3,
+  "name": {
+    "zh": "屯",
+    "py": "zhūn",
+    "en": "Hard Sprouting",
+    "literal": "a sprout that pushes through soil with difficulty; (read tún) to gather, to store, to station troops. As the hexagram name it is read zhūn"
+  },
+  "title": "The Horse Team Wheels About",
+  "moment": "Firm and open have just met, and what begins is crowded and tangled: thunder moves under water, nothing runs straight yet, and order is being laid out.",
+  "judgment": {
+    "zh": "元亨，利貞。勿用有攸往，利建侯。",
+    "gloss": {
+      "0": "source; first; great",
+      "1": "to flow through; an offering received",
+      "3": "fitting",
+      "4": "to hold steady; to divine",
+      "6": "do not",
+      "7": "to use, to act on",
+      "8": "there is",
+      "9": "a place where",
+      "10": "to go",
+      "12": "fitting",
+      "13": "to set up, to establish",
+      "14": "a lord of a domain"
+    },
+    "rendering": [
+      "[[Source, flowing through.|formula]]",
+      "Fitting to hold steady.",
+      "",
+      "[[Do not use this to go somewhere.|wuyong-wang]]",
+      "Fitting to [[set up lords|jianhou]]."
+    ]
+  },
+  "image": {
+    "zh": "雲雷，屯；君子以經綸。",
+    "rendering": [
+      "[[Clouds and thunder|cloud-thunder]]: [[hard sprouting|zhun-name]].",
+      "So the cultivated one",
+      "[[sorts the warp and twists the cords|jinglun]]."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初九",
+      "zh": "磐桓，利居貞，利建侯。",
+      "gloss": {
+        "0": "a great flat rock; (in 磐桓) to linger, to circle in place",
+        "1": "a post; (in 磐桓) to circle in place",
+        "3": "fitting",
+        "4": "to stay, to dwell",
+        "5": "to hold steady; to divine",
+        "7": "fitting",
+        "8": "to set up",
+        "9": "a lord of a domain"
+      },
+      "rendering": [
+        "[[Circling in place.|panhuan]]",
+        "Fitting to stay and hold steady.",
+        "Fitting to set up lords."
+      ],
+      "comment": "The first line is firm, and it sits at the bottom of the thunder trigram, under two open lines. This is the root of the sprout: the one place that pushes. It does not push forward. It turns around one spot and stays. The judgment's words about lords return here, so this line carries the sense of the whole figure. The small image notes its [[place below|first-line]] the open lines."
+    },
+    {
+      "label": "六二",
+      "zh": "屯如邅如，乘馬班如，匪寇婚媾，女子貞不字，十年乃字。",
+      "gloss": {
+        "0": "stuck, as a sprout in hard soil",
+        "1": "-like (makes a word of manner)",
+        "2": "to turn back, to make no headway",
+        "5": "to ride; a team of four horses",
+        "6": "horse",
+        "7": "to part, to wheel about",
+        "10": "not",
+        "11": "raider",
+        "12": "marriage",
+        "13": "a marriage alliance",
+        "15": "woman",
+        "16": "child; (with 女) a young woman",
+        "17": "to hold steady; to divine",
+        "18": "not",
+        "19": "to bear a child; to be betrothed",
+        "21": "ten",
+        "22": "year",
+        "23": "then, only then",
+        "24": "to bear a child; to be betrothed"
+      },
+      "rendering": [
+        "[[Stuck, turning back;|ru]]",
+        "the horse team [[wheels about|banru]].",
+        "[[Not raiders: a marriage party.|feikou]]",
+        "The young woman holds steady and [[bears no child|zi]].",
+        "Ten years: then a child."
+      ],
+      "comment": "The second place is the center of the lower trigram. An open line here sits directly on the firm line below it, and the small image calls that the difficulty. The scene is a road. Horses arrive and mill about, and for a moment they look like an attack. They are a wedding party. Then the time scale opens: nothing comes of it for ten years. The line does not call the delay a failure. It gives the length."
+    },
+    {
+      "label": "六三",
+      "zh": "即鹿无虞，惟入于林中，君子幾不如舍，往吝。",
+      "gloss": {
+        "0": "to go up to, to pursue",
+        "1": "deer",
+        "2": "there is no",
+        "3": "the forester, keeper of the hunting grounds",
+        "5": "only",
+        "6": "to enter",
+        "7": "into",
+        "8": "forest",
+        "9": "the middle",
+        "11": "lord",
+        "12": "child",
+        "13": "the first small sign; nearly",
+        "14": "not",
+        "15": "as good as",
+        "16": "to let go, to give up",
+        "18": "to go",
+        "19": "a narrowing"
+      },
+      "rendering": [
+        "[[After the deer, and no forester|lu]]:",
+        "only deeper into the forest.",
+        "[[The cultivated one|junzi]] [[reads the first sign|ji-sign]]:",
+        "better to let go.",
+        "Going on: [[a narrowing|lin]]."
+      ],
+      "comment": "The third place is the top of the lower trigram, the edge of thunder, facing the water above. The picture is a hunt without the one person who knows the ground. The deer leads, and the forest closes. Then the line shows a second movement: a noble notices the small sign and drops the chase. The verdict is for the other choice. To go on is a narrowing: the forest path, and also the hunter's own view."
+    },
+    {
+      "label": "六四",
+      "zh": "乘馬班如，求婚媾，往，吉无不利。",
+      "gloss": {
+        "0": "to ride; a team of four horses",
+        "1": "horse",
+        "2": "to part, to wheel about",
+        "3": "-like",
+        "5": "to seek",
+        "6": "marriage",
+        "7": "a marriage alliance",
+        "9": "to go",
+        "11": "in accord",
+        "12": "there is no",
+        "13": "not",
+        "14": "fitting"
+      },
+      "rendering": [
+        "The horse team wheels about.",
+        "Seeking the marriage alliance:",
+        "going is [[in accord|xiaozhen]].",
+        "Nothing is unfitting."
+      ],
+      "comment": "The fourth place is the first of the upper trigram. It is an open line, and it answers to the firm line at the very bottom: the first and fourth places are partners. The horses are the same as in line two, and they still turn. Here the turning ends in a decision to go and seek the alliance. This is the only line in the hexagram that says going is in accord. The judgment's 'do not go' is not a rule for every place."
+    },
+    {
+      "label": "九五",
+      "zh": "屯其膏；小貞吉，大貞凶。",
+      "gloss": {
+        "0": "to hoard, to store (tún); stuck (zhūn)",
+        "1": "its, their",
+        "2": "fat, grease; rich favor",
+        "4": "small",
+        "5": "to hold steady; to divine",
+        "6": "in accord",
+        "8": "great",
+        "9": "to hold steady; to divine",
+        "10": "out of accord"
+      },
+      "rendering": [
+        "[[The fat is held back.|gao]]",
+        "Holding steady in small things: in accord.",
+        "Holding steady in great things: [[out of accord|xiaozhen]]."
+      ],
+      "comment": "The fifth place is the ruler's place, and the line is firm. But it is the middle line of the water trigram, a firm line sunk between two open ones. The richness that this place holds does not get out. The small image says the giving has not yet spread. The verdict is split by scale. Small matters can be held steady now. To hold a great matter fixed, in a time that is still tangled, goes against the time."
+    },
+    {
+      "label": "上六",
+      "zh": "乘馬班如，泣血漣如。",
+      "gloss": {
+        "0": "to ride; a team of four horses",
+        "1": "horse",
+        "2": "to part, to wheel about",
+        "3": "-like",
+        "5": "to weep without sound",
+        "6": "blood",
+        "7": "ripples; flowing in streams",
+        "8": "-like"
+      },
+      "rendering": [
+        "The horse team wheels about.",
+        "[[Weeping blood, in streams.|qixue]]"
+      ],
+      "comment": "The top place is the end of the hexagram and the outer edge of the water trigram. The horses turn for the third time, and now nothing follows: no party, no alliance, no going. The line gives no verdict word. It gives tears. The small image asks one question: how can this last? It can be read as pity, and also as a statement of process. A beginning that only circles reaches its end, and the next moment starts."
+    }
+  ],
+  "notes": {
+    "zhun-name": {
+      "kind": "etymology",
+      "title": "屯: The Sprout in Hard Ground",
+      "body": "The Shuowen says: 屯，難也。象艸木之初生。屯然而難。'屯 is difficulty. It pictures grass and trees at their first birth: bent, and in difficulty.' It then explains the form: a shoot (屮) pierces a line, and the line is the ground; the tail of the shoot is curled. The dictionary ends by quoting this hexagram's own 彖: 剛柔始交而難生, '[[firm and open first meet, and difficulty is born|tuan]]'. The difficulty is not an obstacle put in the way. It is the effort of a soft thing that breaks a crust. We write 'hard sprouting' to keep the plant.",
+      "src": [
+        "Shuowen Jiezi, 屮部"
+      ]
+    },
+    "zhun-tun": {
+      "kind": "wordplay",
+      "title": "屯: Two Readings, One Character",
+      "body": "The character has two sounds. Read zhūn, it is the hexagram's name: stuck, as a sprout is stuck. Read tún, it means to gather, to store, to station troops; a 屯 is still a garrison village in modern Chinese. The Unihan data gives tún as the common reading. Tradition reads the hexagram name zhūn. The line statements use both senses. In line two, 屯如 is 'stuck-like'. In line five, [[屯其膏|gao]] is 'to hoard the fat'. The 序卦 joins them: 屯者，盈也, '屯 is fullness'. A thing can be stuck because too much is gathered in one place."
+    },
+    "formula": {
+      "kind": "gap",
+      "title": "元亨利貞, Again",
+      "body": "The four words that open hexagram 1 return here, and in four more hexagrams later. 元 is source; 亨 is flowing through, one word with 享, an offering received; 利 is fitting; 貞 is to hold steady, and in the oldest sense to divine. The Ten Wings read four virtues in hexagram 1. Here the 彖 shortens them to 大亨貞, 'great flowing-through, steady', which shows that even the Wings did not always count four. Bronze Age readings take two phrases: a great offering; a fitting divination. The formula does not say that the tangled time is good. It says the time has a source and a way through."
+    },
+    "wuyong-wang": {
+      "kind": "gap",
+      "title": "勿用有攸往: Not for Going",
+      "body": "勿用 is 'do not use'. 有攸往 is the diviners' phrase for a planned journey or undertaking: 'there is somewhere to go'. Together: do not use this for an undertaking. It is one of the Zhouyi's few direct instructions, and it has no subject. Legge softens it and adds a condition: 'any movement in advance should not be (lightly) undertaken'. The Chinese has no 'lightly'. The instruction is also local. Line four of this same hexagram says that going is in accord. The judgment speaks of the whole moment, and each line speaks from its place."
+    },
+    "jianhou": {
+      "kind": "history",
+      "title": "建侯: Setting Up Lords",
+      "body": "After the Zhou defeated the Shang, in the 11th century BCE, the kings sent kinsmen and allies to hold distant lands. Each was set up as a 侯, a lord with his own town, people, and troops. Bronze inscriptions record such grants. 利建侯 belongs to this world: a new and disordered territory is settled by the planting of local centers. The phrase returns in hexagram 16. It may be read from above, 'to appoint lords', or from below, as Legge reads line one, 'to be made a feudal ruler'. The Chinese does not choose. In a tangled beginning, the fitting act is to set up fixed points."
+    },
+    "cloud-thunder": {
+      "kind": "image",
+      "title": "Clouds and Thunder",
+      "body": "The lower trigram is thunder (震): one firm line under two open lines, a movement that starts from below. The upper trigram is water (坎): one firm line between two open lines, a pit, a danger. The Great Image calls the upper trigram 'clouds', not 'rain'. The water is still up in the sky. Thunder sounds, clouds pile up, and the rain has not come down. The 彖 puts the two together as 動乎險中, 'movement in the middle of danger'. In hexagram 40 the same two trigrams change places, the rain falls, and the name is 'release'."
+    },
+    "jinglun": {
+      "kind": "etymology",
+      "title": "經綸: Warp Threads and Cords",
+      "body": "Both characters have the silk radical (糸). The Shuowen defines 經 as 織也, 'weaving', and it is the warp: the long threads fixed on the loom before any cloth can be made. It defines 綸 as 青絲綬也, a cord of blue-green silk. As a verb pair, 經綸 is to separate threads and twist them into order. Later Chinese uses the phrase for governing a state. Legge and others translate that later sense. The image is a tangle of raw silk and a pair of hands. In a time of hard sprouting, the cultivated one does not cut the tangle. The threads are sorted one by one.",
+      "src": [
+        "Shuowen Jiezi, 糸部"
+      ]
+    },
+    "panhuan": {
+      "kind": "gap",
+      "title": "磐桓: Circling in Place",
+      "body": "The line begins with two characters, 磐桓, and the small image quotes both: 雖磐桓, 'although circling in place'. Some copies write 盤 for 磐; the two share the sound part 般 and stand for each other in this word. 磐 is a great flat rock, and 桓 is a post. As a pair they are commonly explained as a sound-word for lingering: to pace around, to make no advance. Some readers take the two as images instead: a boulder and a pillar, things that stay. Legge writes 'the difficulty (its subject has) in advancing'. We write 'circling in place', which keeps the motion. The line does not treat this as failure. Its next words are 'fitting to stay'."
+    },
+    "first-line": {
+      "kind": "position",
+      "title": "The Firm Line Below",
+      "body": "This hexagram has two firm lines, at the first and fifth places. The fifth is the ruler's place, but the judgment's key words, 利建侯, are repeated at the first. The small image of line one explains: 以貴下賤，大得民也, 'the noble goes below the humble, and greatly gains the people'. In the Ten Wings a firm line is called 貴, 'valued', and here it stands under the open lines. Commentators since Wang Bi take this bottom line as the one that settles the moment. The Wings' words rank the lines. The picture itself is plainer: the root is under the soil."
+    },
+    "ru": {
+      "kind": "wordplay",
+      "title": "如, 如, 如: The Sound of Milling About",
+      "body": "Four phrases in this hexagram end in 如: 屯如, 邅如, 班如, 漣如. The suffix turns a word into a manner: stuck-like, turning-like, wheeling-like, streaming-like. Line two packs three of them into eight characters, and the phrase 乘馬班如 comes back in lines four and six like a refrain. The effect in Chinese is a chant that goes around and does not advance, which is what the words describe. Bronze Age readings point to refrains like this as signs of song. English has no such suffix. We let the refrain repeat word for word."
+    },
+    "banru": {
+      "kind": "gap",
+      "title": "乘馬班如: The Team Wheels",
+      "body": "乘 is to ride, and also a team of four horses with its chariot. The Shuowen defines 班 as 分瑞玉, 'to divide a jade token': to part, to split in two. So 班如 is horses that separate or pull apart, a team that does not go as one. Later glosses say 'to turn back'. Legge writes that the horses 'seem to be retreating'. We write 'wheels about'. English must decide who rides, and versions add 'she' or 'he'. The line names only the horses. The phrase occurs three times in this hexagram and nowhere else in the book.",
+      "src": [
+        "Shuowen Jiezi, 𤤴部"
+      ]
+    },
+    "feikou": {
+      "kind": "history",
+      "title": "匪寇婚媾: Not Raiders, a Wedding",
+      "body": "The four characters return word for word in hexagrams 22 and 38. The Shuowen even quotes them under 媾, which it defines as a repeated marriage tie between two families. The formula says that a group which looks like a war band is a marriage party. Some modern scholars see in it a custom in which the groom's men came for the bride as if in a raid. That is a theory, and the evidence is thin. The line itself needs less. In a tangled time, an arrival is hard to read, and the first reading is fear. Legge adds actors: 'a spoiler' and 'one who seeks her to be his wife'.",
+      "src": [
+        "Shuowen Jiezi, 女部"
+      ]
+    },
+    "zi": {
+      "kind": "gap",
+      "title": "字: To Bear, or To Be Promised",
+      "body": "The Shuowen defines 字 as 乳也, 'to give birth and nurse', and shows a child (子) under a roof (宀). On this old sense the line says: the woman bears no child; after ten years she bears. Song commentators took 字 as 'to be promised in marriage', and read a young woman who refuses a suitor and accepts the right one ten years later. Legge joins the two: she 'declines a union', and later is 'united, and have children'. We follow the Shuowen. Bronze Age readings take 女子貞 as a heading: 'divination for a woman'. On either reading, the line measures a delay and does not blame it.",
+      "src": [
+        "Shuowen Jiezi, 子部"
+      ]
+    },
+    "lu": {
+      "kind": "variant",
+      "title": "即鹿无虞: Deer, or Foothills",
+      "body": "虞 is the forester: the officer who kept the hunting grounds and guided a hunt. 即 is to go up close. So: closing on a deer with no guide. An old variant is reported in the early glossaries: some texts wrote 麓, 'foothills', for 鹿, 'deer'. Then the line says: entering the foothills with no forester. The two characters sound alike, and 麓 holds 鹿 inside it. The small image supports the hunt: 以從禽也, 'this is following game'. Either way, the picture is the same. A pursuit goes into wooded country without the one who knows it."
+    },
+    "junzi": {
+      "kind": "gap",
+      "title": "君子: The Noble in the Forest",
+      "body": "君子 is 'a lord's child'. We write 'the cultivated one', and Legge writes 'the superior man'. In line three the word stands in the old layer of the text, in a hunting scene, and it may mean simply a noble: the kind of person who hunts deer with a forester. In the Great Image the same word belongs to the later layer and names a person who learns from the figure. The old sense and the later sense meet in this line. What marks the noble here is not rank and not morals. It is that the small sign is seen, and the chase is dropped."
+    },
+    "ji-sign": {
+      "kind": "gap",
+      "title": "幾: The First Small Sign",
+      "body": "The Shuowen gives 幾 two glosses: 微也, 'minute', and 殆也, 'near to danger'. A later Wing, the 繫辭, defines it: 幾者，動之微，吉之先見者也, 'the 幾 is the smallest stirring of a movement, the first showing of what accords'. On this reading the cultivated one sees the first hint and lets the deer go. A second reading takes 幾 as 'nearly, it is about as well': the cultivated one would almost do better to stop. Legge takes the first and expands it: 'acquainted with the secret risks'. We render the first. The frost line of hexagram 2 is the same skill, shown in a foot.",
+      "src": [
+        "Shuowen Jiezi, 𢆶部"
+      ]
+    },
+    "lin": {
+      "kind": "gap",
+      "title": "吝: A Narrowing",
+      "body": "The Shuowen defines 吝 as 恨惜也: to regret and to begrudge. The word covers stinginess, shame, and the feeling of a tight place. Legge writes 'he would regret it'. In the Zhouyi's scale of verdicts, 吝 is light: less than 凶, 'out of accord', and close to 悔, 'regret'. The tradition separates the two by direction. 悔 turns back from an excess. 吝 holds on and gets tighter. We write 'a narrowing' for the path and for the mind at once. In this line it is exact: the deer hunt that goes on leads into trees.",
+      "src": [
+        "Shuowen Jiezi, 口部"
+      ]
+    },
+    "gao": {
+      "kind": "image",
+      "title": "屯其膏: The Fat Held Back",
+      "body": "The Shuowen glosses 膏 as fat. In Zhou life fat was the rich part of the sacrificial meat, and it was oil for lamps and grease for axles. By extension 膏 is rain that enriches fields and the favor that a ruler gives. Here 屯 has its [[second sense|zhun-tun]]: to store, to hoard. The fat is gathered and does not flow. Legge reads the whole line as a ruler who has difficulty 'dispensing the rich favours that might be expected from him'. The small image says only 施未光也: 'the giving has not yet spread wide'. The word 'yet' is the Wings' own.",
+      "src": [
+        "Shuowen Jiezi, 肉部"
+      ]
+    },
+    "xiaozhen": {
+      "kind": "gap",
+      "title": "小貞吉，大貞凶: Accord by Scale",
+      "body": "吉 is our 'in accord' and 凶 is 'out of accord'. The Shuowen defines 凶 as 惡也 and explains the form as ground that has caved in, with something fallen into the pit. Most versions write 'good fortune' and 'misfortune', or as Legge has it here, 'evil'. This line shows why those words do not fit. The same act, 貞, is in accord when small and out of accord when great. Nothing is good or bad in itself. Bronze Age readings take 小貞 and 大貞 as 'a divination on a minor matter' and 'on a major matter'. Our reading and theirs agree on the point: accord depends on scale and time.",
+      "src": [
+        "Shuowen Jiezi, 凶部"
+      ]
+    },
+    "qixue": {
+      "kind": "image",
+      "title": "泣血漣如: Weeping Blood",
+      "body": "The Shuowen defines 泣 as 無聲出涕, 'tears that come without sound'. 漣 is the rippling of water. 泣血 is a set phrase in early Chinese for the deepest grief, used of mourning for a parent: weeping until the tears are blood, or weeping in silence as blood flows. The upper trigram is water, and in the trigram lists of the Ten Wings water is also the sign of blood. Legge writes 'weeping tears of blood in streams'. No subject is given, and no cause. The hexagram that began with a sprout ends with water that runs from the eyes.",
+      "src": [
+        "Shuowen Jiezi, 水部"
+      ]
+    },
+    "tuan": {
+      "kind": "wings",
+      "title": "The 彖: Firm and Open First Meet",
+      "body": "This is the Ten Wings layer. The 彖 on this hexagram says: 剛柔始交而難生, 'firm and open first meet, and difficulty is born'. Hexagrams 1 and 2 were all firm and all open. Hexagram 3 is the first figure in which the two kinds of line mix. The Wing reads the birth pains of everything in that first mixing. It goes on: 天造草昧，宜建侯而不寧, 'the sky's making is rough and dim; it is right to set up lords, and there is no rest'. Difficulty here is not a sign that something went wrong. It is what a real meeting of two kinds produces."
+    },
+    "xugua": {
+      "kind": "wings",
+      "title": "The 序卦: Why This Comes Third",
+      "body": "The 序卦, one of the Ten Wings, gives a reason for the order of the hexagrams. After sky and earth it says: 盈天地之間者唯萬物，故受之以屯。屯者，盈也。屯者，物之始生也. 'What fills the space between sky and earth is the ten thousand things, and so 屯 follows. 屯 is fullness. 屯 is things at their first birth.' The Wing joins the two senses of the name: crowded and newborn. Its account of the order is late, and modern scholars do not take it as the compilers' own. It still shows how the tradition read the step from the pure pair to the first mixture."
+    },
+    "pair": {
+      "kind": "pair",
+      "title": "屯 and 蒙: Sprout and Cover",
+      "body": "Turn this hexagram upside down and it becomes hexagram 4, the young unknowing. The two are one figure seen from two ends. Here thunder pushes up under water: a birth, crowded and hard. There water lies under a mountain: a spring that does not yet know its course. The first is the difficulty of starting to exist. The second is the difficulty of starting to know. Inside this hexagram a second pair runs through the lines: stuck and moving. The horses wheel three times, and once the going is in accord. A reading that takes only 'stay' from this hexagram, or only 'push through', has half of it."
+    },
+    "legge-note": {
+      "kind": "legge",
+      "title": "Legge's Young Lady",
+      "body": "Legge renders line two as a story: 'The young lady maintains her firm correctness, and declines a union. After ten years she will be united, and have children.' He gives the horses to 'her chariot', and in line four he adds in brackets that the subject is 'a lady'. In line six the same horses belong to 'his chariot'. None of these owners is in the Chinese. He also reads 貞 as a moral quality of the woman, 'firm correctness', where the older sense is a divination about her. The result is a Victorian tale of virtue rewarded. The text shows a delay of ten years and gives no reason for it."
+    }
+  },
+  "lenses": {
+    "ground": "The character 屯 is a shoot that bends under a crust of soil. The lines show a rough country in its first days. Horses arrive and mill about. A marriage party is taken for raiders. A woman has no child for ten years. A noble chases a deer into forest with no guide. Fat is stored and not shared. Someone weeps blood. The judgment gives the Zhou answer to such a country: do not march through it; [[set up lords|jianhou]] at fixed points. The refrain of the horses and the [[repeated 如|ru]] sound like a song. This old layer has no theory of beginnings. It has a frontier.",
+    "flow": "The moment comes straight from the first pair. Sky and earth were pure, and here [[their lines first mix|tuan]]. The [[序卦|xugua]] calls the result fullness: everything arrives at once and nothing has its place. The process in the six lines is slow sorting. The root stays. Arrivals are misread, then understood. A chase is dropped. One going succeeds. Richness gathers and is not yet given. At the top, circling with no outcome ends in tears, and the figure turns over into its [[pair|pair]], hexagram 4. The beginning does not get solved. It gets lived through until it is a different question.",
+    "inner": "A beginning feels like being stuck. The mind wants to read this as a fault: in the plan, in the self, in the world. The hexagram reads it as the normal state of something newly alive. The practice it shows is not force and not waiting for clarity. It is the cultivated one of line three, who notices the first small sign and lets the deer go. And it is the Great Image: threads sorted by hand. There is no one outside the tangle who sorts it. The sorting is the tangle becoming cloth. [[Legge's version|legge-note]] adds owners and motives that the lines do not have.",
+    "relating": "Line two is a lesson in first impressions. The party at the gate looks like a raid and is an offer of alliance. In a new team, a new marriage, or a new post, most early signals are hard to read, and fear reads them first. The line also gives the time scale: ten years. Bonds formed in a hard beginning are slow. Line five shows the other side. Someone holds the resources and they do not flow yet. The text does not accuse. It says that small matters can be settled now and large ones cannot. Line four is the invitation: when the alliance is sought, go.",
+    "practice": "Take one thing that is new and tangled: a project, a move, a relationship in its first months. Write down each thread of it on its own line, as the image says: one thread, one line. Do not solve any of them. Then mark one fixed point that can be set up this week, a small 'lord': a regular hour, a named person, a single rule. Leave the rest circling. Note which thread you most want to chase into the forest."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "屯如邅如…十年乃字",
+      "body": "Legge builds line two into a narrative of a 'young lady' who 'maintains her firm correctness, and declines a union', and who after ten years 'will be united, and have children'. He follows the Song commentators, for whom the open line in the second place is a faithful woman who waits for her proper partner, the fifth line. This reading sees the line relations that the tradition cared about. It hides how little the Chinese says: horses, a marriage party, a woman, no child, ten years."
+    },
+    {
+      "who": "wilhelm",
+      "on": "the name 屯",
+      "body": "Wilhelm's name for this hexagram is commonly cited as 'Difficulty at the Beginning'. He explains the character as a blade of grass that meets an obstacle as it pushes out of the earth, which is the Shuowen's own picture. His reading joins the text and the Ten Wings into one account of how order comes out of chaos, with advice for a person in that state. It sees the continuity that Chinese readers saw. It does not show the reader where the Zhou divination text stops and the later cosmology starts."
+    },
+    {
+      "who": "rutt",
+      "on": "匪寇婚媾",
+      "body": "Bronze Age readings, such as Rutt's and Kunst's, take the horse refrain and the marriage formula as pieces of old song about a wedding journey, and some connect them with a custom of taking the bride in a mock raid. They read 女子貞 as a diviner's heading for a question about a woman, and 字 as pregnancy. This reading sees the rhyme, the refrain, and the social world of the Western Zhou. It leaves aside the idea, central to the commentary tradition, that the six lines form one situation with positions that answer one another."
+    },
+    {
+      "who": "lynn",
+      "on": "初九",
+      "body": "Lynn translates the text as Wang Bi read it. Wang Bi's method is to ask which line governs the moment. Here that reading gives weight to the firm line at the bottom: it is the mover of the thunder trigram, it stays in place, and it puts itself under the open lines, so the people gather to it. The reading sees the hexagram as a structure of relations in time. It does not ask what the horses, the deer, and the fat meant to a Western Zhou diviner."
+    }
+  ],
+  "questions": [
+    {
+      "id": "stuck-is-alive",
+      "claim": "Being stuck at the start is a sign that something real is being born, not that something is wrong.",
+      "prompts": [
+        "Do you agree or disagree? Find one case from your own life.",
+        "Where does your view come from: a hard start that ended well, or one that should have been dropped?",
+        "Hold the opposite view for a minute, in the voice of hexagram 4: the trouble is not birth, it is that I do not yet see. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "let-the-deer-go",
+      "claim": "It takes more skill to drop a chase at the first sign than to finish it.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "What deer are you following now without a forester?",
+        "Hold the opposite view for a minute: line four says that going is in accord. When is letting go only fear? What arises?",
+        "Do you tend to quit too early or too late? Where did you learn that?"
+      ]
+    }
+  ],
+  "chars": {
+    "屯": {
+      "senses": [
+        "(zhūn) stuck, in difficulty, as a sprout; the name of hexagram 3",
+        "(tún) to gather, to store; to station troops; a garrison village"
+      ],
+      "parts": [
+        {
+          "c": "屮",
+          "m": "a sprout"
+        },
+        {
+          "c": "一",
+          "m": "the ground line that the sprout pierces"
+        }
+      ],
+      "story": "The Shuowen draws the picture: a shoot goes through the ground line and its tail curls with the effort. Then the dictionary quotes this hexagram's own commentary as its proof. So the oldest Chinese dictionary reads the character through the Changes. The second sense, to gather and to garrison, lives on in place names across north China.",
+      "shuowen": "難也。象艸木之初生。屯然而難。从屮貫一。一，地也。尾曲。",
+      "shuowenEn": "Difficulty. It pictures grass and trees at their first birth, bent and in difficulty. A sprout pierces 一. 一 is the ground. The tail is curled."
+    },
+    "字": {
+      "senses": [
+        "to give birth and nurse",
+        "to be promised in marriage (later gloss)",
+        "a written character; a courtesy name"
+      ],
+      "parts": [
+        {
+          "c": "宀",
+          "m": "a roof, a house"
+        },
+        {
+          "c": "子",
+          "m": "a child; also the sound"
+        }
+      ],
+      "story": "A child under a roof. The Shuowen's sense is to bear and nurse. The meaning 'written character' came later, by a comparison: compound characters are born from simple ones as children are born in a house. In this hexagram the old sense fits the name: the sprout is hard to bring out, and the child is ten years in coming.",
+      "shuowen": "乳也。从子在宀下，子亦聲。",
+      "shuowenEn": "To bear and nurse. From a child under a roof; 子 also gives the sound."
+    },
+    "幾": {
+      "senses": [
+        "minute, the first small sign",
+        "near, almost; near to danger",
+        "(jǐ) how many"
+      ],
+      "parts": [
+        {
+          "c": "𢆶",
+          "m": "two fine threads: something minute"
+        },
+        {
+          "c": "戍",
+          "m": "a person with a weapon: a guard"
+        }
+      ],
+      "story": "The Shuowen reads the character as fine threads and a border guard, and explains: where the minute thing is, and troops keep watch, there is danger. The word names the thin moment when a movement has begun and can still be read or turned. The Ten Wings made it a key term for the skill that the Changes teaches.",
+      "shuowen": "微也。殆也。从𢆶从戍。戍，兵守也。𢆶而兵守者，危也。",
+      "shuowenEn": "Minute. Near to danger. From 𢆶 and from 戍. 戍 is troops on guard. Where it is minute and troops guard, there is peril."
+    },
+    "吝": {
+      "senses": [
+        "to begrudge, stingy",
+        "shame, regret",
+        "a narrowing (our term)"
+      ],
+      "parts": [
+        {
+          "c": "文",
+          "m": "sound (wén); a pattern"
+        },
+        {
+          "c": "口",
+          "m": "mouth"
+        }
+      ],
+      "story": "The Shuowen defines the word by two feelings: resentment and holding back. It then quotes the Changes as proof, a phrase from the first line of hexagram 4. In the Zhouyi 吝 is a light verdict that marks a way getting tighter. Nineteen hexagrams use it.",
+      "shuowen": "恨惜也。从口文聲。",
+      "shuowenEn": "To resent and to begrudge. From 口; 文 gives the sound."
+    }
+  }
+}

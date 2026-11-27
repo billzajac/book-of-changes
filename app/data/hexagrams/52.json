@@ -1,0 +1,378 @@
+{
+  "n": 52,
+  "name": {
+    "zh": "艮",
+    "py": "gèn",
+    "en": "Stilling",
+    "literal": "to stop, to still; a limit; the mountain"
+  },
+  "title": "Stilling at the Back",
+  "moment": "Movement comes to rest in its own place: the stilling is at the back, the body is not caught, and walking goes on in a courtyard where the person is not seen.",
+  "judgment": {
+    "zh": "艮其背，不獲其身，行其庭，不見其人，无咎。",
+    "gloss": {
+      "0": "to still, to stop; a limit",
+      "1": "its, the (no person is named)",
+      "2": "the back",
+      "4": "not",
+      "5": "to catch (as game in a hunt), to get",
+      "7": "the body; the self",
+      "9": "to walk, to go",
+      "11": "the courtyard",
+      "14": "to see",
+      "16": "the person (of that place)",
+      "19": "fault"
+    },
+    "rendering": [
+      "[[Stilling|gen-name]] at the [[back|back]]:",
+      "[[the body is not caught|no-body]].",
+      "Walking in the courtyard:",
+      "[[the person is not seen|no-person]].",
+      "No fault."
+    ]
+  },
+  "image": {
+    "zh": "兼山，艮；君子以思不出其位。",
+    "rendering": [
+      "[[Mountain joined to mountain|double-mountain]]: Stilling.",
+      "The cultivated one, in thought,",
+      "[[does not go beyond the place|thought-place]]."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初六",
+      "zh": "艮其趾，无咎，利永貞。",
+      "gloss": {
+        "0": "to still",
+        "2": "toes, foot",
+        "5": "fault",
+        "7": "fitting",
+        "8": "long, lasting",
+        "9": "to hold steady"
+      },
+      "rendering": [
+        "Stilling at the [[toes|body-ladder]].",
+        "No fault.",
+        "Fitting to hold steady for long."
+      ],
+      "comment": "The open line at the bottom. The toes move first when a body starts to walk, so stilling at the toes is stilling before the first step. Nothing has gone wrong yet, and the line says \"no fault\". Then it adds the word \"long\". A stop at the beginning is easy. The line asks how the stop is kept when the pull to move returns."
+    },
+    {
+      "label": "六二",
+      "zh": "艮其腓，不拯其隨，其心不快。",
+      "gloss": {
+        "2": "the calf of the leg",
+        "5": "to rescue, to pull up; to lift",
+        "7": "to follow; what one follows",
+        "10": "heart, mind",
+        "12": "glad, at ease"
+      },
+      "rendering": [
+        "Stilling at the calves.",
+        "[[What it follows is not rescued|follow]].",
+        "The heart is not glad."
+      ],
+      "comment": "The open line in the center of the lower trigram. The calf does not move by its own will. It follows the thigh and the waist above it. Here the calf is stilled, but the part that leads it goes on, and the calf does not rescue the part that it follows. So there is stillness in one place and no ease in the heart. The line is honest about a partial stillness."
+    },
+    {
+      "label": "九三",
+      "zh": "艮其限，列其夤，厲薰心。",
+      "gloss": {
+        "2": "a limit, a threshold; here the waist",
+        "4": "to split, to set apart",
+        "6": "the flesh along the spine",
+        "8": "at the edge; danger",
+        "9": "to smoke, to scent with smoke",
+        "10": "heart, mind"
+      },
+      "rendering": [
+        "Stilling at the [[waist|waist]]:",
+        "the [[flesh of the spine|spine]] is split.",
+        "At the edge: [[smoke in the heart|smoke-heart]]."
+      ],
+      "comment": "The firm line at the top of the lower mountain, at the border between the two trigrams. This is the one line where stilling is a danger. The waist is the hinge of the body. When the hinge is locked by force, the upper and the lower are cut apart, and the heart smolders. The line shows stillness by suppression. The hexagram does not praise every kind of stop."
+    },
+    {
+      "label": "六四",
+      "zh": "艮其身，无咎。",
+      "gloss": {
+        "0": "to still",
+        "2": "the trunk; the body; the self",
+        "5": "fault"
+      },
+      "rendering": [
+        "Stilling at the [[trunk|trunk]].",
+        "No fault."
+      ],
+      "comment": "The open line at the base of the upper mountain. The hinge has been passed, and the stilling now holds the whole trunk. The judgment said that the body is not caught. Here the same word 身 is the thing that comes to rest. The Small Image says 止諸躬: the stopping is in one's own person. The line claims little: no fault, and no more than that."
+    },
+    {
+      "label": "六五",
+      "zh": "艮其輔，言有序，悔亡。",
+      "gloss": {
+        "2": "the jaws, the cheeks",
+        "4": "words, speech",
+        "5": "to have",
+        "6": "order, sequence",
+        "8": "regret",
+        "9": "to fall away"
+      },
+      "rendering": [
+        "Stilling at the [[jaws|jaws]]:",
+        "words have their order.",
+        "Regret falls away."
+      ],
+      "comment": "The open line in the center of the upper trigram. The climb up the body reaches the mouth. Stilling at the jaws is not silence. The line says that words come in their order. Speech that starts from a quiet jaw has a beginning and an end. The regret that falls away is the regret of words that got out too early."
+    },
+    {
+      "label": "上九",
+      "zh": "敦艮，吉。",
+      "gloss": {
+        "0": "thick, solid, generous",
+        "1": "stilling",
+        "3": "in accord"
+      },
+      "rendering": [
+        "[[Stilling, thick and deep|thick]].",
+        "In accord."
+      ],
+      "comment": "The firm line at the top is the line that makes this trigram a mountain: a firm line that rests on two open lines. No part of the body is named now. The stilling is no longer at a place. It has become a quality, as the mass of a mountain is. This is the only line of the six with the word \"accord\". The Small Image says: it ends in thickness."
+    }
+  ],
+  "notes": {
+    "gen-name": {
+      "kind": "etymology",
+      "title": "艮: A Look That Stops",
+      "body": "The Shuowen explains 艮 with the word 很, \"to resist, not to yield\", and takes the character as an eye (目) with a turned figure: two looks that meet and do not give way. Scholars commonly explain the old form as an eye that looks backward. The Tuan gives the later standard gloss: 艮，止也, \"艮 is stopping\". As a trigram, 艮 is the mountain. English \"stillness\" is a state. The Chinese word is used as a verb in every line: to still a thing, at a place.",
+      "src": [
+        "Shuowen Jiezi, 匕部"
+      ]
+    },
+    "back": {
+      "kind": "image",
+      "title": "Why the Back?",
+      "body": "The eyes, the mouth, and the hands are on the front of the body. The front is where a person reaches, wants, and is seen. The back does not see and does not reach, and one cannot see one's own back. The Tuan, when it repeats the phrase, writes 艮其止, \"stilling at its stopping-place\", where the judgment has 背. Some commentators treat this as a copying variant. Others take it as a gloss: the back is the place in the body that is already at rest. [[Later readers built a practice on this|cheng-yi]]."
+    },
+    "no-body": {
+      "kind": "gap",
+      "title": "不獲其身: The Body Is Not Caught",
+      "body": "獲 is a hunting word: to catch game, to take a prize. 身 is the body, and by extension the person, the self. The four words say \"not catch its body\". No subject is given. English wants \"he does not find his body\" or \"one loses the self\". The first adds a person, and the second adds a philosophy. We use a passive, and we keep the hunting verb: \"caught\", not \"grasped\", which is a later contemplative word. [[Legge|legge-self]] writes \"loses all consciousness of self\", which is the Song reading and a strong one. The Zhouyi words are plainer and stranger."
+    },
+    "no-person": {
+      "kind": "gap",
+      "title": "不見其人: The Person Is Not Seen",
+      "body": "庭 is the open court of a house or a palace, the place where people meet and are received. 其人 is parallel to 其背, 其身, and 其庭: \"its person\", the person of that court, in the singular. The plain sense is a scene: there is walking in the courtyard, and the person there is not seen. Later contemplative readers heard more. Some take the person as another who is met and not made an obstacle. Some take the person as the walker: there is walking, and no walker is found. Those are readings, not the words. The words put stillness and walking in one sentence."
+    },
+    "timing": {
+      "kind": "wings",
+      "title": "Stop in Time, Go in Time",
+      "body": "The Tuan says: 時止則止，時行則行，動靜不失其時，其道光明. \"When the time is to stop, stop. When the time is to go, go. Movement and rest do not miss their time: this way is bright.\" This is the Ten Wings reading, and it prevents a mistake. The hexagram of stopping is not against movement. The Tuan measures stillness by its fit with the time. A stop at the wrong time is as far from 艮 as a rush is."
+    },
+    "no-response": {
+      "kind": "position",
+      "title": "Lines That Do Not Answer",
+      "body": "The Tuan says 上下敵應，不相與也: \"above and below face each other as equals and do not join\". In the position reading, lines one and four, two and five, three and six answer each other when one is firm and the other is open. In a doubled trigram each pair is the same kind, so there is no pull between them. The Tuan takes this as the reason that the body is not caught. Each line rests in its own place and does not lean toward a partner."
+    },
+    "double-mountain": {
+      "kind": "image",
+      "title": "Two Mountains",
+      "body": "The trigram 艮 is one firm line that lies on two open lines: a ridge on soft ground, or a back over a belly. The firm line has reached the top and has no place to go, so it stops. The Great Image says 兼山, \"mountains joined\". A mountain does not hold itself still by effort. Its stillness is its weight. In the 說卦, 艮 is the place where all things end and also begin: the north-east, the end of winter."
+    },
+    "thought-place": {
+      "kind": "wings",
+      "title": "Thought That Stays in Its Place",
+      "body": "The Great Image says 君子以思不出其位. 君子 is the cultivated one: first a ruler's son, later any person of cultivation. 位 is a place, a post, a position. The same sentence appears in the Analects (14.26) as a saying of Zengzi. A political reading takes it as \"do not plan beyond your office\". A contemplative reading takes 位 as the present place: thought that does not run ahead of where the body is. The sentence does not tell thought to stop. It gives thought a seat."
+    },
+    "body-ladder": {
+      "kind": "wordplay",
+      "title": "A Ladder Up the Body",
+      "body": "Five lines begin with the same two words, 艮其, \"stilling at the\", and then name a part of the body: toes, calves, waist, trunk, jaws. The lines climb from the ground to the mouth. Hexagram 31 咸, Feeling, uses the same ladder with the verb \"to feel\": toes, calves, thighs, and up to the jaws and tongue. The two hexagrams are a matched set, sensation and stilling on the same body. In this one, the top line leaves the ladder: it names no part."
+    },
+    "follow": {
+      "kind": "gap",
+      "title": "What Is Followed, Not Rescued",
+      "body": "不拯其隨 is hard. 拯 means \"to lift up, to rescue\". 隨 means \"to follow\", and here it is a noun: \"its follower\" or \"what it follows\". The commentary tradition reads this: the calf cannot rescue the thing that it must follow, the thigh or the third line, which moves wrongly. Other readers take it as: it does not raise its leg to follow. The Small Image adds 未退聽也: \"it has not drawn back to listen\". All agree on the last words: the heart is not at ease."
+    },
+    "waist": {
+      "kind": "etymology",
+      "title": "限: The Threshold of the Body",
+      "body": "限 is a limit or a barrier. The Shuowen gives \"to block\", and a second sense: the sill of a gate. Its sound part is 艮 itself, so the name of the hexagram is inside this word. In this line the old commentators read 限 as the waist, the line where the upper and lower body meet. The third line is also the limit between the two trigrams. The body, the character, and the figure all have their threshold at this point.",
+      "src": [
+        "Shuowen Jiezi, 𨸏部"
+      ]
+    },
+    "spine": {
+      "kind": "variant",
+      "title": "列其夤: splitting the spine",
+      "body": "The line reads 艮其限，列其夤. 列 means \"to split, to set apart in a row\"; some copies write 裂, \"to tear\", which makes the sense plain. 夤 is commonly explained as the flesh on the two sides of the spine. So the line says \"it splits the flesh of the spine\", and Legge has \"separating the ribs\". The Shuowen entry for 艮 quotes the first words of this line, with an old form of the character."
+    },
+    "smoke-heart": {
+      "kind": "variant",
+      "title": "厲薰心: smoke in the heart",
+      "body": "The line ends 厲薰心, and the Small Image repeats it: 危薰心也, \"the danger smokes the heart\". Some copies write 閽, a gatekeeper, in place of 薰. 薰 is to scent or to cure with smoke. A heart that is smoked is hot, dim, and short of air. This is an exact picture of forced calm: the body is locked and the mind burns. Later teachers of meditation in China often warned about this same error."
+    },
+    "trunk": {
+      "kind": "gap",
+      "title": "The Word 身 Again",
+      "body": "身 in the judgment is the body that is not caught. 身 in line four is the place of the stilling. Old glosses take it here as the trunk, the part above the waist, and some read it as the belly. The Small Image changes the word to 躬, one's own person. English must choose between \"trunk\", \"body\", and \"self\", and the Chinese does not separate them as English does. In this hexagram the self is not a thing behind the body. It is the body, held or not held."
+    },
+    "jaws": {
+      "kind": "variant",
+      "title": "言有序: words in order",
+      "body": "The Shuowen explains 輔 as the frame of the cheeks, the jawbones. The line reads 言有序, \"the words have order\". Some copies write 孚, \"trust\", for 序. 序 is sequence: the right thing first. Legge has \"his words are (all) orderly\". Hexagram 31 ends its ladder at the jaws and the tongue, with feeling that has become only talk. This hexagram arrives at the same place with the opposite result.",
+      "src": [
+        "Shuowen Jiezi, 車部"
+      ]
+    },
+    "thick": {
+      "kind": "gap",
+      "title": "敦: Thick, Solid, Kind",
+      "body": "敦 in early texts means thick, heavy, solid, and also honest and generous. In hexagram 19 the top line is 敦臨, and in hexagram 24 the fifth line is 敦復: a thick approach, a thick return. The Small Image here says 以厚終也, \"by thickness it ends\". English \"deep\" or \"sincere\" each takes half. The image is geological: layer on layer, as a mountain is built. Stilling of this kind has warmth in it. It is not a hard thing."
+    },
+    "cheng-yi": {
+      "kind": "history",
+      "title": "The Song Masters on the Back",
+      "body": "Song Neo-Confucian teachers gave this hexagram great weight. Cheng Yi (1033–1107), in his commentary, explains that people cannot rest because desire moves them, and desire follows what is seen. The back is the part that does not see. To stop at what is not seen is to be at rest. He glosses \"the body is not caught\" as forgetting the self. A saying attributed to the Cheng school holds that to read this one hexagram is worth more than a whole Buddhist sutra. Zhu Xi is reported to read the line more plainly: to stop where it is right to stop. [[Other schools read it too|meditation-later]]."
+    },
+    "meditation-later": {
+      "kind": "history",
+      "title": "A Text for Sitting",
+      "body": "止, the Tuan's gloss for 艮, is also the word that Chinese Buddhists chose for śamatha, calming, in the pair 止觀, \"calming and seeing\". So Buddhist readers found their own practice in the name. The Ming monk Ouyi Zhixu wrote a Buddhist commentary on the whole book. The Ming teacher Lin Zhao'en is reported to have taught a method named after the words 艮背. Daoist writers read the back as the path along the spine. These are later uses, from about the eleventh century on. A Western Zhou diviner did not write a meditation manual. The later readers found one because the words allow it."
+    },
+    "mawangdui": {
+      "kind": "variant",
+      "title": "The Name as \"Root\"",
+      "body": "The Mawangdui silk manuscript, buried in 168 BCE, is reported to write the name of this hexagram as 根, \"root\". 根 and 艮 share the same sound part, and manuscript scribes often used one character for another of the same sound. So the variant may be only spelling. It is still a useful picture. A root holds still, and by that holding the tree can move in the wind."
+    },
+    "pair-thunder": {
+      "kind": "pair",
+      "title": "Stilling and Thunder",
+      "body": "This hexagram is hexagram 51 震 turned upside down. In Thunder the firm line is at the bottom and starts. Here the firm line is at the top and stops. The 雜卦 says 震，起也；艮，止也: \"Thunder is rising; Stilling is stopping\". The 序卦 says that things cannot move for ever, and then: 物不可以終止, \"things cannot stop for ever\", so Gradual Advance comes next. Each of the two is the other's limit and the other's source. A stop that cannot start again is the third line here. The opposite figure, line by line, is hexagram 58 兌, joy and open exchange."
+    },
+    "legge-self": {
+      "kind": "legge",
+      "title": "Legge and the Loss of Self",
+      "body": "Legge begins: \"When one's resting is like that of the back, and he loses all consciousness of self\". The phrase about consciousness is from the Song commentators, whom he follows. It is a serious reading, and Legge states it clearly. But he adds \"one\" and \"he\", and he makes the stillness a mental state inside a man. In his lines the subject is \"keeping his toes at rest\", then his calves, his loins, his jawbones. The Chinese has only the verb and the body part."
+    }
+  },
+  "lenses": {
+    "ground": "The words are plain: a verb, 艮, and parts of a body from the toes to the jaws. The old sense of the verb is debated. The Shuowen gives a hard look that does not yield, and the Tuan gives \"to stop\". Some Bronze Age readings take the lines as omens from the body of a person or of an animal in a rite. The judgment has two scenes: a back, and a courtyard in which nobody is seen. See [[the ladder up the body|body-ladder]] and [[the name as \"root\"|mawangdui]].",
+    "flow": "The moment comes out of Thunder. After the double shock, movement runs down and rests. The Tuan does not make rest a final state: [[stop in time, go in time|timing]]. The six lines show stilling as it climbs. It is early at the toes, partial at the calves, forced at the waist, plain at the trunk, ordered at the jaws, and then thick and whole. After this the figure opens into Gradual Advance, where a tree grows on the mountain. See [[the pair|pair-thunder]].",
+    "inner": "Most of what is called \"I\" is at the front: the face that is seen, the eyes that want, the hands that take. Put attention in the back, and this front loosens. The contemplative tradition reads the judgment this way: the body is not held as mine, and another person is not met as an object. The Chinese says less: the body is not caught, and the person is not seen. The walking continues. This is not a trance and not a withdrawal: the courtyard is a public place. The text does not say that the self is destroyed. It says that the self is not caught. The same text marks the false form in line three: a stillness that is held by force [[smokes the heart|smoke-heart]]. [[Song readers|cheng-yi]] and [[Buddhist and Daoist readers|meditation-later]] built practices on these lines, long after the text was made.",
+    "relating": "In a meeting or a quarrel, the pull is forward: to answer, to fix, to be seen as right. Stilling at the back is to stay behind that pull by a hand's width. Then the fifth line can happen: words come in their order. The [[lines of this figure do not lean on each other|no-response]]. In a family this is the ability to be in the same room and let each person be in a separate place. Line two shows the limit: a person who is calm cannot always stop the one who leads.",
+    "body": "Sit or stand. Feel the feet first, and let the toes rest. Let the calves soften. Do not lock the waist: line three says what a locked waist does. Let the breath move the lower back, and feel the back widen on the in-breath. Feel the whole back surface, from the sacrum to the back of the head, as one piece that leans on nothing. Let the jaw hang a little. The front of the body can then stay soft, because the back carries it. The eyes may stay open. A mountain is heavy, and it is not tense.",
+    "practice": "Once today, walk across a busy place (a street, an office, a shop) with attention resting in the back of the body: the heels, the shoulder blades, the back of the skull. Do not avoid people, and do not study them. Walk. Afterward, note what was different. Before one conversation, relax the jaw first and speak second. Notice if the words come in a different order."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "艮其背，不獲其身",
+      "body": "Legge takes the Song reading and states it as psychology: resting \"like that of the back\", a person \"loses all consciousness of self\". He names the hexagram by its Chinese sound and explains it as resting or arresting. His version shows how the Chinese masters of the eleventh century understood the line. It hides the grammar of the original, which has no \"one\" and no \"consciousness\", only a back and a body that is not caught."
+    },
+    {
+      "who": "wilhelm",
+      "on": "艮",
+      "body": "The name commonly cited from the Wilhelm and Baynes version joins a state of rest with the mountain. Wilhelm knew the Song and the Daoist uses of this text, and his commentary speaks of meditation and of the quiet heart. With Jung's foreword, many Western readers met this hexagram as the Chinese counterpart of yoga. That view sees the later tradition truly. It tends to make stillness a goal, where the Tuan makes it a matter of timing."
+    },
+    {
+      "who": "cleary",
+      "on": "止",
+      "body": "Cleary translated the Buddhist commentary of Ouyi Zhixu and the Daoist commentary of Liu Yiming. In the Buddhist school of reading, the stopping of 艮 is heard as 止, the calming half of the pair 止觀, calming and seeing. In the Daoist school, stilling is the stopping of the wandering mind so that the original energy can gather. Both show how far the six short lines can carry a practice. Each is a single later map."
+    },
+    {
+      "who": "shaughnessy",
+      "on": "艮 / 根",
+      "body": "Shaughnessy translates the Mawangdui silk manuscript, which is reported to write this name as 根, \"root\". Bronze Age and manuscript readings in general set the meditation tradition aside and ask what the verb meant before the Tuan glossed it as \"stop\". Some take it as a way of looking at or handling parts of a body. This shows that the early sense is uncertain. It cannot replace the two thousand years in which the line was read as stillness."
+    }
+  ],
+  "questions": [
+    {
+      "id": "self-not-caught",
+      "claim": "When attention rests in the back, the self is not caught, and nothing is lost by that.",
+      "prompts": [
+        "Agree or disagree?",
+        "Where does the view come from: your own experience of quiet, or a wish to be gone?",
+        "Hold the view of Thunder for a minute: a person is most real in the jolt, the leap, the laugh. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "stop-in-time",
+      "claim": "Stopping is right only at the time to stop; stillness held past its time smokes the heart.",
+      "prompts": [
+        "Agree or disagree?",
+        "Where in your life is a stillness that is really a locked waist?",
+        "Hold the opposite view: stillness is always the better choice. Who taught you that?",
+        "How does your body tell you that the time to move has come?"
+      ]
+    },
+    {
+      "id": "thought-in-place",
+      "claim": "Thought that stays in its present place is not smaller than thought that goes everywhere.",
+      "prompts": [
+        "Agree or disagree?",
+        "What do you fear would be lost if thought stayed where the body is?",
+        "Hold the opposite view for a minute: the mind is made to range beyond its post. What arises?"
+      ]
+    }
+  ],
+  "chars": {
+    "艮": {
+      "senses": [
+        "to stop, to still",
+        "a limit; hard, unyielding",
+        "the mountain trigram; the north-east"
+      ],
+      "parts": [
+        {
+          "c": "目",
+          "m": "eye (the top part, in the old form)"
+        },
+        {
+          "c": "匕",
+          "m": "a turned human figure"
+        }
+      ],
+      "story": "The Shuowen reads the character as an eye with a turned figure, and explains it as two looks that face each other and do not give way. Modern scholars commonly explain the old form as a person whose eye is turned to look behind. Both explanations have a body that has turned from the forward direction. The same shape is the sound part of 限 (limit), 根 (root), 很 (to resist), and 眼 (eye). The Shuowen entry also quotes line three of this hexagram.",
+      "shuowen": "很也。从匕、目。匕目，猶目相匕，不相下也。",
+      "shuowenEn": "To resist. From 匕 and 目. \"匕 and eye\" is like eyes that measure against each other (匕 here is the verb \"to set side by side, to compare\"), and neither gives way."
+    },
+    "背": {
+      "senses": [
+        "the back of the body",
+        "to turn the back on; behind"
+      ],
+      "parts": [
+        {
+          "c": "北",
+          "m": "sound; commonly explained as two people back to back; also \"north\""
+        },
+        {
+          "c": "肉",
+          "m": "flesh (written 月)"
+        }
+      ],
+      "story": "The upper part, 北, is commonly explained as a picture of two people who stand back to back. It was the first way to write \"back\". Because a ruler sat with the back to the north, the same sign came to mean \"north\", and the flesh sign was added below to keep the body sense. So the character holds a small history: the back is the side that is turned away, the side that does not face the court."
+    },
+    "輔": {
+      "senses": [
+        "the jawbones, the cheeks",
+        "the side-poles of a cart; to support, to assist"
+      ],
+      "parts": [
+        {
+          "c": "車",
+          "m": "cart"
+        },
+        {
+          "c": "甫",
+          "m": "sound"
+        }
+      ],
+      "story": "The character belongs to the cart family: it names the poles that brace a cart wheel. The Shuowen defines it by the body sense, the frame of a person's cheeks, and calls that frame a \"cheek-cart\". The jaw is the part of the head that carries and moves, as a cart does. Later the word means \"to assist\", as in a minister who supports a ruler. In the fifth line the oldest sense is at work: the hinge of speech.",
+      "shuowen": "人頰車也。从車甫聲。",
+      "shuowenEn": "The cheek-frame of a person. From 車, with 甫 as the sound."
+    }
+  }
+}

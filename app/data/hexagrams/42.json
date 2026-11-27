@@ -1,0 +1,373 @@
+{
+  "n": 42,
+  "name": {
+    "zh": "益",
+    "py": "yì",
+    "en": "Increase",
+    "literal": "to add to, to make more; overflowing"
+  },
+  "title": "Wind and Thunder Feed Each Other",
+  "moment": "The time when what is above gives itself downward, growth spreads from the root, and large works and crossings become possible.",
+  "judgment": {
+    "zh": "利有攸往。利涉大川。",
+    "gloss": {
+      "0": "fitting",
+      "2": "a place (to go)",
+      "3": "to go",
+      "6": "to ford, to wade",
+      "7": "great",
+      "8": "river"
+    },
+    "rendering": [
+      "[[Fitting|li]] to have somewhere to go.",
+      "Fitting to [[cross the great river|river]]."
+    ]
+  },
+  "image": {
+    "zh": "風雷，益；君子以見善則遷，有過則改。",
+    "rendering": [
+      "[[Wind and thunder|wind-thunder]]: Increase.",
+      "The cultivated one, by this,",
+      "sees what is good and [[moves toward it|qian-gai]],",
+      "has a fault and mends it."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初九",
+      "zh": "利用為大作，元吉，无咎。",
+      "gloss": {
+        "0": "fitting",
+        "1": "to use",
+        "2": "to do, to make",
+        "3": "great",
+        "4": "work, a making, a building",
+        "6": "source",
+        "7": "in accord",
+        "10": "fault"
+      },
+      "rendering": [
+        "Fitting to use this for [[great works|da-zuo]].",
+        "In accord at the source.",
+        "No fault."
+      ],
+      "comment": "A firm line at the beginning, in its correct place. In the old derivation this is [[the line that came down from above|from-pi]]. It carries what the top gave, and it is the root of the thunder trigram, which starts movement. A low place does not usually take on large tasks. The 小象 notes this: 下不厚事, 'those below do not bear heavy service'. In this moment the low place can."
+    },
+    {
+      "label": "六二",
+      "zh": "或益之，十朋之龜弗克違，永貞吉。王用享于帝，吉。",
+      "gloss": {
+        "0": "someone; perhaps",
+        "1": "to add to",
+        "4": "ten",
+        "5": "a double string of cowries",
+        "7": "turtle shell",
+        "10": "to go against, to refuse",
+        "12": "long, lasting",
+        "13": "hold steady",
+        "16": "king",
+        "18": "to offer",
+        "20": "Di, the high power; the Lord on High"
+      },
+      "rendering": [
+        "Someone adds to it:",
+        "[[a turtle worth ten strings of cowries|ten-peng]].",
+        "It cannot be refused.",
+        "Holding steady for long: in accord.",
+        "",
+        "The king makes offering to [[the Lord on High|di]].",
+        "In accord."
+      ],
+      "comment": "An open line in an open place, at the center of the lower trigram. It answers the firm fifth line. The first sentence is the same as the fifth line of [[Decrease|pair-sun-yi]]: there the gift arrived above, and here it arrives below. The 小象 says it 'comes from outside'. The line does not seek the gift. Then the scene widens to the king, who passes the increase upward again in an offering."
+    },
+    {
+      "label": "六三",
+      "zh": "益之用凶事，无咎。有孚中行，告公用圭。",
+      "gloss": {
+        "0": "to add to",
+        "2": "by means of",
+        "3": "grievous; out of accord",
+        "4": "affairs, events",
+        "10": "trust",
+        "11": "middle",
+        "12": "to walk; a road",
+        "14": "to report, to announce",
+        "15": "duke, lord",
+        "16": "to use; with",
+        "17": "jade tablet"
+      },
+      "rendering": [
+        "Increase by way of [[grievous events|xiong-shi]]:",
+        "no fault.",
+        "With trust, [[walking the middle|zhong-xing]],",
+        "reporting to the duke, with [[the jade tablet|gui]]."
+      ],
+      "comment": "An open line in a firm place, at the top of the lower trigram, where movement is strongest. The third place is often hard, and here the increase comes through hardship: a death, a flood, a bad harvest. The text does not call the hardship good. It says that help given or received through it carries no fault. Then it gives a form for asking: trust, the middle road, and an open report to the lord."
+    },
+    {
+      "label": "六四",
+      "zh": "中行，告公從。利用為依遷國。",
+      "gloss": {
+        "0": "middle",
+        "1": "to walk; a road",
+        "3": "to report",
+        "4": "duke",
+        "5": "to follow, to agree",
+        "7": "fitting",
+        "8": "to use",
+        "9": "to do, to make",
+        "10": "to lean on; a support",
+        "11": "to move, to shift",
+        "12": "a state; its capital city"
+      },
+      "rendering": [
+        "Walking the middle,",
+        "reporting to the duke: the duke follows.",
+        "Fitting to use this as the support for [[moving the state|yi-qian]]."
+      ],
+      "comment": "An open line in an open place, at the bottom of the upper trigram. It stands next to the ruler's place and answers the first line. In the derivation, this is the place that gave a firm line away. So the line is a go-between: it reports, the duke agrees, and a whole settlement can be moved. The words 中行 and 告公 repeat from line three. The hard report below becomes an accepted plan above."
+    },
+    {
+      "label": "九五",
+      "zh": "有孚惠心，勿問元吉。有孚惠我德。",
+      "gloss": {
+        "1": "trust",
+        "2": "kindness, generosity",
+        "3": "heart, mind",
+        "5": "do not",
+        "6": "to ask",
+        "7": "source",
+        "8": "in accord",
+        "13": "I, my, our",
+        "14": "inner power, character"
+      },
+      "rendering": [
+        "Trust, and a generous heart:",
+        "[[do not ask|wu-wen]]. In accord at the source.",
+        "Trust, and generosity toward [[my own power|de]]."
+      ],
+      "comment": "The firm fifth line is central and in its correct place. It is the giver in this hexagram, and it answers the open second line, which received the turtle. The word 惠, generosity, stands twice. First it goes out from the heart. Then it comes back to 'my power'. The line does not make these two events. Giving and receiving happen in one field, so there is nothing to ask the oracle about."
+    },
+    {
+      "label": "上九",
+      "zh": "莫益之，或擊之，立心勿恆，凶。",
+      "gloss": {
+        "0": "no one, nothing",
+        "1": "to add to",
+        "4": "someone",
+        "5": "to strike",
+        "8": "to set up, to make stand",
+        "9": "heart",
+        "10": "not; do not",
+        "11": "constant, lasting",
+        "13": "out of accord"
+      },
+      "rendering": [
+        "No one adds to it.",
+        "Someone strikes it.",
+        "[[A heart set, and not constant|li-xin]]:",
+        "out of accord."
+      ],
+      "comment": "A firm line at the top, past the center. Increase has reached its limit. The hexagram's law is that above gives to below, and this line is the highest place and still wants more. So the flow stops: no one adds, and someone strikes. The line mirrors the top of Decrease, where giving cost nothing. Here the refusal to give costs everything. It is [[the turn of the cycle|flow-turn]] and it is not a punishment."
+    }
+  ],
+  "notes": {
+    "li": {
+      "kind": "etymology",
+      "title": "利: fitting",
+      "body": "利 is made of 禾, standing grain, and 刂, a blade. It is commonly explained as the harvest cut at the right time. From this come the senses 'sharp', 'profit', and 'advantage'. We render 'fitting', because the word in the Zhouyi points to timing more than to gain. In this hexagram the judgment is made only of two 利 phrases. A time of increase is a time when action fits, and the text names the two largest actions: a journey and a crossing."
+    },
+    "river": {
+      "kind": "history",
+      "title": "Crossing the Great River",
+      "body": "涉 is to wade or ford. The 'great river' for the Western Zhou was a real barrier: the Yellow River and the Wei, crossed by armies and by people moving house. Fords were dangerous and needed a good season. The phrase stands in many hexagrams as the test of a large undertaking. The 彖 here adds 木道乃行, 'the way of wood then moves'. Both trigrams of this figure belong to wood in the later system, and commentators see a wooden boat."
+    },
+    "wind-thunder": {
+      "kind": "image",
+      "title": "Wind and Thunder",
+      "body": "The lower trigram is 震, thunder, which is movement that starts from below. The upper trigram is 巽, wind, which enters and spreads. In a storm each makes the other stronger. The 彖 says 益動而巽，日進无疆: 'Increase moves and enters; day by day it advances without limit'. It also says 天施地生, 'the sky gives and the earth brings forth'. The image is of growth that feeds itself. Neither force is the source and neither is the result."
+    },
+    "qian-gai": {
+      "kind": "wings",
+      "title": "Moving Toward the Good",
+      "body": "The Great Image is a Ten Wings text. It reads the storm as a way of learning: 見善則遷，有過則改. 遷 is to move house, to shift position. 改 is to change, to correct. The good that is seen draws a person as wind follows thunder, quickly and without argument. The word 遷 returns in line four, where a settlement is moved. The Wings turn the outward move into an inward one. Note that the fault here is something one 'has', like an object. It is not what one is."
+    },
+    "da-zuo": {
+      "kind": "history",
+      "title": "大作: great works",
+      "body": "作 is to make, to raise up, to begin. 大作 is commonly explained as large building or farming works: walls, a new town, the opening of fields. Western Zhou bronze inscriptions use 作 for the founding of settlements and the casting of vessels. The 繫辭 ties this hexagram to farming. It says the sage-ruler Shennong carved wood for the plow and bent wood for its handle, 蓋取諸益, 'and took this from Increase'. That is a Ten Wings legend, and it shows how early readers heard the line."
+    },
+    "ten-peng": {
+      "kind": "history",
+      "title": "A Turtle Worth Ten Strings",
+      "body": "朋 is commonly explained as a double string of cowrie shells, a unit of value in Shang and Western Zhou times. A turtle shell was the material of royal divination. So 十朋之龜 is read as a very costly oracle shell. Legge has 'ten pairs of tortoise shells whose oracles cannot be opposed'. The sentence can also mean that the turtle oracle itself cannot go against the gift. The same words stand at the fifth line of 損. One gift is described twice, from the two ends."
+    },
+    "di": {
+      "kind": "gap",
+      "title": "帝: the Lord on High",
+      "body": "帝 in Shang oracle bones is the highest power, above the royal ancestors, who sends rain and harvest. The Zhou used the name beside 天, the sky. Legge writes 'presenting his offerings to God', and this puts a Christian creator in the line. 帝 has no creation story and no scripture. In Shang and Western Zhou texts 帝 does give orders, approves, and sends harm. It is also a power that can be fed, and some scholars take it as a high ancestor. We write 'the Lord on High', an old convention, and mark the gap. This is one of the few places in the Zhouyi where 帝 is named."
+    },
+    "xiong-shi": {
+      "kind": "gap",
+      "title": "凶事: grievous events",
+      "body": "Our fixed term for 凶 is 'out of accord'. Here 凶 is part of a compound. 凶事 in ritual language is the class of events that call for mourning rites and relief: death, famine, flood, defeat. So we write 'grievous events'. The line says increase can use such events. Legge takes it as moral training: increase 'by means of what is evil', so that the person is led to good. The plainer sense is relief in a disaster, which was a duty of a Zhou lord."
+    },
+    "zhong-xing": {
+      "kind": "gap",
+      "title": "中行: walking the middle",
+      "body": "中 is the middle. 行 is to walk, and also a road or a column of troops. So 中行 can be 'walking in the middle', 'the middle of the road', or, as some Bronze Age readings propose, a title or a personal name, Zhonghang. The phrase stands in lines three and four here, and in hexagrams 11, 24, and 43. The commentary tradition hears the Confucian 'middle way'. We keep the walking. Lines three and four are also the two middle lines of the six."
+    },
+    "gui": {
+      "kind": "history",
+      "title": "The Jade Tablet",
+      "body": "A 圭 is a flat jade blade, pointed at the top. It was a token of rank and of a mission. An envoy carried it at court as proof that the words came from his lord. The Shuowen lists the sizes held by each rank. To 'report to the duke using the 圭' is to speak in the most formal way, with credentials shown. In a line about disaster, this matters. The request for help is made in the open and by the proper road."
+    },
+    "yi-qian": {
+      "kind": "history",
+      "title": "利用為依遷國: moving the state",
+      "body": "遷 is to move a settlement, and 國 is a state and its walled capital. Zhou history has several such moves, and the Shang moved their capital many times. 依 is the hard word. The usual reading is 'to lean on': the line is fit for being relied on in a move, as Legge has it. Some modern scholars read 依 as 殷, the Yin or Shang people, and take the line as the moving of the Shang population after the Zhou conquest. That reading is a proposal, and it is not proved. We write 'the support for moving the state' and keep the question open."
+    },
+    "wu-wen": {
+      "kind": "gap",
+      "title": "勿問: do not ask",
+      "body": "問 is to ask, and in this book it can mean to put a question to the oracle. 勿 is a direct 'do not'. It is one of the commands that the Zhouyi does give. So 勿問元吉 is commonly read: 'do not divine about it; it is in accord at the source'. This is a rare moment. A divination text says that a generous heart needs no divination. Another parsing joins the words: 'without asking, accord at the source'. The sense is nearly the same."
+    },
+    "de": {
+      "kind": "gap",
+      "title": "德: my own power",
+      "body": "德 is usually translated 'virtue'. In Western Zhou bronze texts it is closer to a force of character that a person receives from ancestors and builds by conduct. It draws others without command. 惠我德 has two readings. Others are kind to my power, which means they answer it. Or kindness is what my power consists of. We write 'generosity toward my own power' and leave the two together. 我, 'I' or 'my', is in the Chinese here. We did not add it."
+    },
+    "li-xin": {
+      "kind": "gap",
+      "title": "立心勿恆: a heart not constant",
+      "body": "立心 is 'to set up the heart', to fix an intention. 勿恆 is the problem. 勿 is normally 'do not', which would give a command: 'in setting the heart, do not hold it fixed'. Most commentators read it as a description: the heart is set and it does not last. We follow them and note the other reading. 恆 is also the name of hexagram 32, Lasting, which is the complement of this one. The top line of Increase fails for lack of the quality that its complement names."
+    },
+    "pair-sun-yi": {
+      "kind": "pair",
+      "title": "益 and 損: Increase and Decrease",
+      "body": "Turn this hexagram upside down and it is 損 (41), Decrease. The 彖 here says 損上益下, 'lessen above, add below'. The 彖 there says the reverse. So the two names describe one transfer from its two ends. This hexagram is named for the receiving side. The 雜卦 calls the pair 盛衰之始, 'the beginnings of fullness and of decline'. Increase is not the better of the two. Its top line is among the harshest in the pair, and the top line of Decrease is among the kindest."
+    },
+    "from-pi": {
+      "kind": "wings",
+      "title": "Where the Figure Comes From",
+      "body": "The 彖 says 自上下下，其道大光: 'from above it goes down below; its way is greatly bright'. Commentators picture it this way. Start with 否 (12), Blocked, with three firm lines above and three open lines below. The lowest of the firm lines moves to the bottom. The result is this hexagram. Blockage ends when the top gives to the base. This is a Ten Wings and Han way of reading. The 彖 adds that the people's joy is then 'without limit', 民說无疆."
+    },
+    "flow-turn": {
+      "kind": "pair",
+      "title": "Increase That Does Not Stop",
+      "body": "The 序卦 gives the order of the hexagrams as a chain of turns. It says 益而不已必決: 'increase that does not stop must break through'. So the next hexagram is 夬 (43), where water piled too high bursts out. The top line here shows the first sign. Fullness and breach are a pair, like filling and emptying in the 彖 of 損. The 彖 here ends with the same four words as there: 與時偕行, 'going along together with the time'. Increase too has its season."
+    },
+    "legge-yi": {
+      "kind": "legge",
+      "title": "Legge's Benevolent Ruler",
+      "body": "Legge reads the whole hexagram as a ruler who benefits his people. At line five he writes of one 'with sincere heart seeking to benefit (all below)', and the people 'acknowledge his goodness'. The brackets add the people. This follows the 彖, where above gives to below, and it is a fair account of the Song reading. It fixes the roles. In the Chinese, 惠 goes out and comes back with no fixed giver. Legge's line three becomes moral correction by 'what is evil'."
+    },
+    "try-pass": {
+      "kind": "practice",
+      "title": "Pass It Down",
+      "body": "Find one thing that has come to you from above: knowledge, a contact, money, time given by someone older or better placed. Today, pass some of it to someone who has less of it. Do not announce it. Then watch the fifth line happen. See whether the giving returns as a change in your own standing, with no account kept. If the thought 'what do I get?' comes up, that is the top line. Note it and continue."
+    }
+  },
+  "lenses": {
+    "ground": "The judgment has only two sentences, and both say that large action fits: a journey and a river crossing. The lines name public works. There are [[great works|da-zuo]] at the base, a king's offering, relief in a disaster, a formal report to a duke with [[the jade tablet|gui]], and the moving of a settlement. This is the language of a Zhou court in a season of plenty. Wealth moves down from the center, and the base builds with it. [[Legge|legge-yi]] reads the same scene as a portrait of a kind ruler.",
+    "flow": "Increase comes out of Decrease: the 序卦 says decrease that does not stop must turn to increase. The figure itself is 損 turned over. Inside the hexagram the flow runs from line five down to line one, and from the base it rises again as works and offerings. At the top it stops, because the top line only takes. Then comes [[the breach|flow-turn]]. Increase is a current. It lasts while it is passed on.",
+    "inner": "The fifth line gives the inner reading in a few words. A generous heart needs no oracle. When giving is not a trade, there is no later result to wait for. The accord is in the act. The line then says the kindness reaches [[my own power|de]]. The giver and the gift are not two things. The Great Image adds a second movement: [[move toward what is good|qian-gai]] as fast as wind follows thunder, and treat a fault as something that can be put down.",
+    "relating": "Every group has a top and a base, even a family or two friends with unequal means. The hexagram says the group grows when the better-placed side gives downward, and it shows the forms that make this work: trust, [[the middle road|zhong-xing]], an open report. It also shows the failure. The top line wants to be added to, and gets struck. This is not a moral about greed. It describes what a current does when one point holds it back.",
+    "practice": "Try [[Pass It Down|try-pass]] once today. Then use line three for one hard thing in the week: a loss, an illness, a failure at work. Ask what increase could come by way of it, for someone, and what open request would bring that about. Make the request plainly, to the right person, with the facts in hand. Do not march out alone."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "王用享于帝",
+      "body": "Legge translates 帝 as 'God' here, as he does throughout his Chinese classics. He held that the early Chinese knew the one God under this name, and his rendering was debated by other missionaries in his own time. The choice shows something real: 帝 is a personal high power who receives offerings. It hides the difference. 帝 stands at the head of a line of ancestors and has no scripture and no covenant. Legge also adds that the king has 'the virtues thus distinguished', which the line does not say."
+    },
+    {
+      "who": "kunst",
+      "on": "益之用凶事 and 依遷",
+      "body": "Bronze Age readings, such as Kunst's and Rutt's, treat lines three and four as records of court business: a calamity, a report to a named lord, and the relocation of a people. Some in this school connect the move with the Shang population after the conquest. Such readings recover the public and political scale of the hexagram. They are built on proposed loan characters, and scholars do not agree on them."
+    },
+    {
+      "who": "lynn",
+      "on": "損上益下",
+      "body": "The Wang Bi tradition, which Lynn's translation follows, reads the hexagram through line positions. The firm fifth line is the ruler who reduces himself, and the first line is the base that receives and can therefore act. Each line is judged by its place and its partner. This makes the hexagram a clear structure of giving. It leaves aside the omens and the rites: the turtle, the jade, and the offering become signs of position."
+    }
+  ],
+  "questions": [
+    {
+      "id": "gain-needs-passing",
+      "claim": "Increase lasts only while it is passed on; what is held at the top stops and is struck.",
+      "prompts": [
+        "Agree or disagree?",
+        "Where does your view come from: a time you were given to, or a time you held on?",
+        "Hold the view of Decrease for a minute: having less is the fuller state. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "hardship-as-increase",
+      "claim": "Help that comes by way of a grievous event carries no fault, for the giver or the receiver.",
+      "prompts": [
+        "Do you agree, or does accepting help in a bad time feel like a debt?",
+        "Whose voice is in that feeling?",
+        "Hold the opposite for a minute: gain from another's hardship is always suspect. What arises?",
+        "What open request have you avoided making?"
+      ]
+    }
+  ],
+  "chars": {
+    "益": {
+      "senses": [
+        "to add to, to increase",
+        "benefit; more and more"
+      ],
+      "parts": [
+        {
+          "c": "水",
+          "m": "water (written sideways on top in the old form)"
+        },
+        {
+          "c": "皿",
+          "m": "dish, vessel"
+        }
+      ],
+      "story": "The Shuowen explains the character as water over a vessel: the dish is so full that it runs over. This is the older way to write 溢, 'to overflow'. So increase in this word is not a pile that grows higher. It is fullness that spills to what is beside it and below it. That fits the hexagram, where the gain moves downward.",
+      "shuowen": "饒也。从水、皿。皿，益之意也。",
+      "shuowenEn": "Abundant. From 'water' and 'dish'. The dish gives the idea of increase."
+    },
+    "圭": {
+      "senses": [
+        "a jade tablet of rank"
+      ],
+      "parts": [
+        {
+          "c": "土",
+          "m": "earth"
+        },
+        {
+          "c": "土",
+          "m": "earth (doubled)"
+        }
+      ],
+      "story": "The Shuowen explains the form as doubled 'earth', because the tablet was given when a lord received his land. It then lists who holds which tablet. The character is now best known inside other characters, such as 封, to grant a fief.",
+      "shuowen": "瑞玉也。上圜下方。",
+      "shuowenEn": "A jade of good omen. Round above and square below."
+    },
+    "遷": {
+      "senses": [
+        "to move house, to relocate",
+        "to shift, to change toward"
+      ],
+      "parts": [
+        {
+          "c": "辶",
+          "m": "walking, movement"
+        },
+        {
+          "c": "䙴",
+          "m": "sound; to rise, to climb"
+        }
+      ],
+      "story": "The walking radical marks a change of place. The word is used for moving a capital and for moving one's own conduct. This hexagram uses it both ways: in line four a settlement moves, and in the Great Image a person moves toward what is good."
+    }
+  }
+}

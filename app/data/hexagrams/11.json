@@ -1,0 +1,417 @@
+{
+  "n": 11,
+  "name": {
+    "zh": "泰",
+    "py": "tài",
+    "en": "Open Passage",
+    "literal": "smooth, great, at ease; things pass through"
+  },
+  "title": "The Wall Returns to the Moat",
+  "moment": "Sky moves up from below and earth settles down from above, so the two meet and everything passes through, and at its fullest the meeting already tilts.",
+  "judgment": {
+    "zh": "小往大來，吉亨。",
+    "gloss": {
+      "0": "the small",
+      "1": "going (out, up)",
+      "2": "the great",
+      "3": "coming (in, down)",
+      "5": "in accord",
+      "6": "the offering goes through"
+    },
+    "rendering": [
+      "[[The small goes, the great comes|small-great]].",
+      "[[In accord|ji]]. Flowing through."
+    ]
+  },
+  "image": {
+    "zh": "天地交，泰；后以財成天地之道，輔相天地之宜，以左右民。",
+    "rendering": [
+      "[[Sky and earth meet|sky-earth]]: [[Open Passage|name-tai]].",
+      "The sovereign, by this,",
+      "[[cuts to measure|cai]] the way of sky and earth,",
+      "helps along what suits sky and earth,",
+      "and so stands to the left and right of the people."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初九",
+      "zh": "拔茅茹以其彙，征吉。",
+      "gloss": {
+        "0": "to pull up",
+        "1": "thatch grass, cogon",
+        "2": "roots joined together",
+        "3": "with, by",
+        "4": "its",
+        "5": "kind, class; a cluster",
+        "7": "to march, to set out",
+        "8": "in accord"
+      },
+      "rendering": [
+        "Thatch grass pulled up:",
+        "[[the roots come up joined, each with its kind|thatch]].",
+        "To march is in accord."
+      ],
+      "comment": "The beginning line is firm, and two more firm lines stand above it. When one moves, the three move, like grass that shares its roots. The small image says the aim is outside (志在外也): the lower trigram moves up to meet the upper. Hexagram 12 opens with the same grass and a different verdict. See [[the two verdicts|pair-tai-pi]]. Here the time is open, and to set out together is in accord."
+    },
+    {
+      "label": "九二",
+      "zh": "包荒。用馮河，不遐遺；朋亡。得尚于中行。",
+      "gloss": {
+        "0": "to wrap, to hold inside",
+        "1": "waste, wild land; empty",
+        "3": "to use",
+        "4": "to wade across on foot",
+        "5": "the River (the Yellow River)",
+        "7": "not",
+        "8": "far",
+        "9": "to leave behind",
+        "11": "companions; a string of cowries",
+        "12": "to be gone, to lose",
+        "14": "to get",
+        "15": "to honor; to go with, to help",
+        "16": "on, at",
+        "17": "middle",
+        "18": "to walk; road"
+      },
+      "rendering": [
+        "[[Holding the wild land within|wild]].",
+        "Of use for [[wading the River|river]].",
+        "The far ones are not left behind.",
+        "[[Companions fall away|peng]].",
+        "[[Gaining honor on the middle road|shang]]."
+      ],
+      "comment": "The second line is firm and central, and the open fifth line answers it. It is the working center of the open time. It takes in what is rough and far, it crosses without a boat, and it lets go of its own circle. Four short phrases, and each one widens the passage. The small image calls this bright and great (以光大也). An open time is open because it leaves nothing outside."
+    },
+    {
+      "label": "九三",
+      "zh": "无平不陂，无往不復，艱貞无咎。勿恤其孚，于食有福。",
+      "gloss": {
+        "0": "there is no",
+        "1": "level ground",
+        "2": "not",
+        "3": "slope, bank",
+        "6": "going",
+        "8": "return",
+        "10": "hard, hard ground",
+        "11": "holding steady; a steady divining",
+        "13": "fault",
+        "15": "do not",
+        "16": "to grieve, to worry",
+        "18": "trust",
+        "20": "at, in",
+        "21": "eating, food",
+        "23": "blessing"
+      },
+      "rendering": [
+        "[[No level ground without a slope. No going without a return|level-slope]].",
+        "Holding steady in hardship: no fault.",
+        "Do not grieve. [[The trust holds|trust-holds]].",
+        "In the eating there is blessing."
+      ],
+      "comment": "The third line is the top of the lower trigram. The next step is the earth trigram, and the small image names the place: the border of sky and earth (天地際也). At the middle of the open time the text says that open times tilt. It does not say this as a threat. It says it as the shape of the ground. Then it says: do not grieve, and eat. The meal on the table is real while the slope is real."
+    },
+    {
+      "label": "六四",
+      "zh": "翩翩，不富以其鄰；不戒以孚。",
+      "gloss": {
+        "0": "to flutter, to fly fast and light",
+        "3": "not",
+        "4": "rich",
+        "5": "with, by means of",
+        "6": "its, their",
+        "7": "neighbor",
+        "10": "to warn, to be on guard",
+        "12": "trust"
+      },
+      "rendering": [
+        "[[Fluttering, fluttering|pianpian]].",
+        "[[Not rich, and with the neighbors|not-rich]].",
+        "No warning given; there is trust."
+      ],
+      "comment": "The fourth line is the first of three open lines, and it comes down as lightly as a bird. The other two come with it. The small image says all three have left what is solid (皆失實也) and that the trust is the wish of the inmost heart (中心願也). The open lines do not come down to rule or to take. They come because the firm lines rise to meet them."
+    },
+    {
+      "label": "六五",
+      "zh": "帝乙歸妹，以祉，元吉。",
+      "gloss": {
+        "0": "Di, title of the late Shang kings",
+        "1": "Yi (a day-name)",
+        "2": "to send a bride to her new home",
+        "3": "younger sister; a young woman of the house",
+        "5": "by this, with",
+        "6": "blessing",
+        "8": "source",
+        "9": "in accord"
+      },
+      "rendering": [
+        "[[Di Yi sends his younger sister as a bride|diyi]].",
+        "By this, blessing.",
+        "In accord at the source."
+      ],
+      "comment": "The fifth line is open, central, and in the ruler's place. It answers the firm second line below. The picture is a king who gives a woman of his house in marriage to a lower house. The high goes down, and it is not a loss; it is the strongest formula in the hexagram. The small image says: central, and so it carries out its wish (中以行願也). The passage is open from the top."
+    },
+    {
+      "label": "上六",
+      "zh": "城復于隍，勿用師，自邑告命，貞吝。",
+      "gloss": {
+        "0": "the town wall",
+        "1": "to return",
+        "2": "to, into",
+        "3": "the dry moat",
+        "5": "do not",
+        "6": "to use",
+        "7": "the army",
+        "9": "from",
+        "10": "the town, one's own town",
+        "11": "to announce",
+        "12": "command; mandate",
+        "14": "holding steady; a steady divining",
+        "15": "a narrowing"
+      },
+      "rendering": [
+        "[[The wall returns to the moat|wall]].",
+        "Do not use the army.",
+        "[[From the town, the command is announced|command]].",
+        "Holding steady: [[a narrowing|lin]]."
+      ],
+      "comment": "The top line is the end of the open time. The wall was built from the earth of the moat, and now the earth goes back. The text gives a direct instruction: no army. Force cannot hold up a wall that is returning. What is left is the near work: speak to the town. To hold on to how things were is a narrowing. Here [[Open Passage turns into No Passage|pair-tai-pi]]."
+    }
+  ],
+  "notes": {
+    "name-tai": {
+      "kind": "etymology",
+      "title": "泰: smooth, great, at ease",
+      "body": "The Shuowen gives 泰 a surprising first sense: 滑也, 'smooth, slippery'. It reads the parts as two hands (廾), water (水), and 大 for the sound: water that slips through the hands. The common senses are 'great', 'at ease', 'peace', and the word is close to 太 and 大. The Tuan, a Ten Wings text, explains the name by 通: sky and earth meet and the ten thousand things pass through. We name the hexagram for that: Open Passage. The partner name is 否, 'not': No Passage.",
+      "src": [
+        "Shuowen Jiezi",
+        "Tuan zhuan"
+      ]
+    },
+    "small-great": {
+      "kind": "position",
+      "title": "小往大來: who goes, who comes",
+      "body": "In the language of the hexagrams 往, going, is movement up and out, toward the upper trigram. 來, coming, is movement down and in. 'The small' is the three open lines; 'the great' is the three firm lines. So the phrase describes the figure: the open lines have gone out to the upper place, and the firm lines have come in below. Hexagram 12 says the reverse: 大往小來. Small and great are sizes, not grades of worth. The firm lines are 'great' as a full hand is greater than an open one."
+    },
+    "ji": {
+      "kind": "gap",
+      "title": "吉: in accord",
+      "body": "吉 is the most common verdict word in the book. English versions write 'good fortune' or 'auspicious', and Legge writes 'there will be good fortune'. That makes the word a prize that comes to a person from outside. We write 'in accord'. The word says that an act, at this time, moves with the time. This hexagram tests the choice. Its judgment says 吉, and its top line shows the wall as it falls. If 吉 were luck, the hexagram would be lucky and then unlucky. Read as accord, it is one movement, seen at two points."
+    },
+    "sky-earth": {
+      "kind": "image",
+      "title": "Sky below, earth above",
+      "body": "This is the Ten Wings layer. The lower trigram is 乾, sky. The upper trigram is 坤, earth. That looks upside down. It is the point. Sky by nature moves up, and earth by nature settles down. When sky is below and earth above, they move toward each other and meet (交). In hexagram 12 each is in its 'own' place, sky above and earth below, and they move apart. So the figure that looks in order is the blocked one. Han scholars also gave 泰 to the first month of the year, when spring begins under the ground."
+    },
+    "cai": {
+      "kind": "wings",
+      "title": "財成: to cut and complete",
+      "body": "The Great Image says 后以財成天地之道. 財, 'wealth', is commonly read here as 裁: to cut cloth to a measure. 后 is an old word for the sovereign; the Shuowen says 繼體君也, the lord who continues the line. So the ruler takes the way of sky and earth and cuts it to human size: a calendar, the seasons of work, the rites. 左右 is literally 'left and right'; as a verb it is to stand at both sides of someone and help. Open passage in nature is given. In human affairs, the Image says, someone tailors it.",
+      "src": [
+        "Shuowen Jiezi",
+        "Great Image"
+      ]
+    },
+    "thatch": {
+      "kind": "image",
+      "title": "Thatch grass and its roots",
+      "body": "茅 is cogon grass, the white-rooted grass used for thatch and for wrapping offerings. The Shuowen glosses it 菅也, a kind of rush. Its roots run under the ground and join plant to plant. 茹 is commonly explained as the roots pulled up in a mass. 彙 is 'kind, class': each stalk comes with its own. Pull one and the patch comes. The picture stands at the first line of hexagram 11 and again at the first line of hexagram 12, in the same seven characters. The two great opposites begin from one root.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "wild": {
+      "kind": "translators",
+      "title": "包荒: wild land, or a hollow gourd",
+      "body": "包 is to wrap and to hold inside. 荒 is land gone to weeds; the Shuowen says 蕪也. The commentary tradition reads 包荒 as 'to bear with the uncultivated': the center is wide enough to hold what is rough. Legge follows it. Bronze Age readings take 包 as 匏, a gourd, and 荒 as hollow: a dried gourd, tied on as a float to cross the river in the next phrase. One reading gives a quality of mind, the other a tool. Both end at the same river. We render the tradition's reading and note the gourd here.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "river": {
+      "kind": "history",
+      "title": "馮河: wading the River",
+      "body": "河 with no other name is the Yellow River. 馮河 is a set phrase for crossing it on foot, without a boat. In the Book of Songs and in the Analects it stands beside 暴虎, to fight a tiger with bare hands, as the mark of reckless courage. Here the phrase is not blamed. In an open time the bold crossing is of use (用). Note the word 用: 'of use for wading the River'. The line does not say who wades. It names an act that the time allows."
+    },
+    "peng": {
+      "kind": "gap",
+      "title": "朋亡: companions gone",
+      "body": "朋 was first a double string of cowrie shells, used as money in Shang and early Zhou. Then it is the pair, the companion, the faction. 亡 is to be gone or lost. So 朋亡 can be 'companions are lost', 'cliques disappear', or, in the oldest sense, 'the cowries are lost'. Legge reads a moral point: 'has no (selfish) friendships'. We write 'companions fall away' and add no blame. In the context of the line, the small circle gives way to the wide one. Compare hexagram 2, where 朋 is gained in one direction and lost in the other."
+    },
+    "shang": {
+      "kind": "gap",
+      "title": "得尚于中行: honor, or a match",
+      "body": "得 is 'to get, to gain'. 尚 is 'to esteem, to honor', and also 'above' and 'still'. Wang Bi glosses 尚 here as 配, 'to match, to pair with': the line gets to match the middle course. Others read 'gains honor' or 'gains help'. 中行 is 'the middle road', or 'walking in the middle'. The phrase returns in hexagrams 24, 42, and 43. The Ten Wings read it as the center place of a trigram, which this second line holds. Some Bronze Age readings are reported to take 中行 as a title or a name. We write 'gaining honor on the middle road', which keeps 得, the verb of getting, and the road."
+    },
+    "level-slope": {
+      "kind": "pair",
+      "title": "Level and slope, going and return",
+      "body": "无平不陂，无往不復: eight characters in two matched halves. 陂 is a bank or slope; the Shuowen says 阪也. The sentence does not say that level ground is good and slopes are bad, or that good times are followed by punishment. It says that 'level' has no meaning without 'slope', and that a going is half of a return. Each side is the other's edge. The line stands at the exact middle of hexagram 11, where the sky trigram meets the earth trigram. The same law carries the firm lines up and out, until the figure is hexagram 12. Then it carries them back.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "trust-holds": {
+      "kind": "gap",
+      "title": "勿恤其孚",
+      "body": "Four characters: do not, grieve, its, trust. The cut can fall in two places. 'Do not grieve over its 孚': do not worry about whether the trust (or, in Bronze Age readings, the captives) will hold. Or: 'Do not grieve. Its 孚', that is, it is reliable. Legge reads the trust as certainty of change: 'no occasion for sadness at the certainty (of such recurring changes)'. We cut after 恤 and write 'the trust holds'. What can be trusted here is the turning itself, and the food that is on the table now."
+    },
+    "pianpian": {
+      "kind": "wordplay",
+      "title": "翩翩: the sound of wings",
+      "body": "翩 is quick, light flight; the Shuowen says 疾飛也. Doubled, 翩翩 is a sound word for birds that flutter down together. The line has no bird in it. It gives only the motion, and the reader sees the three open lines of the upper trigram come down. The next two phrases are built as a pair: 不富以其鄰, 不戒以孚. Both begin with 不 and turn on 以. The rhythm is of a saying that people knew by heart.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "not-rich": {
+      "kind": "wordplay",
+      "title": "不富以其鄰",
+      "body": "Hexagram 9, line five, says 富以其鄰: rich with the neighbors. This line says the same words with 不 in front. It comes a third time at hexagram 15, line five. 以 can mean 'with', 'by means of', or 'because of'. So the phrase can be 'not rich, and still together with the neighbors', or 'not rich, because of the neighbors', or 'does not use wealth to move the neighbors'. The small image supports the first: the open lines are empty of substance and come down together. In an open time people gather without payment and without a warning."
+    },
+    "diyi": {
+      "kind": "history",
+      "title": "Di Yi and the bride",
+      "body": "帝乙 is the name of the second to last king of Shang, the father of the last king. 歸 is the word for a woman's move to her husband's house; the Shuowen says 女嫁也. 妹 is a younger sister, or more loosely a young woman of the house. The same sentence stands at hexagram 54, line five. A modern theory, commonly cited from Gu Jiegang, connects it with a poem in the Book of Songs about a bride from a great state who came to King Wen of Zhou. The link is likely, and it is not proved. The line shows a great house that marries down.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "wall": {
+      "kind": "image",
+      "title": "The wall and the moat",
+      "body": "A Zhou town wall was made of rammed earth, and the earth came from the ditch dug around it. 隍 is that ditch when it is dry; the Shuowen says 有水曰池，無水曰隍, 'with water it is a 池, without water a 隍', and it quotes this very line. So wall and moat are one body of earth in two shapes, a height and a hollow. 復, 'returns', is exact. The wall does not go to a strange place. It goes home. The high thing was the low thing, lifted for a time.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "command": {
+      "kind": "gap",
+      "title": "自邑告命",
+      "body": "From, town, announce, command. The grammar allows two directions. 'From the town, the command is announced': the ruler speaks only to those near, since the far lands no longer listen. Or: 'from the town comes word of the 命', where 命 is the mandate, and the news is that it is changing. The small image says 其命亂也: its command is in disorder. Legge reads the first and adds a subject who 'may, indeed, announce his orders'. 命 is also the word for the mandate that passed from Shang to Zhou. The line does not say so. The word carries it."
+    },
+    "lin": {
+      "kind": "gap",
+      "title": "吝: a narrowing",
+      "body": "吝 is stingy, hard pressed, ashamed. Legge writes 'cause for regret', which makes it a feeling after the fact. We write 'a narrowing': the way gets tight. The word is lighter than 凶, out of accord. It marks a place where one can still pass, with loss. Here it is joined to 貞. To hold steady is in accord in many lines of the book. At the top of Open Passage, to hold to the wall as it was is the narrow place. The steady thing now is the return itself."
+    },
+    "pair-tai-pi": {
+      "kind": "pair",
+      "title": "泰 and 否: one turning",
+      "body": "泰 and 否 are the book's great named pair. Each is the other turned upside down, and each is the other with every line changed. Later Chinese made a proverb of them: 否極泰來, when No Passage reaches its limit, Open Passage comes. It is easy to rank them as good times and bad times. The text does not. Both begin with the same grass pulled up by the roots. The top line of 泰 is a wall that falls into its moat. The top line of 否 is the blockage tipped over, and then joy. The Tuan, a Ten Wings text, does add a moral frame: the cultivated inside, the small outside. That is the later layer. In the lines, each time carries the seed of the other at its fullest point, and the work is different in each."
+    }
+  },
+  "lenses": {
+    "ground": "The pictures are from a farm town with a wall. Grass is pulled and the roots come up in a mat. Someone wades the Yellow River. There is a meal. Birds flutter down. A Shang king sends a young woman of his house to be married. At the end the rammed earth wall slides back into the ditch it was dug from, and the order is: no army. The judgment is six characters. The small goes, the great comes; in accord; the offering goes through.",
+    "flow": "The time before is Treading (hexagram 10): careful steps among larger powers. When the steps are right, the powers meet, and that is this time. Inside it, the lines rise through a full curve. Lines one and two move out with force and width. Line three stands on the border and names the slope. Lines four and five come down from above in trust and in marriage. Line six is the wall on its way back to the moat. Then the figure turns over, and the time is No Passage (hexagram 12). That one also turns.",
+    "inner": "When things go well, the mind adds a second thing to the going well: a wish to keep it. Line three speaks to that wish. It does not say the good time is false. It says that level and slope are one ground. To know this in the middle of a good meal is not sadness. The line says: do not grieve; eat. What makes the passage open is that nothing is held outside it, and that includes its own end. The wall that knows it is moat earth has less to defend.",
+    "relating": "In a team or a family, this is the time when the ones with weight go low and the ones without weight are lifted. The king marries down. The center takes in the rough and the far, and lets its own circle go. The trust needs no warning and no payment. The test comes at the top. When the open time ends, the group can call out the army, that is, force the old closeness. Or it can speak plainly at home. The line counts the first as out of place and the second as narrow, and still possible.",
+    "practice": "Today, do one thing from line two. Bring in someone or something that the circle leaves out: the far colleague, the rough idea, the task no one wants. And once, when something is going well, say to yourself the eight characters: no level without a slope, no going without a return. Then go on eating."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "无往不復",
+      "body": "Legge writes for line three: 'no departure (of evil men) so that they shall not return'. The brackets show his frame at work. The Chinese has four characters: no going without a return. He follows the Tuan and the Song commentators, who read the three open lines as small men who have gone out and may come back. So a statement about all movement becomes a warning about bad people. He is honest: the brackets mark the added words. Without them, his line and ours are close."
+    },
+    {
+      "who": "wilhelm",
+      "on": "泰",
+      "body": "Wilhelm's name for the hexagram is commonly cited as 'Peace', and for hexagram 12, 'Standstill'. The pair in his reading is a pair of world conditions, one of harmony and one of decay, and the guidance is about conduct in each. This takes the Tuan and the Great Image as the main voice. It gives the reader a clear picture of the union of sky and earth. It tends to make 泰 a state to be reached and kept, where the line texts show a passage that is already turning."
+    },
+    {
+      "who": "kunst",
+      "on": "包荒 and 帝乙歸妹",
+      "body": "Bronze Age readings, such as Kunst's and Rutt's, read the lines as scenes and omens without the frame of open and blocked times. In that school 包荒 is commonly a gourd used as a float, 朋 may be cowrie money, and 帝乙歸妹 is a note of a real Shang royal marriage, kept as a precedent for the diviner. This recovers the things: the gourd, the shells, the bride. It leaves aside the question that the commentary tradition asks, which is why these scenes stand together under the name 泰."
+    }
+  ],
+  "questions": [
+    {
+      "id": "no-level-without-slope",
+      "claim": "A good time is already turning, and to know this does not spoil the meal.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Where does your view come from: a good time you held too hard, or one you could not enjoy?",
+        "Hold the view of hexagram 12 for a minute: a blocked time is also already turning. Is that easier or harder to believe?",
+        "Why is it worth knowing which of the two you trust less?"
+      ]
+    },
+    {
+      "id": "high-goes-low",
+      "claim": "Things pass through when the high moves down and the low moves up to meet it.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Where in your life is each one 'in its proper place', and nothing meets?",
+        "Hold the opposite view: order needs the high to stay high. What does that view protect?",
+        "What would it cost you to marry down, as the fifth line does?"
+      ]
+    }
+  ],
+  "chars": {
+    "泰": {
+      "senses": [
+        "great, at ease, peace",
+        "smooth, slippery (Shuowen)",
+        "to pass through freely"
+      ],
+      "parts": [
+        {
+          "c": "大",
+          "m": "great; here the sound"
+        },
+        {
+          "c": "廾",
+          "m": "two hands"
+        },
+        {
+          "c": "水",
+          "m": "water"
+        }
+      ],
+      "story": "The modern form hides the parts. The Shuowen sees two hands and water under 大: water that runs through the hands. Its gloss is 'smooth'. The feeling in the word is of nothing that sticks or blocks. From there it goes to 'broad', 'at ease', and to the name of Mount Tai. The hexagram name uses the oldest feeling: everything slips through.",
+      "shuowen": "滑也。从廾从水，大聲。",
+      "shuowenEn": "Smooth, slippery. From two hands and water; 大 gives the sound."
+    },
+    "隍": {
+      "senses": [
+        "a dry moat under a town wall"
+      ],
+      "parts": [
+        {
+          "c": "阝",
+          "m": "mound, earthwork (𨸏)"
+        },
+        {
+          "c": "皇",
+          "m": "sound"
+        }
+      ],
+      "story": "A word for one thing: the ditch around a walled town when it holds no water. The Shuowen entry for this character quotes the top line of hexagram 11 as its example. So the line was already the standard use of the word in the first century. The wall is the moat's earth piled up. The character has the earthwork sign on its left for both.",
+      "shuowen": "城池也。有水曰池，無水曰隍。从𨸏皇聲。《易》曰：“城復于隍。”",
+      "shuowenEn": "The moat of a town wall. With water it is called 池; without water, 隍. From mound; 皇 gives the sound. The Changes says: 'The wall returns to the moat.'"
+    },
+    "歸": {
+      "senses": [
+        "to return home",
+        "(of a woman) to go to the husband's house as a bride"
+      ],
+      "parts": [
+        {
+          "c": "止",
+          "m": "foot, to go"
+        },
+        {
+          "c": "帚",
+          "m": "broom; short for 婦, wife"
+        },
+        {
+          "c": "𠂤",
+          "m": "sound"
+        }
+      ],
+      "story": "The Shuowen gives the marriage sense first: a woman marries. It explains the broom as a short form of 婦, wife. The common sense 'to return' is the same word: the bride goes to the house that is now her home. In 帝乙歸妹 the verb is used of the one who sends her. The name of hexagram 54 is these last two characters.",
+      "shuowen": "女嫁也。从止，从婦省，𠂤聲。",
+      "shuowenEn": "A woman marries. From foot, and from 婦 (wife) shortened; 𠂤 gives the sound."
+    }
+  }
+}

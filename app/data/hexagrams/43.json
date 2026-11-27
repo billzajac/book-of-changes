@@ -1,0 +1,392 @@
+{
+  "n": 43,
+  "name": {
+    "zh": "夬",
+    "py": "guài",
+    "en": "Cutting Through",
+    "literal": "to breach, to part, to decide; water breaking a bank"
+  },
+  "title": "The Lake Risen to the Sky",
+  "moment": "The time when five firm lines have risen under one open line, the pressure is at its height, and the matter must be opened without force of arms.",
+  "judgment": {
+    "zh": "揚于王庭，孚號，有厲，告自邑，不利即戎，利有攸往。",
+    "gloss": {
+      "0": "to raise, to display, to make known",
+      "2": "king",
+      "3": "court, courtyard",
+      "5": "trust; captives",
+      "6": "to call, to cry out",
+      "9": "at the edge; danger",
+      "11": "to report, to announce",
+      "12": "from; one's own",
+      "13": "city, settlement",
+      "17": "to go to, to approach",
+      "18": "arms, war",
+      "22": "a place (to go)"
+    },
+    "rendering": [
+      "[[Raised up|yang]] in the king's court.",
+      "[[A call in trust|fu-hao]]: it stands [[at the edge|li]].",
+      "[[The report comes from the home city|gao-yi]].",
+      "Not fitting to [[go to arms|ji-rong]].",
+      "Fitting to have somewhere to go."
+    ]
+  },
+  "image": {
+    "zh": "澤上于天，夬；君子以施祿及下，居德則忌。",
+    "rendering": [
+      "[[The lake has risen to the sky|lake-sky]]: Cutting Through.",
+      "The cultivated one, by this,",
+      "spreads bounty down to those below,",
+      "and is wary of [[resting on what is stored|ju-de]]."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初九",
+      "zh": "壯于前趾，往不勝為咎。",
+      "gloss": {
+        "0": "strong, in force",
+        "2": "front",
+        "3": "toes, foot",
+        "5": "to go",
+        "7": "to win, to be equal to",
+        "8": "to make, to become",
+        "9": "fault"
+      },
+      "rendering": [
+        "[[Force in the front toes|zhuang]].",
+        "Going, and not being equal to it:",
+        "this makes a fault."
+      ],
+      "comment": "A firm line at the beginning, in its correct place. It has no partner above, because the fourth line is also firm. The toes are the first part of the body to move, and they are far from the open line at the top. The force is real and the distance is too great. The fault is in going before the strength matches the task. The text does not call it a fault to be strong."
+    },
+    {
+      "label": "九二",
+      "zh": "惕號，莫夜有戎，勿恤。",
+      "gloss": {
+        "0": "alarm, wariness",
+        "1": "to call, to cry out",
+        "3": "dusk (= 暮)",
+        "4": "night",
+        "6": "arms, armed men",
+        "8": "do not",
+        "9": "to worry, to grieve"
+      },
+      "rendering": [
+        "Alarm, and a call.",
+        "Arms in the [[dusk and the night|mo-ye]].",
+        "Do not worry."
+      ],
+      "comment": "A firm line in an open place, at the center of the lower trigram. The call of the judgment is heard here as a cry of alarm. Armed men move at night. Then comes a direct instruction, one that the Chinese does give: do not worry. The 小象 explains that the line 'has the middle way'. Wariness is already present, so fear adds nothing. This line holds the judgment's rule: be alert and do not go to arms."
+    },
+    {
+      "label": "九三",
+      "zh": "壯于頄，有凶。君子夬夬，獨行遇雨，若濡有慍，无咎。",
+      "gloss": {
+        "0": "strong, in force",
+        "2": "cheekbone",
+        "5": "out of accord",
+        "9": "to cut through; resolute",
+        "12": "alone",
+        "13": "to walk",
+        "14": "to meet",
+        "15": "rain",
+        "17": "as if; and so",
+        "18": "to soak, wet",
+        "20": "resentment, vexation"
+      },
+      "rendering": [
+        "Force in the cheekbones:",
+        "there is something out of accord.",
+        "The cultivated one, [[cut and cut again|guai-guai]],",
+        "[[walks alone and meets rain|rain]].",
+        "Soaked through, it seems; there is resentment.",
+        "No fault."
+      ],
+      "comment": "A firm line in a firm place, at the top of the lower trigram. It is the only firm line with a partner: it answers the open line at the top. So it stands in two camps. Force shown in the face is out of accord. The other course is to walk alone to the meeting and get wet. The other firm lines may resent this, or the walker may. The line still carries no fault."
+    },
+    {
+      "label": "九四",
+      "zh": "臀无膚，其行次且。牽羊悔亡，聞言不信。",
+      "gloss": {
+        "0": "buttocks",
+        "2": "skin",
+        "5": "to walk",
+        "6": "(sound word, with 且) halting",
+        "7": "(second syllable of 次且) halting",
+        "9": "to lead by a rope",
+        "10": "sheep, goat",
+        "11": "regret",
+        "12": "to be gone",
+        "14": "to hear",
+        "15": "words",
+        "17": "to believe"
+      },
+      "rendering": [
+        "No skin on the buttocks,",
+        "and the walk is [[halting|ziju]].",
+        "[[Leading a sheep|qian-yang]]: regret falls away.",
+        "Words are heard and not believed."
+      ],
+      "comment": "A firm line in an open place, at the bottom of the upper trigram. It cannot sit and it cannot walk well. The firm lines below push it on, and its own place does not fit it. The remedy is small and practical: lead a sheep on a rope, or be led like one. The last sentence admits that the advice will not be taken. The 小象 says the hearing is 'not clear'."
+    },
+    {
+      "label": "九五",
+      "zh": "莧陸夬夬，中行无咎。",
+      "gloss": {
+        "0": "amaranth; (with 陸) a plant name",
+        "1": "high dry land",
+        "2": "to cut through",
+        "5": "middle",
+        "6": "to walk; road",
+        "8": "fault"
+      },
+      "rendering": [
+        "[[Pokeweed|xian-lu]], cut and cut again.",
+        "Walking the middle: no fault."
+      ],
+      "comment": "The firm fifth line is central and in its correct place. It is also next to the open top line, closer than any other. Whatever is to be cut grows right beside it. The line repeats 夬夬 from line three and adds the middle road. The 小象 is reserved: 中未光也, 'the center is not yet bright'. Nearness makes the cutting hard. So the line says 'no fault' and stops short of 'in accord'."
+    },
+    {
+      "label": "上六",
+      "zh": "无號，終有凶。",
+      "gloss": {
+        "0": "no, without",
+        "1": "to call, to cry out",
+        "3": "end, in the end",
+        "5": "out of accord"
+      },
+      "rendering": [
+        "[[No call|wu-hao]].",
+        "In the end, out of accord."
+      ],
+      "comment": "The one open line, at the top, in its correct place. It rides above five firm lines. The call that sounded in the judgment and in line two is silent here. That can mean no one calls out for this line, or the line itself gives no call. Its time ends. The 小象 says it 'cannot last'. It does not vanish from the book. The next hexagram, [[Meeting|pair-gou]], brings an open line back in at the bottom."
+    }
+  ],
+  "notes": {
+    "guai-name": {
+      "kind": "etymology",
+      "title": "夬 and 決",
+      "body": "The 彖 defines the name in one word: 夬，決也. 決 adds the water radical to 夬. The Shuowen explains 決 as water running through an opening, and the word is used for a dike that is cut or that bursts. From this come the senses 'to decide' and 'to settle a case'. The older graph 夬 is commonly explained as a hand with an archer's thumb ring, the tool of release, but scholars are not agreed. Our name 'Cutting Through' keeps the breach and the decision together.",
+      "src": [
+        "Shuowen, 決"
+      ]
+    },
+    "yang": {
+      "kind": "gap",
+      "title": "揚: raised up",
+      "body": "揚 is to lift, to wave, to make widely known. The sentence has no subject and no object: 'raised in the king's court'. English wants to know what is raised. The tradition answers: the matter, or the offence of the open line, is made public before the king. Bronze Age readings see a display or a proclamation at court. We keep the bare verb. The point that all readings share is the place. The matter is taken to the open court in daylight."
+    },
+    "fu-hao": {
+      "kind": "gap",
+      "title": "孚號: a call in trust",
+      "body": "孚 is trust, or in Bronze Age readings captives. 號 is to call out loud. The Shuowen gives 號 as 呼, a shout. The pair can mean 'call out sincerely', 'a trusted proclamation', or 'the captives cry out'. We write 'a call in trust'. The word 號 marks the hexagram. It stands in the judgment, as a cry of alarm in line two, and as silence at the top. The whole process is carried by the voice, and the judgment rules out the weapon."
+    },
+    "li": {
+      "kind": "gap",
+      "title": "厲: at the edge",
+      "body": "厲 is danger. The character is also the old word for a whetstone, a stone that sharpens by grinding. We render it 'at the edge' in every hexagram. Here 有厲 says the open call has danger in it. The 彖 turns this around: 其危乃光也, 'its peril is what makes it bright'. To speak in the open is risky. In this moment the risk is the right road, and the edge keeps the many firm lines from carelessness."
+    },
+    "gao-yi": {
+      "kind": "gap",
+      "title": "告自邑: from the home city",
+      "body": "告 is to report or announce. 自 is 'from', and also 'self, one's own'. 邑 is a walled settlement. So the phrase can be 'a report comes from the city' or 'announce it in one's own city'. Legge and the commentary tradition take the second: begin at home. Bronze Age readings often take the first, a messenger arriving with news. Compare the top line of 泰 (11): 勿用師，自邑告命, 'do not use the army; from the city the order is announced'. In both readings here the next step is the same: no arms."
+    },
+    "ji-rong": {
+      "kind": "history",
+      "title": "即戎: going to arms",
+      "body": "戎 is commonly explained as a graph of a dagger-axe and a shield or armor. It means weapons, war, and also the western peoples the Zhou fought. 即 is to go up to. So 即戎 is to take up arms. Five firm lines against one open line is an easy contest, and the judgment still says force does not fit. The 彖 gives the reason: 所尚乃窮也, 'what is relied on would then run out'. The word 戎 returns in line two, where armed men come at night."
+    },
+    "lake-sky": {
+      "kind": "image",
+      "title": "A Lake Above the Sky",
+      "body": "The lower trigram is 乾, the sky. The upper trigram is 兌, the lake. Water has gathered higher than the sky. Commentators read this as vapor that has risen as far as it can and must come down as rain. It is a picture of a breach before it happens. A dike is cut on purpose to let a flood out in a chosen place. If no one cuts it, it bursts somewhere else. The rain that line three meets on the road belongs to this image."
+    },
+    "ju-de": {
+      "kind": "wings",
+      "title": "施祿及下，居德則忌",
+      "body": "This is the Great Image, a Ten Wings text. 施祿及下 is 'spread the stipend so that it reaches those below'. 居德則忌 is harder. 居 is to sit or dwell on. 德 is power or merit, and some read it here as favors granted. 忌 is to shun, or a thing that is taboo. So: to sit on one's store of merit is what to avoid. Some old commentators are reported to read the last word differently. The image answers the top line of 益 (42): what piles up and is not released will break out."
+    },
+    "zhuang": {
+      "kind": "wordplay",
+      "title": "壯: the echo of Great Strength",
+      "body": "壯 is strength in its prime. It is the name-word of 大壯 (34), Great Strength, which has four firm lines below two open ones. Add one more firm line and the result is this hexagram. The text marks the link. The first line of 大壯 says 壯于趾, 'force in the toes'. The first line here says 壯于前趾, 'force in the front toes'. Line three has force in the cheekbones. In both hexagrams, force that shows itself in a body part is the kind that goes too soon."
+    },
+    "mo-ye": {
+      "kind": "gap",
+      "title": "莫夜: dusk and night",
+      "body": "莫 is the original character for 暮, dusk. Its old form shows the sun going down among plants. Later 莫 was borrowed for 'none, do not', and a second sun was added to write 'dusk'. So 莫夜 is 'at dusk and at night'. A few readers take 莫 in its later sense, 'there are no arms at night', but the 小象 quotes the phrase as an event. We follow the older sense. The same 莫 means 'no one' in the top line of 益."
+    },
+    "guai-guai": {
+      "kind": "wordplay",
+      "title": "夬夬: the doubled name",
+      "body": "The hexagram name is doubled in lines three and five. Doubling in early Chinese makes a word vivid: it shows a manner that continues. 夬夬 is 'cutting, cutting', or resolute through and through. We write 'cut and cut again'. The doubling stands in the two lines that are tied to the open line: line three, its partner, and line five, its neighbor. These are the lines for which the decision is hardest, and the text gives each of them the name twice."
+    },
+    "rain": {
+      "kind": "image",
+      "title": "Walking Alone into Rain",
+      "body": "Rain in the Zhouyi is commonly explained as the joining of the open and the firm, as when cloud and sky meet. Line three is the only firm line that pairs with the open line at the top. To walk alone toward it is to leave the group of five. The meeting happens: rain falls, and the walker is soaked. 若濡有慍 can be 'as if soaked, and resented' or 'soaked, and feeling vexed'. The cut in this line is made by meeting, and the other lines give the open line no meeting."
+    },
+    "ziju": {
+      "kind": "wordplay",
+      "title": "次且: a halting walk",
+      "body": "次且 is a sound-word of two syllables with the same kind of initial, like 'shilly-shally' in English. It is written in other texts as 趑趄, with the foot radical. The characters are borrowed for their sound, and their usual meanings ('next' and 'moreover') do not apply. The whole sentence, 臀无膚，其行次且, stands again at the third line of 姤 (44). That line is this one seen upside down. The two hexagrams share one sore walker."
+    },
+    "qian-yang": {
+      "kind": "image",
+      "title": "Leading a Sheep",
+      "body": "牽 is to lead an animal by a rope. The Shuowen says the character shows the rope of an ox. 羊 covers sheep and goats. The 說卦 gives 兌, the upper trigram here, the animal 羊. Commentators explain the line in two ways. A sheep will not be driven from behind, and it follows if someone walks ahead. Or the line itself should follow like a led sheep and stop pushing. Bronze Age readings see a plain act: bringing a sheep, perhaps as an offering. In each, the pace becomes the animal's pace."
+    },
+    "xian-lu": {
+      "kind": "gap",
+      "title": "莧陸: a plant, or a goat",
+      "body": "莧陸 is one of the puzzles of the book. Most commentators take it as a plant name. Some say pokeweed, a soft weed with a deep root that grows back when cut. Legge has 'a bed of purslain'. Others split it into two plants. A different reading, favored by some modern scholars, takes 莧 as a mountain goat and 陸 as leaping or as high ground. We chose pokeweed and mark the doubt. On the plant reading the image is exact: a thing that is easy to cut and hard to finish."
+    },
+    "wu-hao": {
+      "kind": "position",
+      "title": "The Open Line at the Top",
+      "body": "The top line is the only open line. The 彖 says 柔乘五剛, 'the open rides on five firm'. It is in its correct place, an open line in an even position, and it has a partner in line three. Yet it is at the end, with nowhere to go. The text does not call it wicked. It says its call is absent and its time ends. The 彖 closes: 剛長乃終, 'the firm grows, and so there is an ending'. An ending is said. A victory is not."
+    },
+    "pair-gou": {
+      "kind": "pair",
+      "title": "夬 and 姤: the last and the first",
+      "body": "Turn this hexagram over and it is 姤 (44), Meeting: one open line at the bottom under five firm lines. In the Han scheme of twelve hexagrams for the months, 夬 is the third month, 乾 (1) the fourth, and 姤 the fifth. The open line leaves at the top, the figure is all firm for one step, and the open line comes back from below. The 序卦 says 決必有所遇, 'a breach is sure to have a meeting'. What is cut through here is a phase. The open line is not ended for good."
+    },
+    "pair-bo": {
+      "kind": "pair",
+      "title": "夬 and 剝: complements",
+      "body": "Change every line and this hexagram becomes 剝 (23), Stripping Away: five open lines under one firm line. The two are mirror moments. In 剝 the last firm line is about to go, and the text there speaks of a large fruit left uneaten. Here the last open line is about to go. A reader who cheers in 夬 and mourns in 剝 has taken sides. The book does not. It shows the same turning from both ends, and each end holds the seed of the other."
+    },
+    "tuan-he": {
+      "kind": "wings",
+      "title": "決而和: cutting, and in harmony",
+      "body": "The 彖 reads the figure as 剛決柔, 'the firm cuts through the open'. Then it qualifies this with the trigrams: 健而說，決而和, 'strong and glad, cutting and in harmony'. 乾 below is strength, and 兌 above is gladness. So the Wings do not picture a fight. The cut is made in a mood of ease, and it joins as much as it parts. The 雜卦 adds a later moral layer: 君子道長，小人道憂, the way of the cultivated grows and the way of the small is troubled."
+    },
+    "shu-qi": {
+      "kind": "wings",
+      "title": "Writing Taken from 夬",
+      "body": "The 繫辭 lists inventions that the sages are said to have taken from hexagrams. Of this one it says: in high antiquity people ruled with knotted cords, and later sages replaced these with 書契, written tallies, 蓋取諸夬, 'and took this from Cutting Through'. A tally was a cut piece of wood or bamboo that two parties could match. A notch settles a matter and makes it public. This is a Ten Wings legend and it is not history. It shows that early readers heard decision and record in the name."
+    },
+    "legge-guai": {
+      "kind": "legge",
+      "title": "Legge's Criminal",
+      "body": "Legge fills the judgment with a trial. His version requires 'the exhibition (of the culprit's guilt) in the royal court'. In line three the cultivated one is 'bent on cutting off (the criminal)', and line five has '(the small men like) a bed of purslain'. All of these persons are inside his brackets. He follows the Song reading, where the one open line is a bad minister among five good ones. The Chinese has no culprit. It has a court, a call, a warning against arms, and a line at the top whose time ends."
+    },
+    "try-say": {
+      "kind": "practice",
+      "title": "Say It in the Open",
+      "body": "Choose one matter that has built up pressure: a decision put off, a complaint held back, a thing everyone knows and no one says. Today, state it plainly to the people it concerns, in the place where such things are properly said. Use the judgment as a checklist. Raise it in the open. Speak in trust. Expect an edge. Do not bring weapons, which means no threats, no blame, and no pile of old cases. Then have somewhere to go: name the next step."
+    }
+  },
+  "lenses": {
+    "ground": "The name is a breach: [[夬 is 決|guai-name]], water cut loose from behind a bank. The judgment sets a scene at the royal court. Something is made public. A call goes out. A report arrives from a city. The text advises against war and for a journey. The lines show bodies under strain: toes that push, a set jaw, raw buttocks, a halting walk. There are also night alarms, rain on a lone traveler, a led sheep, and a weed that must be cut twice. [[Legge|legge-guai]] turns this scene into a trial.",
+    "flow": "The 序卦 says increase that does not stop must break through, so 夬 follows 益. The firm lines have grown from below, one each month in the old calendar scheme, and five now stand under one open line. The next step is all firm, and the step after that is [[the open line returning|pair-gou]]. So the moment is the last stage of a long rise. Its work is release in a chosen place. The Great Image says how: [[spread the stored bounty downward|ju-de]].",
+    "inner": "The pressure in this hexagram is the pressure of being nearly sure. Five parts of the mind agree and one does not. The easy move is to crush the one. The judgment refuses that. It asks for the matter to be said aloud, in trust, with its danger felt. Line three goes further and walks out [[to meet the rain|rain]]. The last open place in a firm mind is where weather still gets in. The [[complement, 剝|pair-bo]], shows the same scene with the roles changed.",
+    "relating": "A group that is almost of one mind is hard on its last dissenter, and hard on any member who still talks to that person. Line three is that member, soaked and resented, and without fault. The judgment gives the group a procedure: bring it to the open court, [[call in trust|fu-hao]], start in the home city, and use no force. The 彖 names the tone: [[cutting, and in harmony|tuan-he]]. A decision is reached. A person is not destroyed.",
+    "body": "The lines move up the body: toes, then buttocks and the walk, then the cheekbones. Force that sits in the toes leaves too early. Force that sits in the face is a clenched jaw. Notice where resolve is held today. Then try the fourth line's remedy and take the pace of [[a led sheep|qian-yang]]: slower than the will wants, steady, with a loose rope.",
+    "practice": "Do [[Say It in the Open|try-say]] once. Before speaking, check the first line: is the strength equal to the going, or are only the toes ready? After speaking, check the top line: did anyone lose their voice? The ancient readers linked this hexagram with [[the cut tally|shu-qi]], so write the decision down where both sides can see it. Then let the matter rest."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "揚于王庭",
+      "body": "Legge supplies an accused person: the judgment demands 'the exhibition (of the culprit's guilt) in the royal court'. He follows Cheng Yi and Zhu Xi, for whom five worthy men remove one small man by lawful and open means. The reading sees the judgment's stress on publicity and on restraint, since even Legge's good men may not use arms. It hides the fact that the open line is given no crime in the text, and it turns a seasonal process into a verdict."
+    },
+    {
+      "who": "kunst",
+      "on": "孚號 and 莧陸",
+      "body": "Bronze Age readings, such as Kunst's and Rutt's, read the judgment as court and war business: a display at the king's court, captives crying out, a messenger from a town, advice about a raid. For 莧陸 some in this school prefer an animal on high ground to a weed. These readings give back the noise of the scene, and the word 號 becomes an actual shout. They are less concerned with the figure of five lines under one, which shaped all later reading."
+    },
+    {
+      "who": "lynn",
+      "on": "九三 and 上六",
+      "body": "The Wang Bi tradition, which Lynn's translation follows, explains each line by its relations. Line three is singled out because it alone responds to the top line, so its loyalty is in doubt and its lone walk in the rain is the cost of that tie. Line five is judged by its nearness to the top. This reading explains why the same act of cutting is worded so differently from line to line. It leaves the weed, the sheep, and the night alarm as tokens of position."
+    }
+  ],
+  "questions": [
+    {
+      "id": "open-not-armed",
+      "claim": "A matter under great pressure is best opened in public and in trust, and force does not fit even when force would win.",
+      "prompts": [
+        "Agree or disagree?",
+        "Where does your view come from: a time you were overruled, or a time you overruled someone?",
+        "Hold the view of Meeting for a minute: let the thing come in quietly and deal with it one to one. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "last-doubt",
+      "claim": "The last open place in a settled mind is worth walking out to meet, and it is no enemy.",
+      "prompts": [
+        "Do you agree?",
+        "What is the one doubt, or the one person, that your certainty leaves out?",
+        "Hold the opposite: some things must simply be ended. What arises in the body?",
+        "What would the rain in line three be, in your case?"
+      ]
+    }
+  ],
+  "chars": {
+    "決": {
+      "senses": [
+        "water breaking through; to breach a dike",
+        "to decide, to settle"
+      ],
+      "parts": [
+        {
+          "c": "氵",
+          "m": "water"
+        },
+        {
+          "c": "夬",
+          "m": "the hexagram name; sound and sense"
+        }
+      ],
+      "story": "The 彖 explains the hexagram name by this character. The Shuowen describes moving water. A river that is 決 has cut a new channel. A case that is 決 has been judged. A mind that is 決 has stopped wavering. The modern words 決定, 'to decide', and 解決, 'to solve', keep the image of water finding its way out.",
+      "shuowen": "行流也。从水从夬。",
+      "shuowenEn": "Water made to flow. From 'water' and 夬."
+    },
+    "號": {
+      "senses": [
+        "to call out, to cry",
+        "a signal, a name, a command"
+      ],
+      "parts": [
+        {
+          "c": "号",
+          "m": "a cry; breath rising"
+        },
+        {
+          "c": "虎",
+          "m": "tiger"
+        }
+      ],
+      "story": "The Shuowen builds the character from a cry and a tiger: a loud voice. The word covers a shout of alarm, a wail of grief, and an official proclamation. This hexagram uses all three ranges. The judgment's call is public, the second line's call is alarm, and the top line has no call.",
+      "shuowen": "呼也。从号从虎。",
+      "shuowenEn": "To shout. From 'cry' and 'tiger'."
+    },
+    "牽": {
+      "senses": [
+        "to lead by a rope",
+        "to pull, to involve"
+      ],
+      "parts": [
+        {
+          "c": "牛",
+          "m": "ox"
+        },
+        {
+          "c": "玄",
+          "m": "sound"
+        },
+        {
+          "c": "冖",
+          "m": "the lead rope (as the Shuowen explains it)"
+        }
+      ],
+      "story": "A picture-word for leading a large animal. The one who leads walks in front and does not push. In 姤 (44) the 小象 uses the same word for the pull that the open line exerts on the firm lines.",
+      "shuowen": "引前也。从牛，象引牛之縻也。玄聲。",
+      "shuowenEn": "To draw forward. From 'ox', with the form of the rope that leads the ox; 玄 gives the sound."
+    }
+  }
+}

@@ -1,0 +1,439 @@
+{
+  "n": 7,
+  "name": {
+    "zh": "師",
+    "py": "shī",
+    "en": "The Army",
+    "literal": "a host, a multitude under arms; (later) a master, a teacher"
+  },
+  "title": "Water Within the Earth",
+  "moment": "One firm line gathers five open lines: the many rise from the fields like water from the ground, move under one order, and are settled again.",
+  "judgment": {
+    "zh": "貞丈人吉，无咎。",
+    "gloss": {
+      "0": "to hold steady; to divine",
+      "1": "a measure of ten spans; an elder",
+      "2": "person",
+      "3": "in accord",
+      "5": "there is no",
+      "6": "fault, blame that comes back"
+    },
+    "rendering": [
+      "Holding steady.",
+      "[[The elder|zhangren]]: [[in accord|ji]].",
+      "[[No fault.|wujiu]]"
+    ]
+  },
+  "image": {
+    "zh": "地中有水，師；君子以容民畜衆。",
+    "rendering": [
+      "[[Water within the earth|image]]: [[the army|shi-name]].",
+      "So the cultivated one [[holds the people|rongmin]]",
+      "and rears the many."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初六",
+      "zh": "師出以律，否臧，凶。",
+      "gloss": {
+        "0": "army, host",
+        "1": "to go out, to set out",
+        "2": "by, with",
+        "3": "pitch-pipes; a standard, a rule",
+        "5": "not; (pǐ) bad, blocked",
+        "6": "good, sound",
+        "8": "out of accord"
+      },
+      "rendering": [
+        "The army sets out [[by the pitch-pipes|lv]].",
+        "[[Not sound|pizang]]: [[out of accord|xiong]]."
+      ],
+      "comment": "The first line is open and at the bottom: the moment of departure. Before any fighting, the text speaks of order. An army is many people who must move as one, and that is settled at the start or not at all. The line gives no advice on courage or on the enemy. It gives one test. If the order with which the host sets out is not sound, the campaign is already out of accord."
+    },
+    {
+      "label": "九二",
+      "zh": "在師中吉，无咎；王三錫命。",
+      "gloss": {
+        "0": "to be at, in",
+        "1": "army",
+        "2": "the middle, the center",
+        "3": "in accord",
+        "5": "there is no",
+        "6": "fault",
+        "8": "king",
+        "9": "three times",
+        "10": "to bestow (as 賜)",
+        "11": "a charge, a command, a mandate"
+      },
+      "rendering": [
+        "[[In the middle of the army|zhong-center]]: in accord.",
+        "No fault.",
+        "The king [[three times confers the charge|ximing]]."
+      ],
+      "comment": "The second line is the only firm line in the hexagram, and it stands at the center of the lower trigram. All five open lines take their order from it. The commander is in the middle of the troops, not above them and not behind. The open fifth line, in the ruler's place, answers this line from above: the king gives the charge, and gives it three times. Authority here has two parts, and they are in two places."
+    },
+    {
+      "label": "六三",
+      "zh": "師或輿尸，凶。",
+      "gloss": {
+        "0": "army",
+        "1": "perhaps; someone",
+        "2": "a cart; to carry in a cart",
+        "3": "a corpse; one who lies in state; (old gloss) to be in charge",
+        "5": "out of accord"
+      },
+      "rendering": [
+        "The army, perhaps, [[carts corpses|yushi]].",
+        "Out of accord."
+      ],
+      "comment": "The third line is open, in a firm place, at the top of the water trigram, and it sits above the commander's line. It has moved beyond the center. The image is the plainest one of war in the book: carts that come back with the dead. The word 'perhaps' matters. The line does not say that every campaign ends so. It names what an army may become when it goes past its own middle, and it calls that out of accord."
+    },
+    {
+      "label": "六四",
+      "zh": "師左次，无咎。",
+      "gloss": {
+        "0": "army",
+        "1": "left; to the left",
+        "2": "to halt and make camp for several nights",
+        "4": "there is no",
+        "5": "fault"
+      },
+      "rendering": [
+        "The army [[camps on the left|zuoci]].",
+        "No fault."
+      ],
+      "comment": "The fourth line is open and in an open place, at the bottom of the earth trigram. After the corpses of line three, this line stops. The army halts, makes a camp, and stays some nights. Many readers take the move as a withdrawal. The verdict is plain: no fault. The small image says the usual way has not been lost. For a host, to hold back is part of its normal conduct. It is not a defeat."
+    },
+    {
+      "label": "六五",
+      "zh": "田有禽，利執言，无咎。長子帥師，弟子輿尸，貞凶。",
+      "gloss": {
+        "0": "a field; a hunt",
+        "1": "there is",
+        "2": "game, birds and beasts; to capture",
+        "4": "fitting",
+        "5": "to seize, to hold",
+        "6": "words; to speak; (Bronze Age) to question",
+        "8": "there is no",
+        "9": "fault",
+        "11": "eldest, senior",
+        "12": "son",
+        "13": "to lead, to command",
+        "14": "army",
+        "16": "younger brother",
+        "17": "son",
+        "18": "to carry in a cart",
+        "19": "corpse",
+        "21": "to hold steady; to divine",
+        "22": "out of accord"
+      },
+      "rendering": [
+        "[[Game in the field.|tianqin]]",
+        "Fitting to [[seize and question|zhiyan]]. No fault.",
+        "[[The eldest son leads the army;|sons]]",
+        "the younger son carts corpses.",
+        "[[Holding steady: out of accord.|zhenxiong]]"
+      ],
+      "comment": "The fifth line is open, at the center of the upper trigram, in the ruler's place. This is the one who sends the army and does not go. The line has two parts. First, a cause: something is in the field that does not belong there, and to seize it carries no fault. Second, a division of command: one leads, and another ends with the dead. With command split in this way, to hold the course is out of accord."
+    },
+    {
+      "label": "上六",
+      "zh": "大君有命，開國承家，小人勿用。",
+      "gloss": {
+        "0": "great",
+        "1": "lord, ruler",
+        "2": "to have; there is",
+        "3": "a command, a mandate",
+        "5": "to open, to found",
+        "6": "a state, a domain",
+        "7": "to receive, to carry on",
+        "8": "a house, a noble lineage",
+        "10": "small",
+        "11": "person",
+        "12": "do not",
+        "13": "to use"
+      },
+      "rendering": [
+        "[[The great lord|dajun]] has the mandate:",
+        "[[states opened, houses carried on|kaiguo]].",
+        "[[The small person: do not use.|xiaoren]]"
+      ],
+      "comment": "The top line is open and at the end of the earth trigram. The war is over. The line shows what follows a victory: the ruler gives out domains and confirms families in their lands. The army goes back into the earth, as land and households. The last four characters are a direct instruction, one of the few in the Zhouyi. The power to fight and the power to hold a domain are treated as two matters."
+    }
+  ],
+  "notes": {
+    "shi-name": {
+      "kind": "etymology",
+      "title": "師: The Host",
+      "body": "The Shuowen defines 師 by a number: 二千五百人爲師, 'two thousand five hundred men make a 師'. That is the size of a division in the Zhou system as later texts describe it. The dictionary reads the left part as a sign of 'many'. The 彖 says simply 師，眾也: 'the army is the multitude'. A Zhou army was not a class apart. It was the farmers of the domain, called up for a season under their nobles. The later senses of 師, 'master' and 'teacher', come from the officer who led and trained. The hexagram's subject is the many, made into one body.",
+      "src": [
+        "Shuowen Jiezi, 帀部"
+      ]
+    },
+    "zhangren": {
+      "kind": "variant",
+      "title": "丈人: The Elder",
+      "body": "The Shuowen defines 丈 as 十尺也, 'ten spans', and shows a hand holding the number ten. 丈人 is commonly explained as a person of full measure: an elder, a man of weight. Wang Bi glosses it as a term for someone stern and dignified. Legge writes '(a leader of) age and experience'. The phrase occurs only here in the Zhouyi. An early commentary tradition is reported to have read 大人, 'the great person', which is the usual phrase of the book and differs by one stroke-form. Either way the judgment ties accord to who leads. Force of numbers is not what the judgment measures.",
+      "src": [
+        "Shuowen Jiezi, 十部"
+      ]
+    },
+    "ji": {
+      "kind": "gap",
+      "title": "貞 … 吉: Two Ways to Cut the Line",
+      "body": "The judgment is seven characters. 貞 is 'to hold steady', and in its oldest sense 'to divine'. 吉 is 'in accord'. The line can be cut as 貞，丈人吉: 'holding steady; for the elder, in accord'. Bronze Age readings take this as a diviner's record: 'the divination: favorable for the elder'. It can also be cut as 貞丈人，吉: 'a steady elder: in accord'. Legge writes 'good fortune', which makes 吉 a reward. In a divination about war, 吉 answers one question: does this campaign, under this person, move with the time? The 彖 glosses 貞 as 正, 'correct', and builds a theory of just war on it."
+    },
+    "wujiu": {
+      "kind": "gap",
+      "title": "无咎: No Fault, Four Times",
+      "body": "咎 is blame or harm that comes back from an act, and 无咎 says the act leaves none. Legge writes 'no error'. The verdict comes four times in this hexagram: in the judgment and in lines two, four, and five. That is unusual, and it fits the subject. War is the act that most surely leaves a debt. The text does not call any use of the army good in itself. Where it approves, it says the lesser thing: here, in this place, no blame comes back. The 彖 ends with a question that shows the same care: 吉又何咎矣, 'in accord, and what fault could there be?'"
+    },
+    "image": {
+      "kind": "image",
+      "title": "Water Within the Earth",
+      "body": "The lower trigram is water (坎): a firm line between two open lines. The upper trigram is earth (坤): three open lines. The Great Image reads a landscape: water inside the ground, the store that lies under every field. Dig a well, and it is there. The army is in the people in the same way, unseen in a time of peace. The 彖 reads the same pair as qualities: 行險而順, 'moving through danger, and going with the grain'. The figure has one firm line and five open lines. Its inverse, hexagram 8, puts the water on top of the earth."
+    },
+    "rongmin": {
+      "kind": "wings",
+      "title": "容民畜衆: Holding and Rearing",
+      "body": "This is the Ten Wings layer. The Great Image of the army has no word about war. 容 is to contain, as a vessel does. 畜 is to rear animals, to feed and keep. The 君子, 'the cultivated one' and Legge's 'superior man', holds the people and rears the multitude. The picture is the earth that holds its groundwater. The thought is that an army is made long before it marches: by whether the people have been kept and fed. A ruler who has not held the people has no water to draw up. The Wing turns a hexagram of war into a teaching on what a population is owed."
+    },
+    "lv": {
+      "kind": "history",
+      "title": "律: Pitch-Pipes and Rules",
+      "body": "The Shuowen glosses 律 as 均布也, 'to spread evenly'. The word names the set of bamboo pitch-pipes that fixed the musical scale, and from that standard it came to mean any rule or law. Both senses fit an army. Legge writes 'according to the rules'. The older sense may be literal. A ritual text, the Zhouli, describes a music master who listens to the sound of the army with the pipes and reports what accords. The Shiji tells that King Wu, on the march against the Shang, had the pipes blown and listened. A host that sets out in tune moves as one body.",
+      "src": [
+        "Shuowen Jiezi, 彳部"
+      ]
+    },
+    "pizang": {
+      "kind": "gap",
+      "title": "否臧: Not Sound",
+      "body": "The Shuowen defines 臧 as 善也, 'good'. 否 is 'not' when read fǒu, and 'bad, blocked' when read pǐ, as in the name of hexagram 12. So 否臧 is 'not good', or 'bad and good', that is, 'whether it goes ill or well'. The Zuozhuan quotes this line in the account of a great battle of 597 BCE. An officer cites it as 'the Army's line that goes to hexagram 19', and explains 臧 as an order that is followed and 否 as one that is defied. So the line was in use as a text on discipline at an early date. Legge reads 'if these be not good'.",
+      "src": [
+        "Shuowen Jiezi, 臣部",
+        "Zuozhuan, Duke Xuan year 12"
+      ]
+    },
+    "xiong": {
+      "kind": "gap",
+      "title": "凶: Out of Accord",
+      "body": "凶 is our 'out of accord'. The Shuowen defines it as 惡也 and explains the form as ground that has caved in. Legge writes 'evil': 'If these be not good, there will be evil.' In English that word makes a moral power of what is a description. 凶 says that an act goes against the way the time is moving, and that harm follows as a result and not as a punishment. This hexagram says 凶 three times: for an army that sets out in disorder, for an army that carts corpses, and for a command that is divided. All three are failures of unity. None is a sin.",
+      "src": [
+        "Shuowen Jiezi, 凶部"
+      ]
+    },
+    "zhong-center": {
+      "kind": "position",
+      "title": "One Firm Line",
+      "body": "This hexagram has a single firm line, at the second place, and five open lines. Wang Bi states a rule for such figures: the one governs the many. The second place is the center of the lower trigram, and so the 彖 says 剛中而應, 'firm, central, and answered'. The answer comes from the open fifth line, the ruler's place. The commander is firm and below, in the field. The ruler is open and above, at court. 在師中 can be read as 'in the middle of the army' and as 'in the army, keeping to the center'. Hexagram 8 moves the one firm line up to the fifth place."
+    },
+    "ximing": {
+      "kind": "history",
+      "title": "王三錫命: The King Confers the Charge",
+      "body": "錫 is written with the metal radical and stands for 賜, 'to bestow'. 命 is a command, and in Zhou court language a formal charge: the king's appointment of a person to an office, read aloud and recorded. Many Western Zhou bronze vessels were cast to record such a ceremony. They list the charge and the gifts that came with it. 三 is 'three times', and it may mean 'again and again'. Legge writes that the king 'has thrice conveyed to him the orders (of his favour)'. The line shows where a commander's power comes from. It is given. The same verb gives the belt in the top line of hexagram 6."
+    },
+    "yushi": {
+      "kind": "gap",
+      "title": "輿尸: Carting Corpses",
+      "body": "輿 is the box of a cart, and as a verb 'to carry by cart'. The Shuowen defines 尸 as 陳也, 'laid out', and says the form shows a body lying down. The plain reading is a cart loaded with the dead. A second reading is old. Song commentators took 輿 as 'the many' and 尸 as 'to be in charge', and read 'many are in command'. A third takes 尸 as the tablet or the person that stood for a dead ancestor in a rite, carried to war in a cart, as the Shiji says King Wu carried his father's tablet. We render the first. All three show an army whose center is no longer a living commander.",
+      "src": [
+        "Shuowen Jiezi, 尸部"
+      ]
+    },
+    "legge-note": {
+      "kind": "legge",
+      "title": "Legge's 'Inefficient Leaders'",
+      "body": "Legge renders line three: 'the host may, possibly, have many inefficient leaders. There will be evil.' In line five the younger men '(idly occupy offices assigned to them)'. There are no corpses in his English. He follows the Song reading of 輿尸 as 'many in charge', and adds 'inefficient' and 'idly' to make it work. The choice is learned, and it keeps the unity of command as the theme. It also removes the one image in the hexagram that shows what war costs. His 'firmness and correctness' for 貞 in the judgment turns a divination about a campaign into a test of the general's morals."
+    },
+    "zuoci": {
+      "kind": "history",
+      "title": "左次: Camping on the Left",
+      "body": "The Shuowen glosses 次 as 不前, 'not going forward'. The Zuozhuan gives the army's own terms: one night's halt is a 舍, two nights is a 信, and more than two is a 次. So 次 is a camp of several days. 左 is 'left'. Why the left is not certain. It is commonly explained as a move back or to the side, away from the line of advance, and Legge writes simply 'in retreat'. Some readers recall that Zhou armies had left, center, and right divisions. The line is clear in its verdict. An army that stops and camps carries no fault.",
+      "src": [
+        "Shuowen Jiezi, 欠部",
+        "Zuozhuan, Duke Zhuang year 3"
+      ]
+    },
+    "tianqin": {
+      "kind": "image",
+      "title": "田有禽: Game in the Field",
+      "body": "田 is a field of crops. It is also a hunt, since the Zhou hunted over farmland and used the hunt to train troops. 禽 is game, birds and beasts together, and as a verb it is 'to catch'. So the phrase has two pictures. Wild animals are in the crops and must be driven out: a just cause for arms. Or there is game on the hunting ground, and the season to take it has come. Legge writes 'birds in the fields, which it will be advantageous to seize (and destroy)'. Both pictures make the same point about the open fifth line. The ruler does not go looking for war. Something has come into the field."
+    },
+    "zhiyan": {
+      "kind": "gap",
+      "title": "利執言: Seize and Question",
+      "body": "執 is to seize and hold, and it is the usual word for taking a prisoner. 言 is 'words' or 'to speak'. The two together are hard. The commentary tradition reads 'to hold to one's words': to declare the charge against the offender before attacking. Others take 言 as an empty particle and read only 'fitting to seize them', as Legge does. Bronze Age readings point to a phrase in bronze inscriptions for taking captives to be questioned, and read the same here. We write 'seize and question', which follows the last and stays close to the two characters. On any reading, the act is limited and has a cause, and it carries no fault."
+    },
+    "sons": {
+      "kind": "gap",
+      "title": "長子 and 弟子: Elder and Younger",
+      "body": "長子 is the eldest son, the heir. 弟子 is 'younger-brother son': a younger son, and later the common word for a disciple. The small image explains the first by position: 以中行也, 'he acts from the center', which points to the firm second line. It says of the second: 使不當也, 'the appointment does not fit'. Legge reads many younger men who idle in office. The Chinese sets two short clauses side by side and adds no 'if' and no 'but'. One leads. One carts the dead. The line does not rank elder over younger as persons. It shows an army with two heads, and the result."
+    },
+    "zhenxiong": {
+      "kind": "gap",
+      "title": "貞凶: Steady, and Out of Accord",
+      "body": "貞凶 is a set pair, the reverse of 貞吉. 貞 is 'to hold steady', and in the oldest sense 'to divine'. Bronze Age readings take the pair as 'the divination: ominous'. Legge writes 'however firm and correct he may be, there will be evil'. His version shows the problem that the old moral reading has here: how can correctness end badly? Our terms answer it more simply. To hold a course steady is not always in accord. When the command is split, holding on is the wrong act for the time. 貞 is not a virtue. It is an act, and it has its moments."
+    },
+    "dajun": {
+      "kind": "history",
+      "title": "大君: The Great Lord",
+      "body": "君 is a lord, one who gives orders. The character is commonly explained as a hand that holds a staff (尹) over a mouth (口). 大君 is 'the great lord': the king, the one above the lords of the domains. The term comes in three hexagrams, here and in 10 and 19. The line does not use 王, 'the king', as line two does. Some readers see only a change of word, and some see the king in his role as giver of commands. 有命 is 'has a command' or 'holds the mandate'. The 命 that was conferred three times in line two is now given out to others. The cycle of the charge closes."
+    },
+    "kaiguo": {
+      "kind": "history",
+      "title": "開國承家: After the War",
+      "body": "開 is to open, and 開國 is to found a domain. 承 is to receive from above and carry on, and 家 is a noble house with its lands. After the conquest of the Shang, the Zhou kings sent kinsmen and allies to found domains across the north China plain, and confirmed great families in their holdings. The top line describes that settlement. Legge writes of 'rulers of states' and 'the headship of clans'. The phrase shows what the hexagram takes an army to be for. Its end is a set of settled places. The line treats the victory as the means to that end. Hexagram 8 begins from there."
+    },
+    "xiaoren": {
+      "kind": "gap",
+      "title": "小人勿用: The Small Person",
+      "body": "小人 is 'small person'. In the Western Zhou it meant a commoner, a person of no rank. Later it meant a person of narrow view, the opposite of the cultivated one. 勿用 is 'do not use', a direct instruction with no subject. The same four characters stand in hexagram 63, also after a war. Legge writes 'small men should not be employed'. Two readings follow from the two senses. Do not give domains to commoners who fought well: a rule of rank. Or: do not give lasting power to the narrow view that war rewards. The small image takes the second: 必亂邦也, 'it is sure to bring the land to disorder'. The narrow view is in anyone."
+    },
+    "tuan": {
+      "kind": "wings",
+      "title": "The 彖: Poison for the World",
+      "body": "This is the Ten Wings layer. The 彖 says that one who can make the many correct 'can be king'. Then it uses a hard word: 以此毒天下，而民從之, 'with this one 毒 the world, and the people follow'. 毒 is poison. Commentators soften it. Wang Bi reads it as 'to put to hard service'. Others read 'to govern' or 'to cure', as a strong drug cures. The plain sense stays in the character. The Wing that defends just war also calls war a poison given to the world, which the people accept only when the cause and the leader are right. The Zhouyi lines say less, and they show the carts."
+    },
+    "pair": {
+      "kind": "pair",
+      "title": "師 and 比: Army and Alliance",
+      "body": "Turn this hexagram upside down and it becomes hexagram 8, 比, the standing side by side. Each has one firm line and five open lines. Here the firm line is below, at the second place: a commander among the troops. There it is above, at the fifth place: a king to whom others come. An army binds people by order and for a time. An alliance binds them by nearness and by choice. Each leads to the other. The top line of this hexagram founds the domains that hexagram 8 gathers. A second pair runs inside the figure: the ruler who charges and the commander who acts. The text gives accord to neither alone. It gives it to the answer between them."
+    }
+  },
+  "lenses": {
+    "ground": "This is the Zhou army as the diviners knew it. Farmers are called up from the fields under their lords. The host sets out to the sound of the [[pitch-pipes|lv]]. A commander stands in the middle of it, and the king sends him a charge, three times. Carts bring back the dead. The army halts and camps for some days. There is game in the fields, and captives are taken. One son leads and one comes home with corpses. At the end the great lord hands out domains. The judgment is a divination before a campaign: it accords, if the leader is a person of weight. [[Legge's version|legge-note]] has no corpses in it.",
+    "flow": "The moment follows Dispute. A claim that words could not settle has become a matter for arms. The process in the lines is a whole campaign, from first order to last settlement. It begins with tuning. It finds its center in line two. It passes through the worst outcome in line three and a halt in line four. In line five the cause is named and the command is split. In line six the army is dissolved into land and households. The Great Image shows the before and the after as one state: water in the earth. The army rises from the people and goes back into them. Turned over, it becomes its [[pair|pair]], hexagram 8.",
+    "inner": "A person has an army too: many drives, fears, and skills that do not move as one. The hexagram does not say to defeat them. It asks what stands in the middle. The second line is a center that is firm, placed low, and in contact with all the rest. The fifth line is the open place that gives the charge and does not do the fighting. When the center is lost, the line says 'carts corpses': effort that returns with dead weight. The [[Great Image|rongmin]] gives the daily practice, which is not discipline. It is to hold and to feed the many in oneself, so that there is water when it is needed.",
+    "relating": "The hexagram is a study of delegated authority. The one who decides and the one who acts are two people, and both must know it. The king confers the charge clearly and more than once, and then leaves the commander in the middle of the work. Line five shows the failure: two people sent to lead one task. The first line gives the rule for any shared effort. Agree on the order before setting out. The last line gives the rule for the end. The qualities that win a hard fight are not the ones to build on afterward. Reward them, and do not make them the foundation. The [[彖|tuan]] calls even a just campaign a poison.",
+    "practice": "Take one task that involves several people or several parts of your week. Before you start, do what the first line says: set the pitch. Write down, in two lines, the order of work and who decides. Check that there is one center and not two. Midway, stop for a set time, as the fourth line camps, and look at the cost so far. When the task is done, give thanks to whatever drove it hard, and decide what will hold the result in ordinary days."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "師或輿尸",
+      "body": "Legge writes that 'the host may, possibly, have many inefficient leaders', and in line five that younger men '(idly occupy offices assigned to them)'. He follows the Song masters, who read 輿 as 'the many' and 尸 as 'to preside'. The reading keeps one theme through the hexagram, the unity of command, and it has good authority. It also takes the corpses out of the only hexagram about war. A reader of his version would not know that the plain sense of the two characters is a cart and the dead."
+    },
+    {
+      "who": "lynn",
+      "on": "丈人",
+      "body": "Lynn translates the text with Wang Bi's commentary. Wang Bi explains 丈人 as a name for a person who is stern and dignified, and says that an army led without such a person falls into disorder. His reading puts the weight on the firm second line: one who is strong and central, trusted by the ruler above, and so able to command the many open lines. This sees the hexagram as a structure of one and many. It does not discuss the reported old variant 大人, or the diviner's use of 貞."
+    },
+    {
+      "who": "rutt",
+      "on": "輿尸 and 執言",
+      "body": "Bronze Age readings, such as Rutt's and Kunst's, read the war scenes as plainly as they can: carts that carry corpses, an army that camps, captives seized for questioning, as bronze inscriptions record after a victory. Some also consider that 尸 may be the ancestral tablet carried on campaign. This reading sees the Western Zhou army in the field and restores the cost of war to the text. It sets aside the Wings' whole theory of the just army and of the one firm line that governs five, which is how the hexagram was read in every later age."
+    }
+  ],
+  "questions": [
+    {
+      "id": "one-center",
+      "claim": "Many people can act as one only when there is a single center that stands in the middle of them.",
+      "prompts": [
+        "Do you agree or disagree? Find one case from your own life.",
+        "Where does your view come from: a good leader you followed, or a bad one you had to obey?",
+        "Hold the opposite view for a minute, in the voice of hexagram 8: people hold together by standing side by side, and no one needs to command. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "no-fault-is-the-most",
+      "claim": "The most that can be said for any use of force is that it carries no fault.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Recall a time you used force of some kind: a hard decision, a raised voice, a rule imposed. Was it without fault?",
+        "Hold the opposite view for a minute: some fights are good, and winning them is in accord at the source. What arises?",
+        "What in your history makes force feel safe to you, or never safe?"
+      ]
+    },
+    {
+      "id": "winning-and-holding",
+      "claim": "What wins a struggle is not what should hold the peace that follows.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Which part of you gets things done under pressure? What happens when it runs the quiet days too?",
+        "Hold the opposite view for a minute: those who fought have earned the right to rule. What arises?",
+        "After your last hard effort, what did you put in charge?"
+      ]
+    }
+  ],
+  "chars": {
+    "師": {
+      "senses": [
+        "an army, a host; the name of hexagram 7",
+        "the multitude",
+        "a master, a teacher; a title of officers"
+      ],
+      "parts": [
+        {
+          "c": "𠂤",
+          "m": "left side; commonly explained as a mound, or a sign for a mass of people"
+        },
+        {
+          "c": "帀",
+          "m": "to go all around, to encircle"
+        }
+      ],
+      "story": "The Shuowen gives the size of the unit and reads the parts as 'surrounded on all sides' and 'many'. In Western Zhou bronze inscriptions 師 is also a title borne by officers of the king. The sense 'teacher' grew from the one who leads and trains. The modern words for teacher (老師) and for an army division (師) still share the character.",
+      "shuowen": "二千五百人爲師。",
+      "shuowenEn": "Two thousand five hundred men make a 師."
+    },
+    "律": {
+      "senses": [
+        "the pitch-pipes; a musical pitch",
+        "a standard, a rule, a law",
+        "a form of regulated verse (later)"
+      ],
+      "parts": [
+        {
+          "c": "彳",
+          "m": "a step, to go"
+        },
+        {
+          "c": "聿",
+          "m": "a hand holding a brush; also the sound"
+        }
+      ],
+      "story": "The Shuowen's gloss is 'to spread evenly'. Twelve pipes of fixed length gave the twelve pitches, and measures of length and volume were tied to them. So the word for a musical pitch became the word for law. In the first line, an army that sets out by the 律 is in tune and under rule in one word.",
+      "shuowen": "均布也。从彳聿聲。",
+      "shuowenEn": "To spread evenly. From 彳; 聿 gives the sound."
+    },
+    "尸": {
+      "senses": [
+        "a corpse (later written 屍)",
+        "the one who sits for the dead ancestor at a sacrifice",
+        "to lay out; (old gloss) to preside"
+      ],
+      "parts": [
+        {
+          "c": "尸",
+          "m": "a single form: a body lying or seated"
+        }
+      ],
+      "story": "The Shuowen says the form shows a lying body. In Zhou ancestral rites a living descendant sat motionless in the place of the dead ancestor and received the offerings; that person was also called the 尸. The word for the dead and the word for the one who represents them are the same. In this hexagram the carts carry it.",
+      "shuowen": "陳也。象臥之形。",
+      "shuowenEn": "Laid out. It shows the form of one lying down."
+    },
+    "丈": {
+      "senses": [
+        "a measure of length: ten 尺 (spans)",
+        "to measure land",
+        "an elder (in 丈人); a husband (in 丈夫)"
+      ],
+      "parts": [
+        {
+          "c": "十",
+          "m": "ten"
+        },
+        {
+          "c": "又",
+          "m": "a hand"
+        }
+      ],
+      "story": "A hand holds the number ten. The Shuowen gives only the measure. 丈夫, 'a ten-span fellow', is the old word for a grown man, and 丈人 is a man of full measure and years. The judgment uses the word once, for the one under whom an army is in accord.",
+      "shuowen": "十尺也。从又持十。",
+      "shuowenEn": "Ten spans. From a hand holding ten."
+    }
+  }
+}

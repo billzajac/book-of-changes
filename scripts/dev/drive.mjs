@@ -1,0 +1,49 @@
+// Dev only: drive headless Chrome over CDP at phone size. Usage:
+//   node scripts/dev/drive.mjs <url> <outdir> '<json steps>'
+// steps: [{"eval":"js"}, {"wait":ms}, {"shot":"name"}]
+import { spawn } from 'node:child_process';
+import { writeFileSync, mkdirSync } from 'node:fs';
+
+const [url, out, stepsJson] = process.argv.slice(2);
+const steps = JSON.parse(stepsJson || '[]');
+mkdirSync(out, { recursive: true });
+const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const port = 9300 + Math.floor(Math.random() * 500);
+const proc = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${port}`, '--disable-gpu', '--hide-scrollbars', `--user-data-dir=/tmp/boc-chrome-${port}`, 'about:blank'], { stdio: 'ignore' });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let ws;
+for (let i = 0; i < 50; i++) {
+  try { const list = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); const pg = list.find((t) => t.type === 'page'); if (pg) { ws = new WebSocket(pg.webSocketDebuggerUrl); break; } } catch { /* starting */ }
+  await sleep(200);
+}
+await new Promise((r) => ws.addEventListener('open', r));
+let id = 0; const pending = new Map(); const logs = [];
+ws.addEventListener('message', (m) => {
+  const d = JSON.parse(m.data);
+  if (d.id && pending.has(d.id)) { pending.get(d.id)(d); pending.delete(d.id); }
+  if (d.method === 'Runtime.exceptionThrown') logs.push(`EXCEPTION ${d.params.exceptionDetails.exception?.description || d.params.exceptionDetails.text}`);
+  if (d.method === 'Runtime.consoleAPICalled' && ['error', 'warning'].includes(d.params.type)) logs.push(`console.${d.params.type}: ${d.params.args.map((a) => a.value ?? a.description).join(' ')}`);
+});
+const send = (method, params = {}) => new Promise((r) => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
+await send('Runtime.enable');
+await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+await send('Emulation.setTouchEmulationEnabled', { enabled: true });
+await send('Page.enable');
+await send('Page.navigate', { url });
+await sleep(1500);
+for (const s of steps) {
+  if (s.wait) await sleep(s.wait);
+  if (s.eval) { const r = await send('Runtime.evaluate', { expression: s.eval, awaitPromise: true, returnByValue: true }); if (r.result?.result?.value !== undefined) console.log('eval →', JSON.stringify(r.result.result.value)); if (r.result?.exceptionDetails) console.log('eval error', r.result.exceptionDetails.exception?.description); }
+  if (s.shot) {
+    const full = s.full !== false;
+    let clip;
+    if (full) { const m = await send('Page.getLayoutMetrics'); const h = Math.min(6000, Math.ceil(m.result.cssContentSize.height)); clip = { x: 0, y: 0, width: 390, height: h, scale: 1 }; }
+    const r = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: full, ...(clip ? { clip } : {}) });
+    writeFileSync(`${out}/${s.shot}.png`, Buffer.from(r.result.data, 'base64'));
+    console.log('shot', s.shot);
+  }
+}
+const ov = await send('Runtime.evaluate', { expression: 'document.documentElement.scrollWidth', returnByValue: true });
+console.log('scrollWidth', ov.result.result.value, '(viewport 390)');
+if (logs.length) console.log(logs.join('\n'));
+ws.close(); proc.kill();

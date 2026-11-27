@@ -1,0 +1,440 @@
+{
+  "n": 8,
+  "name": {
+    "zh": "比",
+    "py": "bǐ",
+    "en": "Side by Side",
+    "literal": "two people close together; to stand beside, to join with; to compare; classically read bì"
+  },
+  "title": "Water on the Earth",
+  "moment": "One firm line in the center above, and five open lines turn toward it: after the army, people draw near one another, and the nearness has its hour.",
+  "judgment": {
+    "zh": "吉。原筮元永貞，无咎。不寧方來，後夫凶。",
+    "gloss": {
+      "0": "in accord",
+      "2": "a source, a spring; again; to trace to the root",
+      "3": "to divine with yarrow stalks",
+      "4": "source; first; great",
+      "5": "long, lasting",
+      "6": "to hold steady; to divine",
+      "8": "there is no",
+      "9": "fault",
+      "11": "not",
+      "12": "at rest, at peace",
+      "13": "a region, an outlying land; just now",
+      "14": "to come",
+      "16": "behind, late",
+      "17": "man, fellow",
+      "18": "out of accord"
+    },
+    "rendering": [
+      "[[In accord.|ji-xiong]]",
+      "",
+      "[[The casting, once more|yuanshi]]:",
+      "[[source, lasting, steady|yuan-yong-zhen]].",
+      "[[No fault.|wujiu]]",
+      "",
+      "[[The unsettled lands come.|buning]]",
+      "[[The one who comes late|houfu]]: out of accord."
+    ]
+  },
+  "image": {
+    "zh": "地上有水，比；先王以建萬國，親諸侯。",
+    "rendering": [
+      "[[Water on the earth|image]]: [[side by side|bi-name]].",
+      "So [[the early kings|xianwang]] set up the ten thousand states",
+      "and [[kept the lords close|qin]]."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初六",
+      "zh": "有孚，比之，无咎。有孚盈缶，終來有它，吉。",
+      "gloss": {
+        "0": "there is",
+        "1": "trust; a pledge; (Bronze Age) captives",
+        "3": "to stand beside, to join with",
+        "4": "it, them",
+        "6": "there is no",
+        "7": "fault",
+        "9": "there is",
+        "10": "trust",
+        "11": "to fill, full",
+        "12": "a plain clay jar",
+        "14": "in the end",
+        "15": "to come",
+        "16": "there is",
+        "17": "something else; a snake",
+        "19": "in accord"
+      },
+      "rendering": [
+        "There is [[trust|fu]]: standing beside.",
+        "No fault.",
+        "Trust [[fills the clay jar|fou]].",
+        "In the end [[something else comes|youta]].",
+        "In accord."
+      ],
+      "comment": "The first line is open and at the bottom, far from the firm line at the fifth place, and its own partner at the fourth is open too. It has nothing to offer but the bond itself. The line says 'trust' twice. The image is the plainest vessel in a Zhou house, full to the brim. Then the line adds a surprise: in the end something other arrives. The nearness that begins with nothing but trust brings more than was sought."
+    },
+    {
+      "label": "六二",
+      "zh": "比之自內，貞吉。",
+      "gloss": {
+        "0": "to stand beside",
+        "1": "it, them",
+        "2": "from",
+        "3": "inside, within",
+        "5": "to hold steady; to divine",
+        "6": "in accord"
+      },
+      "rendering": [
+        "Standing beside, [[from within|nei-wai]].",
+        "Holding steady: in accord."
+      ],
+      "comment": "The second line is open, central in the lower trigram, and in its own kind of place. It answers directly to the firm fifth line: an open center below and a firm center above. This is the nearness that does not have to move. It comes from inside, from the inner trigram and from the middle. The small image says that it does not lose itself. To stand beside another from one's own center is in accord."
+    },
+    {
+      "label": "六三",
+      "zh": "比之匪人。",
+      "gloss": {
+        "0": "to stand beside",
+        "1": "it, them",
+        "2": "not; (as 非) wrong",
+        "3": "person, people"
+      },
+      "rendering": [
+        "Standing beside [[the wrong people|feiren]]."
+      ],
+      "comment": "The third line is open, in a firm place, off center, at the top of the lower trigram. Its neighbors above and below are open, and its partner at the top is open as well. It has drawn near, and there is no one firm to be near to. The line is four characters and has no verdict. It does not say what follows. The small image answers with feeling and not with a judgment: is this not a hurt?"
+    },
+    {
+      "label": "六四",
+      "zh": "外比之，貞吉。",
+      "gloss": {
+        "0": "outside, outward",
+        "1": "to stand beside",
+        "2": "it, them",
+        "4": "to hold steady; to divine",
+        "5": "in accord"
+      },
+      "rendering": [
+        "[[Outward|nei-wai]], standing beside.",
+        "Holding steady: in accord."
+      ],
+      "comment": "The fourth line is open, in an open place, and it touches the firm fifth line from just below. It has crossed into the outer trigram. Its nearness goes outward and upward, to the one firm line. The verdict is the same as for line two. The two lines are a pair inside the hexagram. One joins from within, and one joins by going out. The text gives accord to both and does not rank the two ways."
+    },
+    {
+      "label": "九五",
+      "zh": "顯比。王用三驅，失前禽，邑人不誡，吉。",
+      "gloss": {
+        "0": "bright, manifest, in the open",
+        "1": "to stand beside",
+        "3": "king",
+        "4": "to use",
+        "5": "three",
+        "6": "to drive horses or game; a drive in the hunt",
+        "8": "to lose, to let go",
+        "9": "in front, ahead",
+        "10": "game, birds and beasts",
+        "12": "town",
+        "13": "people",
+        "14": "not",
+        "15": "to warn, to put on guard",
+        "17": "in accord"
+      },
+      "rendering": [
+        "[[Standing beside, in the open.|xianbi]]",
+        "The king uses [[beaters on three sides|sanqu]]",
+        "and loses the game in front.",
+        "The townspeople [[are not put on guard|bujie]].",
+        "In accord."
+      ],
+      "comment": "The [[fifth line|fifth]] is the one firm line: central, in its own kind of place, in the ruler's seat. All the open lines turn to it. The line shows how such a center holds others. It is done in plain view. The picture is a royal hunt that closes three sides and leaves the fourth open. What runs off ahead [[is let go|shiqin]]. The people of the town feel no alarm. The center does not chase."
+    },
+    {
+      "label": "上六",
+      "zh": "比之无首，凶。",
+      "gloss": {
+        "0": "to stand beside",
+        "1": "it, them",
+        "2": "there is no",
+        "3": "head; a beginning; a leader",
+        "5": "out of accord"
+      },
+      "rendering": [
+        "Standing beside, [[with no head|wushou]].",
+        "Out of accord."
+      ],
+      "comment": "The top line is open and stands above the firm line, at the end of the hexagram. It is the latecomer of the judgment. When the others drew near, this one held off, and now the time for joining has passed. The line says the nearness has no head. It can mean no leader, and it can mean no beginning. The small image takes the second sense and turns it: with no beginning, there is nowhere to end."
+    }
+  ],
+  "notes": {
+    "bi-name": {
+      "kind": "etymology",
+      "title": "比: Two People, Close",
+      "body": "The Shuowen defines 比 as 密也, 'close, dense'. Then it explains the form by a pair of characters: 二人爲从，反从爲比, 'two people make 从 (to follow); 从 turned around makes 比'. In 从, one person walks behind another. In 比, the same two figures face the other way and stand together. So the dictionary itself sets following and standing beside as a pair. The 彖 glosses the name as 輔, 'to support', like the side-poles of a cart. English names for the hexagram choose 'union', 'alliance', 'closeness', 'holding together'. We write 'side by side' to keep the two figures.",
+      "src": [
+        "Shuowen Jiezi, 比部"
+      ]
+    },
+    "ji-xiong": {
+      "kind": "gap",
+      "title": "吉 First, 凶 Last",
+      "body": "This is the only judgment in the book that opens with the bare word 吉. It also closes with 凶. 吉 is our 'in accord', and 凶 is 'out of accord'. Legge writes 'there is good fortune' and 'it will be ill'. Those words make luck of the first and a penalty of the second. The judgment says something more exact. To draw near is in accord. And the same act, done late, is out of accord. Nothing in the act has changed. Only the time has. The Shuowen explains the form of 凶 as ground that has caved in. The one who comes late arrives where the ground no longer holds.",
+      "src": [
+        "Shuowen Jiezi, 凶部"
+      ]
+    },
+    "yuanshi": {
+      "kind": "gap",
+      "title": "原筮: The Casting, Again",
+      "body": "筮 is to divine with yarrow stalks. This is one of two judgments that name the act; the other is in hexagram 4. 原 is the hard word. It is a spring or a source, and so 'original'. It is 'to trace to the root, to examine'. And an old gloss gives 'again, a second time'. So 原筮 is 'the original casting', or 'examine by casting', or 'cast once more'. Legge joins two of these and adds a person: 'let (the principal party intended in it) re-examine himself, (as if) by divination'. Hexagram 4 said that a second casting muddies the answer. Here, before a bond is made, a second look at the root is without fault."
+    },
+    "yuan-yong-zhen": {
+      "kind": "gap",
+      "title": "元永貞: Three Words",
+      "body": "The three characters are: source, long, steady. 元 is the first word of the book. 永貞, 'steadiness that lasts', is what the seventh statement of hexagram 2 calls fitting. The three stand together in only one other place, the fifth line of hexagram 45, the gathering. Legge takes them as three tests of a leader's virtue: 'great, unintermitting, and firm'. Bronze Age readings take them as a diviner's formula: a first-rate result for a long-range divination. We set the three words down bare. They say what a nearness needs, if it is to be without fault: it starts at the source, it lasts, and it holds."
+    },
+    "wujiu": {
+      "kind": "gap",
+      "title": "无咎: No Fault",
+      "body": "咎 is blame or harm that comes back from an act. The Shuowen glosses it as 災也, 'calamity', and analyzes it as a person and 各, 'each', where each goes against the other. That is the opposite of 比. 无咎 says that no such harm comes back. Legge writes 'no error'. In this judgment the phrase follows the casting and its three words. In line one it follows the first act of standing beside. To join with others is the act where blame is most feared: one may choose badly, and be bound. The text says twice, early, that it carries no fault.",
+      "src": [
+        "Shuowen Jiezi, 人部"
+      ]
+    },
+    "buning": {
+      "kind": "history",
+      "title": "不寧方來: The Unsettled Lands",
+      "body": "方 in Shang and Zhou usage is an outlying land and its people: the oracle bones name many such 方 on the borders. 寧 is 'at rest'. So 不寧方 is commonly explained as 'the lands not at peace', the border peoples who have not submitted, and the phrase says that they now come to court. The Shuowen preserves a related term. Under the word for the archery target it quotes a ritual curse on 不寕矦, 'lords who are not at rest', those who do not attend the king. The commentary tradition reads the words another way: 'those not at ease then come'. Legge follows it. Both readings show people drawn in from the edge.",
+      "src": [
+        "Shuowen Jiezi, 矢部"
+      ]
+    },
+    "houfu": {
+      "kind": "gap",
+      "title": "後夫凶: The One Who Comes Late",
+      "body": "後 is 'behind' and 'late'. 夫 is a man, a fellow. 後夫 is 'the late man', and the phrase is found only here. Readers have often set beside it an old story from the Guoyu. The sage-king Yu called the lords to an assembly at Mount Kuaiji. One of them, Fangfeng, came late, and Yu had him killed. The story may not be what the line first meant. It shows how the line was heard: a gathering has an hour, and after it the door is shut. In hexagram 2 the one who went behind found a lead. Here the one behind is out of accord. The same word turns with the time."
+    },
+    "image": {
+      "kind": "image",
+      "title": "Water on the Earth",
+      "body": "The lower trigram is earth (坤): three open lines. The upper trigram is water (坎): a firm line between two open lines. The Great Image reads a landscape: water lying on the ground. Water on earth has no gap in it. It soaks in, it runs together, and it fills every low place. Earth and water are the two things that cling most closely. In hexagram 7, the inverse of this one, the water was inside the earth and unseen. Here it is on the surface. The trigram of water is also danger in the Wings. Nearness is shown with its risk inside it."
+    },
+    "xianwang": {
+      "kind": "wings",
+      "title": "先王: The Early Kings",
+      "body": "This is the Ten Wings layer. Fifty-three of the Great Images speak of the 君子, the cultivated one. This is the first of seven that say 先王, 'the former kings', the founders whose acts became the model. The choice fits. To set up states and bind their lords is not something a private person does. It also puts the image in the past: this is what was done, at the founding. The words 建萬國 echo 建侯, 'to set up lords', in hexagram 3, and the founding of domains at the end of hexagram 7. The Wing reads the hexagram as the peace that an army's work is for."
+    },
+    "qin": {
+      "kind": "gap",
+      "title": "親諸侯: Keeping the Lords Close",
+      "body": "親 is kin: one's parents, one's own people. As a verb it is 'to treat as kin, to be close to'. 諸侯 are the many lords of the domains. The Zhou order rested on this verb. The king sent out brothers, sons, and in-laws to hold the land, and then kept the tie warm with visits, gifts, feasts, and marriages. Legge writes 'maintained an affectionate relation to the various princes'. The image does not say 'ruled' or 'commanded'. Hexagram 7 held people by order. This one holds them as water holds to ground: by contact. A bond of this kind needs constant tending, or the lords become 'unsettled lands'."
+    },
+    "fu": {
+      "kind": "gap",
+      "title": "有孚: There Is Trust",
+      "body": "The Shuowen gives 孚 two senses: a bird that broods its eggs, and 信, 'trust'. Legge writes 'sincerity', a quality inside one person. Bronze Age readings take 孚 as the word later written 俘, 'captives'. Then the first line reads: 'there are captives; join with them', and the jar is filled as an offering. We write 'trust'. A pledge, a captive, and a brooded egg are all bonds that hold over time. The phrase 有孚 comes twice in this one line, and the line is the longest in the hexagram. The first step toward others gets the most words."
+    },
+    "fou": {
+      "kind": "etymology",
+      "title": "缶: The Clay Jar",
+      "body": "The Shuowen defines 缶 as 瓦器, 'a vessel of fired clay', used to hold wine. It adds that the people of Qin beat it to keep time when they sang. It was the common pot of a Zhou house: unglazed, round, without ornament. Bronze was for the ancestors and the court. Clay was for every day. 盈 is to fill a vessel to the top. So the image of trust in this line is an ordinary jar, full. Legge turns the jar into a figure of speech for the breast. The Chinese gives the object. The same jar is beaten as a drum in hexagram 30.",
+      "src": [
+        "Shuowen Jiezi, 缶部"
+      ]
+    },
+    "youta": {
+      "kind": "etymology",
+      "title": "有它: Something Else, or a Snake",
+      "body": "The Shuowen defines 它 as 虫也, a snake, and tells a story: 上古艸居患它，故相問無它乎, 'in high antiquity people lived in the grass and feared snakes, so they asked each other: no snake?' From that greeting 它 came to mean 'other, something else', and 有它 came to mean an unforeseen trouble. In hexagram 28 the phrase is followed by 'a narrowing'. Here it is followed by 吉, 'in accord'. So the small image reads 有它吉 as one phrase: accord from another quarter. The line keeps the old double sense. What trust draws in at the end is the thing that was not planned, and here it accords.",
+      "src": [
+        "Shuowen Jiezi, 它部"
+      ]
+    },
+    "nei-wai": {
+      "kind": "position",
+      "title": "內 and 外: From Within, Going Out",
+      "body": "The lower trigram of a hexagram is called the inner (內) and the upper the outer (外). Line two is at the center of the inner trigram, and its line says 自內, 'from within'. Line four is the first line of the outer trigram, and its line says 外, 'outside'. Both get the same verdict: 貞吉. The words also have a plain sense. One can join another from one's own center, without moving. And one can go out to the other. The small image of line two adds 不自失也, 'the self is not lost'. The small image of line four says it follows the one above. Neither way is called the better."
+    },
+    "feiren": {
+      "kind": "gap",
+      "title": "比之匪人: No Verdict",
+      "body": "匪 is 'not', and stands for 非, 'wrong'. 匪人 is 'not the people': not the right ones, or, in a stronger reading, people who are not humane. The same two characters are in the judgment of hexagram 12. Legge writes 'such as ought not to be associated with'. The line stops there. It has no 凶 and no 吝, and that silence is rare in the Zhouyi. An early edition is reported to have added 凶 at the end, which shows that readers felt the gap. The received text leaves it open. The small image does not judge either: 不亦傷乎, 'is that not a wound?'"
+    },
+    "xianbi": {
+      "kind": "etymology",
+      "title": "顯比: In the Open",
+      "body": "The Shuowen defines 顯 as 頭明飾也, 'a bright ornament of the head'. The character has the head (頁) on the right. From something that shines on the head come the senses 'visible', 'manifest', 'illustrious'. 顯比 is found only in this line. Legge writes 'the most illustrious instance of seeking union'. We write 'in the open'. The nearness of the fifth line is not arranged in private and not forced. Anyone can see how it is done, and anyone can leave by the open side. The word also answers the last line of the hexagram. There the nearness has no head. Here it wears its sign on the head.",
+      "src": [
+        "Shuowen Jiezi, 頁部"
+      ]
+    },
+    "sanqu": {
+      "kind": "history",
+      "title": "王用三驅: The Three-Sided Hunt",
+      "body": "The line reads 王用三驅. Some copies write the last character 敺, an old form of the same word, with 攴, a striking hand, in place of the horse. The Shuowen defines 驅 as 馬馳也, 'horses at a gallop': to drive. The phrase is commonly explained by a rule of the royal hunt. Beaters and chariots closed in from three sides, and the fourth side was left open. A ritual text, the Liji, states the principle: 天子不合圍, 'the Son of Heaven does not close the ring'. Some readers take 三驅 instead as three drives, three passes at the game. On either reading the king hunts with restraint. The hunt was the Zhou model of ordered force, and this line uses it as the model of how a center gathers.",
+      "src": [
+        "Shuowen Jiezi, 馬部",
+        "Liji, Wangzhi"
+      ]
+    },
+    "shiqin": {
+      "kind": "gap",
+      "title": "失前禽: The Game Ahead Is Lost",
+      "body": "失 is 'to lose' and 'to let slip'. 前禽 is the game in front. The verb does not say whether the loss is chosen. Legge reads a choice: 'allowing the escape of all the animals before him'. The small image explains with four words: 舍逆取順, 'it lets go those that go against and takes those that go along'. Commentators differ on which animals are meant, those that flee or those that charge. The point for the hexagram is clear in both cases. Those who turn away are not pursued. A nearness that is 'in the open' has an open side, and it counts the ones who leave as no loss."
+    },
+    "bujie": {
+      "kind": "gap",
+      "title": "邑人不誡: The Townspeople Are Not Warned",
+      "body": "邑人 are the people of the town. The Shuowen defines 誡 as 敕也: to warn, to give a strict order. So 不誡 is 'not warned'. Three readings are common. The people are not frightened by the hunt, since it does not turn on them. The people are not given orders, since they join in without them. Or, as Legge has it, the people 'do not warn one another' to stop the game from escaping. The small image says 上使中也, 'the one above employs the center'. We write 'are not put on guard'. A sign of this kind of center is that those near it do not need to be on guard.",
+      "src": [
+        "Shuowen Jiezi, 言部"
+      ]
+    },
+    "wushou": {
+      "kind": "wordplay",
+      "title": "无首: The Echo of Hexagram 1",
+      "body": "无首, 'without a head', comes twice in the Zhouyi. In the last statement of hexagram 1, a flock of dragons appears with no head, and that is in accord. Here a nearness has no head, and that is out of accord. The pair shows how the book works. No image is good or bad in itself. Six firm lines have too much head, and to lose it accords. Five open lines need the one firm line they gather around, and the top line stands beyond it. 首 is also 'first, a beginning'. The small image reads it so: 无所終也, 'there is nowhere for it to end'."
+    },
+    "fifth": {
+      "kind": "position",
+      "title": "One Firm Line, in the Fifth Place",
+      "body": "This hexagram has a single firm line and five open lines, like hexagram 7. There the firm line was at the second place, the commander in the field. Here it is at the fifth: central in the upper trigram, a firm line in an odd place, the ruler's seat. The 彖 says 以剛中也, 'because the firm is central', and 上下應也, 'above and below answer'. Wang Bi's rule for such figures is that the one governs the many. The open lines are not lesser for that. A center is a center only because others turn to it. Without the five, the one firm line is alone."
+    },
+    "tuan": {
+      "kind": "wings",
+      "title": "The 彖: Support From Below",
+      "body": "This is the Ten Wings layer. The 彖 glosses the name twice. First: 比，吉也, '比 is accord'. Then: 比，輔也，下順從也, '比 is support; those below go along and follow'. 輔 is the pair of side-poles lashed to a loaded cart to keep the load from falling. So the Wing reads the hexagram from above: the many support the one. It explains the latecomer as 其道窮也, 'that way is used up'. The Wing's picture is a court. The line statements say less about rank. They speak of trust, a clay jar, within and without, and a hunt with an open side."
+    },
+    "pair": {
+      "kind": "pair",
+      "title": "比 and 師: Alliance and Army",
+      "body": "Turn this hexagram upside down and it becomes hexagram 7, the army. Each has one firm line and five open lines. In the army the firm line is low and inside: people are held by order, for a season, toward an enemy. Here it is high and central: people are held by nearness and by choice. Each needs the other. An alliance without the power to act is the top line's nearness with no head. An army without a peace to return to only carts corpses. Inside this hexagram a second pair runs: within and without, lines two and four. And a third: the one who gathers and the ones who come. The fifth line shows that the center leaves a side open."
+    },
+    "legge-note": {
+      "kind": "legge",
+      "title": "Legge's 'Principal Party'",
+      "body": "Legge renders the judgment's second phrase: 'But let (the principal party intended in it) re-examine himself, (as if) by divination, whether his virtue be great, unintermitting, and firm.' The Chinese is five characters: 原筮元永貞. He adds a leader, a self-examination, and the word 'virtue', and he turns the casting of stalks into a figure of speech. The Song commentators read it so: the fifth line must test its own fitness before it accepts the others. His brackets show that he knew how much he supplied. The plain words name an act of divination and three qualities, and they do not say whose."
+    }
+  },
+  "lenses": {
+    "ground": "The character shows two people who stand together. The judgment is a divination about an alliance: it accords; cast again to be sure of the root; the border lands that were not at peace now come in; whoever comes late is out of accord. The lines give the scenes of such a time. A pledge, and a plain clay jar filled to the top. People who join from inside the walls and from outside. A royal hunt in open view, with one side left free, and a town that is not alarmed by it. The setting is the Zhou court after a war, when the lords of far domains came, or did not come, to stand beside the king.",
+    "flow": "The moment follows the army. The force that was drawn up has been settled into domains, and the question is now what holds them together. The process in the lines begins with bare trust at the bottom. It finds two true ways of nearness, from within and going out, and one false one between them. It reaches its center at the fifth place, where nearness is open and does not pursue. At the top it runs out of time. The judgment says the same thing in order: first accord, last discord. Turned over, the figure is its [[pair|pair]], hexagram 7. The [[彖|tuan]] reads it as support given from below.",
+    "inner": "The hexagram does not treat closeness as merging. The second line joins from within, and its image says the self is not lost. The fifth line gathers in the open and lets what turns away go. A contemplative reader may see here two marks of a sound bond: it comes from one's own center, and it has an open side. The first line adds a third: it starts from trust, with an ordinary jar, before there is any proof. The top line is not a punishment for being alone. It shows a nearness that never found its beginning, and so has no shape. [[Legge|legge-note]] makes the judgment a test of a leader's virtue.",
+    "relating": "Each line is a way of being near. Line one: offer plain trust first, and expect what was not planned. Line two: stay in your own center and be loyal from there. Line three: check whom you have drawn near to, and the text does not scold; it says it hurts. Line four: go out toward the one who holds the group together. Line five is for whoever is that one. Be visible. Do not close the ring. Let those who want to leave go, and the people around you will not need to be on guard. Line six: there is an hour for joining. The [[three words|yuan-yong-zhen]] of the judgment say what makes a bond last.",
+    "body": "Stand beside another person, shoulder near shoulder, both facing the same way. That is the character 比. Notice how it differs from facing someone, and from walking behind. Breath and pace start to match without effort. Then try the image alone. Pour a little water on dry ground and watch it. It does not grip the earth. It lies on it, finds the low places, and sinks in. Let the weight of the body rest on the floor in that way.",
+    "practice": "Choose one bond that matters now. Do the judgment's casting once more: look at its root. Ask the three words of it. Did it start from something real? Has it lasted? Does it hold? Then do one act from line one today: give plain trust in a small, ordinary form, a clay jar, with no test attached. And do one act from line five: leave one side open. Tell someone, in words, that they are free to say no."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "原筮元永貞",
+      "body": "Legge writes: 'let (the principal party intended in it) re-examine himself, (as if) by divination, whether his virtue be great, unintermitting, and firm'. He follows the Song reading, in which the fifth line, as the center of the union, must first test its own worth. This sees why the judgment stops to check before it goes on: a bond is only as sound as its center. It hides that the Chinese speaks of a real casting of stalks, names no leader, and has no word for virtue."
+    },
+    {
+      "who": "wilhelm",
+      "on": "the name 比",
+      "body": "Wilhelm's name for this hexagram is commonly cited as 'Holding Together'. He stresses the image of water on earth, which flows together of itself, and reads the judgment as a call to each person to ask whether they have the constancy to be a center for others. This sees the mutual nature of the bond and gives the latecomer a psychological sense: the one who hesitates too long. It joins the Great Image, the 彖, and the Song reading of the fifth line into one voice."
+    },
+    {
+      "who": "kunst",
+      "on": "不寧方來",
+      "body": "Bronze Age readings, such as Kunst's and Rutt's, take 方 in its Shang and Western Zhou sense: a border state. 不寧方 are then the states not at peace with the Zhou, and the judgment records their coming to submit. The same school reads 孚 in line one as captives and the jar as an offering vessel. This sees the political world of the early text and explains the latecomer plainly, as a lord who failed to appear. It leaves aside the reading of 比 as closeness between any two people, which the lines also support."
+    },
+    {
+      "who": "lynn",
+      "on": "九五 顯比",
+      "body": "Lynn translates the text with Wang Bi's commentary. For Wang Bi the fifth line is the master of the hexagram: the one firm line, central and correct, to which the five open lines attach themselves. He reads the three-sided hunt as a ruler who is impartial, who takes those who come and does not chase those who go. This sees the structure of one and many with great clarity. It gives less attention to the lower lines as bonds between equals, and none to the diviner's formulas."
+    }
+  ],
+  "questions": [
+    {
+      "id": "open-side",
+      "claim": "A bond is strongest when one side is left open and those who wish to leave are let go.",
+      "prompts": [
+        "Do you agree or disagree? Find one case from your own life.",
+        "Where does your view come from: someone who held you too tightly, or someone who let you drift?",
+        "Hold the opposite view for a minute, in the voice of hexagram 7: people hold together only under a clear order. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "the-hour-of-joining",
+      "claim": "There is an hour for joining with others, and the one who waits to be sure arrives too late.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Recall a group or a person you held back from. What were you waiting for?",
+        "Hold the opposite view for a minute: the judgment itself says to cast again and examine the root before joining. What arises?",
+        "Do you tend to join early or late? What does that protect?"
+      ]
+    },
+    {
+      "id": "trust-first",
+      "claim": "Trust comes before proof: the jar is filled first, and what it draws in comes after.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "When did you last give trust with nothing to back it? What came 'from elsewhere'?",
+        "Hold the opposite view for a minute, in the voice of line three: trust given to the wrong people is a wound. What arises?",
+        "How do you decide whom to stand beside?"
+      ]
+    }
+  ],
+  "chars": {
+    "比": {
+      "senses": [
+        "to stand close beside; to join with; the name of hexagram 8",
+        "close, dense",
+        "to compare (the common modern sense)"
+      ],
+      "parts": [
+        {
+          "c": "匕",
+          "m": "a person, seen from the side"
+        },
+        {
+          "c": "匕",
+          "m": "a second person, the same way round"
+        }
+      ],
+      "story": "Two figures, side by side, facing the same way. The Shuowen explains the character as the mirror form of 从, 'to follow', in which one person is behind another. From standing next to each other comes the modern sense 'to compare': two things set side by side. The hexagram uses the older sense. It is about being next to, not behind.",
+      "shuowen": "密也。二人爲从，反从爲比。",
+      "shuowenEn": "Close. Two people make 从; 从 reversed makes 比."
+    },
+    "缶": {
+      "senses": [
+        "a plain clay jar for wine or water",
+        "a clay vessel beaten as a drum"
+      ],
+      "parts": [
+        {
+          "c": "缶",
+          "m": "a single form: a pot with its lid"
+        }
+      ],
+      "story": "The Shuowen calls it a vessel of fired clay for holding wine, and says the form is a picture. It notes a custom of the far west: the people of Qin kept time for their songs by beating the pot. It is the humblest vessel in the book. In the first line it holds trust, to the brim.",
+      "shuowen": "秦人鼓之以節謌。象形。",
+      "shuowenEn": "The people of Qin beat it to keep time for song. The form is a picture."
+    },
+    "它": {
+      "senses": [
+        "a snake (later written 蛇)",
+        "other, another; something else",
+        "unforeseen trouble (in 有它)"
+      ],
+      "parts": [
+        {
+          "c": "宀",
+          "m": "in the modern form, a roof; in the old form, the snake's head"
+        },
+        {
+          "c": "匕",
+          "m": "the curved body and hanging tail"
+        }
+      ],
+      "story": "The Shuowen shows a long creature, bent, with its tail down. Then it tells how the word for 'snake' became the word for 'other': people who slept in the grass greeted each other by asking whether there was any snake. What is 'other' is first what might bite. In this hexagram's first line the other thing that comes is in accord.",
+      "shuowen": "虫也。从虫而長，象冤曲垂尾形。上古艸居患它，故相問無它乎。",
+      "shuowenEn": "A snake. From 虫, drawn long; it shows a bent form with the tail hanging. In high antiquity people lived in the grass and feared snakes, so they asked one another: 'No snake?'"
+    }
+  }
+}

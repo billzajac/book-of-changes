@@ -1,0 +1,363 @@
+{
+  "n": 51,
+  "name": {
+    "zh": "震",
+    "py": "zhèn",
+    "en": "Thunder",
+    "literal": "a thunderclap; to shake, to quake, to startle"
+  },
+  "title": "The Ladle Is Not Dropped",
+  "moment": "A shock arrives and arrives again; everything jumps, then laughter comes, and in the middle of the shaking the hands still hold the offering.",
+  "judgment": {
+    "zh": "亨。震來虩虩，笑言啞啞。震驚百里，不喪匕鬯。",
+    "gloss": {
+      "0": "flowing through; an offering received",
+      "2": "thunder; to shake",
+      "3": "to come",
+      "4": "a start of fear (a sound-word, doubled)",
+      "7": "to laugh",
+      "8": "words, talk",
+      "9": "the sound of laughter (doubled)",
+      "13": "to startle (first of a horse)",
+      "14": "a hundred",
+      "15": "a li, about a third of a mile",
+      "18": "to lose",
+      "19": "the ladle of the rite",
+      "20": "fragrant millet wine for the spirits"
+    },
+    "rendering": [
+      "Flowing through.",
+      "[[Thunder|zhen-name]] comes: [[a jolt, a jolt|sound-words]].",
+      "Laughing words: [[ha, ha|laughter]].",
+      "",
+      "Thunder startles [[a hundred li|hundred-li]].",
+      "The [[ladle and the fragrant wine|ladle-wine]] are not dropped."
+    ]
+  },
+  "image": {
+    "zh": "洊雷，震；君子以恐懼修省。",
+    "rendering": [
+      "[[Thunder upon thunder|double-thunder]]: Thunder.",
+      "The cultivated one, [[in fear and awe|fear-mend]],",
+      "mends and looks within."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初九",
+      "zh": "震來虩虩，後笑言啞啞，吉。",
+      "gloss": {
+        "0": "thunder",
+        "1": "to come",
+        "2": "a start of fear",
+        "5": "after, afterward",
+        "6": "to laugh",
+        "8": "the sound of laughter",
+        "11": "in accord"
+      },
+      "rendering": [
+        "Thunder comes: a jolt, a jolt.",
+        "[[Afterward|laughter]], laughing words: ha, ha.",
+        "In accord."
+      ],
+      "comment": "The firm line at the bottom is the one that makes this trigram thunder: a firm line that pushes up under two open lines. So the first line repeats the judgment, with one word added: \"afterward\". The fear is first and the laughter follows. The line does not ask for calm in the shock. The jump is the right answer of a live body, and the laughter is too."
+    },
+    {
+      "label": "六二",
+      "zh": "震來厲，億喪貝，躋于九陵，勿逐，七日得。",
+      "gloss": {
+        "2": "at the edge; danger",
+        "4": "a hundred thousand; or a cry",
+        "5": "to lose",
+        "6": "cowrie shells; wealth",
+        "8": "to climb",
+        "10": "nine",
+        "11": "a high hill, a mound",
+        "13": "do not",
+        "14": "to chase",
+        "16": "seven",
+        "17": "day",
+        "18": "to get, to find"
+      },
+      "rendering": [
+        "Thunder comes: at the edge.",
+        "[[A hundred thousand cowries|cowries]], lost.",
+        "Climbing the [[nine hills|nine-hills]].",
+        "[[Do not chase. In seven days: found.|seven-days]]"
+      ],
+      "comment": "The open line in the center of the lower trigram sits directly on the firm line, and the Small Image says that it \"rides the firm\". The shock is closest here, and the loss is large. The line gives one of the few direct instructions in the book: do not chase. What the shock takes, the turning of the time brings back. High ground comes first, and the count comes later."
+    },
+    {
+      "label": "六三",
+      "zh": "震蘇蘇，震行无眚。",
+      "gloss": {
+        "1": "to revive; here doubled: dazed, coming round",
+        "5": "to go, to move",
+        "7": "a film on the eye; a blight of one's own making"
+      },
+      "rendering": [
+        "Thunder: [[dazed, dazed|dazed]].",
+        "Thunder, and moving on:",
+        "no [[blight|blight]]."
+      ],
+      "comment": "An open line in a firm place, at the top of the lower trigram. The first thunder is ending and the second has not begun. The doubled word 蘇蘇 holds two states: stunned, and coming back to life. The line says that the shock can be used. If the daze turns into a step, the shock leaves no harm. If the daze stays, the eye stays clouded."
+    },
+    {
+      "label": "九四",
+      "zh": "震遂泥。",
+      "gloss": {
+        "0": "thunder",
+        "1": "then, thereupon; read by some as \"to fall\"",
+        "2": "mud"
+      },
+      "rendering": [
+        "Thunder,",
+        "and then [[the mud|mud]]."
+      ],
+      "comment": "Three characters, the shortest line in the hexagram. This firm line is the base of the upper thunder, but it lies [[between four open lines|line-four-place]], two below and two above. The force that leapt in the first line now sinks. The line gives no verdict of accord or fault. It shows a shock that makes no movement. The Small Image says: not yet bright."
+    },
+    {
+      "label": "六五",
+      "zh": "震往來厲，億无喪，有事。",
+      "gloss": {
+        "1": "going",
+        "2": "coming",
+        "3": "at the edge",
+        "5": "a hundred thousand; or \"at all\"; or a cry",
+        "7": "to lose",
+        "9": "there is",
+        "10": "work, service; the business of the rites"
+      },
+      "rendering": [
+        "Thunder going, thunder coming: at the edge.",
+        "[[Nothing at all is lost|yi-word]].",
+        "There is [[work to do|service]]."
+      ],
+      "comment": "The open line in the center of the upper trigram. Shocks come from both sides now, and they do not stop. In the second line a great sum was lost. Here, with the same word 億, nothing is lost, because the center holds the work. The Small Image says 其事在中: the work is in the center. The hands are busy, as in the judgment, and they keep hold of the ladle."
+    },
+    {
+      "label": "上六",
+      "zh": "震索索，視矍矍，征凶。震不于其躬，于其鄰，无咎。婚媾有言。",
+      "gloss": {
+        "1": "a rope; doubled: shrinking, spent",
+        "4": "to look",
+        "5": "a startled glance (doubled)",
+        "8": "to march out",
+        "15": "the body, oneself",
+        "19": "neighbor",
+        "24": "marriage",
+        "25": "a marriage tie; kin by marriage",
+        "27": "words, talk"
+      },
+      "rendering": [
+        "Thunder: [[shrinking, shrinking|sound-words]].",
+        "The eyes dart, dart.",
+        "Marching out: out of accord.",
+        "",
+        "The thunder is [[not on this body, but on the neighbor|neighbor]]:",
+        "no fault.",
+        "Among the [[kin by marriage|marriage-kin]], there is talk."
+      ],
+      "comment": "The open line at the top, where the shaking has gone on too long. The body shrinks, and the eyes cannot rest. To act from this state is against the time. Then the line turns: the thunder struck next door. To take warning from the shock of a neighbor carries no fault. But people talk. Somebody who moves before the blow arrives looks afraid to the others."
+    }
+  ],
+  "notes": {
+    "zhen-name": {
+      "kind": "etymology",
+      "title": "震: The Clap That Shakes",
+      "body": "The Shuowen defines 震 as the crack of thunder that shakes things. The character has 雨 (rain, weather) on top and 辰 below as the sound. In the Zhouyi the word is the event in the sky and also the shaking that it causes on the ground and in the chest. [[Legge|legge-movement]] turns it into \"movement\", which follows the Ten Wings. We keep \"thunder\", because the lines stay with the sound: it comes, it goes, it falls into mud.",
+      "src": [
+        "Shuowen Jiezi, 雨部"
+      ]
+    },
+    "sound-words": {
+      "kind": "wordplay",
+      "title": "Five Doubled Sound-Words",
+      "body": "This hexagram has five doubled words: 虩虩, 啞啞, 蘇蘇, 索索, 矍矍. Early Chinese poetry uses such pairs to give the sound or the feel of a thing, as English says \"pitter-patter\". They are hard to define, and the old glosses differ. 虩虩 is a start of fear. 啞啞 is laughter. 蘇蘇 is a daze. 索索 is a shrinking or trembling. 矍矍 is the quick look of a frightened eye. The text sounds like its subject: every shock comes twice. We translate each with a repeated English word."
+    },
+    "laughter": {
+      "kind": "gap",
+      "title": "Fear and Laughter",
+      "body": "The judgment sets two short phrases side by side: the jolt, and the laughing words. It has no word that joins them. The first line adds 後, \"afterward\", and the Tuan reads both in this order: 恐致福也, \"fear brings blessing\", and 後有則也, \"afterward there is a rule\". But the judgment alone can also show one moment: people who jump and laugh at the same time, as people do in a storm. English must choose \"then\" or \"and\". We leave a line break."
+    },
+    "hundred-li": {
+      "kind": "history",
+      "title": "A Hundred Li",
+      "body": "A 里 is a measure of distance, about a third of a mile in later times. \"A hundred li\" is commonly explained as the size of the territory of a lord in the Zhou order, and old commentators also say that thunder is heard for a hundred li. So the phrase can mean \"as far as thunder carries\" and also \"a whole domain\". The Tuan reads it this way: 驚遠而懼邇, \"it startles those far away and frightens those near\"."
+    },
+    "ladle-wine": {
+      "kind": "history",
+      "title": "The Ladle and the Wine",
+      "body": "匕 is the long spoon that lifts the meat of the offering from the cauldron. 鬯 is a wine of black millet, made fragrant with herbs, that is poured out to bring the spirits down. The Shuowen entry for 鬯 quotes this very line. The picture is the chief of a rite at the high point of the ceremony. Thunder breaks over the hall, and the hands do not let go. The line does not say that there is no fear. It says that nothing is dropped.",
+      "src": [
+        "Shuowen Jiezi, 鬯部"
+      ]
+    },
+    "eldest-son": {
+      "kind": "wings",
+      "title": "The One Who Keeps the Vessels",
+      "body": "The Tuan ends: 出可以守宗廟社稷，以為祭主也. \"Such a one can come forth and keep the ancestral temple and the altars of soil and grain, and be the chief of the offerings.\" In the 說卦 the trigram 震 is the eldest son, and the 序卦 says 主器者莫若長子: \"nobody keeps the vessels as the eldest son does\". So the Ten Wings join this hexagram to the Cauldron before it. The heir is tested by a shock at the altar. This is the later layer. The judgment itself names no son."
+    },
+    "double-thunder": {
+      "kind": "image",
+      "title": "Thunder Twice",
+      "body": "The trigram 震 is one firm line under two open lines: a force that pushes up from below, as the first thunder of spring is said to come out of the earth. Here the trigram is doubled. The Great Image says 洊雷. 洊 means \"to flow again, to come a second time\". So the picture is not one clap. It is a clap, a pause, and another clap. Lines one and four are the two firm lines, and they have very different results."
+    },
+    "fear-mend": {
+      "kind": "wings",
+      "title": "Fear, and Mending",
+      "body": "恐懼修省 is the Great Image: fear and awe, then 修 (to repair, to trim, to cultivate) and 省 (to look into, to examine). The 君子, the cultivated one, was first \"the son of a ruler\" and later any person of cultivation. This Ten Wings reading does not treat fear as a weakness that courage must defeat. Fear is the start of the work. The shock shows where a thing is loose, and then the thing can be mended. The fear and the mending are one movement."
+    },
+    "cowries": {
+      "kind": "history",
+      "title": "Cowrie Shells",
+      "body": "貝 are cowrie shells. In the Shang and the Western Zhou, strings of cowries were valuables, and bronze inscriptions record them as gifts of the king. 億 is a very large number, often given as a hundred thousand. So 億喪貝 is commonly read as a great loss of wealth. Some old commentators take 億 here as a cry, like \"alas\", and others as \"to reckon\". The size of the loss is not in doubt. The line gives the answer to it in two words: 勿逐."
+    },
+    "nine-hills": {
+      "kind": "image",
+      "title": "The Nine Hills",
+      "body": "陵 is a high mound or ridge. Nine is the number of fullness in early Chinese counting, so \"nine hills\" can mean hill beyond hill, very high ground. Some readers take it as a place name. The plain picture is a flood or a quake: the valuables are in the low house, and the people go up. The line puts the climb before the property. The property comes back by itself, when the days have turned."
+    },
+    "seven-days": {
+      "kind": "wordplay",
+      "title": "A Formula That Returns",
+      "body": "勿逐，七日得, \"do not chase; in seven days, found\", comes again word for word in hexagram 63, in the second line, where a woman loses the screen of her carriage. Hexagram 38 has a lost horse that returns by itself, and hexagram 24, Return, has 七日來復, \"in seven days the return comes\". A hexagram has six lines, so the seventh step is the first line again. \"Seven days\" is commonly explained as one full round of change. The instruction against chasing rests on this round."
+    },
+    "dazed": {
+      "kind": "gap",
+      "title": "蘇蘇: Stunned, and Reviving",
+      "body": "Old glosses explain 蘇蘇 here as fear, unease, or loss of spirit. But 蘇 alone means \"to come back to life, to revive\", and it is still the word for waking from a faint. So the doubled word can hold the whole of a faint: the going under and the coming round. The Small Image only says that the place of the line is not fitting. We write \"dazed\", which is half-way in the same manner."
+    },
+    "blight": {
+      "kind": "gap",
+      "title": "眚: A Film on the Eye",
+      "body": "眚 has the eye radical 目. Its first sense is a clouding of the eye. In the Zhouyi it is commonly explained as a trouble that comes from one's own fault, against 災, a disaster that comes from outside. The term table has no entry for 眚. We use \"blight\". The line says that a shock which leads to a step leaves no such film. The danger of a shock is in the daze that follows it."
+    },
+    "mud": {
+      "kind": "gap",
+      "title": "Thunder Falls in the Mud",
+      "body": "遂 usually means \"then, to follow through\". Many scholars, old and modern, read it here as a loan for 隊 or 墜, \"to fall\". The line then says that the thunder falls into the mud. With the plain sense of 遂, the line says that after the thunder there is mud, and one is stuck in it. We keep the open form. Both readings give the same picture of a force that goes into soft ground and is lost."
+    },
+    "line-four-place": {
+      "kind": "position",
+      "title": "One Firm Line Among Four Open",
+      "body": "Line four is a firm line in an even place, so the tradition calls the place not correct. Lines two and three are open below it, and lines five and six are open above it. Wang Bi and the Song commentators read the mud from this position: the firm line has no room to rise. Line one is also firm, but it has a clear way up. The two lines have the same nature and different places. The text does not blame the line for its place."
+    },
+    "yi-word": {
+      "kind": "gap",
+      "title": "The Word 億 Twice",
+      "body": "億 stands in line two and line five, and it is not certain that it is one word. In line two a number fits: a great sum of cowries. In line five, 億无喪 is read in several ways: \"nothing whatever is lost\", \"alas, no loss\", or \"one reckons that there is no loss\". Legge has \"perhaps he will not incur loss\". We take the strong negative. The two central lines mirror each other: a great loss that returns, and no loss."
+    },
+    "service": {
+      "kind": "gap",
+      "title": "有事: There Is Service",
+      "body": "事 is work, an affair, a duty. In early texts 有事 often means a service at the altar or a campaign: the two great affairs of a state. So the last words of line five may point back to the judgment, where the ladle is not dropped. English \"business\" is too commercial, and \"something to do\" is too light. The line says that in a time of shocks from every side, the task in the middle is the thing that is kept."
+    },
+    "neighbor": {
+      "kind": "image",
+      "title": "On the Neighbor, Not on This Body",
+      "body": "躬 is the body, the person. 鄰 is the neighbor. The thunder has not struck here. It has struck next door. The Small Image reads this as warning: 畏鄰戒也, \"in awe at the neighbor, one takes warning\". The first half of the line showed a person who has been shaken to pieces and should not act. The second half shows a shock that is seen in time. These may be two separate oracle sayings that were joined in one line."
+    },
+    "marriage-kin": {
+      "kind": "history",
+      "title": "Talk Among the In-Laws",
+      "body": "婚媾 is the tie of marriage between two families, and the people joined by it. The word comes in hexagrams 3, 22, and 38 in the phrase 匪寇婚媾: \"not raiders, but a marriage party\". 有言 is \"there are words\": talk, complaint, a quarrel. The last sentence may be a separate omen for marriage matters. Read with the rest of the line, it says that the caution has a social price. Allies speak against the one who draws back."
+    },
+    "pair-mountain": {
+      "kind": "pair",
+      "title": "Thunder and Stilling",
+      "body": "Turn this hexagram upside down and it is hexagram 52 艮, Stilling. The 雜卦 says 震，起也；艮，止也: \"Thunder is rising; Stilling is stopping\". The 序卦 says that things cannot move for ever, so stopping follows. Neither is the better state. Thunder without stillness becomes the top line here: shaking with no center. Stillness without thunder becomes a thing that never starts. The judgment already holds both: the shock, and the hands that stay still. The opposite figure, line by line, is hexagram 57 巽, the wind that enters slowly."
+    },
+    "legge-movement": {
+      "kind": "legge",
+      "title": "Legge: \"Movement\"",
+      "body": "Legge does not write \"thunder\" in his line texts. He writes \"when the movement approaches\" and \"amid the startling movements\". He follows the 說卦, in which the quality of the trigram 震 is 動, movement. He then gives each line a \"subject\" who is \"looking out and around with apprehension, and afterwards smiling and talking cheerfully\". This is careful, and it explains the doubled words. It also turns a storm at an altar into a remark about a prudent man in an unsettled time."
+    }
+  },
+  "lenses": {
+    "ground": "A thunderstorm breaks during a rite. People jump and cry out, and then they laugh. The sound rolls over the whole domain. The one who holds the [[ladle and the wine|ladle-wine]] does not drop them. The lines then show six things that a shock does: it wakes, it takes property, it stuns, it sinks into mud, it comes again and again, and it strikes the house next door. The old text is a list of thunder omens with their readings.",
+    "flow": "The moment follows the Cauldron. The vessel is set, and now the [[one who keeps it|eldest-son]] is tested. Thunder is the start of movement: the firm line at the bottom that pushes up. But the hexagram is two thunders, so the question is what happens between the first shock and the second. The lower trigram wakes up. The upper trigram tires. From here the book turns the figure over into [[Stilling|pair-mountain]], where movement stops.",
+    "inner": "A sudden sound comes, and for an instant there is only the sound. No one is there yet who is afraid. Then the story starts: what was it, what have I lost. Contemplative readers used this hexagram for the instant before the story. The shock breaks the ordinary frame, and it can be an opening. The judgment does not say that the heart is unmoved. It says that the hands keep the offering. Stillness here is found inside the jolt.",
+    "body": "The startle reflex is fast: the shoulders rise, the breath stops, the eyes go wide. The body does this before any choice. Then comes the long breath out, and often a laugh. That laugh is the body letting go of the charge. The hexagram shows the complete wave in the first line. In the top line the wave does not complete: the breath stays high and the eyes dart. After a fright, breathe out longer than in, and let the legs shake.",
+    "practice": "Today, at the next small shock (a loud noise, a hard message, a near miss), do nothing for three breaths. Feel the jolt in the body. Notice what the hands are holding, and keep holding it. Then ask the question of line two: is there something here that I do not need to chase? Write the answer down, and look at it again in seven days."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "震",
+      "body": "Legge keeps thunder out of his line texts and writes \"movement\", from the quality that the Ten Wings give the trigram. His subject looks \"out and around with apprehension\" and later is \"smiling and talking cheerfully\". The reading is the Song one: a careful person is made safe by fear. It shows the ethical use of the text. It hides the storm, the rite, and the sound-play of the five doubled words."
+    },
+    {
+      "who": "wilhelm",
+      "on": "震",
+      "body": "The name commonly cited from the Wilhelm and Baynes version puts an abstract quality first and adds shock and thunder in brackets. This choice made the trigram one of a set of eight forces with fixed characters, and Western readers after Jung often took them as archetypes. The frame shows the system of the 說卦 clearly. In the Zhouyi lines, thunder is not a principle. It is weather."
+    },
+    {
+      "who": "shaughnessy",
+      "on": "震 / 辰",
+      "body": "Shaughnessy translates the Mawangdui silk manuscript. That manuscript is reported to write the name of this hexagram with the character 辰, which is the sound part of 震 and also the name of a time-marker and of a group of stars. Manuscript scribes often wrote a simpler character for a word of the same sound, so the variant may be only a spelling. It reminds the reader that the name was a spoken word before it was a fixed character."
+    }
+  ],
+  "questions": [
+    {
+      "id": "shock-opens",
+      "claim": "A shock is useful: fear shows what is loose, and what is loose can then be mended.",
+      "prompts": [
+        "Agree or disagree?",
+        "Where does this view come from: a shock that woke you, or one that only broke something?",
+        "Hold the view of Stilling for a minute: nothing is learned until the shaking stops. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "do-not-chase",
+      "claim": "What a sudden upheaval takes away returns by itself, if it is not chased.",
+      "prompts": [
+        "Agree or disagree?",
+        "What did you chase after a loss, and what did the chase cost?",
+        "Hold the opposite view: what is not pursued at once is gone for good. When was that true?",
+        "What are you chasing this week?"
+      ]
+    }
+  ],
+  "chars": {
+    "震": {
+      "senses": [
+        "a clap of thunder",
+        "to shake, to quake",
+        "to startle; to be in awe"
+      ],
+      "parts": [
+        {
+          "c": "雨",
+          "m": "rain; things of the weather"
+        },
+        {
+          "c": "辰",
+          "m": "sound; also a time-marker"
+        }
+      ],
+      "story": "The Shuowen explains the word with the sharp crack of thunder, the kind that makes things shake, and quotes a chronicle in which thunder struck a temple. The character belongs to the family of weather words under 雨. The same word later serves for an earthquake, 地震, \"earth-thunder\". Sky and ground share one word for the shock. The hexagram uses this breadth: the thunder comes, goes, falls in mud, and lands on a neighbor.",
+      "shuowen": "劈歴，振物者。从雨辰聲。",
+      "shuowenEn": "The thunder-crack, that which shakes things. From 雨, with 辰 as the sound."
+    },
+    "鬯": {
+      "senses": [
+        "fragrant wine of black millet and herbs, for the spirits"
+      ],
+      "parts": [
+        {
+          "c": "凵",
+          "m": "a vessel (the Shuowen names the lower form as a vessel)"
+        },
+        {
+          "c": "匕",
+          "m": "the ladle that dips it"
+        }
+      ],
+      "story": "The Shuowen describes how the drink is made, from black millet and a fragrant plant, and says that its scent brings the spirits down. It reads the character as a picture: a vessel, grains inside it, and a ladle. Then it quotes this hexagram: \"the ladle and the fragrant wine are not lost\". The wine is poured on the ground at the start of a rite. It is the first thing offered, and the hands that hold it lead the whole house.",
+      "shuowen": "《易》曰：“不喪匕鬯。”",
+      "shuowenEn": "The Changes says: \"The ladle and the fragrant wine are not lost.\""
+    }
+  }
+}

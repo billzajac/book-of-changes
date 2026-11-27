@@ -1,0 +1,352 @@
+{
+  "n": 19,
+  "name": {
+    "zh": "臨",
+    "py": "lín",
+    "en": "Drawing Near",
+    "literal": "to look down on from above; to come near; to oversee; to be about to"
+  },
+  "title": "Until the Eighth Month",
+  "moment": "Two firm lines rise from below and the high bends toward the low; the nearness grows, and its turning is already counted in months.",
+  "judgment": {
+    "zh": "元亨。利貞。至于八月有凶。",
+    "gloss": {
+      "0": "head, source; great",
+      "1": "an offering received; going through",
+      "3": "fitting",
+      "4": "to hold steady; a divining",
+      "6": "to arrive, to reach",
+      "8": "eight",
+      "9": "moon, month",
+      "11": "out of accord"
+    },
+    "rendering": [
+      "[[Source. Flowing through.|four-words-19]]",
+      "Fitting to hold steady.",
+      "[[Reaching the eighth month|eighth-month]],",
+      "[[there is being out of accord|you-xiong]]."
+    ]
+  },
+  "image": {
+    "zh": "澤上有地，臨；君子以教思无窮，容保民无疆。",
+    "rendering": [
+      "[[Earth above the lake|lake-earth]]: Drawing Near.",
+      "The cultivated one [[teaches and cares without end|teach]],",
+      "holds and shelters the people without border."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初九",
+      "zh": "咸臨，貞吉。",
+      "gloss": {
+        "0": "all, together; to stir, to move (感)",
+        "1": "to look down on; to draw near",
+        "3": "to hold steady; a divining",
+        "4": "in accord"
+      },
+      "rendering": [
+        "[[Moved together|xian]], drawing near.",
+        "Holding steady: in accord."
+      ],
+      "comment": "The first firm line, in its correct place. It answers the open fourth line above, so the drawing near has two sides from the start. The line rises, and something bends down to meet it. This is the first step of the firm growing. The fitting act at a first step is to hold steady and not hurry. The 小象 says that the aim and the walking are both true."
+    },
+    {
+      "label": "九二",
+      "zh": "咸臨，吉无不利。",
+      "gloss": {
+        "0": "all, together; to stir, to move (感)",
+        "1": "to look down on; to draw near",
+        "3": "in accord",
+        "4": "no, not, without",
+        "6": "fitting"
+      },
+      "rendering": [
+        "Moved together, drawing near.",
+        "In accord.",
+        "[[Nothing that does not fit.|twice]]"
+      ],
+      "comment": "The second firm line, in the center of the lake, answered by the open fifth line in the ruler's place. The words are the same as in the first line, and the result is larger. This is the line that carries the hexagram. A firm center below and an open center above move each other. The 小象 adds a hard phrase here: [[not yet following the command|not-yet-command]]."
+    },
+    {
+      "label": "六三",
+      "zh": "甘臨，无攸利。既憂之，无咎。",
+      "gloss": {
+        "0": "sweet; pleasing to the mouth",
+        "4": "a place where; somewhere",
+        "7": "already, once",
+        "8": "grief, worry",
+        "12": "blame that comes back"
+      },
+      "rendering": [
+        "[[Sweet|sweet]] drawing near.",
+        "Nowhere is it fitting.",
+        "[[Once there is grief over it|grief]]:",
+        "no fault."
+      ],
+      "comment": "An open line in a firm place, at the top of the lake: the open mouth of the trigram. Under it two firm lines are rising. The line draws near with sweetness alone. There is taste, and nothing under the taste. The text says that it fits nowhere. Then the line turns. When the sweetness is seen and grieved over, the fault is gone. The seeing is the repair."
+    },
+    {
+      "label": "六四",
+      "zh": "至臨，无咎。",
+      "gloss": {
+        "0": "to arrive, to reach; the utmost",
+        "1": "to look down on; to draw near",
+        "3": "no, without",
+        "4": "blame that comes back"
+      },
+      "rendering": [
+        "Drawing near, [[all the way|arrive]].",
+        "No fault."
+      ],
+      "comment": "The first line of the earth trigram, open in an open place. It answers the first firm line. From above, it comes down the whole distance to meet what rises. The word 至 is the same word as in the judgment: reaching the eighth month. Here the reaching is the nearness itself, complete. The 小象 says only that the place fits."
+    },
+    {
+      "label": "六五",
+      "zh": "知臨，大君之宜，吉。",
+      "gloss": {
+        "0": "to know; knowing, wisdom (智)",
+        "3": "great",
+        "4": "lord, ruler",
+        "6": "what suits, what is right for",
+        "8": "in accord"
+      },
+      "rendering": [
+        "Drawing near [[with knowing|knowing]]:",
+        "what suits [[a great lord|great-lord]].",
+        "In accord."
+      ],
+      "comment": "An open line in the ruler's place, at the center of the earth trigram. It answers the firm second line. The ruler here does not come down in person. The ruler knows whom to trust below, and lets that one act. The 小象 calls this walking the center. Knowing, in this line, is not a store of facts. It is the open center that can use the firm center."
+    },
+    {
+      "label": "上六",
+      "zh": "敦臨，吉无咎。",
+      "gloss": {
+        "0": "thick, solid, generous",
+        "1": "to look down on; to draw near",
+        "3": "in accord",
+        "4": "no, without",
+        "5": "blame that comes back"
+      },
+      "rendering": [
+        "[[Thick and generous|dun]], drawing near.",
+        "In accord. No fault."
+      ],
+      "comment": "The top line, open, at the far edge of the earth. It has no answering line below, because the third line is open too. It is the farthest from the two firm lines. Yet it draws near with its whole weight, as earth does. The 小象 says 志在內也, 'the aim is within': it is turned toward the lines inside the figure. The end of Drawing Near is not a height. It is thickness."
+    }
+  ],
+  "notes": {
+    "lin-name": {
+      "kind": "etymology",
+      "title": "臨: to bend over and look",
+      "body": "The Shuowen defines the word as 監臨也, 'to oversee and look down upon'. It gives 臥, a body lying or bending, as the meaning part and 品 as the sound. The form is commonly explained as a person bending over a row of things and looking down at them. From this picture come the senses of the word: to look down from a height, to be present at, to oversee, to come near, and to be about to. A ruler 臨 the people; a guest's arrival is still called 光臨 in modern Chinese. The Mawangdui silk text is reported to write the name as 林, 'forest'.",
+      "src": [
+        "Shuowen, 臥部"
+      ]
+    },
+    "near-two-ways": {
+      "kind": "gap",
+      "title": "Who draws near to whom",
+      "body": "English must give 'approach' a direction, and [[Legge gives it one|legge-advance]]. The Chinese word has two. In the picture of the character, the high bends down over the low. In the figure, two firm lines climb from the bottom toward four open ones. The 彖 commentary speaks of the second movement: 剛浸而長, 'the firm soaks in and grows'. The line texts fit the first as well: lines four, five, and six are the upper ones coming down. We write 'drawing near' because nearness has no single owner. When one side draws near, the other is drawn near to. The hexagram shows that as one event."
+    },
+    "four-words-19": {
+      "kind": "gap",
+      "title": "The four words, with a date on them",
+      "body": "元亨利貞 stands at the head of only seven hexagrams, and this is one. In the Zhouyi layer the words are commonly read as two phrases: a great offering is received, and the divining is fitting. The Ten Wings read four qualities. Here the 彖 says 大亨以正，天之道也: 'great flowing through, by being true: the way of the sky'. What is special in this hexagram is the next phrase. The largest words in the book are followed at once by [[a month when they no longer hold|eighth-month]]. No other hexagram dates its own turning in this way."
+    },
+    "eighth-month": {
+      "kind": "history",
+      "title": "Which eighth month",
+      "body": "至于八月, 'reaching the eighth month'. Scholars differ on the count. One reading uses the [[twelve month-hexagrams|sovereign]]: 臨 is the twelfth month, and its upside-down form 觀 (20) is the eighth month. A second reading counts eight months from 復 (24) and comes to 遯 (33), [[which is 臨 with every line changed|pair-dun]]. A third comes to 否 (12). The calendar used also matters, since the Zhou year began two months before the Xia year. A plainer reading takes it as a farmer's or a diviner's note: the harvest month, when the growing is over. All of them agree that the growth has a term."
+    },
+    "sovereign": {
+      "kind": "history",
+      "title": "The twelve month-hexagrams",
+      "body": "Han scholars, with Meng Xi and Jing Fang named first, set twelve hexagrams around the year. In 復 one firm line returns at the bottom, at the winter solstice. In 臨 there are two, then three in 泰, and so on to the six firm lines of 乾. Then open lines enter from below: 姤, 遯, 否, 觀, 剝, and the six open lines of 坤. This scheme is later than the Zhouyi and later than most of the Ten Wings. It is a third layer. It is useful, and it has shaped how every later reader sees this hexagram. It is not in the line texts."
+    },
+    "you-xiong": {
+      "kind": "gap",
+      "title": "有凶: there is, not there will be",
+      "body": "Legge writes: 'In the eighth month there will be evil.' The Chinese is 有凶, 'there is 凶'. It has no future tense and no 'evil'. 凶 says that the time and the act have come apart. The 彖 explains: 消不久也, 'the waning is not long in coming'. So the phrase is a mark on the calendar and not a threat. What grows also wanes, and the waning is known at the high point. Our English is awkward on purpose: 'there is being out of accord'. The awkward form keeps out a prophecy that the Chinese does not make."
+    },
+    "lake-earth": {
+      "kind": "image",
+      "title": "Earth above the lake",
+      "body": "The lower trigram is 兌, the lake: two firm lines under one open line, gladness, the mouth. The upper trigram is 坤, earth: three open lines, the one that carries. The 象 commentary sees ground above a body of water: the bank that stands over the lake and looks down on it. That is 臨 as a picture, the high place near the low water. But the two are not apart. The bank holds the lake, and the lake wets the bank from below. The 彖 names the pair of qualities 說而順, 'glad, and going along'."
+    },
+    "teach": {
+      "kind": "wings",
+      "title": "Without end, without border",
+      "body": "The Great Image, from the Ten Wings: 君子以教思无窮，容保民无疆. Two measures answer the two trigrams. 无窮, 'never used up', is the depth of the lake: teaching and care that do not run dry. 无疆, 'without a boundary line', is the breadth of the earth: room to hold and guard everyone. 容 is to contain, as a vessel does. 保 is to keep safe, as one carries a child. The Wings turn 'looking down from above' into a duty of the one above. The earlier line texts do not state this duty. They show kinds of nearness."
+    },
+    "xian": {
+      "kind": "gap",
+      "title": "咸: all, or stirred",
+      "body": "咸 in ordinary classical Chinese means 'all, together'. It is also the name of hexagram 31, where the 彖 glosses it as 感, 'to stir, to be moved'. Wang Bi reads these two lines with that gloss: the firm line is moved by the open line that answers it, and so draws near. Legge takes the other sense and writes 'advancing in company'. Some modern readers propose other words for the character here; they do not agree. Our 'moved together' keeps both old senses. The two firm lines move as a pair, and each is moved by its partner above."
+    },
+    "twice": {
+      "kind": "wordplay",
+      "title": "The same two words, twice",
+      "body": "Lines one and two both begin 咸臨. The Zhouyi often repeats a phrase and changes the ending, as a song changes one line of a verse. The first line ends 貞吉: holding steady, in accord. The second ends 吉无不利: in accord, and nothing that does not fit. The difference is the place. The first line is at the bottom, where a rising thing must still hold itself. The second is at the center, and it is answered by the fifth line. The first line needs steadiness. The second no longer needs to be told."
+    },
+    "not-yet-command": {
+      "kind": "wings",
+      "title": "未順命也: a hard phrase",
+      "body": "The 小象 to line two says: 咸臨，吉无不利；未順命也. The last four words mean 'not yet following the command', or 'not simply obeying orders'. Readers have struggled with them. How can the best line of the hexagram be one that does not follow? Some explain that the firm line acts from its own center and not only because the ruler says so. Some suspect that a character was lost. The phrase belongs to the Ten Wings layer. We note the difficulty and do not solve it. In this line, nearness and obedience are plainly not the same thing."
+    },
+    "sweet": {
+      "kind": "etymology",
+      "title": "甘: held in the mouth",
+      "body": "The Shuowen says of 甘: 美也。从口含一, 'pleasing. From a mouth that holds one thing in it'. Sweet is what the mouth wants to keep. The third line is the top of the trigram 兌, which the 說卦 commentary links with the mouth and with gladness. So 甘臨 is nearness by the mouth: pleasant words, an easy manner, a sweet offer. The text does not call it false. It says that it fits nowhere, because nothing firm is in this place to back it. The 小象 gives the reason as position: 位不當也, 'the place does not match'.",
+      "src": [
+        "Shuowen, 甘部"
+      ]
+    },
+    "grief": {
+      "kind": "gap",
+      "title": "既憂之",
+      "body": "既 marks something already done. 憂 is grief, worry, the heavy heart. 之 is 'it'. So: 'once it has been grieved over'. The Chinese gives no person who grieves. English wants 'if he becomes anxious about it', as in Legge. That turns a fact into a condition and adds a man. The line shows a turn inside one place: sweet nearness, then sorrow at it, then no fault. The 小象 says 咎不長也, 'the fault does not last long'. 憂 is not guilt before a judge. It is the weight felt when the sweetness is seen for what it is."
+    },
+    "arrive": {
+      "kind": "gap",
+      "title": "至: to arrive, the utmost",
+      "body": "至 means to arrive at a place. The Shuowen explains the form as a bird flying down to the ground. It also means the utmost point, as in 冬至, the winter solstice, 'winter's arriving'. So 至臨 can be 'nearness that arrives', a coming down all the way to meet the first line, or 'the utmost nearness'. Legge chooses the second: 'advancing in the highest mode'. We choose the first and write 'all the way', because the line is the first of the upper trigram and it bends to its partner at the very bottom. The same word dates the judgment: 至于八月."
+    },
+    "knowing": {
+      "kind": "gap",
+      "title": "知: knowing",
+      "body": "知 is to know. Early texts write the noun 'wisdom' (智) with the same character. So 知臨 is 'drawing near by knowing' or 'wise oversight'. English 'wisdom' is a possession of a wise man. The line is in an open place and is itself an open line: it has no firm stuff of its own. The 小象 explains it as 行中, 'walking the center'. The knowing of this line is knowing where firmness is, in the second line, and making room for it. The Daodejing later says something near to this of the best rulers; the Zhouyi line only shows the place."
+    },
+    "great-lord": {
+      "kind": "history",
+      "title": "大君: the great lord",
+      "body": "大君 appears three times in the Zhouyi: here, in hexagram 7 (大君有命, 'the great lord has a command'), and in hexagram 10. It is commonly explained as the Zhou king, or as the high lord who gives lands and commands after a campaign. 宜 is what suits, and in early texts it is also the name of an offering to the soil before war. So 大君之宜 can be 'what befits a great lord' or, in Bronze Age readings, 'the great lord's 宜 rite'. We keep the first sense. The second is a reminder that this is a line from a world of rites."
+    },
+    "dun": {
+      "kind": "gap",
+      "title": "敦: thick",
+      "body": "敦 is thick, solid, heavy, and so honest and generous. It is the quality of piled earth. The Zhouyi uses it three times, always near the top of a figure with earth or mountain in it: 敦臨 here, 敦復 in hexagram 24 line five, and 敦艮 at the top of hexagram 52. Each time the result is good, with no further words needed. English 'honest' or 'magnanimous' makes it a moral trait. The Chinese is a body word: there is a lot of it, and it does not move easily. Nearness with that weight in it does not flatter and does not leave."
+    },
+    "pair-guan": {
+      "kind": "pair",
+      "title": "Drawing Near and Beholding",
+      "body": "Turn 臨 upside down and it is 觀 (20), Beholding. In 臨 two firm lines are at the bottom, rising. In 觀 the two firm lines are at the top, and the four open lines below look up at them. The 雜卦 says: 臨觀之義，或與或求. 'The sense of Drawing Near and Beholding: one gives, one seeks.' Which one gives is left open. To draw near is to give oneself and to seek the other. To behold is to seek a sight and to give attention. In the month scheme they are the twelfth and the eighth months. The eighth month in this judgment is commonly read as 觀.",
+      "src": [
+        "雜卦傳"
+      ]
+    },
+    "pair-dun": {
+      "kind": "pair",
+      "title": "Drawing Near and Withdrawing",
+      "body": "Change every line of 臨 and it is 遯 (33), Withdrawing: two open lines at the bottom, four firm lines above. In 臨 the firm grows and the open gives way. In 遯 the open grows and the firm gives way. Neither is a victory. The 彖 to this hexagram uses the word 消, 'to melt away', and the Han scheme calls the whole round 消息, 'melting and breathing'. Firm and open take turns as breath out and breath in take turns. To read 臨 as 'good is winning' is to miss that the same hand that writes 元亨 also writes the eighth month."
+    },
+    "legge-advance": {
+      "kind": "legge",
+      "title": "Legge's 'advance'",
+      "body": "Legge renders 臨 in the lines as 'advancing': 'its subject advancing in company', 'the advance of wisdom', 'the advance of honesty and generosity'. He follows the Song reading in which the two firm lines stand for good men who gain ground against the small. His note speaks of the approach of authority. This makes the six lines one march in one direction. It loses the bending down that the character pictures, and it sets the firm lines and the open lines against each other. His 'firm correctness' and 'evil' are his fixed terms for 貞 and 凶."
+    }
+  },
+  "lenses": {
+    "ground": "The character shows [[a body bent over, looking down|lin-name]]. In Western Zhou use the word is what a lord does to the people and what the sky does to the lord: it is present above and watches. Six lines give six kinds of this presence, each named by one word placed before 臨: moved together, sweet, arriving, knowing, thick. The judgment adds the four great words and a date. In a diviner's reading, the date is practical: the sign is good, and there is a month to watch. The king named here is [[the great lord|great-lord]].",
+    "flow": "The firm line that returned alone in 復 (24) now has a companion. In [[the month scheme|sovereign]] this is the twelfth month: deep winter, with the light already growing. Next comes 泰 (11), where firm and open are in balance. The 彖 says that the firm 'soaks in and grows'. The judgment looks across the whole year to [[the eighth month|eighth-month]], when the figure has turned over into [[觀|pair-guan]]. The growth and its term are told in one sentence.",
+    "inner": "Nearness is not a thing that one side does. In this figure [[it has no single owner|near-two-ways]]. The firm lines rise and the open lines bend, and it is one movement. The third line shows nearness that is only taste. The line does not fight it. Grief at it is enough to end the fault. The top line shows nearness with no partner and no gain: plain weight, turned toward the inside. To draw near to anything in this way, a person, a task, or this breath, is to be [[thick|dun]] with it.",
+    "relating": "The hexagram is a study of how to be over others and near them at once: a parent, a teacher, a lead. The fifth line is the model in the tradition: the one above knows who below can act, and lets that one act. The [[second line's commentary|not-yet-command]] hints that the best help from below is not plain obedience. The third line is the manager's sweetness that covers a lack of substance. The Great Image gives [[the measure|teach]]: care that does not run dry, and room without a border.",
+    "body": "Stand and look down at something on a table. Notice the bend at the hips and the neck: that is the character. Now notice the difference between bending over a thing and bending toward it. The first holds the breath high in the chest. The second lets the weight drop into the feet, as in 敦, and the breath goes low. Drawing near with the whole weight is slow. It cannot be done while a person is ready to leave."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "臨",
+      "body": "Legge takes the name as the approach of authority, and in the lines he writes 'advancing'. In his notes the two firm lines are good men who gain on the small, and the eighth month warns that the gain will be reversed. This follows the Song commentators closely, and it shows how the hexagram served as a reading of political seasons. It turns a figure about nearness into a contest with two sides. His 'there will be evil' for 有凶 adds a future and a moral that the two characters do not carry."
+    },
+    {
+      "who": "shaughnessy",
+      "on": "the name in the silk text",
+      "body": "The Mawangdui manuscript, which Shaughnessy translates, is reported to write the hexagram name as 林, 'forest'. Most scholars take it as a loan for 臨, since the two were close in sound. Work on excavated texts shows that the names of hexagrams were written by sound for a long time, and that 'the' meaning of a name was fixed late. That keeps a reader humble about any one English name. It cannot tell us what a Western Zhou diviner heard in the word."
+    },
+    {
+      "who": "lynn",
+      "on": "咸臨",
+      "body": "Wang Bi, whom Lynn translates, reads 咸 as 感: the firm line is stirred by the open line that answers it. Lines one and two then draw near because they are in resonance with lines four and five. This is the time-and-position reading at its clearest. It explains why two lines can share two words and differ in result, and it makes nearness mutual. It depends on a gloss taken from the 彖 to hexagram 31; a reader who takes 咸 as plain 'all' will see a simpler line."
+    }
+  ],
+  "questions": [
+    {
+      "id": "growth-has-a-month",
+      "claim": "At the high point of growth, the month of its waning can already be named, and naming it is not gloom.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Where does your view come from: a time when something good ended?",
+        "Hold the opposite view for a minute: looking ahead to the end spoils the growing. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "near-from-above",
+      "claim": "To be over others and near to them at the same time is possible, and it takes weight, not sweetness.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Where does the view come from: someone who stood over you?",
+        "Hold the view of 觀, the paired hexagram: the one above is to be seen, at a distance. What arises?",
+        "Why is it worth knowing which you trust more, nearness or distance?"
+      ]
+    }
+  ],
+  "chars": {
+    "臨": {
+      "senses": [
+        "to look down on from above; to oversee",
+        "to come near, to arrive; to be about to"
+      ],
+      "parts": [
+        {
+          "c": "臥",
+          "m": "a person bending or lying"
+        },
+        {
+          "c": "品",
+          "m": "three things in a row; sound"
+        }
+      ],
+      "story": "A bent figure above three small shapes. The first dictionary reads the shapes as the sound part; later scholars commonly see them as the things that are looked at. The word is used of the sky, of rulers, of honored guests, and of the hour just before something happens (臨行, 'on the point of leaving'). All of these are a kind of standing over. The hexagram uses the word six times, once in every line.",
+      "shuowen": "監臨也。从臥品聲。",
+      "shuowenEn": "To oversee and look down upon. From 臥 (to bend, to lie); 品 gives the sound."
+    },
+    "甘": {
+      "senses": [
+        "sweet",
+        "pleasing; willingly"
+      ],
+      "parts": [
+        {
+          "c": "口",
+          "m": "mouth"
+        },
+        {
+          "c": "一",
+          "m": "one thing held in it"
+        }
+      ],
+      "story": "A mouth with a line inside it. The Shuowen reads the line as a thing held in the mouth because it tastes good, and then adds a philosophical gloss: the one is the Way. 甘 is the taste of the center among the five tastes of later thought. In the Zhouyi it appears twice: 甘臨 here, where it fits nowhere, and 甘節 in hexagram 60, 'sweet measure', which is in accord. Sweetness is not judged by itself. Its place decides.",
+      "shuowen": "美也。从口含一。一，道也。",
+      "shuowenEn": "Pleasing. From a mouth holding 'one'. The one is the Way."
+    },
+    "敦": {
+      "senses": [
+        "thick, solid",
+        "honest, generous; to urge"
+      ],
+      "parts": [
+        {
+          "c": "享",
+          "m": "the modern shape of an older sound part"
+        },
+        {
+          "c": "攵",
+          "m": "a hand with a stick; action"
+        }
+      ],
+      "story": "The word names thickness, as of a mound of earth, and from that a nature that is heavy, kind, and slow to change. The Zhouyi keeps it for upper lines of figures with earth or mountain: 敦臨, 敦復, 敦艮. The Daodejing uses the same word for the people of old, who were solid like uncut wood. In all three hexagrams, 敦 comes late in the figure, as what the movement settles into."
+    }
+  }
+}

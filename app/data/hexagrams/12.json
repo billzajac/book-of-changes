@@ -1,0 +1,408 @@
+{
+  "n": 12,
+  "name": {
+    "zh": "否",
+    "py": "pǐ",
+    "en": "No Passage",
+    "literal": "not; blocked, closed, stopped up"
+  },
+  "title": "Tied to the Mulberry",
+  "moment": "Sky draws up and earth settles down, so the two part and nothing passes between them, and at its limit the blockage tips over.",
+  "judgment": {
+    "zh": "否之匪人，不利君子貞，大往小來。",
+    "gloss": {
+      "0": "not; blocked (pǐ)",
+      "1": "(links the two words: 'of', 'its')",
+      "2": "not (as 非)",
+      "3": "person, people",
+      "5": "not",
+      "6": "fitting",
+      "7": "lord",
+      "8": "son; 君子 the cultivated one",
+      "9": "holding steady; a steady divining",
+      "11": "the great",
+      "12": "going (out, up)",
+      "13": "the small",
+      "14": "coming (in, down)"
+    },
+    "rendering": [
+      "[[No Passage|name-pi]]: [[not the right people|feiren]].",
+      "[[Not fitting|not-fitting]]: the cultivated one's steadiness.",
+      "[[The great goes, the small comes|great-small]]."
+    ]
+  },
+  "image": {
+    "zh": "天地不交，否；君子以儉德辟難，不可榮以祿。",
+    "rendering": [
+      "[[Sky and earth do not meet|apart]]: No Passage.",
+      "The cultivated one, by this,",
+      "[[draws inner power in|jian]] and steps aside from trouble,",
+      "and cannot be honored with a stipend."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初六",
+      "zh": "拔茅茹以其彙，貞吉。亨。",
+      "gloss": {
+        "0": "to pull up",
+        "1": "thatch grass",
+        "2": "roots joined together",
+        "3": "with, by",
+        "4": "its",
+        "5": "kind, class",
+        "7": "holding steady; a steady divining",
+        "8": "in accord",
+        "10": "the offering goes through"
+      },
+      "rendering": [
+        "Thatch grass pulled up:",
+        "the roots come up joined, each with its kind.",
+        "[[Holding steady is in accord|thatch-again]].",
+        "Flowing through."
+      ],
+      "comment": "The beginning line is open, and two more open lines stand above it. They hang together like roots, as the three firm lines do in hexagram 11. The picture is the same and the verdict word changes. There, to march is in accord. Here, to hold steady is in accord. In a blocked time the group stays whole by staying where it is. The line still ends with 亨: even here, something flows through."
+    },
+    {
+      "label": "六二",
+      "zh": "包承，小人吉，大人否。亨。",
+      "gloss": {
+        "0": "to wrap, to hold inside",
+        "1": "to receive, to bear, to hold up",
+        "3": "small",
+        "4": "person",
+        "5": "in accord",
+        "7": "great",
+        "9": "no passage; not",
+        "11": "the offering goes through"
+      },
+      "rendering": [
+        "[[Holding what is handed down|bao-cheng]].",
+        "For the small person, in accord.",
+        "[[For the great person, no passage. Flowing through|pi-heng]]."
+      ],
+      "comment": "The second line is open, central, and in its right place. It answers the firm fifth line above. In a blocked time the center of the lower trigram takes what comes from above and bears it. For the one with a small charge that is in accord. For the one with a great charge the same bearing is a blockage. The small image says that the great person does not confuse the flock (不亂羣也). Then the line says 亨."
+    },
+    {
+      "label": "六三",
+      "zh": "包羞。",
+      "gloss": {
+        "0": "to wrap, to hold inside",
+        "1": "shame; (early) an offering of food"
+      },
+      "rendering": [
+        "[[Holding shame within|shame]]."
+      ],
+      "comment": "Two characters, and no verdict. The third line is open in a firm place, at the top of the lower trigram, as near to the sky trigram as the earth can come. The small image says only: the place does not fit (位不當也). This is the lowest point of the blocked time and also its turning point. The next line is firm, and a command comes. The shame is wrapped and carried; the line does not say it is shown or paid for."
+    },
+    {
+      "label": "九四",
+      "zh": "有命，无咎，疇離祉。",
+      "gloss": {
+        "0": "there is",
+        "1": "command; mandate",
+        "4": "fault",
+        "6": "plowed fields; here 儔: companions, those of a kind",
+        "7": "to hold to, to light on; also: to part",
+        "8": "blessing"
+      },
+      "rendering": [
+        "There is [[a command|ming]].",
+        "No fault.",
+        "[[Those of a kind hold to the blessing|chou]]."
+      ],
+      "comment": "The fourth line is the first firm line. With it the figure crosses from the earth trigram to the sky trigram, and the blocked time passes its middle. Something now comes from above: a command. The line does not say who commands. One who acts on it carries no fault, and the others of the same kind share in it. The small image says the aim goes forward (志行也). In hexagram 11 the border line named the slope. Here the border line names the first opening."
+    },
+    {
+      "label": "九五",
+      "zh": "休否，大人吉。其亡其亡，繫于苞桑。",
+      "gloss": {
+        "0": "to rest; to stop; fine, blessed",
+        "1": "no passage",
+        "3": "great",
+        "4": "person",
+        "5": "in accord",
+        "7": "it; perhaps",
+        "8": "to be lost, gone",
+        "9": "it; perhaps",
+        "10": "to be lost, gone",
+        "12": "to tie",
+        "13": "to",
+        "14": "bushy, clustered; (also read) a young shoot",
+        "15": "mulberry tree"
+      },
+      "rendering": [
+        "[[No Passage comes to rest|xiu]].",
+        "For the great person, in accord.",
+        "[[It may be lost, it may be lost|lost]]!",
+        "[[Tied to the bushy mulberry|mulberry]]."
+      ],
+      "comment": "The fifth line is firm, central, and in the ruler's place. Here the blockage stops. The line does not relax at this point. It cries out twice that all may be lost, and what may be lost is tied to a living tree. The moment when the block eases is the moment of most care. This is the mirror of hexagram 11, line three, which stood in the middle of the open time and named the slope."
+    },
+    {
+      "label": "上九",
+      "zh": "傾否，先否後喜。",
+      "gloss": {
+        "0": "to tilt, to tip over",
+        "1": "no passage",
+        "3": "first, before",
+        "5": "after",
+        "6": "joy"
+      },
+      "rendering": [
+        "[[No Passage tips over|tip]].",
+        "First no passage,",
+        "afterwards joy."
+      ],
+      "comment": "The top line is the end of the blocked time. A thing that leans far enough falls, and the block is such a thing. The small image asks: how could it last (何可長也)? The line names both sides in six characters: first 否, then joy. Then the figure turns over and is Open Passage. See [[how each becomes the other|pair-pi-tai]]. The top line of 泰 was a wall that fell. This is a wall that falls too, and here the fall is the opening."
+    }
+  ],
+  "notes": {
+    "name-pi": {
+      "kind": "etymology",
+      "title": "否: the mouth says no",
+      "body": "否 is 不, 'not', over 口, a mouth. The Shuowen says 不也, 'it is not'. Read fǒu, it is the plain word 'no' and the 'or not' at the end of a question. Read pǐ, it is this hexagram: closed, stopped, bad. One character, two readings, and the lines use both: 大人否 in line two may be 'for the great person, no'. The Mawangdui silk manuscript is reported to write the name as 婦, 'wife', a sound loan. We name the hexagram from the plain word: No Passage, next to 泰, Open Passage.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "feiren": {
+      "kind": "gap",
+      "title": "否之匪人: a hard phrase",
+      "body": "Four characters: 否, a linking 之, 匪 (here 'not'), 人 (person). Readers have never agreed on them. One reading: the blockage is not of human making. Another: the blockage is made by those who are not the right people. Another: in a blocked time, people can not be people to each other; Legge has 'the want of good understanding between the (different classes of) men'. Hexagram 8, line three, has 比之匪人, and Zhu Xi suspected that the three characters were copied into this judgment by mistake. 匪 is 'is not', as in 比之匪人. We write 'not the right people', the second reading, and the other two stay possible."
+    },
+    "not-fitting": {
+      "kind": "gap",
+      "title": "不利君子貞",
+      "body": "利 is 'fitting': grain and a blade, the cut at the right time. 不利 is 'not fitting'. The rest, 君子貞, is a noun phrase, like 牝馬之貞, 'the mare's steadiness', in hexagram 2. It is 'the cultivated one's steadiness', or, in the diviner's sense of 貞, 'a nobleman's divining'. So: 'not fitting: the cultivated one's steadiness'. Legge writes 'unfavourable to the firm and correct course of the superior man', which makes the time an enemy of a good man. The Chinese does not rank the time. It says that this steadiness, or this divining, does not fit now. Line one then says 貞吉 of the small roots. What fits depends on the place."
+    },
+    "great-small": {
+      "kind": "position",
+      "title": "大往小來",
+      "body": "This is the judgment of hexagram 11 with the two words changed round. 往 is movement up and out; 來 is movement down and in. The three firm lines, 'the great', are in the upper trigram: they have gone out. The three open lines, 'the small', are in the lower trigram: they have come in. Great and small are sizes, full and open, not grades of worth. The Tuan, a Ten Wings text, gives the phrase a moral sense: the way of the small person grows. The Zhouyi words describe a figure and a direction."
+    },
+    "apart": {
+      "kind": "image",
+      "title": "Sky above, earth below",
+      "body": "This is the Ten Wings layer. The upper trigram is 乾, sky, and the lower is 坤, earth. Each is where a map would put it. And each moves by its nature: sky up, earth down. So they move apart and do not meet (不交). The Tuan draws the human case: when above and below do not meet, the world has no state (天下无邦也). The figure warns against a common idea of order. Each thing in its proper place, with no exchange, is the picture of blockage. Han scholars gave 否 to the seventh month, when autumn begins."
+    },
+    "jian": {
+      "kind": "wings",
+      "title": "儉德辟難: power drawn in",
+      "body": "The Great Image says 君子以儉德辟難，不可榮以祿. 儉 is thrift; the Shuowen says 約也, 'to bind, to keep tight'. 德 is the power that a person has by character. So 儉德 is to spend that power sparingly and keep it out of view. 辟 is read as 避, to step aside. 祿 is the pay of an official. In a blocked time, the Image says, do not take the post or the honor. This is the voice of the Warring States, when a person of learning had to decide whom to serve. It is advice from the Wings; the line texts say less.",
+      "src": [
+        "Shuowen Jiezi",
+        "Great Image"
+      ]
+    },
+    "thatch-again": {
+      "kind": "wordplay",
+      "title": "One grass, two verdicts",
+      "body": "The first seven characters of this line are the first seven of hexagram 11, line one: 拔茅茹以其彙. Then the verdict differs by one word. There: 征吉, to march is in accord. Here: 貞吉, to hold steady is in accord. 征 and 貞 are close in sound in modern Chinese (zhēng, zhēn) and were close in old Chinese. The ear hears almost the same line twice, with the action turned from going to staying. The small image gives each an aim: there the aim is outside, here the aim is with the lord (志在君也)."
+    },
+    "bao-cheng": {
+      "kind": "wordplay",
+      "title": "包: three things wrapped",
+      "body": "包 is to wrap and to hold inside; the Shuowen pictures a child in the womb. The word comes three times across the pair. Hexagram 11, line two: 包荒, holding the wild land. Here in line two: 包承. In line three: 包羞. 承 is to receive from above and to bear from below; the Shuowen says 奉也，受也. The commentary reading of 包承 is to take in and bear what the ones above hand down. Some Bronze Age readings take all three as wrapped offerings: a gourd, a gift of meat, a dish of fine food. We follow the commentary reading, and note that the oldest scene may be a kitchen.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "pi-heng": {
+      "kind": "gap",
+      "title": "大人否亨: where to cut",
+      "body": "Three readings come from the punctuation. (1) 大人否。亨: for the great person, no; and then the verdict 'flowing through' for the line as a whole. The text given here is cut this way. (2) 大人否亨: the great person's blockage flows through, that is, the great person stays blocked and by that keeps the way open. The small image takes this one. (3) 否 as plain 'not': small person, in accord; great person, not. Legge joins the two: the great man 'will have success' if he acts as the distress requires. Our rendering keeps the cut of the source and lets 亨 stand alone."
+    },
+    "shame": {
+      "kind": "etymology",
+      "title": "羞: shame, and an offering",
+      "body": "羞 has a sheep (羊) at the top. The Shuowen defines it 進獻也, 'to bring forward and present', and says the sheep is what is presented. That is the early sense: fine food set before a guest or a spirit, later written 饈. The sense 'shame' is as old as the classics and may come from the lowered face of one who presents. So 包羞 is 'holding shame within' in the commentary reading, and 'a wrapped offering of food' in Bronze Age readings. Legge takes the first: 'ashamed of the purpose folded (in his breast)'. The line is two characters and has no verdict.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "ming": {
+      "kind": "gap",
+      "title": "有命: a command",
+      "body": "命 is a spoken order from one above: a lord's charge, a king's appointment. It is also the word in 天命, the mandate by which, in Zhou belief, the sky gives rule to a house and takes it away. Legge writes 'the ordination (of Heaven)' in brackets. Later Chinese uses 命 for a person's allotted span, and English reaches for 'fate'. The line has two characters: there is a 命. It does not say whose. We write 'a command'. The Chinese word for sky, 天, is not in the line, and we do not add it."
+    },
+    "chou": {
+      "kind": "gap",
+      "title": "疇離祉",
+      "body": "Three hard characters. 疇 in the Shuowen is plowed fields; it is commonly read here as 儔, people of one kind, companions. 離 is the word that can mean both 'to part from' and 'to attach to, to light on' (as a bird lights on a net); it is the name of hexagram 30. 祉 is blessing; the Shuowen says 福也. The usual reading: the companions hold to the blessing, they share it. Legge has 'His companions will come and share in his happiness'. A minority reading takes 疇 as 'who?': who meets with the blessing? We render the usual reading.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "xiu": {
+      "kind": "etymology",
+      "title": "休: a person by a tree",
+      "body": "休 is a person (人) next to a tree (木). The Shuowen says 息止也, 'to rest, to stop', and explains: a person leans on a tree. From rest come the senses 'to stop' and 'fine, blessed'. So 休否 can be 'the blockage rests', 'to bring the blockage to a stop', or 'to be at ease in the blockage'. Legge chooses the second and adds a hero: 'him who brings the distress and obstruction to a close'. The Chinese has no 'him'. Note the tree in the character. The line ends with a second tree, the mulberry.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "lost": {
+      "kind": "wings",
+      "title": "其亡其亡: the cry",
+      "body": "其亡其亡 is a cry, said twice: 'it may be lost, it may be lost!' The Xici, a Ten Wings text, quotes this line and gives the Master's comment: 危者，安其位者也. One who is in danger is one who felt safe in the seat. And: 君子安而不忘危, 'the cultivated one, when at ease, does not forget danger'. The Wings make it a rule of rule: keep the fear when the state is safe. In the line it is shorter and nearer to breath. The block has just eased, and the voice is not yet sure.",
+      "src": [
+        "Xici zhuan"
+      ]
+    },
+    "mulberry": {
+      "kind": "variant",
+      "title": "苞桑: the mulberry",
+      "body": "The line reads 繫于苞桑: tied to the 苞 mulberry. Some copies write 包 for 苞. 苞 is commonly explained as 'bushy, thick': a mulberry cut back each year, with many shoots from one old trunk and deep roots. A minority of commentators read the opposite: a mulberry shoot, too slight to hold anything, so that the tie itself is in danger. The Shuowen calls 桑 the tree whose leaves silkworms eat. It was the common tree of every Zhou village. What may be lost is tied to the most common living thing there is.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "tip": {
+      "kind": "image",
+      "title": "傾: to tip over",
+      "body": "傾 is to lean and to fall to one side; the Shuowen says 仄也, 'aslant'. 傾否 can be read two ways, and English must pick one. 'The blockage tips over': it falls of its own weight. Or 'to tip the blockage over': someone pushes. Legge has 'the overthrow (and removal)'. The small image supports the first: 否終則傾, when the block comes to its end it tips. We write 'tips over'. The picture is of a full vessel or a leaning wall. Compare hexagram 11, top line, where the wall goes back to the moat.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "pair-pi-tai": {
+      "kind": "pair",
+      "title": "否 and 泰: one turning",
+      "body": "否 and 泰 are the same six lines turned over, and also the same six places with every line changed. The proverb 否極泰來 says: at its limit, No Passage becomes Open Passage. A one-sided reading calls this hexagram the bad one and waits for it to end. The lines do not read that way. Three of the six say 吉 (two of them with 亨), one says 无咎, and none says 凶. The root line holds steady and is in accord. The fifth line rests the blockage. The top line ends in joy. And the open time, hexagram 11, ends in a narrowing. Each time has its own fitting act: there to go out together, here to stay together and keep power in. The Tuan, a later layer, sorts people into cultivated and small. The older text sorts moments. Neither time is the other's punishment. Each is what the other becomes when it is full."
+    }
+  },
+  "lenses": {
+    "ground": "否 is a mouth and the word 'not'. The scenes are close to those of hexagram 11, and the mood has turned. Grass comes up with its roots, and this time the word is: stay. Something is wrapped and borne. Something is wrapped that brings shame, or it is a dish of food. A command comes. Then a voice cries twice that all may be lost, and someone ties a thing to a mulberry tree, the tree of every village. At the end the blockage leans and falls, and there is joy.",
+    "flow": "The time before is Open Passage (hexagram 11), and its last picture is a wall that returns to its moat. So this time starts with the passage closed. It does not stay closed. The three open lines below hold together, bear, and carry. At line four a command comes and the firm lines begin. At line five the blockage rests. At line six it tips over. Then the Xugua, a Ten Wings text, says: things can not stay blocked to the end, and so People Together (hexagram 13) follows, people who meet in the open country.",
+    "inner": "There are days when nothing gets through. Words do not reach the other person. Effort does not reach the work. The first move of the mind is to push harder. The judgment does not speak of pushing. It says that in this time the cultivated one's steadiness is not fitting. The Image says: draw the power in. This is not defeat and it is not a moral test. Sky and earth have moved apart for a time. To see that is already less blocked. Line three does not fix its shame. It holds it, and the next line opens.",
+    "relating": "In a group, 否 is the time when the top and the base stop talking. Each side is in its proper place and each is sure of the other's bad will. The lines give work to each place. The base keeps together, like roots. The middle bears what comes down and does not confuse the others. The one near the top waits for a real mandate, and then acts with companions. The one at the top, when it eases, stays afraid of losing it and ties things to what is common and alive.",
+    "practice": "Name one place where nothing passes today: a talk, a task, a door. For one day do not push it. Do the act of line one in its place: stay close to the people who share your roots. If the block eases, do the act of line five. Say 'it may be lost', and tie the new opening to one plain daily habit."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "否之匪人",
+      "body": "Legge writes: 'In Phî there is the want of good understanding between the (different classes of) men.' He takes 匪人 as a failure among people and fills in a society of ranks, from the Tuan's 'above and below do not meet'. In the lines he supplies a moral actor each time; for 休否 it is 'him who brings the distress and obstruction to a close'. His note of two English words for 否, 'distress and obstruction', is useful: he heard both a state and a feeling in the word."
+    },
+    {
+      "who": "shaughnessy",
+      "on": "the name 否",
+      "body": "Work on the excavated manuscripts, such as Shaughnessy's, shows that hexagram names were not fixed. The Mawangdui silk text is reported to write this name with the character 婦, 'wife', and it places the hexagram in a different order. Most scholars treat 婦 as a loan for the same spoken word. The lesson for the reader is general. The name was a sound before it was a fixed character, and the neat pair 泰 and 否, side by side as numbers 11 and 12, belongs to the received order."
+    },
+    {
+      "who": "cleary",
+      "on": "sky and earth do not meet",
+      "body": "The Daoist reading that Cleary translates, from Liu Yiming, takes the two trigrams as forces inside a person. In that school, when the firm is outside and the open is inside, the outer show is strong and the center is empty, and the work is to turn the figure over within oneself. This reading sees that 否 and 泰 are one figure in two positions, which is near our own aim. It can hide the plain social scene of the lines: the mulberry, the command, the roots of grass."
+    }
+  ],
+  "questions": [
+    {
+      "id": "not-fitting-to-hold",
+      "claim": "There are times when to hold steady in the usual way does not fit.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Where does your view come from: a time you held on too long, or let go too soon?",
+        "Hold the opposite view for a minute: steadiness is always right, and more so when times are hard. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "block-is-not-enemy",
+      "claim": "A blocked time is not a punishment; it is what an open time becomes when it is full.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Whom or what do you blame when nothing passes?",
+        "Hold the view of hexagram 11, line three, in a good time: 'no level without a slope'. Is it the same thought or a different one?",
+        "What changes in the body when the blame is set down?"
+      ]
+    },
+    {
+      "id": "care-at-the-easing",
+      "claim": "The moment when a hard time eases needs more care than the hard time did.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "What did you lose once, just as things got better?",
+        "Hold the opposite view: when it eases, rest. What does each view fear?"
+      ]
+    }
+  ],
+  "chars": {
+    "否": {
+      "senses": [
+        "no, not; or not? (fǒu)",
+        "blocked, closed; bad (pǐ)"
+      ],
+      "parts": [
+        {
+          "c": "不",
+          "m": "not; also the sound"
+        },
+        {
+          "c": "口",
+          "m": "mouth"
+        }
+      ],
+      "story": "A mouth under the word 'not': the spoken no. The Shuowen lists the character twice, once under 口 and once under 不, with the same two-word gloss. The sense 'blocked' is the same no, said by a time and not by a person. In this hexagram the text plays between the two readings, and at line two the reader can not be sure which one is meant.",
+      "shuowen": "不也。从口从不。",
+      "shuowenEn": "It is 'not'. From mouth and from 'not'."
+    },
+    "休": {
+      "senses": [
+        "to rest",
+        "to stop, to cease",
+        "fine, blessed"
+      ],
+      "parts": [
+        {
+          "c": "亻",
+          "m": "person"
+        },
+        {
+          "c": "木",
+          "m": "tree"
+        }
+      ],
+      "story": "A person leans on a tree. Work stops, and the shade is good; so the word means rest, and stop, and well-being. In line five the blockage 'rests'. The same word, in the Great Image of hexagram 14, describes the command of the sky as fine or blessed. English has no single word that stops and blesses at once.",
+      "shuowen": "息止也。从人依木。",
+      "shuowenEn": "To rest, to stop. From a person who leans on a tree."
+    },
+    "羞": {
+      "senses": [
+        "shame",
+        "(early) to present food; a fine dish, later written 饈"
+      ],
+      "parts": [
+        {
+          "c": "羊",
+          "m": "sheep, the thing presented"
+        },
+        {
+          "c": "丑",
+          "m": "a hand that holds; also the sound"
+        }
+      ],
+      "story": "A hand brings a sheep forward. The Shuowen gives only the sense of offering. The sense of shame is the one that later readers heard in line three. The line is the shortest in the pair of hexagrams, and it stands at the lowest point of the blocked time. An offering and a shame are both things carried with care in covered hands.",
+      "shuowen": "進獻也。从羊，羊，所進也；从丑，丑亦聲。",
+      "shuowenEn": "To bring forward and present. From sheep, the thing brought; and from 丑, which also gives the sound."
+    },
+    "桑": {
+      "senses": [
+        "mulberry tree"
+      ],
+      "parts": [
+        {
+          "c": "叒",
+          "m": "many hands or leaves; an old tree name"
+        },
+        {
+          "c": "木",
+          "m": "tree"
+        }
+      ],
+      "story": "The tree of silk. Its leaves feed the worms, and so each farm kept mulberries near the house and cut them back for new growth. A cut mulberry sends up many shoots from a root that goes deep. In line five it is the fixed point: the thing that is still there next year.",
+      "shuowen": "蠶所食葉木。从叒、木。",
+      "shuowenEn": "The tree whose leaves silkworms eat. From 叒 and tree."
+    }
+  }
+}

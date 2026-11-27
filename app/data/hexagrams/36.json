@@ -1,0 +1,451 @@
+{
+  "n": 36,
+  "name": {
+    "zh": "明夷",
+    "py": "míng yí",
+    "en": "Brightness Wounded",
+    "literal": "the light is hurt, the light is leveled; in an early reading, the calling pheasant"
+  },
+  "title": "The Light Goes into the Earth",
+  "moment": "The sun goes under the earth: a time when brightness is hurt, and lives on by going dark outside while it stays lit within.",
+  "judgment": {
+    "zh": "利艱貞。",
+    "gloss": {
+      "0": "fitting",
+      "1": "hardship, hard ground",
+      "2": "to hold steady; to divine"
+    },
+    "rendering": [
+      "[[In hardship, fitting to hold steady|jian]]."
+    ]
+  },
+  "image": {
+    "zh": "明入地中，明夷；君子以蒞眾，用晦而明。",
+    "rendering": [
+      "[[Brightness goes into the earth|sunset]]: Brightness Wounded.",
+      "The cultivated one, [[coming before the many|li-zhong]],",
+      "[[uses the dark, and is bright|hui-ming]]."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初九",
+      "zh": "明夷于飛，垂其翼。君子于行，三日不食，有攸往，主人有言。",
+      "gloss": {
+        "0": "bright; (early reading) 鳴, to call",
+        "1": "to wound, to level; (early reading) 雉, pheasant",
+        "3": "to fly",
+        "5": "to hang down",
+        "7": "wing",
+        "12": "to travel; the road",
+        "14": "three",
+        "17": "to eat",
+        "21": "to go",
+        "23": "host, master",
+        "26": "words, talk"
+      },
+      "rendering": [
+        "[[Brightness wounded|mingyi]], [[in flight|yu-fei]]:",
+        "its wings hang low.",
+        "The cultivated one on the road:",
+        "[[three days without food|three-days]].",
+        "There is somewhere to go.",
+        "[[The host has words|host]]."
+      ],
+      "comment": "The beginning line is firm, at the bottom of the fire trigram, the farthest from the dark at the top. It is the first to see the dark come, and it leaves early. The picture is a bird that flies with low wings and a traveler who goes hungry. The cost is real. The line gives no verdict word at all. It only shows the road, the hunger, and the talk of others."
+    },
+    {
+      "label": "六二",
+      "zh": "明夷，夷于左股，用拯馬壯，吉。",
+      "gloss": {
+        "1": "to wound",
+        "5": "left",
+        "6": "thigh",
+        "8": "to use",
+        "9": "to lift out, to rescue",
+        "10": "horse",
+        "11": "strong, in full vigor",
+        "13": "in accord"
+      },
+      "rendering": [
+        "Brightness wounded:",
+        "[[wounded in the left thigh|left-thigh]].",
+        "For the rescue, [[a horse in its strength|horse]]:",
+        "[[in accord|ji]]."
+      ],
+      "comment": "The second line is open, central, and in its correct place: the heart of the fire trigram. The wound has now arrived, and it is in the leg, so walking is hard. But the line is not alone and not passive. There is a strong horse, and the rescue is quick. The small image says the line follows the pattern of things. A wound that is met without panic can still move with the time."
+    },
+    {
+      "label": "九三",
+      "zh": "明夷于南狩，得其大首，不可疾貞。",
+      "gloss": {
+        "3": "south",
+        "4": "the winter hunt; a royal hunt",
+        "6": "to get",
+        "8": "great",
+        "9": "head; chief",
+        "11": "not",
+        "12": "can, may",
+        "13": "haste; sickness",
+        "14": "to hold steady; to divine"
+      },
+      "rendering": [
+        "Brightness wounded, on [[the southern hunt|south-hunt]]:",
+        "[[the great head|great-head]] is taken.",
+        "[[Not to be made steady in haste|ji-zhen]]."
+      ],
+      "comment": "The third line is firm, at the top of the fire trigram, and it answers the top line, where the dark is deepest. Here the light acts. The hunt goes south, the direction of fire and of brightness, and takes the chief of what it hunts. Then the line slows down at once. After a great change, order cannot be forced quickly. The small image says only that the purpose is greatly attained."
+    },
+    {
+      "label": "六四",
+      "zh": "入于左腹，獲明夷之心，于出門庭。",
+      "gloss": {
+        "0": "to enter",
+        "2": "left",
+        "3": "belly",
+        "5": "to catch, to get",
+        "6": "bright",
+        "7": "wounded",
+        "9": "heart, mind",
+        "12": "to go out",
+        "13": "gate",
+        "14": "courtyard"
+      },
+      "rendering": [
+        "Entering [[the left of the belly|left-belly]]:",
+        "[[the heart of the brightness wounded|heart]] is caught",
+        "in going out of gate and courtyard."
+      ],
+      "comment": "The fourth line is open, the first line of the earth trigram: the place where the light has just gone under. This is the darkest text in a dark hexagram. Something goes into the inside of a body and finds the heart of the matter. Then it leaves the house. The tradition reads the line as a person close to the dark power who learns its real mind, and so knows to go."
+    },
+    {
+      "label": "六五",
+      "zh": "箕子之明夷，利貞。",
+      "gloss": {
+        "0": "Ji, a place; a winnowing basket",
+        "1": "lord, viscount; son",
+        "2": "'s; to go to",
+        "3": "bright",
+        "4": "wounded",
+        "6": "fitting",
+        "7": "to hold steady"
+      },
+      "rendering": [
+        "The brightness wounded of [[the Lord of Ji|jizi]].",
+        "Fitting to hold steady."
+      ],
+      "comment": "The fifth line is open and central, and it stands next to the top line. In most hexagrams the fifth place is the ruler. Here the tradition gives it to a prince who could not leave and who hid his clear mind under a show of madness. The small image says of him: 明不可息也, the light cannot be put out. [[Some early readers|jizi-variant]] did not see a person in this line at all."
+    },
+    {
+      "label": "上六",
+      "zh": "不明晦，初登于天，後入于地。",
+      "gloss": {
+        "0": "not",
+        "1": "bright",
+        "2": "dark; the last day of the moon",
+        "4": "at first",
+        "5": "to climb",
+        "7": "sky",
+        "9": "afterward",
+        "10": "to enter",
+        "12": "earth"
+      },
+      "rendering": [
+        "[[Not bright: dark|not-bright]].",
+        "First it climbs to the sky;",
+        "afterward it goes into the earth."
+      ],
+      "comment": "The top line is open, at the top of the earth trigram, the farthest from the light. The tradition reads it as the one who causes the wound: the last Shang king. The line does not need the story. It gives the whole path of the sun, or of any power, in two short phrases. That which rose to the sky goes into the ground. The dark is also a moment. It turns over into [[Advancing|pair]]."
+    }
+  ],
+  "notes": {
+    "jian": {
+      "kind": "gap",
+      "title": "利艱貞: Three Words",
+      "body": "The judgment is three characters: fitting, hardship, hold steady. 艱 is difficulty: hard soil, hard times. 貞 in Shang oracle bones is to divine, and later to be firm and steady. So the phrase can be a diviner's note: \"a favorable divining about hardship\". It can be counsel: \"in hardship it is fitting to hold steady\". The [[Tuan|tuan]] takes the second way and adds 晦其明也, \"this is to darken one's light\". The Chinese has no subject who must endure. It names the time and what fits it."
+    },
+    "sunset": {
+      "kind": "image",
+      "title": "Fire under Earth",
+      "body": "The lower trigram is 離: fire, light, the sun. The upper trigram is 坤: the earth. The sun has gone below the ground. This is evening, and it is also the daily fact that light is not destroyed when it is not seen. The earth is not an enemy in this picture. It covers the light as it covers a seed. The Great Image, a Ten Wings text, reads a method in this: brightness that is kept inside."
+    },
+    "li-zhong": {
+      "kind": "wings",
+      "title": "蒞眾: Before the Many",
+      "body": "蒞 is to arrive at a post, to come before people as one who oversees them. 眾 is the many: the people, the troops. In the Great Image the cultivated one (君子, once \"a ruler's son\", later a person of trained character) is someone with a charge over others. The upper trigram, earth, is the many. This is Ten Wings ethics for an official. The old line statements show a bird, a wound, a hunt, and a prince. They do not show an office."
+    },
+    "hui-ming": {
+      "kind": "wings",
+      "title": "用晦而明: Dark, and Bright",
+      "body": "The Great Image ends with 用晦而明: \"use the dark, and be bright\". 晦 is the last day of the lunar month, when no moon shows. 而 joins the two words and does not rank them. The commentary tradition reads the phrase as a way to lead: do not light up each fault of others, do not show all that is seen, and clarity stays. The dark is not a mask over the light here. The two work as one thing."
+    },
+    "mingyi": {
+      "kind": "gap",
+      "title": "明夷: The Name",
+      "body": "明 is bright: the sun and moon together in the modern form. 夷 has many senses: level, to make flat, to cut down, to wound, and also the peoples of the east. The Shuowen gives 平也, \"level\". The Ten Wings read the name as \"the bright is hurt\". English wants to know who hurt it and whose brightness it is. The Chinese does not say. The rendering keeps the two words bare. See also [[the pheasant reading|pheasant]].",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "pheasant": {
+      "kind": "variant",
+      "title": "The Calling Pheasant",
+      "body": "In the twentieth century Li Jingchi proposed that 明夷 in the line statements is a bird that calls, and he thought of a water bird. Gao Heng proposed \"calling pheasant\": 明 for 鳴, \"to call\", and 夷 for 雉, \"pheasant\", which had a similar sound. The two scholars do not read all the lines the same way. In the pheasant reading the first line is a bird that flies with low wings. Bronze Age readings, such as Kunst's and Rutt's, take up bird readings of this type. Others keep \"brightness\", or see a sun-bird. The Ten Wings already read \"the light is wounded\". The two readings may both be old.",
+      "src": [
+        "Li Jingchi",
+        "Gao Heng",
+        "Kunst 1985",
+        "Rutt 1996"
+      ]
+    },
+    "yu-fei": {
+      "kind": "wordplay",
+      "title": "于飛: A Line like a Song",
+      "body": "\"X 于飛\", \"X in flight\", is a set opening in the Book of Odes: swallows in flight, wild geese in flight. Ode 33 begins with a cock pheasant in flight. A song of this type first shows a bird and then turns to a person on a journey. The first line here has that exact shape: the bird, then the traveler. 翼 \"wing\" and 食 \"eat\" are commonly reconstructed as a rhyme. The rhyme and the parallel phrases suggest a passage that was like a song.",
+      "src": [
+        "Shijing, Ode 33"
+      ]
+    },
+    "three-days": {
+      "kind": "gap",
+      "title": "Three Days without Food",
+      "body": "三日不食 is plain: three days, not eating. The line does not say why. Later readers gave reasons. The small image says 義不食也, \"by what is right, no eating\". Later commentators explain that the traveler refuses the pay of a bad court. A Bronze Age reading sees only the hunger of the road, or a fast before a rite. \"Three\" often means \"several\". The rendering gives no reason, because the line gives none."
+    },
+    "host": {
+      "kind": "gap",
+      "title": "主人有言: The Host Has Words",
+      "body": "主人 is the master of a house, the host of a traveler. 有言 is \"there are words\". In the Changes the phrase usually means talk against someone: complaint or blame. Hexagrams 5 and 6 have \"small words\". So the traveler who arrives is criticized by the person who gives shelter. Legge adds \"(derisively of him)\". The Chinese says only that the host has something to say. It does not say that the host is wrong."
+    },
+    "left-thigh": {
+      "kind": "gap",
+      "title": "The Left Thigh",
+      "body": "夷于左股: wounded in the left thigh. Why left? The commentary tradition says that the right side is the stronger side, and so a wound on the left can be carried. This is a later explanation. In the pheasant reading the bird is hit in the left leg and can still be saved or caught. The fourth line has \"left\" again, in \"the left of the belly\". The repeated word ties the two open lines together."
+    },
+    "horse": {
+      "kind": "wordplay",
+      "title": "用拯馬壯: The Strong Horse",
+      "body": "The same four characters occur in the first line of hexagram 59, 渙, Dispersing. 拯 is to lift out, to rescue. 壯 is strong, in full vigor, the word of hexagram 34. The grammar is open: \"use a strong horse to rescue\", or \"the rescuing horse is strong\". Some Bronze Age readings take 拯 as a loan for a word that means to geld. The verdict is the same in each reading: 吉. Strength appears here as help, and no contest is in the line."
+    },
+    "ji": {
+      "kind": "gap",
+      "title": "In Accord (吉)",
+      "body": "吉 is the only positive verdict word in this hexagram, and it comes in the line with the wound. A favorable verdict can stand beside an injury. \"In accord\" is this translation's choice: 吉 says that the act moves with the time. The time is dark, and the act is a fast rescue. This translation also does not use \"fate\" language. The dark of this hexagram is not a sentence on anyone. It is evening, and evening passes."
+    },
+    "south-hunt": {
+      "kind": "history",
+      "title": "The Southern Hunt",
+      "body": "狩 is the great hunt of winter, led by a king or a lord. It was also training for war, and the word is used of royal campaigns. The Shuowen quotes this line under 狩. Later commentators read the hunt as the campaign of King Wu against the last Shang king. The [[Tuan|tuan]] names only King Wen and Jizi. The line itself names no one. South is the direction of fire and light in later trigram lore.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "great-head": {
+      "kind": "gap",
+      "title": "大首: The Great Head",
+      "body": "首 is a head, and so a chief. 得其大首 is \"gets its great head\": the leader of the enemy, or the largest animal of the hunt. [[Legge|legge]] writes \"the great chief (of the darkness)\", and the brackets show that the darkness is his addition. In the pheasant reading a great beast is taken on a hunt in the south. The rendering keeps \"the great head\", which can be read both ways, as the Chinese can."
+    },
+    "ji-zhen": {
+      "kind": "gap",
+      "title": "不可疾貞: Two Readings",
+      "body": "疾 is \"sick\" and also \"fast\". 貞 is \"to hold steady, to make correct\" and also \"to divine\". So the four characters can say: it cannot be made correct in haste. This is the reading of the commentary tradition and of Legge. They can also say: in a divining about sickness, not favorable. Many oracle-bone questions are about sickness. The rendering takes the first reading. The two readings are both defensible."
+    },
+    "left-belly": {
+      "kind": "gap",
+      "title": "The Left of the Belly",
+      "body": "入于左腹: enter into the left belly. No reading of this phrase is certain. The commentary tradition says that the belly is the inner part of the dark power, and that \"left\" means by a side way, quietly. Legge fills it out as \"the belly (of the dark land)\". Some modern readers see the opened body of a hunted animal or a sacrifice, where the heart is found. The rendering does not explain it. The line is obscure in Chinese too."
+    },
+    "heart": {
+      "kind": "gap",
+      "title": "The Heart of the Brightness Wounded",
+      "body": "獲 is to catch game, to take in war, to get. 心 is the heart, and in Chinese also the mind and intent. So 獲明夷之心 can be: to get to the real intent behind the darkening. In the pheasant reading it is the heart of the bird, taken out. Then 于出門庭: at, or in, going out of gate and courtyard. The order of events is not fixed by the grammar. The small image says only \"the heart's intent is caught\"."
+    },
+    "jizi": {
+      "kind": "history",
+      "title": "The Lord of Ji",
+      "body": "箕子, Jizi, was a prince of the Shang house, by tradition an uncle of its last king, Zhòu. He protested against the king's conduct. When that failed, he pretended to be mad and was made a slave or was imprisoned. After the Zhou conquest, the \"Great Plan\" chapter of the Book of Documents shows King Wu asking him for instruction. Later legend sends him to Korea. He is the only person, other than kings, named in the line statements as received.",
+      "src": [
+        "Shangshu, Hongfan",
+        "Shiji"
+      ]
+    },
+    "jizi-variant": {
+      "kind": "variant",
+      "title": "Was It Always Jizi?",
+      "body": "The History of the Han reports that a scholar named Zhao Bin read 箕子 as two common words with similar sounds, about roots and growth, and denied that the line names a man. Other specialists of his time rejected the reading. A reading 其子, \"his son\", has also been proposed. The published transcription of the Mawangdui silk text has 箕子. If the line does name Jizi, it connects the text with traditions about the end of Shang. That alone does not fix the date of the line.",
+      "src": [
+        "Hanshu 88"
+      ]
+    },
+    "not-bright": {
+      "kind": "gap",
+      "title": "不明晦: Not Bright, Dark",
+      "body": "Three characters: not, bright, dark. They can be one phrase: \"not bright but dark\". They can be two: \"it does not shine; darkness\". 晦 is the moonless last night of the month. The line that follows gives a full arc in two parts, 初 \"at first\" and 後 \"afterward\". The small image moralizes the arc: the climb lit the four quarters, and the fall \"lost the rule\". The line statement itself only describes. It reads like a note on a sunset."
+    },
+    "tuan": {
+      "kind": "wings",
+      "title": "The Tuan: King Wen and Jizi",
+      "body": "The Tuan names two men. Of the trigrams it says 內文明而外柔順，以蒙大難，文王以之: \"patterned and bright within, soft and yielding without, and so going through great trouble: King Wen used this\". Of the judgment it says 內難而能正其志，箕子以之: \"in trouble within the house, and able to keep the purpose straight: Jizi used this\". This is the Ten Wings layer. It makes the hexagram a model of conduct under a bad ruler. See [[King Wen|kingwen]] and [[Jizi|jizi]]."
+    },
+    "kingwen": {
+      "kind": "history",
+      "title": "King Wen at Youli",
+      "body": "King Wen was the lord of Zhou under the last Shang king. The histories say that the king held him prisoner at Youli for some years. One tradition, recorded by Sima Qian in the Han, says that he worked on the hexagrams there. Modern scholars do not accept that he wrote the judgments. The story shows how China read this hexagram: as the picture of a clear mind in a prison, patient, and not broken.",
+      "src": [
+        "Shiji"
+      ]
+    },
+    "pair": {
+      "kind": "pair",
+      "title": "Brightness Wounded and Advancing",
+      "body": "Turn the figure over and the sun is above the earth: hexagram 35, 晉, Advancing. The top line of this hexagram says it in its own words: first to the sky, afterward into the earth. Dawn and dusk are one circle. Light that never went under would have no morning. The line-by-line opposite is hexagram 6, 訟, Dispute, where the conflict is in the open. A reading that takes this figure as only tragedy forgets that the earth also keeps the fire."
+    },
+    "legge": {
+      "kind": "legge",
+      "title": "Legge's Lord of Darkness",
+      "body": "Legge supplies a villain in brackets. The third line takes \"the great chief (of the darkness)\". The fourth leaves \"the gate and courtyard (of the lord of darkness)\". The words in brackets are not in the Chinese. They come from the Song commentaries, which read the top line as the Shang tyrant. The result is a moral drama of light against dark. The line statements show wounds and movements. They give the dark no person, and they blame no one."
+    }
+  },
+  "lenses": {
+    "ground": "There are two old pictures, and both may be true. In the first, the lines follow a bird, perhaps a [[pheasant|pheasant]] that calls: it flies with low wings, it is hit in the left thigh, there is a hunt in the south, and a heart is taken from a belly. In the second, the lines follow the light: it sinks, it is hurt, it is hidden by a prince named Jizi, and it goes into the earth. A traveler goes three days without food. A strong horse brings rescue. The top line is a plain statement about a thing that rose and set.",
+    "flow": "The Xugua says that an advance is certain to meet injury, and so Brightness Wounded follows Advancing. The sun that rose in hexagram 35 sets here. The six lines keep some distance from the dark at the top. The first line leaves early. The second is hurt and rescued. The third acts. The fourth learns the heart of the matter and goes out. The fifth cannot leave, and it hides. The sixth is the dark itself, and it is already on its way down. The next figure is the household, where a fire is kept inside.",
+    "inner": "There are times when clarity is not welcome, and to show it does harm. The hexagram does not call for a fight with the dark, and it does not call for the light to go out. It shows a third thing: the lamp is covered and it burns. The Image joins the dark and the bright with a plain \"and\". The earth over the fire is not the fire's enemy. To be unseen for a time takes nothing from what one is.",
+    "relating": "In a family or a workplace where the person with power cannot bear to be seen clearly, each line is a known position. One person leaves early and pays for it. One is hurt and gets help. One learns what is really going on and walks out of the door. One stays because of a tie of blood or duty, as Jizi did, and plays the fool to keep the inner mind whole. The text does not rank these. Each fits a place.",
+    "body": "When the body is hurt or tired, its brightness goes inward, and that is correct. The second line is a wound in the thigh, and the answer is to accept being carried. In practice: lower the eyes, soften the gaze, let the attention sink below the navel as the sun sinks under the ground. The low wings of the first line are also a posture: shoulders down, no display, energy kept for the flight.",
+    "practice": "For one conversation today, do not show all that you see. Do not correct, and do not prove. Keep full attention inside, and say little. Afterward, ask two things. Did your clarity grow less when it was not shown? Was the silence care, or was it fear? The hexagram asks for the first. If it was fear, note that too, and blame no one."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "明夷",
+      "body": "Legge does not translate the name in the lines. He writes \"(in the condition indicated by) Ming I\" each time, and then adds a subject who flies \"with drooping wings\" or is \"wounded in the left thigh\". This keeps him safe from a choice between \"brightness\" and anything else. But it makes each line a case study of a good officer under a tyrant, the reading of Cheng Yi and Zhu Xi, with the tyrant supplied in brackets."
+    },
+    {
+      "who": "rutt",
+      "on": "明夷 as a bird",
+      "body": "Bronze Age readings, such as Rutt's and Kunst's, build on the proposals of Li Jingchi and Gao Heng and take the two characters in the line statements as a calling bird, often a pheasant. They point to the song form of the first line, which is close to bird openings in the Odes. This reading explains wings, thigh, hunt, belly, and heart as one hunting sequence. It has more difficulty with the fifth line, where a pheasant \"of Jizi\" needs a special explanation."
+    },
+    {
+      "who": "wilhelm",
+      "on": "the name",
+      "body": "Wilhelm's name for the figure is commonly cited as \"Darkening of the Light\". He reads the six lines through the Tuan as six persons around the Shang tyrant, with Jizi and King Wen as models. The reading gives the hexagram great human force: how to keep one's inner light under a hostile power. It joins the two layers of the book so closely that a reader cannot see where the Zhouyi ends and the commentary begins."
+    },
+    {
+      "who": "shaughnessy",
+      "on": "箕子",
+      "body": "Historians of early China, such as Shaughnessy, connect lines like this one with traditions about the end of Shang, and use them as one type of evidence for the history of the text. Work on the excavated manuscripts also shows that the characters of the name and of key words differ between copies. This reading sees the text as a thing with a history. It makes less claim about what the line means for a reader."
+    }
+  ],
+  "questions": [
+    {
+      "id": "hidden-light",
+      "claim": "There are times when it is right to hide what one sees clearly.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Where does your view come from: a time you spoke and were hurt, or a time you were silent and regret it?",
+        "Hold the opposite view for a minute, the view of Advancing: light is made to be seen, and it must rise. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "dark-not-enemy",
+      "claim": "The dark that covers a light also keeps it.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Think of a period when you were not seen. What was kept safe in that time?",
+        "Hold the opposite view for a minute: what is hidden too long goes out. What arises?",
+        "How do you know the difference in your own life?"
+      ]
+    },
+    {
+      "id": "leave-or-stay",
+      "claim": "In a bad situation, to leave early and to stay and endure can both be in accord.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Which do you admire more, the one who leaves hungry or the one who stays and plays the fool? Why?",
+        "Hold the opposite view for a minute: one of the two is always the coward. What arises?"
+      ]
+    }
+  ],
+  "chars": {
+    "夷": {
+      "senses": [
+        "level, flat; to make level",
+        "to cut down, to wound, to destroy",
+        "the peoples of the east (Yi)",
+        "calm, at ease"
+      ],
+      "parts": [
+        {
+          "c": "大",
+          "m": "a person with arms out"
+        },
+        {
+          "c": "弓",
+          "m": "a bow"
+        }
+      ],
+      "story": "The Shuowen sees a person and a bow, and says \"level\", and then \"people of the east\". From \"to make level\" come the senses \"to raze\" and \"to wound\". From \"level\" also comes \"calm\". Chapter 14 of the Daodejing uses 夷 for that which is looked at and not seen. So the name of this hexagram, to a Chinese ear, holds \"wounded\", \"leveled\", and \"made plain and unseen\" at once.",
+      "shuowen": "平也。从大从弓。東方之人也。",
+      "shuowenEn": "Level. From \"person\" and from \"bow\". The people of the east."
+    },
+    "狩": {
+      "senses": [
+        "the winter hunt",
+        "a royal hunt or tour; a campaign"
+      ],
+      "parts": [
+        {
+          "c": "犭",
+          "m": "dog, animal"
+        },
+        {
+          "c": "守",
+          "m": "sound part; also \"to guard\""
+        }
+      ],
+      "story": "The Shuowen defines the word as a hunt with dogs and quotes the third line of this hexagram. In the Zhou ritual year each season had its hunt, and 狩 was the hunt of winter, when the fields were bare. The hunt fed the sacrifices and drilled the troops. Later the word was a polite term for a king's journey. So a king taken prisoner was said to have \"gone hunting in the north\".",
+      "shuowen": "犬田也。从犬守聲。",
+      "shuowenEn": "A hunt with dogs. From \"dog\"; 守 gives the sound."
+    },
+    "晦": {
+      "senses": [
+        "the last day of the lunar month, with no moon",
+        "dark, night",
+        "obscure, hidden"
+      ],
+      "parts": [
+        {
+          "c": "日",
+          "m": "sun, day"
+        },
+        {
+          "c": "每",
+          "m": "sound part"
+        }
+      ],
+      "story": "The Shuowen says \"the moon used up\": the day when the old moon is gone and the new one is not yet seen. So the darkness in this word is a date in the calendar. It returns each month, and after it comes 朔, the first day. The Great Image uses the word for a way of acting, and the top line uses it for a state. Both keep the sense of a dark that has its place in a cycle.",
+      "shuowen": "月盡也。从日每聲。",
+      "shuowenEn": "The moon is used up. From \"sun\"; 每 gives the sound."
+    },
+    "箕": {
+      "senses": [
+        "a winnowing basket",
+        "Ji, a place name and a lineage name",
+        "a constellation, the Winnowing Basket"
+      ],
+      "parts": [
+        {
+          "c": "竹",
+          "m": "bamboo"
+        },
+        {
+          "c": "其",
+          "m": "the old picture of the basket; later borrowed for \"its, his\""
+        }
+      ],
+      "story": "其 was first a drawing of a winnowing basket. The word for \"its\" had the same sound, and it took the character. Then the basket got a bamboo sign on top to make it different. So 箕子 \"Lord of Ji\" and 其子 \"his son\" are, in old writing, almost one form. This is why the reading of the fifth line could be in doubt. The Shuowen glosses the word as a tool that tosses grain.",
+      "shuowen": "簸也。",
+      "shuowenEn": "To winnow."
+    }
+  }
+}

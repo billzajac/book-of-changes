@@ -1,0 +1,410 @@
+{
+  "n": 40,
+  "name": {
+    "zh": "解",
+    "py": "jiě",
+    "en": "Release",
+    "literal": "to untie, to loosen, to cut apart at the joints; to dissolve; to ease"
+  },
+  "title": "Thunder and Rain Arise",
+  "moment": "Thunder breaks and rain falls: the knot of the hard time comes loose, and the work is to finish quickly and let the rest go.",
+  "judgment": {
+    "zh": "利西南，无所往，其來復吉。有攸往，夙吉。",
+    "gloss": {
+      "0": "fitting",
+      "1": "west",
+      "2": "south",
+      "4": "there is no",
+      "5": "a place that",
+      "6": "to go",
+      "9": "to come",
+      "10": "to return",
+      "11": "in accord",
+      "14": "a place where",
+      "17": "early; at dawn"
+    },
+    "rendering": [
+      "[[Fitting in the southwest|sw]].",
+      "With nowhere to go,",
+      "[[the coming back is in accord|lai-fu]].",
+      "With somewhere to go,",
+      "[[early is in accord|su]]."
+    ]
+  },
+  "image": {
+    "zh": "雷雨作，解；君子以赦過宥罪。",
+    "rendering": [
+      "[[Thunder and rain arise|thunder-rain]]: Release.",
+      "[[The cultivated one|junzi]] [[pardons errors|she-guo]]",
+      "and is lenient with offenses."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初六",
+      "zh": "无咎。",
+      "gloss": {
+        "0": "there is no",
+        "1": "fault, blame"
+      },
+      "rendering": [
+        "[[No fault|wu-jiu]]."
+      ],
+      "comment": "The beginning line has two characters, and no other line statement in the book is shorter. The line is open and at the bottom, and it answers the firm fourth line. The hard time has just ended. Nothing needs to be done, and nothing that was done needs to be answered for. The small image points to the place where the firm and the open meet, and says that by the sense of that place there is no fault."
+    },
+    {
+      "label": "九二",
+      "zh": "田獲三狐，得黃矢，貞吉。",
+      "gloss": {
+        "0": "field; to hunt",
+        "1": "to catch, to take",
+        "2": "three",
+        "3": "fox",
+        "5": "to get",
+        "6": "yellow; bronze-colored",
+        "7": "arrow",
+        "9": "to hold steady",
+        "10": "in accord"
+      },
+      "rendering": [
+        "In the hunt, [[three foxes|foxes]] are caught.",
+        "[[A yellow arrow|yellow-arrow]] is got.",
+        "Holding steady: [[in accord|ji]]."
+      ],
+      "comment": "The second line is firm, in the center of the water trigram, and it answers the open fifth line. After the release there is still something that hides in the field, and this line clears it. The catch is complete, three animals, and with it comes an arrow of the central color. The small image explains the verdict by the middle way. The line removes what is sly and does not become sly to do it."
+    },
+    {
+      "label": "六三",
+      "zh": "負且乘，致寇至，貞吝。",
+      "gloss": {
+        "0": "to carry on the back",
+        "1": "and also",
+        "2": "to ride (in a carriage)",
+        "4": "to bring about, to cause to come",
+        "5": "raiders, robbers",
+        "6": "to arrive",
+        "8": "to hold steady",
+        "9": "a narrowing"
+      },
+      "rendering": [
+        "[[A load on the back, and riding in a carriage|fu-cheng]]:",
+        "this [[brings the raiders|zhi-kou]].",
+        "Holding steady: [[a narrowing|lin]]."
+      ],
+      "comment": "The third line is open in a firm place, at the top of the water trigram, between two firm lines. It sits on one and under the other. The picture is of someone who has gone up in the world and still holds the pack, or someone who shows what should be put away. In a time of release, a thing that is held tight and shown is an invitation. The small image says: \"I myself brought the fighters. Who else is to blame?\""
+    },
+    {
+      "label": "九四",
+      "zh": "解而拇，朋至斯孚。",
+      "gloss": {
+        "0": "to loosen, to release",
+        "1": "here read 爾: your",
+        "2": "thumb; big toe",
+        "4": "friend, companion",
+        "5": "to arrive",
+        "6": "then, thereupon",
+        "7": "trust"
+      },
+      "rendering": [
+        "[[Loose your thumb|mu]].",
+        "A friend arrives, and then there is [[trust|fu]]."
+      ],
+      "comment": "The fourth line is firm, the first line of the thunder trigram: the place where the movement starts. It answers the open beginning line, and the open third line presses on it from below. One small attachment has to be let go before the real ally can come. The image is from the hand or the foot: a grip of one digit. The small image notes that the line is not in its correct place, and so it has a tie that does not belong."
+    },
+    {
+      "label": "六五",
+      "zh": "君子維有解，吉；有孚于小人。",
+      "gloss": {
+        "0": "ruler",
+        "1": "son",
+        "3": "there is; to have",
+        "4": "release",
+        "6": "in accord",
+        "9": "trust; proof",
+        "10": "in, toward",
+        "11": "small",
+        "12": "person"
+      },
+      "rendering": [
+        "The cultivated one: there is release. In accord.",
+        "There is trust, [[even in the small person|xiaoren]]."
+      ],
+      "comment": "The fifth line is open, in the center of the thunder trigram, the ruler's place, and it answers the firm second line. Here the release is done by the one who has the power to bind. The text does not say that the small person is driven out. It says there is trust there. The small image reads the result: the small person steps back. When the hold really ends, the opposition has nothing to push against."
+    },
+    {
+      "label": "上六",
+      "zh": "公用射隼，于高墉之上，獲之，无不利。",
+      "gloss": {
+        "0": "duke, lord",
+        "1": "to use; thereby",
+        "2": "to shoot",
+        "3": "hawk, falcon",
+        "6": "high",
+        "7": "city wall, rampart",
+        "9": "on top",
+        "11": "to catch, to hit",
+        "14": "there is no",
+        "16": "fitting"
+      },
+      "rendering": [
+        "[[The duke shoots at a hawk|hawk]]",
+        "on top of [[the high wall|yong]],",
+        "and gets it.",
+        "Nothing that is not fitting."
+      ],
+      "comment": "The top line is open and in its correct place, at the end of the movement. One thing is left from the hard time: a bird of prey that sits high, above the city, in plain sight. One clean shot removes it. The small image says the shot \"releases the defiance\". The foxes on the ground were caught in the second line, and the hawk on the wall is hit in the last. Then the figure turns over into [[Limping|pair]]."
+    }
+  ],
+  "notes": {
+    "name": {
+      "kind": "etymology",
+      "title": "解: To Cut Apart, to Untie",
+      "body": "解 has three parts: 角, a horn; 刀, a knife; 牛, an ox. It is commonly explained as cutting up an ox, with the horn taken off. In the Zhuangzi the cook Ding \"releases\" (解) an ox for his lord: the blade goes through the spaces at the joints and meets nothing. From this come the senses to untie, to solve, to explain, to dissolve. Read xiè, the word means \"to ease off\". \"Deliverance\" and \"liberation\" bring in a rescuer and a prison. The Chinese has a knot and a blade that finds the gaps.",
+      "src": [
+        "Zhuangzi, ch. 3"
+      ]
+    },
+    "sw": {
+      "kind": "history",
+      "title": "The Southwest Again",
+      "body": "Hexagram 39 says the southwest is fitting and the northeast is not. This judgment keeps only the first half. The danger is past, and no direction is refused. In the later trigram compass the southwest is 坤, the earth: level ground, and the many. The [[Tuan|tuan]] reads: 往得眾也, \"going there gets the many\". What the directions meant to the first users is not certain. Some modern scholars think of the Zhou homeland and its allies in the west and south."
+    },
+    "lai-fu": {
+      "kind": "gap",
+      "title": "Nowhere to Go: Come Back",
+      "body": "无所往 is \"there is no place to go to\". 其來復 is \"its coming back\", a return to where one was. The judgment has two cases. In the first, nothing is left to do, and the correct act is to go home and take up ordinary life. Legge writes \"(to the old conditions)\" in brackets. The danger after a hard time is that the fight is kept going from habit. The line calls the return 吉. 復, \"return\", is also the name of hexagram 24."
+    },
+    "su": {
+      "kind": "gap",
+      "title": "夙: Early",
+      "body": "夙 is the time before full light, early morning, and so \"early, promptly\". The second case of the judgment: if there is still somewhere to go, a matter that must be finished, then to do it early is in accord. The Chinese does not say \"quickly\" in the sense of haste. It says at dawn, before the day's other business. Release has a short season. What is left over from the hard time is dealt with at once, and then it is over."
+    },
+    "thunder-rain": {
+      "kind": "image",
+      "title": "Thunder and Rain",
+      "body": "The upper trigram is 震, thunder: movement. The lower is 坎, water: here, rain. The same two trigrams in the other order are hexagram 3, 屯, where the storm has gathered and not yet broken. Here it breaks. The Tuan adds one of the loveliest lines in the Ten Wings: 雷雨作，而百果草木皆甲坼, \"thunder and rain arise, and the hundred fruits, the grasses and the trees all split their husks\". The release is a spring storm that opens seeds. It is not an escape."
+    },
+    "junzi": {
+      "kind": "gap",
+      "title": "The Cultivated One (君子)",
+      "body": "君子 is \"a ruler's son\": in the Western Zhou a noble, and later a person of trained character. Legge's \"superior man\" adds rank and gender to the later sense. In this hexagram the word is in both layers. In the fifth line statement it may be simply a lord, as against the common people, 小人. In the Great Image it is the ethical word. Legge himself adds here \"( = the ruler)\"."
+    },
+    "she-guo": {
+      "kind": "wings",
+      "title": "赦過宥罪: Pardon and Leniency",
+      "body": "The Great Image says 君子以赦過宥罪. 赦 is to let go, to pardon. 過 is an error, a going too far. 宥 is to be lenient, to give room. 罪 is an offense against the law, a crime. It is a legal word. It is not \"sin\", which is an offense against a god. So errors are pardoned outright, and crimes are treated with leniency. After the storm the sky clears. The Image applies the same thing to a court: when the hard time ends, the accounts of it are closed."
+    },
+    "wu-jiu": {
+      "kind": "position",
+      "title": "The Shortest Line",
+      "body": "无咎, \"no fault\", is the whole statement. 咎 is blame that comes back on an act. The line has no image, no act, and no person. The tradition explains it by position: an open line at the very bottom, at the moment the difficulty ends, which answers a firm line above. The small image says 剛柔之際, \"at the border of firm and open\". It is a line about a moment in which nothing is owed."
+    },
+    "foxes": {
+      "kind": "image",
+      "title": "Three Foxes",
+      "body": "田 is a field, and as a verb to hunt. The fox in Chinese lore is clever, hard to catch, and close to the uncanny. The Shuowen calls it an animal that ghosts ride. Hexagram 64 is built on a small fox that crosses a river. The commentary tradition reads the three foxes as sly persons around a ruler, or as the doubts that remain after a danger. Three is a full count. A Bronze Age reading sees a successful hunt, with fox fur as its prize.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "yellow-arrow": {
+      "kind": "image",
+      "title": "The Yellow Arrow",
+      "body": "黃 is yellow, the color of the loess soil, and in later thought the color of the center. The second line is a center line, and the small image takes the color in that sense. An arrow is straight. So the tradition reads \"the central and the straight\". [[Legge|legge]] writes \"yellow ( = golden) arrows\". The arrow may have a bronze head, and bronze was called \"metal\" or \"yellow metal\". The fourth line of hexagram 21 finds a metal arrow in dried meat."
+    },
+    "ji": {
+      "kind": "gap",
+      "title": "In Accord (吉)",
+      "body": "吉 comes four times in this hexagram: two times in the judgment, and in lines two and five, the two centers. It is usually translated \"good fortune\". Here it says that an act moves with the time. The judgment shows this plainly, because it gives two acts that seem opposite. To come back is in accord, and to go early is in accord. The moment decides which. The verdict is on the fit, and neither act is good in itself."
+    },
+    "fu-cheng": {
+      "kind": "wings",
+      "title": "The Xici on the Porter in the Carriage",
+      "body": "The Xici, a Ten Wings text, quotes this line and explains it: 負也者，小人之事也；乘也者，君子之器也. \"To carry on the back is the work of the small person; a carriage is the equipment of a noble.\" A commoner who rides a noble's carriage makes robbers think of taking it. Then a hard proverb: 慢藏誨盜, \"careless storing teaches theft\". The reading is social, and of its time. A wider reading is also in the picture: one who has been released and still carries the old load.",
+      "src": [
+        "Xici A"
+      ]
+    },
+    "zhi-kou": {
+      "kind": "gap",
+      "title": "致寇至: Bringing the Raiders",
+      "body": "致 is to cause to come, to send for. 寇 is armed robbers, raiders. 至 is to arrive. The same three characters are in the third line of hexagram 5, where someone waits in the mud. The verb is the important word. The raiders are not bad luck from outside. They are brought. The small image says so in the first person: 自我致戎, \"I myself brought the fighters\". This is one of the few places where a commentary speaks as \"I\"."
+    },
+    "lin": {
+      "kind": "gap",
+      "title": "A Narrowing (吝)",
+      "body": "吝 is a tight place: meanness, a small shame, a way that closes in. 貞吝 says that to hold steady in this position is a narrowing. Elsewhere in the hexagram 貞 goes with 吉. Here the thing that is held is the wrong thing: a load and a seat that do not go together. Steadiness has no fixed value in the Changes. Legge's \"However firm and correct he may (try to) be, there will be cause for regret\" shows the turn, but \"regret\" is his word for 悔 too."
+    },
+    "mu": {
+      "kind": "gap",
+      "title": "解而拇: Whose Thumb?",
+      "body": "而 is usually \"and\" or \"but\". Here commentators read it as 爾, \"your\". So the line speaks to someone directly, which is rare, and the rendering keeps \"your\" because the Chinese is read so. 拇 is the thumb, and also the big toe. The first line of hexagram 31 has the same word, for a feeling that starts in the toe. The tradition takes the thumb as a small hanger-on, the open line below."
+    },
+    "fu": {
+      "kind": "gap",
+      "title": "Trust (孚) and the Friend",
+      "body": "朋至斯孚: friend arrives, then trust. 斯 marks the order: first one thing, then the other. 孚 in the received tradition is trust, that which makes a bond hold. Bronze Age readings take it as captives, and then a companion arrives with prisoners. 朋 is a friend, one of the same kind, and in early writing also a string of cowries. In hexagram 39 friends come to the one in great hardship. Here the friend comes after a small grip is opened."
+    },
+    "xiaoren": {
+      "kind": "gap",
+      "title": "有孚于小人",
+      "body": "小人 is the small person: a commoner, and also the narrow view in anyone. 于 is \"in, at, toward\". So the phrase can say: there is trust toward the small person. It can say: the small person comes to trust. Or it can say: the proof of the release is seen in the small person. The small image takes the last: 小人退也, \"the small person steps back\". Legge has \"confidence in him will be shown even by the small men\". The rendering adds \"even\" for English. The line does not say that anyone is defeated."
+    },
+    "hawk": {
+      "kind": "wings",
+      "title": "The Xici on the Hawk",
+      "body": "The Xici quotes this line too: 隼者，禽也；弓矢者，器也；射之者，人也. \"The hawk is the bird; bow and arrow are the tool; the one who shoots is the person.\" Then: 君子藏器於身，待時而動, \"the cultivated one keeps the tool on the body, waits for the time, and moves\". This is the Ten Wings reading: skill that is ready and not shown, used once at the right moment. In the old text, 公 is a duke, a lord of the highest rank, at a hunt or a rite of archery.",
+      "src": [
+        "Xici B"
+      ]
+    },
+    "yong": {
+      "kind": "image",
+      "title": "墉: The High Wall",
+      "body": "The line reads 于高墉之上: \"on top of the high wall\". 墉 is a city wall or rampart of pounded earth, the defense and the mark of a Zhou settlement. Legge has \"on the top of a high wall\". The fourth line of hexagram 13 also has a wall that is mounted. A hawk on the rampart is a predator that sits over the settlement itself."
+    },
+    "tuan": {
+      "kind": "wings",
+      "title": "The Tuan: Moving Out of Danger",
+      "body": "The Tuan reads the trigrams as an act: 險以動，動而免乎險, \"danger, and so movement; movement, and so free of the danger\". Water is the danger, and thunder is the movement. Then it widens: 天地解而雷雨作, \"sky and earth release, and thunder and rain arise\". It ends 解之時義大矣哉, \"great indeed is the sense of the time of Release\". The Xugua, a second Ten Wings text, gives a quieter gloss: 解者，緩也, \"release is an easing\"."
+    },
+    "catch": {
+      "kind": "wordplay",
+      "title": "Two Catches",
+      "body": "獲, \"to catch, to get\", comes two times: three foxes in the second line and the hawk in the top line. The name 解 comes in the fourth and fifth lines, and 孚, \"trust\", in the same two. So the hexagram has an outer pair of hunts and an inner pair of releases that end in trust. Animals of the ground and of the air are taken. Between them, a thumb is opened and a ruler lets go. The hard acts and the soft acts make one pattern."
+    },
+    "legge": {
+      "kind": "legge",
+      "title": "Legge's \"Removing\"",
+      "body": "In the fifth line Legge has the superior man \"executing his function of removing (whatever is injurious to the idea of the hexagram)\". The bracket is a careful scholar's way to say that the Chinese has no object: 有解 is only \"there is release\". Legge, with the Song commentators, makes the release a removal of bad men. The words can also mean that the ruler's own hold is loosened. The same choice is present in the Image, which pardons and does not remove."
+    },
+    "pair": {
+      "kind": "pair",
+      "title": "Release and Limping",
+      "body": "Turn the figure over and it is hexagram 39, 蹇, Limping: water on the mountain, the way blocked. The same southwest is fitting in both. A knot and its loosening are one event in time. There is no release unless something was bound, and the limping gathered the friends who now arrive. The line-by-line opposite is hexagram 37, the Household, where things are bound into roles. To bind and to loosen need each other. A reading that makes release the \"good\" one forgets the third line."
+    }
+  },
+  "lenses": {
+    "ground": "[[The name|name]] is a butcher's and a weaver's word: to cut apart at the joints, to undo a knot. The judgment gives a direction and two plain rules about travel. The lines are mostly a hunt. Three foxes are taken in the field, and a bronze-colored arrow is found. A hawk is shot from a high wall by a duke. Between the hunts, there is a porter who rides in a carriage and draws robbers, a thumb that is told to let go, and a lord who releases. The first line says only: no fault.",
+    "flow": "The Xugua says that things cannot stay in difficulty to the end, and so Release follows [[Limping|pair]]. The pool on the mountain becomes rain. The movement of the figure is quick, and it is over quickly. First nothing is owed. Then that which still hides is cleared, that which is still carried is named as a risk, and a small grip is opened. The center lets go. The last line removes the last predator with one shot. After the loosening comes hexagram 41, Decrease: the giving up of something. The [[two hunts|catch]] frame the whole.",
+    "inner": "A tension that has lasted a long time becomes a habit of the body and of thought. When the cause ends, the habit goes on. The hexagram is about that second release. The judgment says that if nothing is left to do, the correct act is to come back to the ordinary. The third line shows the person who is free and still carries the pack. To pardon, in the Image, is the same act as to open the thumb. The one who lets the other go is also released.",
+    "relating": "After a conflict ends, a group has a short time in which things can be made easy again. The Image is direct: pardon the errors, and go lightly on the offenses. Do not keep the ledger of the hard time open. The fourth line adds that a real ally arrives only when a convenient small attachment is dropped. The fifth says that when the one in charge really lets go, those who opposed step back, because trust takes the place of pressure. Finish what must be finished early, and then stop.",
+    "body": "Make a fist and hold it hard for ten breaths. Then let go, and see that the hand stays partly closed. The thumb is the last to open. Open it on purpose. Release in the body has two steps: the effort ends, and then the leftover hold is found and loosened. After hard work, shake the limbs as rain shakes a tree. Breathe out with sound, like distant thunder, and let the belly be soft.",
+    "practice": "Choose one old matter that is in fact over: a quarrel, a debt of blame, a watchfulness that was once needed. Today, close its account. Say or write one sentence of pardon, to the other person or only to yourself. If one last step truly remains, do it this morning. If none remains, go back to ordinary work. In the evening, look for what you still carry on your back."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "負且乘",
+      "body": "Legge writes \"a porter with his burden, (yet) riding in a carriage. He will (only) tempt robbers to attack him.\" He follows the Xici closely: a low person in a high place invites attack. His \"tempt\" keeps the active sense of 致 well. The reading is fixed on rank, as the Ten Wings are. It does not take up the plainer picture in the words, a rider who has not put the load down. That picture fits a hexagram about loosening."
+    },
+    {
+      "who": "wilhelm",
+      "on": "the name",
+      "body": "Wilhelm's name for the figure is commonly cited as \"Deliverance\". He reads it, with the Tuan, as the moment when tension breaks like a storm, and he stresses the return to normal conditions and the pardon of the Image. This sees the main teaching of the commentary tradition and its humane tone. The English name has a religious sound, of rescue by a higher power. 解 is a craft word: a knot is undone by a hand, or a carcass by a knife."
+    },
+    {
+      "who": "kunst",
+      "on": "田獲三狐，得黃矢",
+      "body": "Bronze Age readings, such as Kunst's and Rutt's, take the second and top lines as records or omens of the hunt: so many foxes, an arrow of bronze, a hawk on the rampart. They often read 孚 in lines four and five as captives. This reading keeps the Western Zhou world of lords, game, and raids in view. It does not ask why the hunting lines were placed in a figure whose name means \"to untie\". The compilers made that choice."
+    },
+    {
+      "who": "lynn",
+      "on": "解而拇",
+      "body": "Wang Bi's reading, which Lynn translates, explains the thumb by line relations. The fourth line is firm and out of its correct place, and the open third line clings to it from below. That third line is the \"thumb\". Only when it is let go can the true partner, the beginning line, arrive in trust. This sees the logic of the line with great economy. It needs the whole system of positions, which the Zhou text itself never states."
+    }
+  ],
+  "questions": [
+    {
+      "id": "close-the-account",
+      "claim": "When a hard time ends, the best act is to pardon and return to ordinary life.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Where does your view come from: a pardon that freed you, or a wrong that was never answered?",
+        "Hold the opposite view for a minute, the view of Limping: the difficulty is not over, and to relax now is the danger. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "carried-load",
+      "claim": "What I still carry after I am free is what draws new trouble to me.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "What is the pack on your back while you ride: a grievance, a caution, a role?",
+        "Hold the opposite view for a minute: to keep the load is prudence, and trouble comes to the careless. What arises?",
+        "What does the thumb hold?"
+      ]
+    },
+    {
+      "id": "binding-and-loosing",
+      "claim": "To let go of a hold on others makes more trust than to tighten it.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Think of a time when someone with power over you let go. What did you do next?",
+        "Hold the opposite view for a minute, the view of the Household: people need firm roles and a barred gate. What arises?"
+      ]
+    }
+  ],
+  "chars": {
+    "解": {
+      "senses": [
+        "to cut apart, to take to pieces",
+        "to untie, to loosen, to release",
+        "to solve, to explain",
+        "(read xiè) to slacken, to ease"
+      ],
+      "parts": [
+        {
+          "c": "角",
+          "m": "horn"
+        },
+        {
+          "c": "刀",
+          "m": "knife"
+        },
+        {
+          "c": "牛",
+          "m": "ox"
+        }
+      ],
+      "story": "Horn, knife, ox: the character is commonly explained as the butchering of an ox. The Zhuangzi's cook Ding makes the word a teaching. After nineteen years his blade is still sharp, because it goes only where there is space. So to \"release\" is to follow the grain and the gaps, and force is not needed. The later senses, to solve a problem and to explain a text, keep that idea: to find where the thing comes apart by itself."
+    },
+    "狐": {
+      "senses": [
+        "fox"
+      ],
+      "parts": [
+        {
+          "c": "犭",
+          "m": "dog, animal"
+        },
+        {
+          "c": "瓜",
+          "m": "sound part"
+        }
+      ],
+      "story": "The Shuowen's entry is a small piece of folklore. It calls the fox an uncanny animal that ghosts ride. Then it gives the fox three good points: its color is of the center and is mild, its body is small in front and large behind, and when it dies it turns its head toward its home mound. So the fox is yellow, like the arrow in the same line, and it is on the border of the spirit world. The hunt in line two catches three.",
+      "shuowen": "鬼所乘之。有三徳：其色中和，小前大後，死則丘首。",
+      "shuowenEn": "Ghosts ride it. It has three good qualities: its color is central and mild; it is small in front and large behind; when it dies, it turns its head to its mound."
+    },
+    "赦": {
+      "senses": [
+        "to pardon, to remit a penalty",
+        "to let go, to set aside"
+      ],
+      "parts": [
+        {
+          "c": "赤",
+          "m": "sound part; also \"red, bare\""
+        },
+        {
+          "c": "攵",
+          "m": "a hand with a stick: an action done to something"
+        }
+      ],
+      "story": "The Shuowen glosses the word with 置, \"to set aside, to put down\". A pardon in this word is not a feeling of forgiveness. It is an act: the case is put down and no longer carried. Chinese rulers issued general pardons, 大赦, at a new reign and at times of renewal. The Great Image of Release makes that public act the human parallel of a storm that clears the air.",
+      "shuowen": "置也。从攴赤聲。",
+      "shuowenEn": "To set aside. From \"to strike\"; 赤 gives the sound."
+    }
+  }
+}

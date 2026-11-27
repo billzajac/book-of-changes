@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-app="changes">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="theme-color" content="#eef0ec">
+  <script src="js/core/theme.js"></script>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Changes">
+  <meta name="description" content="The Book of Changes (I Ching, Yijing): cast a hexagram with yarrow stalks or coins, read a new non-dual English rendering from the Chinese, and see how translators split.">
+  <title>Book of Changes · 易經</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/core.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#view">Skip to content</a>
+  <header class="bar">
+    <a class="brand" href="#/" aria-label="Cast"><span class="seal" lang="zh-Hant">易</span></a>
+    <nav aria-label="Main">
+      <a href="#/" data-nav="cast">Cast</a>
+      <a href="#/browse" data-nav="browse">Browse</a>
+      <a href="#/journal" data-nav="journal">Journal</a>
+      <a href="#/about" data-nav="about">About</a>
+    </nav>
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="Theme"></button>
+  </header>
+  <main id="view" tabindex="-1"></main>
+  <footer class="site-foot"><p>© 2026 Tensor Group · <a href="#/how">How a cast works</a> · <a href="#/trigrams">The trigrams</a></p></footer>
+  <div id="sheet-root"></div>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><p class="noscript">This page needs JavaScript.</p></noscript>
+</body>
+</html>

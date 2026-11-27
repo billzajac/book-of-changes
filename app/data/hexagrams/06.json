@@ -1,0 +1,484 @@
+{
+  "n": 6,
+  "name": {
+    "zh": "訟",
+    "py": "sòng",
+    "en": "Dispute",
+    "literal": "to argue a case before an authority; to contend in words"
+  },
+  "title": "Sky and Water Part Ways",
+  "moment": "Sky rises and water falls: a trust is blocked, a claim is pressed before a judge, and the pressing fits only as far as the middle.",
+  "judgment": {
+    "zh": "有孚，窒，惕，中吉，終凶。利見大人，不利涉大川。",
+    "gloss": {
+      "0": "there is",
+      "1": "trust; a pledge; (Bronze Age) captives",
+      "3": "blocked, stopped up",
+      "5": "alert, wary",
+      "7": "the middle; midway",
+      "8": "in accord",
+      "10": "the end; to the end",
+      "11": "out of accord",
+      "13": "fitting",
+      "14": "to see, to meet",
+      "15": "great",
+      "16": "person",
+      "18": "not",
+      "19": "fitting",
+      "20": "to wade, to ford",
+      "21": "great",
+      "22": "river"
+    },
+    "rendering": [
+      "There is trust, [[blocked|fu-zhi]].",
+      "[[Alert.|ti]]",
+      "[[Midway: in accord.|zhong-zhong]]",
+      "To the end: [[out of accord|xiong]].",
+      "",
+      "Fitting to see [[the great person|daren]].",
+      "Not fitting to [[cross the great river|river]]."
+    ]
+  },
+  "image": {
+    "zh": "天與水違行，訟；君子以作事謀始。",
+    "rendering": [
+      "Sky and water [[move apart|weixing]]: [[dispute|song-name]].",
+      "So the cultivated one, in any work,",
+      "[[plans the beginning|moushi]]."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初六",
+      "zh": "不永所事，小有言，終吉。",
+      "gloss": {
+        "0": "not",
+        "1": "long; to draw out",
+        "2": "that which",
+        "3": "matter, affair, service",
+        "5": "small, a little",
+        "6": "there is",
+        "7": "words, talk",
+        "9": "in the end",
+        "10": "in accord"
+      },
+      "rendering": [
+        "[[The matter is not drawn out.|buyong]]",
+        "[[A little talk.|xiaoyan]]",
+        "In the end, in accord."
+      ],
+      "comment": "The first line is open and at the bottom of the water trigram. The dispute has just started, and the one in this place has little force to carry it. The line does not say the claim is wrong. It says the matter is not made long. Some words pass, and they stay small. The verdict looks to the end. A dispute that is dropped at its first step is the one case here that ends simply in accord."
+    },
+    {
+      "label": "九二",
+      "zh": "不克訟，歸而逋，其邑人三百戶无眚。",
+      "gloss": {
+        "0": "not",
+        "1": "to be able; to win",
+        "2": "dispute, a case at law",
+        "4": "to go home",
+        "5": "and",
+        "6": "to flee, to slip away",
+        "8": "his, their, that",
+        "9": "a town with its land",
+        "10": "people",
+        "11": "three",
+        "12": "hundred",
+        "13": "household, door",
+        "14": "there is no",
+        "15": "harm of one's own making; a film on the eye"
+      },
+      "rendering": [
+        "The dispute cannot be won.",
+        "Going home, [[slipping away|bu-flee]].",
+        "The people of that town, [[three hundred households|sanbai]]:",
+        "[[no harm|sheng]]."
+      ],
+      "comment": "The second line is firm and central in the lower trigram. Its natural partner is the fifth, and both are firm, so they do not answer each other: they contend. The small image names it: one below disputes with one above. The line shows a retreat with no shame in the words. The contender goes home and out of sight. Then the view widens to a whole small town, and the verdict is theirs: no harm comes to them."
+    },
+    {
+      "label": "六三",
+      "zh": "食舊德，貞厲，終吉。或從王事，无成。",
+      "gloss": {
+        "0": "to eat, to live on",
+        "1": "old, of long standing",
+        "2": "capacity; an old grant, inherited standing",
+        "4": "to hold steady; to divine",
+        "5": "at the edge; a whetstone",
+        "7": "in the end",
+        "8": "in accord",
+        "10": "perhaps; someone",
+        "11": "to follow",
+        "12": "king",
+        "13": "work, service",
+        "15": "there is no",
+        "16": "to complete; an achievement"
+      },
+      "rendering": [
+        "[[Living on the old store.|jiude]]",
+        "Holding steady, at the edge;",
+        "in the end, in accord.",
+        "Perhaps following the king's work:",
+        "[[no achievement|wucheng]]."
+      ],
+      "comment": "The third line is open, at the top of the water trigram, between two firm lines. It does not contend at all. It lives on what it already has from the past. The place is [[sharp|li-edge]], and holding steady there comes to accord in the end. The second half repeats a phrase from hexagram 2, with its ending cut off. Service is possible. Nothing is finished under one's own name. In a time of dispute, this line makes no new claim."
+    },
+    {
+      "label": "九四",
+      "zh": "不克訟，復即命渝，安貞吉。",
+      "gloss": {
+        "0": "not",
+        "1": "to be able; to win",
+        "2": "dispute",
+        "4": "to return, to turn back",
+        "5": "to go up to, to take up",
+        "6": "a command; the mandate",
+        "7": "to change",
+        "9": "at rest, settled",
+        "10": "to hold steady; to divine",
+        "11": "in accord"
+      },
+      "rendering": [
+        "The dispute cannot be won.",
+        "[[Turning back, taking up the mandate, changing.|ming-yu]]",
+        "Settled and steady: in accord."
+      ],
+      "comment": "The fourth line is firm, and it stands in an open place, at the bottom of the sky trigram. It begins with [[the same three characters|buke]] as line two. The response is different. Line two goes home and hides. Line four turns around inside itself: it returns, it takes up what is given, and it changes. This is the only line in the hexagram that uses the word 'change'. The accord here comes from a turn, and not from a result."
+    },
+    {
+      "label": "九五",
+      "zh": "訟，元吉。",
+      "gloss": {
+        "0": "dispute, a case at law",
+        "2": "source; first; great",
+        "3": "in accord"
+      },
+      "rendering": [
+        "Dispute.",
+        "[[In accord at the source.|yuanji]]"
+      ],
+      "comment": "The fifth line is firm, central, and in its own kind of place: the ruler's seat in the sky trigram. Three characters make the whole statement. Here, and only here, the bare word 'dispute' has the fullest verdict. Most readers take this line as the great person of the judgment: the one who hears the case. The dispute is in accord at the source when it comes before someone who stands in the center and has no side."
+    },
+    {
+      "label": "上九",
+      "zh": "或錫之鞶帶，終朝三褫之。",
+      "gloss": {
+        "0": "perhaps; someone",
+        "1": "to grant, to bestow (as 賜)",
+        "2": "him, them, it",
+        "3": "a broad leather belt",
+        "4": "belt, sash",
+        "6": "to the end of",
+        "7": "morning; the court session",
+        "8": "three times",
+        "9": "to strip off a garment by force",
+        "10": "it"
+      },
+      "rendering": [
+        "Perhaps [[a great leather belt|pandai]] is granted:",
+        "before the morning ends, [[three times stripped away|sanchi]]."
+      ],
+      "comment": "The top line is firm and at the limit of the sky trigram. This is the dispute carried to its end, which the judgment calls out of accord. The line does not say the case is lost. It may be won, and the winner may receive the belt of rank. Then the same morning takes it back, three times. The line gives no verdict word. The picture of an honor put on and pulled off is the verdict."
+    }
+  ],
+  "notes": {
+    "song-name": {
+      "kind": "etymology",
+      "title": "訟: Words Before an Authority",
+      "body": "The Shuowen defines 訟 as 爭也, 'to contend', and analyzes it as speech (言) with 公 for the sound. 公 is also a word in its own right: 'public', and 'a duke, a lord'. So a reader sees speech made in public, or speech before the lord. In the Western Zhou a dispute over land, servants, or debts was taken to a higher noble, who heard both sides and gave a ruling. Bronze vessels record such rulings. 訟 is that act: a claim put into words before someone with the standing to decide. It is not a brawl and not a war. Hexagram 7, the army, comes next.",
+      "src": [
+        "Shuowen Jiezi, 言部"
+      ]
+    },
+    "fu-zhi": {
+      "kind": "gap",
+      "title": "有孚，窒，惕: Trust, Blocked",
+      "body": "The first five characters are: there-is, trust, blocked, alert, and the old text has no commas. 孚 is our 'trust': a bond between two sides, glossed in the Shuowen as brooding and as good faith. The Shuowen defines 窒 as 塞也, 'stopped up'. The text given here sets each word apart with commas. Legge joins them into a story: 'though there is sincerity in one's contention, he will yet meet with opposition and obstruction'. Bronze Age readings take 孚 as captives and read a scene of prisoners. We read a bond that does not get through. That is how a dispute starts. Two sides trusted, and the trust met a wall.",
+      "src": [
+        "Shuowen Jiezi, 穴部"
+      ]
+    },
+    "ti": {
+      "kind": "etymology",
+      "title": "惕: Alert",
+      "body": "The Shuowen glosses 惕 as 敬也: grave care, the attention of a person at a rite. The character has the heart (忄) on the left. Other early glosses give 'fear'. Legge writes 'apprehensive caution'. The same word stood in the third line of hexagram 1, where the cultivated one is still alert at dusk. There it went with a place at the edge and no fault. Here it stands alone between 'blocked' and 'midway'. It is the state that lets a dispute stop at the middle. A person who is alert can still see the other side. A person who is only sure cannot.",
+      "src": [
+        "Shuowen Jiezi, 心部"
+      ]
+    },
+    "zhong-zhong": {
+      "kind": "wordplay",
+      "title": "中 and 終: Middle and End",
+      "body": "中吉，終凶: four characters, two verdicts. 中 (zhōng) is the middle, and 終 (zhōng) is the end. In modern Mandarin the two words sound the same, and in old Chinese they were close. The line sets them against each other like a proverb. The same act is in accord halfway and out of accord when carried through. English versions must add verbs: 'if he stops halfway', 'if he goes on to the end'. The Chinese has only the two points on a line. 中 is also the center, a key word of the Ten Wings. The 彖 hears that sense: the firm line 'comes and takes the center'."
+    },
+    "xiong": {
+      "kind": "gap",
+      "title": "吉 and 凶: Accord, Not Reward",
+      "body": "吉 is our 'in accord', and 凶 is 'out of accord'. The Shuowen defines 凶 as 惡也, and explains the form as ground that has given way, with something fallen in. Legge writes 'good fortune' and 'evil'. Those words make a court of the cosmos: the patient are paid and the stubborn are punished. This judgment shows why that fails. It gives both verdicts to one dispute, and the only difference is how far it goes. 凶 is not a sentence passed on the contender. It describes an act that has gone past the point where it moved with the time. The 彖 says only: 訟不可成也, 'a dispute cannot be brought to completion'.",
+      "src": [
+        "Shuowen Jiezi, 凶部"
+      ]
+    },
+    "daren": {
+      "kind": "gap",
+      "title": "利見大人: The One Who Hears the Case",
+      "body": "大人 is 'big person': in the Western Zhou a person of rank with the standing to settle a matter. 利見大人, 'fitting to see the great person', is a diviners' phrase found in five hexagrams. In hexagram 1 it stood beside the dragon. Here it has a plain use. A dispute needs a third party, and it is fitting to go before one. The 彖 explains by the line shape: 尚中正也, 'what is valued is the central and correct', which points to [[the fifth line|yuanji]]. The great person is not on either side. The phrase is the hexagram's practical advice."
+    },
+    "river": {
+      "kind": "pair",
+      "title": "不利涉大川: Not the Time to Cross",
+      "body": "涉大川 is to ford the great river: a real crossing, and a threshold after which there is no easy return. The phrase 利涉大川 occurs in ten hexagrams. Only here does the judgment say 不利, 'not fitting'. Hexagram 5, the inverse of this one, has the same two trigrams and says the crossing fits. The pair is exact. One who waits with trust can cross. Two who are in dispute cannot, since a ford is crossed together. The 彖 gives an image for the attempt: 入于淵也, 'it goes into the abyss'. The line does not forbid great undertakings for good. It marks this moment."
+    },
+    "weixing": {
+      "kind": "image",
+      "title": "Sky and Water Move Apart",
+      "body": "The lower trigram is water (坎): a firm line between two open lines, a pit, a danger. The upper trigram is sky (乾): three firm lines. The Great Image reads their motions: 天與水違行. Sky goes up. Water goes down. 違 is to go against, to turn one's back. The two halves of the figure are not in a fight. Each follows its own nature, and their paths separate. The 彖 reads the same trigrams as qualities: 上剛下險，險而健, 'firm above, danger below; danger and strength together make dispute'. Both readings put the cause in the structure of the moment and not in a bad party."
+    },
+    "moushi": {
+      "kind": "wings",
+      "title": "作事謀始: Planning the Beginning",
+      "body": "This is the Ten Wings layer. The Great Image does not tell the cultivated one how to win a case. It moves the attention back: 作事謀始, 'when starting a work, plan its beginning'. Disputes grow from terms that were unclear at the start, as sky and water part from the first moment. 君子, 'the cultivated one', is Legge's 'superior man'. The thought matches a saying that the Analects gives to Confucius: 必也使無訟乎, 'what is needed is to bring it about that there are no disputes'. The Wing and the saying agree. The best hearing of a case is the one that was never needed."
+    },
+    "buyong": {
+      "kind": "gap",
+      "title": "不永所事: Not Drawing It Out",
+      "body": "永 pictures the long flow of a river, and as a verb it is 'to make long'. 所事 is 'that which is being done': the matter, the affair. 事 can also mean service to a lord. Legge writes 'not perpetuating the matter about which (the contention is)'. The Chinese does not name the dispute. It says only that the affair is not prolonged. The small image fills this in: 訟不可長也, 'a dispute must not be made long'. The line can be read as a choice or as a fact about this place. An open line at the bottom lacks the force to carry a long case."
+    },
+    "xiaoyan": {
+      "kind": "wordplay",
+      "title": "小有言，終吉: The Echo of Hexagram 5",
+      "body": "These five characters are the same as in the second line of hexagram 5, the inverse of this one. 小有言 is 'small, there are words': a little talk, perhaps blame, perhaps argument. There the words came to one who waited on the sand near a river. Here they come to one who lets a matter drop. In both, the talk is small and the end is in accord. The compilers of the Zhouyi often link the two members of a pair with a shared phrase. This one states what waiting and dropping a dispute have in common. Each lets the words of others pass without an answer."
+    },
+    "buke": {
+      "kind": "gap",
+      "title": "不克訟: Cannot Win",
+      "body": "克 is 'to be able', 'to carry', and 'to overcome'. 不克訟 is found twice, in lines two and four, and nowhere else in the book. It can mean 'not able to dispute' or 'the dispute is not won'. Legge writes 'unequal to the contention'. The two lines that have the phrase are both firm lines in places that do not suit them. They have force, and their position does not support a win. The Zhouyi does not treat this as shame. Each line goes on to say what is done next, and in both cases the outcome is free of harm or in accord. The loss is the turning point."
+    },
+    "bu-flee": {
+      "kind": "etymology",
+      "title": "逋: To Slip Away",
+      "body": "The Shuowen defines 逋 as 亾也: to flee, to go missing. The character has the walking radical (辶). In early texts a 逋 is a runaway, and also a person who avoids a tax or a duty. The line pairs it with 歸, to go home. Legge softens it to 'retire and keep concealed'. The Chinese is not gentle. The contender runs. The small image uses a still stronger word, 竄, to scurry into a hole like a rat. The verdict that follows is without blame all the same. In this hexagram, to leave a fight one cannot win is a clean act.",
+      "src": [
+        "Shuowen Jiezi, 辵部"
+      ]
+    },
+    "sanbai": {
+      "kind": "history",
+      "title": "邑人三百戶: A Town of Three Hundred Doors",
+      "body": "邑 is a walled town with its fields, the base unit of Western Zhou society. The Shuowen glosses it as 國也, 'a domain'. A noble held one or more of them, and its people were his. Three hundred households make a small holding. The contender in this line is commonly explained as the lord of such a town. He has taken a case to someone above him and cannot win it. If he persists, his people pay. When he goes home, the three hundred households are spared. The line counts the cost of a dispute in the lives of those who had no voice in it.",
+      "src": [
+        "Shuowen Jiezi, 邑部"
+      ]
+    },
+    "sheng": {
+      "kind": "etymology",
+      "title": "眚: A Film on the Eye",
+      "body": "The Shuowen defines 眚 as 目病生翳也: 'an illness of the eye in which a film grows'. The character has the eye (目) below. From a clouded eye the word came to mean an error and then a disaster. Later commentators set it apart from 災: 災 is harm that falls from outside, and 眚 is harm that one's own fault brings. The distinction is commonly cited, and it fits this line. The harm that does not reach the town is the harm of a lord who could not see past his own case. Legge writes 'no mistake'. The word occurs in five hexagrams.",
+      "src": [
+        "Shuowen Jiezi, 目部"
+      ]
+    },
+    "jiude": {
+      "kind": "gap",
+      "title": "食舊德: Living on the Old Store",
+      "body": "食 is to eat, and to live on an income. 舊 is old. 德 is the hard word. In the Wings it is the power a thing has by being what it is. In Western Zhou usage it can also be the favor of a lord and the standing it gives, handed down in a family. So 舊德 is commonly explained as an inherited grant: land or office that the ancestors earned. Legge writes 'keeping in the old place assigned for his support'. A moral reading is also old: to feed on the capacity built up before. We write 'the old store'. The line makes no new claim and lives on what is already held."
+    },
+    "li-edge": {
+      "kind": "etymology",
+      "title": "貞厲: Steady, at the Edge",
+      "body": "The Shuowen defines 厲 as 旱石也, a dry stone: a whetstone. From the stone come 'to sharpen', 'harsh', and 'danger'. We write 'at the edge'. 貞 is 'to hold steady', and in the oldest sense 'to divine'. 貞厲 is a set pair in the Zhouyi. Bronze Age readings take it as 'the divination: danger'. Legge reads a person: 'firmly correct. Perilous as the position is'. In this line the pair is followed at once by 終吉, 'in the end, in accord'. The sharp place is not the result. An open line between two firm ones is on a whetstone, and it holds.",
+      "src": [
+        "Shuowen Jiezi, 厂部"
+      ]
+    },
+    "wucheng": {
+      "kind": "wordplay",
+      "title": "或從王事，无成: The Phrase Cut Short",
+      "body": "The third line of hexagram 2 says: 或從王事，无成有終, 'perhaps following the king's work: no achievement; there is completion'. This line repeats the first six characters and stops. 有終, 'there is completion', is gone. Readers differ on why. One view: the meaning is the same, and the phrase is shortened. Another: in a time of dispute, service brings no result at all. 成 is an achievement with a name on it. The small image says only that to follow the one above is in accord. We keep the cut as the text has it. An open third line serves and claims nothing, here as there."
+    },
+    "ming-yu": {
+      "kind": "gap",
+      "title": "復即命渝: Three Verbs and a Mandate",
+      "body": "The four characters are: return, go-up-to, command, change. 命 is what is ordered from above: a king's charge, or the sky's mandate. The Shuowen glosses 渝 as 變汙也, to change and turn foul, and the word means 'to alter'. The line can be cut two ways. One: 復即命，渝, 'turning back and accepting the command; a change'. Two: 復，即命渝, 'turning back; then the command changes'. Legge takes the first and adds a great deal: 'He returns to (the study of Heaven's) ordinances, changes (his wish to contend)'. We set three verbs in a row and leave the cut open. What follows is 安貞吉: settled, steady, in accord. Hexagram 2 ends its judgment with the same words.",
+      "src": [
+        "Shuowen Jiezi, 水部"
+      ]
+    },
+    "yuanji": {
+      "kind": "position",
+      "title": "The Fifth Line: 元吉",
+      "body": "元吉 is 'in accord at the source': the accord is at the root of the matter, not in its size. Legge writes 'great good fortune'. The line is firm, in an odd place, and at the center of the upper trigram: the Wings call this 中正, 'central and correct', and the small image gives exactly that as the reason. Commentators since Wang Bi read the fifth line as the judge who hears the dispute. A second reading takes it as a contender whose case is sound and whose place is right. The text has one word, 訟, and does not choose. In both readings the dispute is in accord at the place where no side is taken."
+    },
+    "pandai": {
+      "kind": "etymology",
+      "title": "鞶帶: The Great Belt",
+      "body": "The Shuowen defines 鞶 as 大帶也, 'a great belt', and quotes this very line as its example. It adds: 男子帶鞶，婦人帶絲, 'men wear the leather belt; women wear the silk'. The broad leather belt was part of the court dress that a king gave with an office. Bronze inscriptions list such gifts when a noble receives a charge. 錫 is written with the metal radical and stands for 賜, 'to bestow', as it does in hexagrams 7 and 35. So the scene is a formal award at court. The one who pressed the dispute to the end is honored for it, in public, by the highest authority.",
+      "src": [
+        "Shuowen Jiezi, 革部"
+      ]
+    },
+    "sanchi": {
+      "kind": "etymology",
+      "title": "終朝三褫之: Stripped Three Times",
+      "body": "The Shuowen defines 褫 as 奪衣也: 'to take a garment away by force'. The character has the clothing radical (衤). Some copies write 拕 in its place; the Shuowen defines 拕 as 曳也, 'to drag'. 終朝 is 'to the end of the morning': the hours from dawn to the morning meal, and also the length of a court session. 三 is three times, or many times. So the belt is put on and torn off again and again before the session is over. The word 終, 'end', comes here for the last time. The judgment said 終凶, 'to the end: out of accord'. The top line shows it as a scene. The small image adds a dry remark: a robe gained by dispute earns no respect.",
+      "src": [
+        "Shuowen Jiezi, 衣部"
+      ]
+    },
+    "tuan": {
+      "kind": "wings",
+      "title": "The 彖: A Firm Line Comes to the Center",
+      "body": "This is the Ten Wings layer. The 彖 explains the judgment line by line through the shape of the figure. 'Midway: in accord' is 剛來而得中也, 'the firm comes and takes the center': the firm second line, in the middle of the water trigram. 'To the end: out of accord' is 訟不可成也, 'a dispute cannot be brought to completion'. The great person is the central and correct fifth line. The river that is not to be crossed is the abyss of the lower trigram. The Wing gives no moral about quarrelsome people. It reads every phrase as a fact of position. Dispute is what this arrangement of firm and open does."
+    },
+    "pair": {
+      "kind": "pair",
+      "title": "訟 and 需: Dispute and Waiting",
+      "body": "Turn this hexagram upside down and it is hexagram 5, Waiting. Sky and water are the same two trigrams in the other order. There water is over the sky as cloud, and the two will meet as rain. Here they move apart. Both moments begin with 有孚, 'there is trust', and both have a need that is not met. Waiting gives the need time. Dispute puts it into words before a judge. A second pair lives inside this hexagram: the two parties. The text never says which is right. Its verdicts fall on how far the case is pushed. A reading that sees only one side's claim, or that calls all dispute bad, misses the fifth line, where the bare word 'dispute' is in accord at the source."
+    },
+    "legge-note": {
+      "kind": "legge",
+      "title": "Legge's 'Bitter End'",
+      "body": "Legge renders the judgment as advice to one man: 'if he cherish an apprehensive caution, there will be good fortune, while, if he must prosecute the contention to the (bitter) end, there will be evil'. The Chinese for all of this is five characters: 惕，中吉，終凶. He adds 'if' twice, 'he' three times, 'cherish', 'prosecute', and 'bitter'. In line four the contender returns to '(the study of Heaven's) ordinances', which brings a Christian Heaven and a book of law into the word 命. His version is clear, and its brackets are honest. It turns a statement about the middle and the end of a process into a warning to a litigant."
+    }
+  },
+  "lenses": {
+    "ground": "The scene is a hearing. In the Western Zhou a noble with a grievance took it to a greater noble, and the two sides spoke. The judgment is the diviner's answer to someone who asks about such a case: a bond has been blocked; stay alert; it accords halfway and not to the end; go before the great person; do not start a river crossing now. The lines show the outcomes. A matter dropped early. A small lord who cannot win and goes home, so that his [[three hundred households|sanbai]] are spared. A family that lives on its old grant. A change of heart. The judge. And a belt of honor that is given and stripped in one morning.",
+    "flow": "The moment follows Waiting and is its [[inverse|pair]]. The need that was given time now presses. The process in the lines is a rise through the two trigrams. In the water below, the lines step back: one drops the matter, one retreats, one lives on what it has. In the sky above, the lines are firm: one turns and changes, one stands in the center, and one goes to the limit. Only the last carries the dispute to its end, and the end does not hold. What grows from a dispute carried through is larger than a dispute. The next hexagram is the army. The [[彖|tuan]] reads the whole as a fact of structure.",
+    "inner": "A dispute begins inside, before any word is said: a trust that met a wall. The judgment's third word is 'alert'. It does not say 'calm' or 'right'. A person who is alert in a quarrel can notice the middle: the point where enough has been said, and where more would be said only to win. The fourth line shows the turn from inside. Nothing outside has changed. The case is not won. There is a return, an acceptance, and a change, and then rest. The contemplative reading does not make the self wrong for having contended. It watches for the place where the claim and the one who claims become one hard thing. [[Legge|legge-note]] makes it a warning to a litigant.",
+    "relating": "The hexagram is practical about conflict in families and teams. First: a dispute needs a third party whom both can see. Second: stop at the middle. A point made once and heard is in accord. The same point pressed until the other gives in is out of accord, even if it was correct. Third: count the households. Others pay for a quarrel between two. Line two withdraws for their sake. Fourth: an honor won by out-arguing someone does not stay on. The Great Image adds the long view. Most disputes were written into the beginning, in terms that nobody made clear.",
+    "practice": "Take one disagreement that is alive now. Write the beginning: what was agreed, and what was only assumed. That is the Great Image. Then find the middle. Ask what would count as having been heard, short of winning. If you can reach it, say your point once to the person, or before someone you both trust, and stop there. Notice the urge to go on to the end. Do not start any large shared undertaking with that person this week."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "有孚，窒，惕，中吉，終凶",
+      "body": "Legge reads one continuous case: there is sincerity in a man's contention, he meets 'opposition and obstruction', caution brings good fortune, and to prosecute the matter 'to the (bitter) end' brings 'evil'. He follows the Song commentators, who read the firm second line as an honest man blocked by those above. This sees a coherent situation in ten characters. It hides the open grammar: the Chinese names no litigant, and its verdicts are about the middle and the end of a process, not about a man's reward."
+    },
+    {
+      "who": "lynn",
+      "on": "九五 訟，元吉",
+      "body": "Lynn translates the text with Wang Bi's commentary. In Wang Bi's reading the fifth line is the master of the hexagram: it holds the honored place, it is central and correct, and so it is the one who hears disputes and decides between the crooked and the straight. The other lines are parties, each judged by its position. This sees the hexagram as a court with a structure. It settles a line that is open in the Chinese, where 訟 could as well be the act of a party with a sound case."
+    },
+    {
+      "who": "kunst",
+      "on": "有孚",
+      "body": "Bronze Age readings, such as Kunst's and Rutt's, take 孚 as captives and treat the judgment as a string of separate omen phrases and verdicts, not as one sentence about a lawsuit. On this view the hexagram's unity lies in its key word, which the lines repeat, and the court scenes of lines two and six are fragments of social record. The reading sees the Western Zhou world of charges, grants, and towns with great clarity. It gives up the reading of 孚 as a bond that is blocked, which is what makes the judgment one thought."
+    },
+    {
+      "who": "wilhelm",
+      "on": "the name 訟",
+      "body": "Wilhelm's name for this hexagram is commonly cited as 'Conflict'. The word is wider than 訟, which is a dispute in words before an authority. His reading draws the lesson inward: a person who is sincere and is obstructed does best to stay clear-headed and meet the opponent halfway. It sees the psychological truth in 'midway: in accord', and it made the hexagram useful to readers who face any kind of struggle. It loses the legal scene, and with it the point that a dispute is a public act with a judge and with bystanders who pay."
+    }
+  ],
+  "questions": [
+    {
+      "id": "stop-at-the-middle",
+      "claim": "A just claim is in accord when pressed halfway and out of accord when pressed to the end.",
+      "prompts": [
+        "Do you agree or disagree? Find one case from your own life.",
+        "Where does your view come from: a fight you won at a cost, or one you dropped and still resent?",
+        "Hold the opposite view for a minute: some wrongs must be pursued to the end, or they repeat. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "losing-clean",
+      "claim": "To leave a dispute one cannot win is a clean act, and others are spared by it.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Who are the three hundred households in a quarrel of yours: the people who pay for it without a voice?",
+        "Hold the opposite view for a minute, in the voice of hexagram 5: do not flee, wait; the river can be crossed in time. What arises?",
+        "What does 'losing' mean to you, and who taught you that?"
+      ]
+    },
+    {
+      "id": "plan-the-beginning",
+      "claim": "Most disputes are made at the beginning, in what was left unclear, and not at the moment they break out.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Think of a current tension. What was assumed at the start and never said?",
+        "Hold the opposite view for a minute: no beginning can foresee how people change. What arises?",
+        "Do you prefer clear terms or trust? What does each protect you from?"
+      ]
+    }
+  ],
+  "chars": {
+    "訟": {
+      "senses": [
+        "to contend in words; a case at law; the name of hexagram 6",
+        "to argue publicly; to accuse"
+      ],
+      "parts": [
+        {
+          "c": "言",
+          "m": "speech, words"
+        },
+        {
+          "c": "公",
+          "m": "sound; as a word: public, a lord"
+        }
+      ],
+      "story": "Speech on the left and, for the sound, the word for 'public' and for 'lord'. A reader cannot help seeing both parts as meaning: words spoken where all can hear, before the one who decides. The Shuowen gives the plain sense, to contend. The modern word for a lawsuit, 訴訟, still uses the character.",
+      "shuowen": "爭也。从言公聲。",
+      "shuowenEn": "To contend. From 言; 公 gives the sound."
+    },
+    "窒": {
+      "senses": [
+        "to stop up, to block",
+        "stifled, without air"
+      ],
+      "parts": [
+        {
+          "c": "穴",
+          "m": "a cave, a hole"
+        },
+        {
+          "c": "至",
+          "m": "to arrive, to reach the end; also the sound"
+        }
+      ],
+      "story": "A hole, and under it the word 'arrive at the end'. The Shuowen glosses it as stopped up. The modern word for suffocation, 窒息, 'blocked breath', uses it. In the judgment the word follows 'trust' directly. Something that should pass between two sides has reached the end of its passage.",
+      "shuowen": "塞也。从穴至聲。",
+      "shuowenEn": "Stopped up. From 穴; 至 gives the sound."
+    },
+    "眚": {
+      "senses": [
+        "a film on the eye",
+        "an error, a fault",
+        "harm of one's own making"
+      ],
+      "parts": [
+        {
+          "c": "生",
+          "m": "to grow; also the sound"
+        },
+        {
+          "c": "目",
+          "m": "eye"
+        }
+      ],
+      "story": "Something grows over an eye. The Shuowen names the illness. The Changes uses the word for harm that follows from not seeing clearly, and later commentators set it apart from harm that comes from outside. In the second line the town is free of it, because its lord sees in time that the case cannot be won.",
+      "shuowen": "目病生翳也。从目生聲。",
+      "shuowenEn": "An illness of the eye in which a film grows. From 目; 生 gives the sound."
+    },
+    "鞶": {
+      "senses": [
+        "a broad leather belt worn with court dress",
+        "a leather pouch (in some early glosses)"
+      ],
+      "parts": [
+        {
+          "c": "般",
+          "m": "sound (pán)"
+        },
+        {
+          "c": "革",
+          "m": "hide, leather"
+        }
+      ],
+      "story": "Leather below and a sound part above. The Shuowen's entry for this rare character calls it a great belt and cites the top line of this hexagram as its example. The dictionary then notes who wore what. The belt marks rank given by a superior. The line shows how long rank lasts when it is won by contending.",
+      "shuowen": "男子帶鞶，婦人帶絲。从革般聲。",
+      "shuowenEn": "Men wear the leather belt; women wear the silk. From 革; 般 gives the sound."
+    }
+  }
+}

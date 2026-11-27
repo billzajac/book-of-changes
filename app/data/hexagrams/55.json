@@ -1,0 +1,361 @@
+{
+  "n": 55,
+  "name": {
+    "zh": "豐",
+    "py": "fēng",
+    "en": "Abundance",
+    "literal": "a ritual vessel filled to the top; full, great, plentiful"
+  },
+  "title": "The Dipper Seen at Noon",
+  "moment": "Fullness reaches its height like the sun at midday; at that same hour the screens grow thick, stars show in the dark, and the turn has begun.",
+  "judgment": {
+    "zh": "亨。王假之，勿憂，宜日中。",
+    "gloss": {
+      "0": "flowing through; an offering received",
+      "2": "the king",
+      "3": "to arrive, to reach (read gé)",
+      "4": "it, this",
+      "6": "do not",
+      "7": "to grieve, to worry",
+      "9": "right, proper; fitting",
+      "10": "the sun; day",
+      "11": "the middle"
+    },
+    "rendering": [
+      "Flowing through.",
+      "[[The king arrives at this.|king-arrives]]",
+      "[[Do not grieve.|no-grief]]",
+      "[[Right for the sun at midday.|midday]]"
+    ]
+  },
+  "image": {
+    "zh": "雷電皆至，豐；君子以折獄致刑。",
+    "rendering": [
+      "[[Thunder and lightning arrive together|thunder-lightning]]: [[Abundance|feng-name]].",
+      "The cultivated one [[decides the cases|cases]]",
+      "and carries the penalties through."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初九",
+      "zh": "遇其配主，雖旬无咎，往有尚。",
+      "gloss": {
+        "0": "to meet, to come upon",
+        "2": "a match, a mate, an equal",
+        "3": "lord, host, master",
+        "5": "although, even",
+        "6": "the ten-day week; a full round",
+        "8": "fault",
+        "10": "going",
+        "12": "honor, esteem; to add"
+      },
+      "rendering": [
+        "Meeting the [[lord who is a match|two-lords]].",
+        "[[Even for a full ten days|ten-days]]: no fault.",
+        "Going has its honor."
+      ],
+      "comment": "The firm line at the bottom, the first light of the lower trigram, 離. It meets its match: the fourth line, which is also firm and is the first line of the thunder above. Light needs movement and movement needs light, and here the two find each other. The line gives the meeting a term, a ten-day week. Inside that term nothing is at fault."
+    },
+    {
+      "label": "六二",
+      "zh": "豐其蔀，日中見斗，往得疑疾，有孚發若，吉。",
+      "gloss": {
+        "0": "abundant; to make great",
+        "2": "a screen or awning of mats",
+        "4": "sun",
+        "5": "middle",
+        "6": "to see; to appear",
+        "7": "the Dipper",
+        "9": "going",
+        "11": "doubt, suspicion",
+        "12": "affliction; hatred",
+        "15": "trust",
+        "16": "to shoot forth, to open",
+        "17": "a suffix: \"-like\"",
+        "19": "in accord"
+      },
+      "rendering": [
+        "Abundant, the [[screens|screen]]:",
+        "at midday [[the Dipper is seen|dipper]].",
+        "Going brings [[doubt and affliction|doubt]].",
+        "There is trust, and it breaks open:",
+        "in accord."
+      ],
+      "comment": "The open line in the center of the lower trigram, the heart of the light. But the screens are so great that stars show at noon. A step forward into this dark is met with suspicion. The line turns on 孚, trust: a bond that holds in the dark and opens of itself. Nothing is pushed. The Small Image says that trust brings out the intent."
+    },
+    {
+      "label": "九三",
+      "zh": "豐其沛，日中見沬，折其右肱，无咎。",
+      "gloss": {
+        "0": "abundant",
+        "2": "a flood of water; read by many as a banner or curtain",
+        "6": "to see",
+        "7": "read as \"dim\": faint stars, or a named small star",
+        "9": "to break",
+        "11": "right",
+        "12": "the upper arm",
+        "15": "fault"
+      },
+      "rendering": [
+        "Abundant, the [[curtains|curtains]]:",
+        "at midday the faint stars are seen.",
+        "[[The right arm is broken.|right-arm]]",
+        "No fault."
+      ],
+      "comment": "The firm line at the top of the lower trigram. The dark is deepest here: at the second line the great stars of the Dipper showed, and now even the faint ones do. In such a dark the working arm is lost. The line says \"no fault\". Nothing great can be done, and so no blame attaches to the one who does not do it."
+    },
+    {
+      "label": "九四",
+      "zh": "豐其蔀，日中見斗，遇其夷主，吉。",
+      "gloss": {
+        "0": "abundant",
+        "2": "a screen of mats",
+        "6": "to see",
+        "7": "the Dipper",
+        "9": "to meet",
+        "11": "level, equal; also to wound; also the eastern peoples",
+        "12": "lord, host",
+        "14": "in accord"
+      },
+      "rendering": [
+        "Abundant, the screens:",
+        "at midday the Dipper is seen.",
+        "Meeting the [[lord who is an equal|two-lords]].",
+        "In accord."
+      ],
+      "comment": "The firm line at the base of the upper trigram, 震. It repeats the dark of the second line, word for word. Then it answers the first line: there a matching lord was met, and here an equal lord. The two firm lines find each other across the eclipse. The Small Image explains the accord with one word, 行: there is movement now."
+    },
+    {
+      "label": "六五",
+      "zh": "來章，有慶譽，吉。",
+      "gloss": {
+        "0": "coming",
+        "1": "a pattern, a bright design; a section of music or text",
+        "4": "celebration, blessing",
+        "5": "praise",
+        "7": "in accord"
+      },
+      "rendering": [
+        "[[Bright pattern comes.|pattern-comes]]",
+        "There is celebration, there is praise.",
+        "In accord."
+      ],
+      "comment": "The open line in the center of the upper trigram, the place of the ruler. After three lines of darkness, light arrives, and it arrives as 來, a coming. The open line does not produce the brightness. It lets the brightness in. This is the abundance that the judgment meant: the king \"arrives at\" it. It is received at the center, and the celebration is shared."
+    },
+    {
+      "label": "上六",
+      "zh": "豐其屋，蔀其家，窺其戶，闃其无人，三歲不覿，凶。",
+      "gloss": {
+        "0": "to make great",
+        "2": "house, roof",
+        "4": "to screen",
+        "6": "household, family",
+        "8": "to peer, to look through a gap",
+        "10": "a door",
+        "12": "silent, empty",
+        "15": "person",
+        "17": "three",
+        "18": "year",
+        "20": "to see, to meet face to face",
+        "22": "out of accord"
+      },
+      "rendering": [
+        "Abundant, the house.",
+        "Screened, the household.",
+        "[[A look through the door|peer]]:",
+        "silent, nobody there.",
+        "[[Three years, and nothing seen.|three-years]]",
+        "Out of accord."
+      ],
+      "comment": "The open line at the top, the end of the movement. The house has become very great and the family is hidden inside it. A look through the door finds silence. Fullness that is kept turns into a wall. The Small Image says 自藏也: this is self-hiding. The next hexagram begins from here: the one whose house is empty is on the road."
+    }
+  ],
+  "notes": {
+    "feng-name": {
+      "kind": "etymology",
+      "title": "豐: A Vessel Filled Full",
+      "body": "The Shuowen explains 豐 as a 豆, a footed dish for offerings, that is filled to fullness. The character is a picture of a vessel heaped with what is offered. The Tuan glosses the name as 大, \"great\". 豐 is also the name of the capital that King Wen is said to have built on the Feng river, and some scholars hear the place in the hexagram. This is not certain. The first sense is an offering dish that cannot hold more.",
+      "src": [
+        "Shuowen Jiezi, 豐部"
+      ]
+    },
+    "king-arrives": {
+      "kind": "gap",
+      "title": "王假之: The King Arrives",
+      "body": "假 is read gé here, as the word 格, \"to arrive, to come to\". The same verb is in hexagrams 37, 45, and 59: the king arrives at the house, at the temple. In those places it is the approach of a king to a rite, and of the spirits to an offering. Here the object is only 之, \"this\". The Tuan reads: only a king can reach such greatness. Another reading: the king comes to the place where the full vessel is offered. We keep \"arrives at this\"."
+    },
+    "no-grief": {
+      "kind": "gap",
+      "title": "Why Grief at the Height?",
+      "body": "勿憂 is one of the direct instructions of the Zhouyi: do not grieve, do not be anxious. It is strange in a hexagram of plenty. The reason is in the next words, the sun at midday. A person at the height sees the decline from there, and grief starts. The judgment does not deny the decline. It says that noon is noon. To mourn the afternoon at midday is to miss both. The Tuan then describes the turn [[with full force|midday]]."
+    },
+    "midday": {
+      "kind": "wings",
+      "title": "The Sun at Noon Begins to Sink",
+      "body": "The Tuan says: 日中則昃，月盈則食，天地盈虛，與時消息，而況于人乎？況于鬼神乎？ \"The sun at the middle begins to slant. The moon when full begins to be eaten away. Sky and earth fill and empty, and grow and fade with the time. How much more is this true of people, and of ghosts and spirits!\" This is the Ten Wings at its clearest on change. Fullness and emptying are one movement. The Tuan does not call the waning a punishment for the fullness. It calls it time."
+    },
+    "thunder-lightning": {
+      "kind": "image",
+      "title": "Thunder and Lightning Together",
+      "body": "The lower trigram is 離: fire, light, and in a storm, lightning. The upper is 震: thunder. The Tuan says 明以動，故豐: \"brightness, and so movement: therefore abundance\". Light without movement only sees. Movement without light is blind. A storm at its height has both in one instant. Hexagram 21 is built of the same two trigrams in the other order, and its Great Image also speaks of law. The two figures are a set."
+    },
+    "cases": {
+      "kind": "wings",
+      "title": "Deciding Cases",
+      "body": "折獄致刑 is the Great Image. 折 is to break, and so to decide. 獄 is a lawsuit or a case. 致 is to carry through. 刑 is a penalty. 君子, the cultivated one, was first a ruler's son and later any person of cultivation. The Ten Wings take lightning as the clear sight that finds the facts and thunder as the force that acts on them. In a time of fullness, open matters are closed while the light is strong. This is the later, ethical layer. The Zhouyi lines do not mention courts."
+    },
+    "two-lords": {
+      "kind": "position",
+      "title": "Two Lords: Lines One and Four",
+      "body": "Line one meets a 配主, a \"matching lord\". Line four meets a 夷主, an \"equal lord\" or \"level lord\". The commentary tradition reads these as each other: line one and line four are in the answering places, and both are firm. Normally two firm lines do not answer. Here they are the first line of light and the first line of movement, and the hexagram needs both. 夷 also means \"to wound\", and it names the peoples of the east, so some Bronze Age readings take 夷主 as a foreign lord."
+    },
+    "ten-days": {
+      "kind": "gap",
+      "title": "旬: Ten Days, or \"Equal\"",
+      "body": "旬 is the ten-day week of the Shang and Zhou calendar. Divinations on the oracle bones often ask about the coming ten days. So 雖旬无咎 can be read \"even for a whole ten-day week, no fault\". The Small Image supports a time limit: 過旬災也, \"past the ten days there is disaster\". Wang Bi's reading is reported to take 旬 as 均, \"equal\": although the two are equals, no fault. Legge follows that: \"Though they are both of the same character\". We keep the calendar sense."
+    },
+    "screen": {
+      "kind": "gap",
+      "title": "蔀: The Screen",
+      "body": "蔀 is commonly explained as a screen, shade, or awning made of mats or thatch. 豐其蔀 uses the name of the hexagram as a verb or a description: \"great is the screen\", or \"it makes its screen great\". The abundance in three of the six lines is an abundance of cover. This is the hard point of the hexagram. The thing that grows at the height is also the thing that shuts out the light. Legge imagines a person \"surrounded by screens so large and thick\"."
+    },
+    "dipper": {
+      "kind": "image",
+      "title": "The Dipper at Noon",
+      "body": "斗 is a ladle with a handle, and the Shuowen defines it as a measure of ten 升. In the sky it is the Northern Dipper, seven bright stars. To see it at midday means that the day has gone dark. The line is the reverse of the judgment: the sun is at the middle, and stars are out. The Small Image says 幽不明也: \"dark, not bright\". See [[the question of an eclipse|eclipse]].",
+      "src": [
+        "Shuowen Jiezi, 斗部"
+      ]
+    },
+    "eclipse": {
+      "kind": "history",
+      "title": "Is This an Eclipse?",
+      "body": "Stars at noon, a darkness that deepens from the Dipper to the faint stars and then returns to the Dipper, and light that \"comes\" in line five: many modern scholars read lines two to four as the stages of a total eclipse of the sun. Some try to date it and to connect it with the years of the Zhou conquest. That is not established. The commentary tradition reads the darkness as a ruler whose mind is covered. [[Legge follows the tradition|legge-ruler]]. Both readings have the same shape: full light, covered at its height."
+    },
+    "doubt": {
+      "kind": "gap",
+      "title": "Doubt and Affliction",
+      "body": "往得疑疾: going, one gets 疑 and 疾. 疑 is doubt or suspicion. 疾 is illness, and also hatred. So the phrase can mean \"a sickness of doubt\" in the one who goes, or \"suspicion and hatred\" from those who are met. Then 有孚發若: there is 孚, trust, and it 發, shoots forth, like an arrow or a bud. Bronze Age readings take 孚 as captives. We keep the term-table word. The grammar gives no agent: the trust opens."
+    },
+    "curtains": {
+      "kind": "variant",
+      "title": "沛 and 沬: Two Hard Words",
+      "body": "沛 as written means a flood or a marsh. Many old commentators read it as a loan for a word that means a banner or a curtain, parallel to the screens of line two. 沬 is read as 昧, \"dim\": small faint stars, or by one old gloss a small star near the Dipper. Legge writes \"the (small) Mei star\". Manuscripts are reported to have other characters in both places. The sense of the pair of lines is steady: a thicker cover, and smaller stars. We translate \"curtains\" and \"faint stars\"."
+    },
+    "right-arm": {
+      "kind": "image",
+      "title": "The Right Arm",
+      "body": "肱 is the upper arm, and the right arm is the arm of work and of weapons. In early texts a minister is the \"arms and legs\" of a ruler. The commentary tradition reads the broken right arm as the loss of an able helper. The Small Image says 終不可用也: \"in the end it cannot be used\", and 不可大事也: \"great affairs are not possible\". The \"no fault\" of the line is exact. With this arm, and in this dark, to attempt less is correct."
+    },
+    "pattern-comes": {
+      "kind": "gap",
+      "title": "來章: What Comes?",
+      "body": "章 is a visible pattern: a design on cloth, an emblem, a clear section of music. In hexagrams 2 and 44 the phrase is 含章, \"a pattern held within\". Here the pattern \"comes\". The commentary tradition reads: the ruler brings in people of bright ability. Legge has \"bringing around him the men of brilliant ability\". In the eclipse reading, the light returns. We write \"bright pattern comes\", with no agent, as the Chinese has none."
+    },
+    "peer": {
+      "kind": "wordplay",
+      "title": "Four Phrases With 其",
+      "body": "The top line is built of short phrases that share the word 其: 豐其屋，蔀其家，窺其戶，闃其无人. The name of the hexagram, 豐, and the key word of the middle lines, 蔀, both return as verbs: to make the house great, to screen the household. The line is a small poem of approach: the roof from far away, the screens, the door, and then 闃, a rare word for dead silence. The Small Image has two phrases for it: 天際翔也, \"soaring at the edge of the sky\", and 自藏也, \"hiding oneself\"."
+    },
+    "three-years": {
+      "kind": "wordplay",
+      "title": "Three Years Unseen",
+      "body": "三歲不覿, \"for three years, not seen\", is also in hexagram 47, first line, where a person enters a dark valley. 覿 is \"to meet face to face\", a formal word for a visit or an audience. \"Three years\" in the Zhouyi is a long, full term. The line does not say who is not seen. The owner sees nobody, and nobody sees the owner."
+    },
+    "pair-traveler": {
+      "kind": "pair",
+      "title": "The Full House and the Road",
+      "body": "Turn this hexagram upside down and it is hexagram 56 旅, the Traveler. The 雜卦 says 豐，多故也；親寡，旅也: \"Abundance has many ties; the Traveler has few who are near\". The 序卦 says 窮大者必失其居: \"one who goes to the limit of greatness is certain to lose the dwelling\". So the great house of the top line and the burned lodging of the next hexagram are one story. To have much and to have nothing depend on each other. Each has a brightness: noon here, and the fire on the mountain there. The opposite figure, line by line, is hexagram 59 渙, Dispersing."
+    },
+    "legge-ruler": {
+      "kind": "legge",
+      "title": "Legge's Darkened Ruler",
+      "body": "Legge fills the second line with a story in brackets: \"(If he go and try to enlighten his ruler who is thus emblemed), he will make himself to be viewed with suspicion and dislike.\" The screens become the dullness of a king, and the subject of the line becomes a loyal minister. This is the Song reading, and it gives the six lines one plot. The price is that the sky leaves the text. Legge's minister \"can see from them the constellation of the Bushel\", and he reads this only as a figure of speech."
+    }
+  },
+  "lenses": {
+    "ground": "The name is a dish heaped full for an offering. The judgment has a king, and the sun at the middle of the sky. Then the lines go dark. Screens and curtains grow great, the Dipper and then the faint stars are seen at noon, an arm is broken, two lords are met. Light comes at line five, and at the top a great house stands silent. See [[the vessel|feng-name]], [[the Dipper|dipper]], and [[the eclipse question|eclipse]].",
+    "flow": "The moment follows the arrival of the last hexagram: the 序卦 says that one who finds a home grows great. Greatness then goes to its noon. The hexagram does not treat the height and the decline as two times. The lines of fullness are the lines of cover. [[The Tuan says it directly|midday]]: the sun at the middle starts to slant. From the silent house at the top the figure turns over into [[the Traveler|pair-traveler]].",
+    "inner": "At the height, a quiet fear comes: this cannot last. The judgment answers in two words, do not grieve. This is not comfort. It is an instruction about attention. Noon is complete as noon. The mind that holds on to it has already left it. A contemplative reading goes one step more: fullness and emptying are not two events that happen to a self. They are how everything is, sky and earth included. The one who sees this is not outside the turn, and has no need to be.",
+    "relating": "Success builds screens. A full calendar, a large house, a title, a staff: each is abundance, and each stands between a person and the plain light. Lines two and four show what gets through the screen: a bond of [[trust|doubt]], and a meeting with an [[equal|two-lords]]. The top line shows a family that is hidden inside its own greatness. In a group at its peak, ask who can still look through the door and find somebody there.",
+    "practice": "Find the thing in your life that is at its noon now: a skill, a friendship, a child at a certain age, the strength of your body. Today, give it the full attention of midday for ten minutes. Do not photograph it. Do not plan how to keep it. Then name one screen that your abundance has built, and open it by a hand's width."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "豐其蔀，日中見斗",
+      "body": "Legge reads the middle lines as court politics. His subject is \"surrounded by screens so large and thick that at midday he can see from them the constellation of the Bushel\", and the screens stand for a ruler whose mind is dark. He follows the Song commentators closely. The reading gives the hexagram a human plot of minister and king. It treats the most exact sky report in the Zhouyi as a metaphor only."
+    },
+    {
+      "who": "wilhelm",
+      "on": "豐",
+      "body": "The name commonly cited from the Wilhelm and Baynes version is the plain word for plenty, with fullness added in brackets. The reading rests on the Tuan: a peak of culture that cannot last, a ruler who must be like the sun at noon and without sadness. It is one of the places where the Wings' teaching on change is most direct, and the version carries it well. The eclipse and the screens are read as passing clouds in a great age."
+    },
+    {
+      "who": "rutt",
+      "on": "日中見斗",
+      "body": "Bronze Age readings, such as those of Kunst and Rutt, take the stars at midday as an observed event, and most name it a solar eclipse. Some scholars of this school add the place name Feng, the early Zhou capital, and look for a date near the conquest of the Shang. The method shows that the lines may be a record before they are a lesson. The dating is not agreed, and the reading has little to say on why the judgment forbids grief."
+    }
+  ],
+  "questions": [
+    {
+      "id": "noon-no-grief",
+      "claim": "Fullness is to be met fully, without grief that it must pass.",
+      "prompts": [
+        "Agree or disagree?",
+        "Where does this view come from: have you lost a noon by mourning it early?",
+        "Hold the view of the Traveler for a minute: it is wiser to hold little and keep moving. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "screens",
+      "claim": "What grows greatest at the height is the screen: abundance itself shuts out the light.",
+      "prompts": [
+        "Agree or disagree?",
+        "Which of your successes has made you harder to reach?",
+        "Hold the opposite view: abundance is what lets a person be generous and open. When was that true for you?",
+        "Who looked through your door this year and found nobody there?"
+      ]
+    }
+  ],
+  "chars": {
+    "豐": {
+      "senses": [
+        "full, plentiful, great",
+        "a dish heaped with offerings",
+        "Feng, a river and an early Zhou capital"
+      ],
+      "parts": [
+        {
+          "c": "豆",
+          "m": "a footed dish for offerings"
+        },
+        {
+          "c": "丰",
+          "m": "the upper part: commonly explained as stalks or strings of jade heaped in the dish"
+        }
+      ],
+      "story": "The Shuowen defines the word from the vessel: a 豆 that is full to the top. The lower part of the character is that dish. The upper part pictures what is piled in it. A closely related picture, 豊, with the sign for a spirit added, makes 禮, \"rite\". So fullness in this character is not private wealth. It is the moment when the dish is carried to the altar, as full as it can be, and given.",
+      "shuowen": "豆之豐滿者也。从豆，象形。",
+      "shuowenEn": "A dou-dish that is full to the top. From 豆; a picture."
+    },
+    "斗": {
+      "senses": [
+        "a ladle; a measure of volume",
+        "the Dipper (northern or southern)",
+        "to fight (a later borrowed use, as 鬥)"
+      ],
+      "parts": [
+        {
+          "c": "斗",
+          "m": "a whole picture: a scoop with a handle"
+        }
+      ],
+      "story": "The Shuowen explains the character as a picture of a measure with a handle, and gives its size: ten 升. Seven stars in the north have this shape, and they carry the same name. The handle of the Dipper turns through the year and was used to tell the season. In the second and fourth lines this clock of the night sky is seen in the middle of the day. Time itself has shown through.",
+      "shuowen": "十升也。象形，有柄。",
+      "shuowenEn": "Ten sheng. A picture; it has a handle."
+    }
+  }
+}

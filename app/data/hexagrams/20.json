@@ -1,0 +1,408 @@
+{
+  "n": 20,
+  "name": {
+    "zh": "觀",
+    "py": "guān",
+    "en": "Beholding",
+    "literal": "to look at with care; a sight; a watchtower; classically also read guàn"
+  },
+  "title": "Hands Washed, Offering Not Made",
+  "moment": "Wind moves over the earth and everything is seen and is seeing; the rite is held at the breath between the washing and the offering.",
+  "judgment": {
+    "zh": "盥而不薦，有孚顒若。",
+    "gloss": {
+      "0": "to wash the hands; the pouring rite",
+      "1": "and, and yet",
+      "2": "not",
+      "3": "to lay out the food offering",
+      "6": "trust; a pledge; captives",
+      "7": "large-headed; tall and solemn",
+      "8": "-like, in that manner"
+    },
+    "rendering": [
+      "[[Hands washed|wash]],",
+      "[[the offering not made|not-offered]].",
+      "[[Trust is here, and a face lifted in awe.|trust-face]]"
+    ]
+  },
+  "image": {
+    "zh": "風行地上，觀；先王以省方，觀民設教。",
+    "rendering": [
+      "[[Wind moves over the earth|wind-earth]]: Beholding.",
+      "The early kings [[toured the regions|tour]],",
+      "beheld the people, and set out their teaching."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初六",
+      "zh": "童觀，小人无咎，君子吝。",
+      "gloss": {
+        "0": "a child, a youth",
+        "1": "to look at, to behold",
+        "3": "small",
+        "4": "person",
+        "8": "lord",
+        "9": "child, son; master",
+        "10": "a narrowing; shame"
+      },
+      "rendering": [
+        "[[A child's beholding.|child]]",
+        "[[For the small person, no fault.|small-cultivated]]",
+        "For the cultivated one, a narrowing."
+      ],
+      "comment": "The open line at the bottom is the farthest from the two firm lines at the top. It sees from a long way off, as a child sees a rite: the colors and the movement, and not what they are for. The line does not blame this. For one whose life is near the ground, the seeing is enough. For one who must act on what is seen, the same seeing is narrow."
+    },
+    {
+      "label": "六二",
+      "zh": "窺觀，利女貞。",
+      "gloss": {
+        "0": "to peep, to look through a gap",
+        "1": "to look at, to behold",
+        "3": "fitting",
+        "4": "woman",
+        "5": "to hold steady; a divining"
+      },
+      "rendering": [
+        "[[Beholding through a gap.|peep]]",
+        "[[Fitting for a woman's steadiness.|woman]]"
+      ],
+      "comment": "An open line in the center of the lower trigram, answered by the firm fifth line. It sees the one above, but through the crack of a door: a narrow strip of a wide scene. The Zhouyi line says that this is fitting, for a woman of the inner rooms. The later 小象 adds that it is also a thing to be ashamed of. The two layers do not agree, and we show both."
+    },
+    {
+      "label": "六三",
+      "zh": "觀我生，進退。",
+      "gloss": {
+        "0": "to look at, to behold",
+        "1": "I, my, we, our",
+        "2": "life; to be born; what is brought forth",
+        "4": "to go forward",
+        "5": "to step back"
+      },
+      "rendering": [
+        "[[Beholding my life|my-life]]:",
+        "[[forward, back.|advance-retreat]]"
+      ],
+      "comment": "The top line of the earth trigram, at the border with the wind. The gaze turns around. It does not look up at the rite or out through the door. It looks at what this life is bringing forth. From that seeing, the step is forward or back. The line gives no verdict word. The 小象 says that the way is not yet lost. The looking is itself the way."
+    },
+    {
+      "label": "六四",
+      "zh": "觀國之光，利用賓于王。",
+      "gloss": {
+        "0": "to look at, to behold",
+        "1": "the realm, the capital",
+        "3": "light, brightness, glory",
+        "5": "fitting",
+        "6": "to use; to act as",
+        "7": "a guest",
+        "9": "the king"
+      },
+      "rendering": [
+        "Beholding [[the light of the realm|light-realm]].",
+        "Fitting to be [[a guest of the king|guest]]."
+      ],
+      "comment": "An open line in its correct place, the first of the wind trigram, directly under the firm fifth line. It is the nearest of the four open lines to the ruler, and it sees the court at its brightest. To see that light closely is already to be received by it. The fitting place is that of a guest: honored, present, and not the host."
+    },
+    {
+      "label": "九五",
+      "zh": "觀我生，君子无咎。",
+      "gloss": {
+        "0": "to look at, to behold",
+        "1": "I, my, we, our",
+        "2": "life; what is brought forth",
+        "4": "lord",
+        "5": "child, son; master",
+        "7": "blame that comes back"
+      },
+      "rendering": [
+        "Beholding my life.",
+        "For the cultivated one, no fault."
+      ],
+      "comment": "The firm line in the ruler's place, central and correct. Four open lines look up at it. Its own words are the same as the third line's: it looks at its own life. The 小象 explains: 觀民也, 'this is to behold the people'. The one who is seen by all sees itself in them. What the people have become is what this life has brought forth."
+    },
+    {
+      "label": "上九",
+      "zh": "觀其生，君子无咎。",
+      "gloss": {
+        "0": "to look at, to behold",
+        "1": "his, her, its, their; that",
+        "2": "life; what is brought forth",
+        "4": "lord",
+        "5": "child, son; master",
+        "7": "blame that comes back"
+      },
+      "rendering": [
+        "[[Beholding that life.|their-life]]",
+        "For the cultivated one, no fault."
+      ],
+      "comment": "The firm line at the top, above the ruler's place and out of office. One word has changed: 我, 'my', is now 其, 'that' or 'its'. The life that is beheld is no longer held as mine. It is seen as a life. The line is also still seen from below. The 小象 says 志未平也, 'the aim is not yet at rest'. The one who watches from the height is still inside the scene."
+    }
+  ],
+  "notes": {
+    "guan-name": {
+      "kind": "etymology",
+      "title": "觀: to look with care",
+      "body": "The Shuowen defines the word as 諦視也, 'to look at closely and carefully'. The character joins 見, 'to see' (an eye on legs), with 雚, which gives the sound. 雚 by itself is a water bird, a heron or a stork, and it is drawn with two large eyes. Many readers enjoy the bird with its steady stare; the dictionary says only that it marks the sound. 觀 is more than seeing. It is seeing that stays: to watch, to survey, to consider. Buddhists later chose this word for insight practice, and Daoists for their temples.",
+      "src": [
+        "Shuowen, 見部"
+      ]
+    },
+    "two-tones": {
+      "kind": "wordplay",
+      "title": "Guān and guàn",
+      "body": "The character has two readings, and the hexagram uses both. Read guān, it is the verb: to look, to behold. Read guàn, it is what is looked at: a sight, a display, and also a watchtower. The 彖 commentary begins 大觀在上, 'the great sight is above', and tradition reads this one guàn. In the six lines the word is the verb. So the name of the hexagram means the looking and the thing shown, the one who sees and the one who is seen. English has no single word for this. 'Beholding' can at least be heard both ways: the act, and the scene."
+    },
+    "tower": {
+      "kind": "image",
+      "title": "The figure as a gate tower",
+      "body": "Four open lines stand under two firm lines. Readers since the Han have commonly seen a shape in this: two tall posts with a solid top, the gate tower (闕, also called 觀) that stood before a palace or a temple. From such a tower the ruler's notices were shown, and from it one could look far. So the hexagram's lines draw its name. The four open lines are the open way in, and they are the people who look up. The two firm lines are the top of the tower, which sees and is seen."
+    },
+    "wash": {
+      "kind": "gap",
+      "title": "盥: the washing",
+      "body": "The Shuowen defines 盥 as 澡手也, 'to wash the hands'. The form shows two hands, water, and a basin. Before an ancestral offering the one who offers washes the hands. Many commentators, from the Han on, read the word here as 灌, the pouring rite: fragrant wine is poured on the ground to call the spirit down. That is the first act of the ceremony. In both readings it is a beginning. Nothing has been given yet. We keep the plain sense of the character, washed hands, and note the pouring. The line stops the rite at this point and looks at it.",
+      "src": [
+        "Shuowen, 皿部"
+      ]
+    },
+    "not-offered": {
+      "kind": "gap",
+      "title": "而不薦: and not offering",
+      "body": "薦 is to set out the cooked food before the ancestors. 而不薦 is 'and not offering'. The word is 不, 'not'. The text does not say 未, 'not yet', and we do not add it. Wang Bi explains that the washing or pouring is the moment most worth beholding, and that the laying out of dishes is small beside it. So the hexagram of looking chooses the instant of full attention before any act. Another reading takes it as a defect: washed, but then no offering. The following words, trust and awe, speak for the first. The Chinese leaves the pause unexplained."
+    },
+    "trust-face": {
+      "kind": "gap",
+      "title": "有孚顒若",
+      "body": "有孚 is 'there is trust', the bond that holds. 顒 in the Shuowen is 大頭也, 'a large head'. In early songs it describes a tall, dignified bearing. 若 makes it a manner: 'solemn-like'. So the phrase shows the people at the rite: sure of what is happening, heads up, still. [[Legge fills it out|legge-guan]] as 'sincerity and an appearance of dignity (commanding reverent regard)'. Bronze Age readings take 孚 as captives, and the phrase as prisoners with heads held high, or large-headed, at the sacrifice. We give the bearing as a lifted face and do not say whose face it is.",
+      "src": [
+        "Shuowen, 頁部"
+      ]
+    },
+    "wind-earth": {
+      "kind": "image",
+      "title": "Wind over the earth",
+      "body": "The lower trigram is 坤, earth: three open lines. The upper trigram is 巽, wind: an open line under two firm ones. Wind crosses the whole land and touches every blade. It cannot be seen, and it is known only by what bends. This is the 象 commentary's picture of 觀. Seeing is like that wind: it goes everywhere and takes nothing. And the ruler's example is like that wind: the grass bends when it passes, as the Analects later says. The 彖 names the two qualities as 順而巽, 'going along, and entering gently'."
+    },
+    "tour": {
+      "kind": "wings",
+      "title": "The kings tour the regions",
+      "body": "The Great Image: 先王以省方，觀民設教. 省方 is to inspect the four quarters, the royal tour. 觀民 is to behold the people: their customs, their songs, their needs. 設教 is to set up teaching that fits what was seen. The order matters: look first, teach after. This is the Ten Wings layer, with its model of early kings. Hexagram 24 uses the same phrase in the negative. At the solstice the ruler does not tour the regions: 后不省方. Wind over the earth travels. Thunder inside the earth stays in."
+    },
+    "spirit-way": {
+      "kind": "wings",
+      "title": "The way of the spirits",
+      "body": "The 彖 commentary says: 觀天之神道，而四時不忒. 'Behold the spirit-like way of the sky: the four seasons do not err.' Then: 聖人以神道設教，而天下服矣. 'The sages set out teaching by this way, and all under the sky submits.' 神 here is not a god who commands. It is how the seasons work: without a voice, without force, and without fail. Later ages quoted 神道設教 with a cynical sense, 'using religion to teach the masses'. The 彖 means something else. People are changed by what they behold, 下觀而化, as they are changed by spring."
+    },
+    "child": {
+      "kind": "gap",
+      "title": "童觀",
+      "body": "童 is a child, a boy not yet capped as an adult. In early texts it is also a young servant. 童觀 is 'child-beholding': seeing as a child sees. The phrase has no verb of blame in it, and English 'childish' would add one. A child's seeing is fresh and near the ground. It takes in the surface whole. The line then splits the result by who is looking. Hexagram 4 uses the same word for the young one who comes to learn: 童蒙. There too the text treats not-yet-knowing as a real condition with its own right way, not as a fault."
+    },
+    "small-cultivated": {
+      "kind": "pair",
+      "title": "The small person and the cultivated one",
+      "body": "小人无咎，君子吝. The same seeing carries no fault for one and is a narrowing for the other. 小人 in Western Zhou use is a commoner, one of the many who work the land. 君子 is a lord's son, one who will rule. The line does not rank their worth. It matches a way of seeing to a place in life. The one who only has to live under the rite can see it as a child does. The one who must lead it cannot. Read inwardly, both are in any person: the part that may simply take things in, and the part that is answerable."
+    },
+    "peep": {
+      "kind": "etymology",
+      "title": "窺: the small look",
+      "body": "The Shuowen defines 窺 as 小視也, 'a small look'. The character puts 規 (which gives the sound) under 穴, a hole or an opening in a wall. It is the look through a gap: a door left a little open, a hole in a screen. The Daodejing later uses the same word: without looking out through the window, 不窺牖, one sees the way of the sky. In the hexagram the word marks the second kind of seeing. It is nearer than the child's and it is aimed, but its frame is the width of the gap.",
+      "src": [
+        "Shuowen, 穴部"
+      ]
+    },
+    "woman": {
+      "kind": "gap",
+      "title": "利女貞, and what the Wings add",
+      "body": "The line says that looking through a gap is 利女貞: fitting for a woman's steadiness, or for a divining about a woman. In the Zhou world women of rank lived in the inner rooms and saw court life from behind a door or a screen. The line states that as fitting. The 小象, centuries later, adds 亦可醜也, 'it is also a thing to be ashamed of'. Legge follows it: 'if it were (merely) the firm correctness of a female'. The woman is in the text, and we keep her. The contempt is in the commentary. Read as a moment, the line is about any view through a narrow frame."
+    },
+    "my-life": {
+      "kind": "gap",
+      "title": "觀我生",
+      "body": "Three plain characters with a wide range. 我 is 'I' or 'we', 'my' or 'our'; here the Chinese does give a person. 生 is to be born, to bring forth, to live, and what is alive. So 我生 is 'my life', or 'what I give rise to', or 'our offspring', or 'my living'. Some Bronze Age readings take 生 as kin or as the living creatures of the land, and the line as a ruler's inspection. We write 'my life', and the note must carry the rest. The seeing in this line turns back on the one who sees. That turn is the center of the hexagram."
+    },
+    "advance-retreat": {
+      "kind": "position",
+      "title": "At the border: forward, back",
+      "body": "Line three is the top of the lower trigram. It is an open line in a firm place, so the place does not match, and it stands at the border where the earth ends and the wind begins. Lines at this border are often unsettled in the Zhouyi. 進退, 'advance, retreat', has no verb of choice in Chinese. It does not say 'decide whether to'. It sets the two steps side by side. The same pair comes in hexagram 57, line one. The 小象 says 未失道也, 'the way is not yet lost'. Line three also answers the top line, which beholds [[that life|their-life]]."
+    },
+    "light-realm": {
+      "kind": "history",
+      "title": "The oldest citation of a line",
+      "body": "The Zuozhuan (Duke Zhuang, year 22; the story is set near 672 BCE) tells that the lord of Chen had a Zhou scribe divine about his young son. The scribe used the Zhou Changes and met 觀 changing to 否. He recited this line: 觀國之光，利用賓于王. He explained it by the trigrams, wind over earth becoming sky over earth, and said that the child's descendants would hold a state elsewhere. It is among the earliest accounts of a line of the Zhouyi being quoted and read. Our modern word for sightseeing, 觀光, comes from this line.",
+      "src": [
+        "Zuozhuan, Zhuang 22"
+      ]
+    },
+    "guest": {
+      "kind": "history",
+      "title": "A guest of the king",
+      "body": "賓 is a guest, and to treat as a guest. In the Western Zhou a lord or an envoy who came to court was received with a guest rite: gifts, a feast, and a place in the royal offering. 利用賓于王 is commonly explained as 'fitting to be received as a guest by the king', or 'to go to court'. Bronze Age readings also allow 'fitting for the guest rite to the king'. The 小象 reads 尚賓也, 'the guest is honored'. The line is the fourth: near the ruler, and under him. A guest is close to the light and does not own it."
+    },
+    "their-life": {
+      "kind": "wordplay",
+      "title": "From 我 to 其",
+      "body": "Line five: 觀我生. Line six: 觀其生. One character changes. 我 is 'my, our'. 其 is 'his, her, its, their', or simply 'that'. Readers divide on whose life the top line beholds. Some say it is the same person's own life, now seen from outside, as another's. Some say it is the life of the people below, or of the ruler in line five. The 小象 says of line five 觀民也, 'this is beholding the people', so even 'my life' was already theirs. The move from 我 to 其 loosens ownership. The life is still beheld with full care."
+    },
+    "pair-lin": {
+      "kind": "pair",
+      "title": "Beholding and Drawing Near",
+      "body": "觀 is 臨 (19) turned over. In 臨 two firm lines rise from below and the upper lines bend down to them: nearness. In 觀 the two firm lines have reached the top, and distance opens: the many look up, and the high one looks out. The 雜卦 says 臨觀之義，或與或求, 'one gives, one seeks'. In the month scheme of the Han, 觀 is the eighth month, the month that the judgment of 臨 names. Change every line and 觀 becomes 大壯 (34), four firm lines pushing up from below. Beholding does not push. It lets things be seen.",
+      "src": [
+        "雜卦傳"
+      ]
+    },
+    "seer-seen": {
+      "kind": "pair",
+      "title": "Seeing and being seen",
+      "body": "The pair inside this hexagram is the one who looks and the one who is looked at. The name itself [[is read two ways|two-tones]]. The 彖 gives both in a line: 中正以觀天下, the central one shows itself to the world, and 下觀而化, those below behold and are changed. The lines then make the pair turn. The lower lines look up. Line three looks at itself. Line five, the one most looked at, looks at its own life and finds the people there. Neither side comes first. A thing is a sight only because it is seen. The one who sees is changed by the sight."
+    },
+    "legge-guan": {
+      "kind": "legge",
+      "title": "Legge's worshipper",
+      "body": "Legge renders the judgment as showing 'the worshipper who has washed his hands, but not (yet) presented his offerings;—with sincerity and an appearance of dignity (commanding reverent regard)'. He supplies a worshipper, a moral state (sincerity), and an effect on an audience. His reading follows the Song commentators: the ruler is a spectacle of reverence that the people watch and copy. This sees the public side of 觀 well. It closes the question of who is beholding. In line six he adds a purpose: 'to see if it be indeed that of a superior man'. The Chinese has four words there and no test."
+    }
+  },
+  "lenses": {
+    "ground": "The scene of the judgment is an ancestral rite, stopped at its first act: [[hands washed|wash]], food not set out, the company [[still and tall|trust-face]]. The lines then give kinds of looking, each with one word before [[觀|guan-name]]: a child's, a look through a gap, a look at one's own life, a look at the light of the capital. The Zuozhuan shows [[line four in use|light-realm]] in a divination for a lord's son. The shape of the six lines is commonly seen as [[a gate tower|tower]], which was also called a 觀.",
+    "flow": "In [[臨|pair-lin]] the firm lines were at the bottom and nearness grew. Turned over, they are at the top, and only two are left. In the month scheme this is the eighth month, autumn, and the next figure is 剝 (23), where one firm line remains. So Beholding comes at a time when force is going out of things. What remains is to be seen and to see. The lines climb from far sight to near sight, turn inward at line three, and end with a life beheld as [[that life|their-life]].",
+    "inner": "The hexagram holds attention before action: the washed hands. Nothing is offered, and nothing is asked. In that pause the rite is fully present. The lines then turn the gaze around, from the scene to [[my life|my-life]], and from my life to that life. The watcher at the top is not outside. The 小象 says its aim is not at rest. There is looking, and there is what is looked at, and [[they make each other|seer-seen]]. This is why later meditators took 觀 as their word for clear seeing.",
+    "relating": "A team or a family watches the ones at its head more than it listens to them. The 彖 says that [[those below behold and are changed|spirit-way]]. This works [[as wind works on grass|wind-earth]], not as an order works. So the fifth line, the one most watched, looks at what its own life brings forth in the others. For the ones who watch, the lines are frank about frames: the far view, the view through a gap, and the near view of a guest. Each is fitting somewhere. Each has an edge.",
+    "practice": "Before the next task that matters today, wash your hands. Then wait for three breaths before you begin, with the hands still wet. Do not plan in those breaths. Look at what is in front of you. This is the judgment: washed, and not offering. Later, pick one thing you watched today from a distance or through a gap, a meeting or a person. Name the frame you saw it through, [[the child's|child]] or [[the door's|peep]]."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "盥而不薦",
+      "body": "Legge supplies 'the worshipper who has washed his hands, but not (yet) presented his offerings'. He takes 盥 in its dictionary sense, and he reads the whole judgment as a model: the ruler's visible reverence, which the people regard and follow. His notes follow Cheng Yi and Zhu Xi on this. The reading is true to the 彖, which speaks of those below being changed by what they behold. It turns a still moment into a lesson, and the bracketed 'commanding reverent regard' is the lesson's voice, not the text's."
+    },
+    {
+      "who": "lynn",
+      "on": "the washing over the offering",
+      "body": "Wang Bi, whom Lynn translates, takes 盥 as the opening act of the ancestral rite and says that nothing in a temple is more worth beholding. By the time the dishes are laid out, the fullness has passed, and there is less to see. This reading explains the 'not' of 而不薦 without any hint of a fault, and it links the judgment to the name: the hexagram of beholding picks the moment most worth beholding. It reads the scene from the side of the watching people, and says little about the one who washes."
+    },
+    {
+      "who": "kunst",
+      "on": "有孚顒若 and 觀我生",
+      "body": "Bronze Age readings, such as those of Kunst and Rutt, take the judgment as a note on a sacrifice in which 孚 are captives, described by 顒 as large-headed or with heads raised. In the lines they look for concrete acts of inspection: a ruler who surveys kin, offspring, or the living things of the land. This recovers a world of rites and victims that the Ten Wings covered over. It has less to say about the turn from 我 to 其 in the last two lines, which the commentary tradition made the heart of the figure."
+    },
+    {
+      "who": "wilhelm",
+      "on": "the two senses of the name",
+      "body": "The depth tradition's version, by Wilhelm and Baynes, makes a point of the double sense of 觀: to look, and to be looked at as a model. It ties this to the tower shape of the figure. That keeps something that many English names lose, and it comes straight from the 彖. Its name for the hexagram leans toward inward contemplation, which is one of the two senses. A reader of that version can forget that the lower lines are ordinary people watching a court from far off."
+    }
+  ],
+  "questions": [
+    {
+      "id": "pause-before-offering",
+      "claim": "The moment of full attention before the act is worth more than the act that follows it.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Where does your view come from: your past, your shadow?",
+        "Hold the opposite view for a minute: attention that never acts is empty. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "seen-and-seeing",
+      "claim": "The one who is watched by many learns about its own life by looking at what they have become.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Where does the view come from: a time you were watched, or a time you watched?",
+        "Hold the view of 臨, the paired hexagram: come down and draw near, and do not stand to be seen. What arises?",
+        "Why is it worth knowing which you favor, being near or being seen?"
+      ]
+    },
+    {
+      "id": "narrow-frame",
+      "claim": "A view through a gap is fitting for some places in life and a narrowing for others.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Where does the view come from: a frame you were given?",
+        "Hold the opposite view: a narrow view is always a lack. What arises?"
+      ]
+    }
+  ],
+  "chars": {
+    "觀": {
+      "senses": [
+        "to look at with care; to survey",
+        "a sight, a display; a watchtower; later, a Daoist temple (guàn)"
+      ],
+      "parts": [
+        {
+          "c": "雚",
+          "m": "sound; a heron-like water bird"
+        },
+        {
+          "c": "見",
+          "m": "to see: an eye on legs"
+        }
+      ],
+      "story": "A wide-eyed water bird beside the sign for seeing. The dictionary treats the bird as sound only. The word is the careful kind of looking: a ruler's survey, a guest's viewing of a court, a study of the sky. Read in the falling tone it names the thing built to be seen and to see from. Buddhist translators used it for vipaśyanā, insight, and it is the first word of the name 觀音, the one who beholds the sounds of the world.",
+      "shuowen": "諦視也。从見雚聲。",
+      "shuowenEn": "To look at closely and with care. From 見 (to see); 雚 gives the sound."
+    },
+    "盥": {
+      "senses": [
+        "to wash the hands",
+        "a basin; (as read by many commentators here) the pouring rite"
+      ],
+      "parts": [
+        {
+          "c": "臼",
+          "m": "here: two hands, facing"
+        },
+        {
+          "c": "水",
+          "m": "water"
+        },
+        {
+          "c": "皿",
+          "m": "a basin"
+        }
+      ],
+      "story": "The character is a small drawing of the act: two hands, water running between them, a basin below to catch it. Zhou bronzes include sets made for this, a ewer to pour and a pan to catch. The washing was done for the one who would offer, by an attendant. The Shuowen quotes a line from the Zuozhuan about holding the ewer and pouring the wash water.",
+      "shuowen": "澡手也。",
+      "shuowenEn": "To wash the hands."
+    },
+    "窺": {
+      "senses": [
+        "to peep, to look through an opening",
+        "to spy on"
+      ],
+      "parts": [
+        {
+          "c": "穴",
+          "m": "a hole, an opening"
+        },
+        {
+          "c": "規",
+          "m": "sound; a compass, a rule"
+        }
+      ],
+      "story": "An opening over a sound sign. The dictionary's two-word gloss, 'small look', is exact: the look is small because its window is small. The word is used of looking through a door crack, over a wall, or into a well. It is not always a low word. In the hexagram it names the frame of one kind of life. Later writers use it for the humble view of a student who sees one corner of a great thing.",
+      "shuowen": "小視也。从穴規聲。",
+      "shuowenEn": "A small look. From 穴 (opening); 規 gives the sound."
+    },
+    "顒": {
+      "senses": [
+        "large-headed",
+        "tall, grave, dignified; looking up in respect"
+      ],
+      "parts": [
+        {
+          "c": "禺",
+          "m": "sound"
+        },
+        {
+          "c": "頁",
+          "m": "the head"
+        }
+      ],
+      "story": "A head sign and a sound sign. The first sense is a big head, and the Shuowen cites a song for it. From the raised, large head comes the sense of a grave and stately bearing, and of faces turned up toward someone honored. The judgment adds 若 to make it a manner. It is one of the few words in the Zhouyi that describe how a group of people looks.",
+      "shuowen": "大頭也。从頁禺聲。",
+      "shuowenEn": "A large head. From 頁 (head); 禺 gives the sound."
+    }
+  }
+}

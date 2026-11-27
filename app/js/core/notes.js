@@ -1,0 +1,96 @@
+// Marked text → tappable phrases and characters; note and character sheets. (Core.)
+// The text pack configures note-kind labels, the lexicon loader, and character links.
+import { h } from './ui.js';
+import { parseMarked, isHan } from './markup.js';
+import { openSheet } from './sheet.js';
+
+let CFG = { kindLabel: {}, getLexicon: async () => ({}), charLinks: () => [], extraCharRows: null };
+export function configureNotes(cfg) { CFG = { ...CFG, ...cfg }; }
+
+/** Punctuation that must not start a line: glue it to the phrase before it. */
+const CLOSING_PUNCT = /^[.,;:!?…’”)\]»。，；：！？、」』）]+/;
+
+/**
+ * Render a string with [[text|id]] marks and inline Han characters.
+ * ctx = { notes: {id: note} }
+ */
+export function rich(str, ctx = {}, { block = false } = {}) {
+  const frag = document.createDocumentFragment();
+  const segs = parseMarked(str || '');
+  for (let i = 0; i < segs.length; i++) {
+    const seg = segs[i];
+    if (seg.note && ctx.notes?.[seg.note]) {
+      const btn = h('button', { type: 'button', class: 'mark', 'aria-haspopup': 'dialog', onclick: () => openNote(seg.note, ctx) }, hanify(seg.text, ctx, { inert: true }));
+      const next = segs[i + 1];
+      const punct = next && !next.note ? next.text.match(CLOSING_PUNCT)?.[0] : null;
+      if (punct) { segs[i + 1] = { ...next, text: next.text.slice(punct.length) }; frag.append(h('span', { class: 'glue' }, btn, punct)); } else frag.append(btn);
+    } else if (seg.text) frag.append(hanify(seg.text, ctx));
+  }
+  return block ? h('p', {}, frag) : frag;
+}
+
+/** Wrap Han characters in tappable buttons (inert: styled spans); other text stays plain. */
+export function hanify(text, ctx = {}, { inert = false, gloss = null } = {}) {
+  const frag = document.createDocumentFragment();
+  let buf = '';
+  let k = 0;
+  const flush = () => { if (buf) { frag.append(document.createTextNode(buf)); buf = ''; } };
+  for (const c of text) {
+    if (isHan(c)) {
+      flush();
+      const here = gloss?.[String(k)];
+      frag.append(inert ? h('span', { class: 'han', lang: 'zh-Hant' }, c)
+        : h('button', { type: 'button', class: here ? 'han glossed' : 'han', lang: 'zh-Hant', onclick: () => openChar(c, here, ctx) }, c));
+    } else if (!buf && CLOSING_PUNCT.test(c) && frag.lastChild?.classList?.contains('han')) {
+      // Closing punctuation must not start a line: glue it to the character before.
+      const prev = frag.lastChild;
+      frag.append(h('span', { class: 'glue' }, prev, c));
+    } else if (!buf && CLOSING_PUNCT.test(c) && frag.lastChild?.classList?.contains('glue')) {
+      frag.lastChild.append(c);
+    } else buf += c;
+    k++;
+  }
+  flush();
+  return frag;
+}
+
+export function openNote(id, ctx) {
+  const n = ctx.notes[id];
+  openSheet({
+    key: `note:${id}`,
+    kind: CFG.kindLabel[n.kind] || n.kind,
+    title: n.title,
+    build: () => {
+      const box = h('div', {});
+      for (const para of String(n.body).split(/\n{2,}/)) box.append(rich(para, ctx, { block: true }));
+      if (n.src?.length) box.append(h('p', { class: 'src' }, 'Sources: ', n.src.join('; ')));
+      return box;
+    },
+  });
+}
+
+export async function openChar(c, occurrence, ctx = {}) {
+  const lex = await CFG.getLexicon().catch(() => ({}));
+  const e = lex[c] || {};
+  openSheet({
+    key: `char:${c}`,
+    kind: 'Character',
+    title: `${c}  ${(e.py || []).join(' / ')}`,
+    build: () => {
+      const box = h('div', {});
+      box.append(h('div', { class: 'big-han', lang: 'zh-Hant', 'aria-hidden': 'true', text: c }));
+      const dl = h('dl', {});
+      const row = (label, node) => { if (node) dl.append(h('dt', { text: label }), h('dd', {}, node)); };
+      if (occurrence) row('Here', rich(occurrence, ctx));
+      if (e.senses?.length) row('Senses', h('span', { text: e.senses.join('; ') }));
+      if (e.def) row('Dictionary (Unihan)', h('span', { text: e.def }));
+      if (e.parts?.length) row('Parts', h('span', {}, e.parts.map((p, i) => [i ? ' + ' : '', h('span', { lang: 'zh-Hant', class: 'zh-quote', text: p.c }), ' ', p.m])));
+      if (e.shuowen) row('Shuowen Jiezi (c. 100 CE)', h('span', {}, h('span', { class: 'zh-quote', lang: 'zh-Hant', text: e.shuowen }), e.shuowenEn ? ` — ${e.shuowenEn}` : null));
+      if (e.story) row('Story', rich(e.story, ctx));
+      CFG.extraCharRows?.(c, e, row);
+      box.append(dl);
+      box.append(h('div', { class: 'links' }, CFG.charLinks(c).map((l) => h('a', { href: l.href, target: '_blank', rel: 'noopener noreferrer', text: l.label }))));
+      return box;
+    },
+  });
+}

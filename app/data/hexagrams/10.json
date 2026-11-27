@@ -1,0 +1,390 @@
+{
+  "n": 10,
+  "name": {
+    "zh": "履",
+    "py": "lǚ",
+    "en": "Treading",
+    "literal": "a shoe; to step on; to walk a path; rite"
+  },
+  "title": "On the Tiger's Tail",
+  "moment": "One open line steps among five firm ones: each footfall meets a power much larger than the foot, and the manner of the step decides.",
+  "judgment": {
+    "zh": "履虎尾，不咥人，亨。",
+    "gloss": {
+      "0": "to tread on; shoe; conduct",
+      "1": "tiger",
+      "2": "tail",
+      "4": "not",
+      "5": "to bite (dié)",
+      "6": "person",
+      "8": "the offering goes through"
+    },
+    "rendering": [
+      "[[Treading|name-lu]] on [[the tiger's tail|tiger]].",
+      "It [[does not bite|bite]] the person.",
+      "Flowing through."
+    ]
+  },
+  "image": {
+    "zh": "上天下澤，履；君子以辨上下，定民志。",
+    "rendering": [
+      "[[Sky above, lake below|sky-lake]]: Treading.",
+      "The cultivated one, by this,",
+      "[[tells high from low|high-low]]",
+      "and settles the people's aim."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初九",
+      "zh": "素履，往无咎。",
+      "gloss": {
+        "0": "undyed silk; plain",
+        "1": "shoes; treading",
+        "3": "going",
+        "5": "fault"
+      },
+      "rendering": [
+        "[[Plain treading|plain]].",
+        "Going: no fault."
+      ],
+      "comment": "The beginning line is firm and at the bottom. It has no partner above, since the fourth line is also firm. So it walks alone and without ornament. The small image says: it goes alone and carries out its wish (獨行願也). The step has nothing added to it. No rank, no display, no plan to gain. A step like that can go forward, and no blame comes back."
+    },
+    {
+      "label": "九二",
+      "zh": "履道坦坦，幽人貞吉。",
+      "gloss": {
+        "0": "to tread",
+        "1": "road",
+        "2": "level, open",
+        "5": "dark, hidden, shut away",
+        "6": "person",
+        "7": "holding steady; a steady divining",
+        "8": "in accord"
+      },
+      "rendering": [
+        "Treading a road, [[level and wide|tantan]].",
+        "The steadiness of [[the one in the dark|hidden]]:",
+        "in accord."
+      ],
+      "comment": "The second line is firm and at the center of the lower trigram. The road under it is flat and open. The person on it is hidden: out of sight, or shut away. The two pictures fit. The line has no partner in the fifth place, so nothing pulls it up into view. The small image says the center is not in disorder (中不自亂也). The road is wide because the walker does not need to be seen on it."
+    },
+    {
+      "label": "六三",
+      "zh": "眇能視，跛能履，履虎尾，咥人，凶。武人為于大君。",
+      "gloss": {
+        "0": "one eye small or blind",
+        "1": "can; able to",
+        "2": "to look, to see",
+        "4": "lame",
+        "6": "to tread, to walk",
+        "9": "tiger",
+        "10": "tail",
+        "12": "to bite",
+        "13": "person",
+        "15": "out of accord",
+        "17": "war, martial",
+        "18": "person; 武人 a soldier",
+        "19": "to act; to act as; to act for",
+        "20": "at, to, for",
+        "21": "great",
+        "22": "lord, ruler"
+      },
+      "rendering": [
+        "[[One-eyed, and can see. Lame, and can tread|eye-leg]].",
+        "Treading on the tiger's tail:",
+        "it bites the person. Out of accord.",
+        "[[A soldier acts for a great lord|soldier]]."
+      ],
+      "comment": "This is [[the one open line|open-third]], and it stands in a firm place, at the top of the lower trigram, right under the sky. It can see a little and walk a little, and it steps as if it had full sight and two sound legs. The same tiger that did not bite in the judgment bites here. See [[the bite and no bite|pair-bite]]. The line does not blame the weak eye. It shows a step that does not fit the eye."
+    },
+    {
+      "label": "九四",
+      "zh": "履虎尾，愬愬終吉。",
+      "gloss": {
+        "0": "to tread",
+        "1": "tiger",
+        "2": "tail",
+        "4": "fearful, startled",
+        "6": "in the end",
+        "7": "in accord"
+      },
+      "rendering": [
+        "Treading on the tiger's tail.",
+        "[[Fear, and fear again|susu]].",
+        "In the end, in accord."
+      ],
+      "comment": "The fourth line is firm in an open place, and it is the first line of the upper trigram, the body of the tiger. It is close to the ruler in the fifth place. The step is the same step as in line three. The difference is the fear, said twice. Fear here is not a fault and not a lack of courage. It is exact attention. The line ends in accord, and the small image says the aim goes forward (志行也)."
+    },
+    {
+      "label": "九五",
+      "zh": "夬履，貞厲。",
+      "gloss": {
+        "0": "to cut through, to decide; resolute",
+        "1": "treading",
+        "3": "holding steady; a steady divining",
+        "4": "at the edge"
+      },
+      "rendering": [
+        "[[Resolute treading|guai]].",
+        "Holding steady: at the edge."
+      ],
+      "comment": "The fifth line is firm, central, and in the ruler's place. Nothing stands in its way, so it steps with decision. The line gives it one word: at the edge. The small image says the place is correct (位正當也). So the danger does not come from a wrong place. It comes with the place. The one who can decide everything walks nearest the whetstone. The line does not say stop. It says where the foot is."
+    },
+    {
+      "label": "上九",
+      "zh": "視履考祥，其旋元吉。",
+      "gloss": {
+        "0": "to look at",
+        "1": "the treading, the steps taken",
+        "2": "to examine, to weigh",
+        "3": "omen, sign; (also read as 詳) in detail",
+        "5": "its, their",
+        "6": "to turn round, to come back",
+        "7": "source",
+        "8": "in accord"
+      },
+      "rendering": [
+        "Looking at the treading, [[weighing the signs|signs]].",
+        "[[Where it comes full circle|turn]]:",
+        "in accord at the source."
+      ],
+      "comment": "The top line is the end of the walk. It turns round and looks at the tracks. The first five lines step forward; this one reads the steps. 元吉, in accord at the source, is a strong formula, and here it belongs to a return. The walk is complete when the last step meets the first. Then the figure turns over into Small Holding (hexagram 9), and the walker rests."
+    }
+  ],
+  "notes": {
+    "name-lu": {
+      "kind": "etymology",
+      "title": "履: shoe, step, conduct",
+      "body": "履 is a shoe, and the act of a shoe: to step on, to walk. The Shuowen says 足所依也, 'what the foot rests on'. From walking the word goes to conduct: the path a person in fact walks. Note the grammar of the judgment. The name of the hexagram is also the first word of the sentence: 履虎尾, 'treading on the tiger's tail'. The text does not write the name twice. Legge puts it in brackets: '(Lî suggests the idea of) one treading'.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "tiger": {
+      "kind": "image",
+      "title": "The tiger's tail",
+      "body": "Tigers lived in the hills of north China in the Zhou period, and people met them. The Shuowen calls the tiger 山獸之君, the lord of the mountain beasts. To step on the tail is to come up behind great force, close, by accident or by need. The tail is the last and the least part of the tiger. The Tuan, a Ten Wings text, reads the picture through the lines: 柔履剛也, the open treads on the firm. The lower trigram walks behind the upper one, which is all firm lines.",
+      "src": [
+        "Shuowen Jiezi",
+        "Tuan zhuan"
+      ]
+    },
+    "bite": {
+      "kind": "etymology",
+      "title": "咥: the bite",
+      "body": "咥 has a mouth (口) and 至, 'to arrive', which also gives the sound. In this hexagram it is read dié: to bite. The word is rare. The Shuowen gives only another sense, 大笑也, 'a great laugh', read xì, and quotes the Book of Songs for it. So the one character holds a laugh and a bite, the open mouth in both. The judgment says 不咥人: it does not bite the person. English wants 'you' or 'him'. The Chinese says only 人.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "sky-lake": {
+      "kind": "image",
+      "title": "Sky above, lake below",
+      "body": "This is the Ten Wings layer. The upper trigram is 乾: sky, firm, the father. The lower trigram is 兌: lake, joy, the youngest daughter. The highest thing stands over the lowest, and each is in its place. The lake lies open and shows the sky on its face. The Tuan says 說而應乎乾: glad, and answering the sky. That is its reason for the tiger that does not bite. The small one meets the great one with gladness and does not push against it."
+    },
+    "high-low": {
+      "kind": "wings",
+      "title": "履 and 禮: step and rite",
+      "body": "The Great Image says 辨上下，定民志: to tell above from below, and to settle the people's aim. Behind this stands an old pair of words. 履 (step) and 禮 (rite) were close in sound, and the Shuowen defines one by the other: 禮，履也, 'rite is treading'. Rite is the right step in the right place. The Mawangdui silk manuscript is reported to write the name of this hexagram as 禮. The Wings read social order in this. Legge's century heard a fixed rank. The older sense is nearer to dance: each one knows where the foot goes.",
+      "src": [
+        "Shuowen Jiezi",
+        "Great Image"
+      ]
+    },
+    "plain": {
+      "kind": "etymology",
+      "title": "素: undyed silk",
+      "body": "素 is silk as it comes from the loom, white and without dye. The Shuowen says 白緻繒也, 'white fine silk'. From this come the senses 'plain', 'bare', and 'as it always was'. 素履 can be read as plain shoes, without ornament, or as a plain manner of walking. Legge takes the other sense: 'treading his accustomed path'. We write 'plain treading' and keep the cloth in the word. The first step of this hexagram has no color put on it.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "tantan": {
+      "kind": "wordplay",
+      "title": "坦坦: the doubled word",
+      "body": "坦 is level ground. The Shuowen glosses it 安也, 'at ease'. The line doubles it: 坦坦. Classical Chinese doubles a word to make a describing sound, as English does in 'so-so' or 'on and on'. This hexagram does it twice. The road of line two is 坦坦, flat and easy. The step of line four is 愬愬, full of fear. The two doubled words mark two ways across the same ground, one far from the tiger and one on its tail.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "hidden": {
+      "kind": "translators",
+      "title": "幽人: recluse or prisoner",
+      "body": "幽 is dark and hidden; the Shuowen says 隱也. An 幽人 is a person in the dark. The commentary tradition reads a recluse, one who lives out of public view by choice. Legge follows it: 'a quiet and solitary man'. Bronze Age readings point out that 幽 is also used for confinement, and they read a prisoner, for whom the divining is favorable. The two readings share one fact: the person is out of sight, and the road is still level. The word comes again at hexagram 54, line two.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "eye-leg": {
+      "kind": "gap",
+      "title": "眇能視，跛能履",
+      "body": "眇 is one eye small or blind; the Shuowen says 一目小也. 跛 is lame. The grammar is open: 'one-eyed, can see; lame, can walk'. It can be praise: with one eye, sight is still possible. It can be a warning: the one-eyed person acts as if sight were whole. Legge takes the warning and adds it in brackets: '(who thinks he) can see'. The same two phrases stand at hexagram 54, lines one and two, where they are in accord. So the phrases are not a judgment in themselves. The tiger makes the difference.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "soldier": {
+      "kind": "gap",
+      "title": "武人為于大君",
+      "body": "Six characters: war-person, act, at or for, great lord. 為于 is the hard part. One reading: a soldier acts as a great lord, a man of force in a place too high for him. Legge takes this and adds a judgment: 'a (mere) bravo acting the part of a great ruler'. Another reading: a soldier acts for a great lord, in his service; the line then names the one case where a blunt, half-sighted step is of use. The small image says only 志剛也, 'the will is firm'. We write 'acts for' and note the other reading here."
+    },
+    "open-third": {
+      "kind": "position",
+      "title": "The open line in the third place",
+      "body": "The figure has one open line and five firm lines. The open line is in the third place. That is an odd place, where a firm line fits, and it is the top of the lower trigram, the place of crossing over. The small image says 位不當也: the place does not fit. The Tuan names the whole hexagram from this line: the open treads on the firm. Open is not the fault. In hexagram 9 the same single open line, one place higher, holds the whole figure. Here it is out of place and steps hard."
+    },
+    "susu": {
+      "kind": "variant",
+      "title": "愬愬: fear, said twice",
+      "body": "愬愬 describes the walker on the tail: startled, afraid, watchful. The character is also used for 'to complain, to tell', and the old glosses give it a special reading in this line. The Shuowen quotes this very line with another character: 履虎尾虩虩, and explains 虩 as 恐懼, fear. So Han readers knew at least two ways to write the word. The sound came first and the character after. Legge writes 'full of apprehensive caution'. The Chinese is shorter and nearer to the body: the breath of a person who has just felt the tail move.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "guai": {
+      "kind": "wordplay",
+      "title": "夬: the name of another hexagram",
+      "body": "夬 is to cut through and to decide. The Shuowen says 分決也, 'to part, to break open', like water that breaks a bank. It is the name of hexagram 43, where five firm lines push out one open line at the top. So 夬履 puts one hexagram inside another: treading in the manner of 夬. The fifth line here is the kind of line that rules hexagram 43, firm and central and high. The text answers it with 貞厲. Decision is at the edge when it treads.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "signs": {
+      "kind": "variant",
+      "title": "考詳 or 考祥",
+      "body": "The line reads 視履考祥. 祥 is an omen, the sign that a thing gives of where it is going. 祥 shares its sound part 羊 with 詳, 'in detail, to examine closely', and in early texts such pairs were often used for each other. With 祥 the line says: look at the steps and weigh the omens in them. With 詳 it says: look at the steps and examine them fully. Legge reads the omen: 'examine the presage which that gives'. Our rendering, 'weighing the signs', can carry both."
+    },
+    "turn": {
+      "kind": "gap",
+      "title": "其旋: the turning round",
+      "body": "旋 is to turn in a circle and to come back. The Shuowen ties it to 周旋, the wheeling of troops to a signal flag, and to the foot (疋). 其旋元吉 has no 'if' and no 'when'. It sets the turn next to the formula. Legge adds a condition: 'If it be complete and without failure'. Readers split on the sense: the walker turns round to look at the path, or the path returns to its start, or the conduct is 'rounded', complete. We write 'where it comes full circle'.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "pair-bite": {
+      "kind": "pair",
+      "title": "The bite and no bite",
+      "body": "The judgment says 履虎尾，不咥人. Line three says 履虎尾，咥人. The same four characters, and the 不 is gone. One reading ranks them: the careful are safe, the careless are hurt. The text shows more. Treader and tiger are one event; there is no step without the tail under it, and no bite without a foot. In line three the foot is on the tail without the eye for it. In line four the foot is on the tail with fear, and it ends in accord. The pairs of the figure say the same. Turned over, it is hexagram 9, where the open line holds and does not step. With every line changed, it is hexagram 15, Modesty: the mountain under the earth, the high thing that goes low. Bold step and low step are each the other's ground."
+    }
+  },
+  "lenses": {
+    "ground": "A person walks behind a tiger and steps on its tail. That is the whole judgment. The lines add plain shoes, a level road, a hidden man, a one-eyed man, a lame man, a soldier and a lord. 履 is the shoe and the step. The world of the text is one where people walked, and where how a person walked into a hall, before a lord or an ancestor, was the first thing others saw. The tiger does not bite. The text says that the offering goes through, and gives no reason.",
+    "flow": "Before this moment is Small Holding (hexagram 9): force held and stored. The Xugua, a Ten Wings text, says that when things are gathered there are rites, and so Treading follows. The stored force has to move, and to move among others it needs a way of stepping. The six lines are six steps: plain, level, blind, afraid, resolute, and looking back. After the last step comes Open Passage (hexagram 11), where sky and earth meet. A good walk ends in meeting.",
+    "inner": "Each act is a step on something alive. Words land on a person. A decision lands on a family. The force that is stepped on is much larger than the foot. The hexagram does not say: do not step. It does not say: be brave. It shows one step done six ways. In the lines that end in accord, the foot knows what is under it. Line four calls that knowing fear. From the inside it is the end of the idea that the walker and the ground are two things.",
+    "body": "Walk ten slow steps without shoes. Feel the heel land, then the outer edge, then the ball of the foot. Feel the ground push back. This is 素履, plain treading. Then walk ten steps as line five walks: fast, decided, the eyes ahead. Note what the feet stop feeling. In taijiquan a step is empty until the ground is tested, and only then does the weight move. The body knows the tiger's tail before the mind does.",
+    "practice": "Tonight, do what the top line does. Look back at the steps of the day, one by one, without praise or blame. Ask where a step landed on something alive, and what the sign was: a pause, a look, a change in the voice. Then see if the day comes round to where it began."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "履虎尾，不咥人",
+      "body": "Legge writes: '(Lî suggests the idea of) one treading on the tail of a tiger, which does not bite him.' His brackets turn the name into a heading and the scene into a figure of speech for something else. That something is propriety, the Song reading of 履 as 禮. He adds 'one' and 'him' where the Chinese has only 人, a person. He is exact about the grammar he adds. The cost is that the tiger stops being a tiger and becomes a lesson in manners."
+    },
+    {
+      "who": "lynn",
+      "on": "the open third line",
+      "body": "The reading that follows Wang Bi looks first at structure. One open line stands in a firm place and treads on, or behind, firm lines. The hexagram is the time of that line, and each other line is judged by its place in relation to it. This reading explains why the same step is safe in the judgment and not safe in line three. It hides the rough scene: a real tiger, a lame man, a soldier. Those become signs for positions."
+    },
+    {
+      "who": "rutt",
+      "on": "幽人 and the doubled words",
+      "body": "Bronze Age readings, such as Rutt's and Kunst's, take the lines as omen sayings with rhyme and with doubled sound words like 坦坦 and 愬愬. They tend to read 幽人 as a person in confinement, not a hermit, and 貞吉 as the result of a divining: for a prisoner, the omen is good. This shows the diviner at work, with a case in front of him. It leaves out the reading of 履 as rite, which shaped the Great Image and all later use."
+    }
+  ],
+  "questions": [
+    {
+      "id": "fear-as-care",
+      "claim": "Fear at the right moment is a form of exact attention, and it is in accord.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Where does your view come from: a time fear saved you, or a time it stopped you?",
+        "Hold the opposite view for a minute: the resolute step of line five is the right one. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "half-sight",
+      "claim": "A person with half sight can act well, if the step fits what the eye can see.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Where do you act now with one eye, as if you had two?",
+        "Hold the view of hexagram 15, the opposite figure: go low and do not step. What arises?",
+        "What would the hidden person of line two say?"
+      ]
+    },
+    {
+      "id": "manner-decides",
+      "claim": "The manner of a step matters more than the size of the power it meets.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "When did a tiger not bite you, and why do you think it did not?",
+        "Hold the opposite view: the tiger decides, and the manner is luck told afterward. What arises?"
+      ]
+    }
+  ],
+  "chars": {
+    "履": {
+      "senses": [
+        "shoe",
+        "to tread on, to walk",
+        "conduct; rite (as 禮)"
+      ],
+      "parts": [
+        {
+          "c": "尸",
+          "m": "a body, a person"
+        },
+        {
+          "c": "彳",
+          "m": "a step, a road"
+        },
+        {
+          "c": "夊",
+          "m": "a foot going"
+        }
+      ],
+      "story": "The Shuowen takes the character apart: a body, a step, a foot, and a boat-like part that pictures the shoe. The word is both the thing on the foot and what the foot does. In the Shuowen entry for 禮, rite is explained by this word. So for a Han reader, the name of this hexagram already sounded like 'rite'.",
+      "shuowen": "足所依也。从尸从彳从夊，舟象履形。",
+      "shuowenEn": "What the foot rests on. From body, step, and going foot; 舟 pictures the form of a shoe."
+    },
+    "虎": {
+      "senses": [
+        "tiger"
+      ],
+      "parts": [
+        {
+          "c": "虍",
+          "m": "tiger stripes, the head"
+        },
+        {
+          "c": "儿",
+          "m": "legs"
+        }
+      ],
+      "story": "A picture of the animal, with the head and stripes above and the legs below. The Shuowen calls it the lord of the mountain beasts and says the tiger's feet are drawn like a person's feet. In this hexagram the tiger is never described. Only its tail and its bite are named. It is the large living thing that every step lands near.",
+      "shuowen": "山獸之君。从虍，虎足象人足。象形。",
+      "shuowenEn": "The lord of the mountain beasts. From 虍; the tiger's feet are like a person's feet. A picture."
+    },
+    "虩": {
+      "senses": [
+        "fear, alarm",
+        "a jumping spider (second sense)"
+      ],
+      "parts": [
+        {
+          "c": "虎",
+          "m": "tiger"
+        },
+        {
+          "c": "𡭴",
+          "m": "sound"
+        }
+      ],
+      "story": "This character is not in the received text. It is in the Shuowen's copy of the text. Under 虩 the Shuowen quotes line four of this hexagram with 虩虩 where the received text has 愬愬, and glosses it 'fear'. The fear word has the tiger inside it. It also describes thunder in hexagram 51. It is a small window on how the book looked in the first century.",
+      "shuowen": "《易》：“履虎尾虩虩。”恐懼。",
+      "shuowenEn": "The Changes: 'Treading on the tiger's tail, 虩虩.' Fear."
+    }
+  }
+}

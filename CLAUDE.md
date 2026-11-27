@@ -1,0 +1,60 @@
+# CLAUDE.md
+
+Book of Changes · 易經: an interactive tool for the I Ching (Zhouyi). A reader
+casts a hexagram with 49 virtual yarrow stalks (or three coins), reads a new
+non-dual English rendering written from the Chinese with tap-to-open notes,
+sees what the moment becomes, compares translators, answers questions, and
+writes a journal. Built on the template from the Tao Te Ching app
+(`docs/template.md`). The main user reads on a phone, in Brave. Test at
+phone width.
+
+## Commands
+
+```sh
+npm run serve        # static server for app/ at http://localhost:5174
+npm test             # node --test tests/*.test.js
+npm run check        # content check (all files present) + core check
+node scripts/check-content.mjs NN   # one hexagram file
+node scripts/skeleton.mjs NN        # start a hexagram file (Chinese copied by script) and print its sources
+npm run build        # text.json, lexicon.json, index.json, docs/translators.md, precache
+npm run sources      # refetch and reparse sources (rarely)
+scripts/subset-fonts.sh             # after content changes (needs fonttools)
+node scripts/dev/drive.mjs <url> <outdir> '<steps json>'   # headless Chrome at 390 px
+```
+
+Run `npm test` and `npm run check` before you say a change is done. Run
+`npm run build` after any change under `app/` or `app/data/hexagrams/`.
+
+## Layout
+
+- `app/js/core/` is text-agnostic (router, `h()`, sheet, notes, journal,
+  theme). `scripts/check-core.mjs` enforces it. Do not import pack code there.
+- `app/js/text/` is the I Ching pack: `hexagram.js` (trigrams, King Wen table,
+  relations, `readCast`), `cast.js` (yarrow and coins), `figure.js` (SVG
+  figures, trigram pictograms, Shao Yong circle), `data.js`, `pack.js`.
+- `app/js/views/` one module per page: cast, hexagram, browse, trigrams,
+  journal, about, how.
+- `app/data/hexagrams/NN.json` one file per hexagram (shape in
+  `docs/creation-brief.md`). `text.json`, `lexicon.json`, `index.json` are generated.
+- `app/data/translators.json` translator profiles; `docs/translators.md` is generated from it and the hexagram files.
+- `sources/zhouyi.json` (Wikisource 周易, with Ten Wings), `sources/legge.json`
+  (Legge 1882: 1–31 Wikisource, 32–64 OCR, a few lines missing),
+  `sources/shuowen.txt`, Unihan in `sources/raw/`.
+
+## Rules
+
+- **Translation.** `docs/translation-style.md` is binding: the non-dual frame,
+  the term table (吉 "in accord", 凶 "out of accord", 貞 "holding steady",
+  君子 "the cultivated one", firm/open lines), the two layers (Zhouyi vs Ten
+  Wings), no added subjects.
+- **Copyright.** Write new English from the Chinese. Never copy or closely
+  paraphrase a modern translation (Wilhelm/Baynes, Lynn, Shaughnessy, Rutt,
+  Minford, Hinton…). Describe them in our own words; quote only Legge.
+- **Scholarship.** Shuowen quotes must be in `sources/shuowen.txt`; excavated
+  readings are "reported".
+- **Security.** CSP allows only same-origin. No inline scripts or styles, no
+  `innerHTML`, no external fonts or CDNs.
+- **DOM.** Build with `h()`; replace children with `fill()`. Native
+  `append()`/`replaceChildren()` print `null`.
+- **Journal** export format stays backward compatible; new fields optional.
+- **Template.** The list of future texts is in `docs/TODO.md` (Meditations is next).

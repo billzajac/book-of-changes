@@ -1,0 +1,427 @@
+{
+  "n": 38,
+  "name": {
+    "zh": "睽",
+    "py": "kuí",
+    "en": "Diverging",
+    "literal": "eyes that do not look the same way; to look apart; estranged"
+  },
+  "title": "A Cart Loaded with Ghosts",
+  "moment": "Fire moves up and the lake moves down: two that belong together look apart, and chance meetings in back lanes begin to join them again.",
+  "judgment": {
+    "zh": "小事吉。",
+    "gloss": {
+      "0": "small",
+      "1": "matter, affair, service",
+      "2": "in accord"
+    },
+    "rendering": [
+      "[[In small matters, in accord|small-matters]]."
+    ]
+  },
+  "image": {
+    "zh": "上火下澤，睽；君子以同而異。",
+    "rendering": [
+      "[[Fire above, lake below|fire-lake]]: Diverging.",
+      "The cultivated one is [[alike, and different|tong-yi]]."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初九",
+      "zh": "悔亡，喪馬勿逐，自復；見惡人无咎。",
+      "gloss": {
+        "0": "regret",
+        "1": "to be gone",
+        "3": "to lose",
+        "4": "horse",
+        "5": "do not",
+        "6": "to chase",
+        "8": "of itself",
+        "9": "to return",
+        "11": "to see, to meet",
+        "12": "ugly, bad; to hate",
+        "15": "fault"
+      },
+      "rendering": [
+        "[[Regret falls away|hui-wang]].",
+        "The horse is lost: [[do not chase it|lost-horse]];",
+        "it comes back of itself.",
+        "[[Meeting an ugly person|e-ren]]: no fault."
+      ],
+      "comment": "The beginning line is firm, at the bottom of the lake trigram. The line that would answer it, the fourth, is firm too, and so there is no natural partner. Two instructions follow from this, and both go against instinct. Do not run after that which has gone. Do not refuse to see that which is disliked. In a time of divergence, pursuit and avoidance both make the gap wider."
+    },
+    {
+      "label": "九二",
+      "zh": "遇主于巷，无咎。",
+      "gloss": {
+        "0": "to meet by chance, to come upon",
+        "1": "master, lord; host",
+        "2": "in, at",
+        "3": "lane, alley",
+        "5": "there is no",
+        "6": "fault"
+      },
+      "rendering": [
+        "[[Meeting the master in a lane|lane]].",
+        "No fault."
+      ],
+      "comment": "The second line is firm and central, and it answers the open fifth line, the \"master\". But the time is one of divergence, and the front gate is not open. So the meeting happens in a side street, with no ceremony. The small image defends it: the way has not been lost. When the proper form is not available, an informal meeting is still a meeting."
+    },
+    {
+      "label": "六三",
+      "zh": "見輿曳，其牛掣，其人天且劓，无初有終。",
+      "gloss": {
+        "0": "to see",
+        "1": "cart, carriage",
+        "2": "to drag, to pull back",
+        "5": "ox",
+        "6": "to pull back, to hold by force",
+        "9": "person",
+        "10": "sky; here: a punishment mark on the forehead",
+        "11": "and also",
+        "12": "to cut off the nose",
+        "15": "beginning",
+        "17": "end"
+      },
+      "rendering": [
+        "Seen: the cart dragged back,",
+        "its ox [[held fast|che]];",
+        "its driver [[marked on the brow, and the nose cut|tian-yi]].",
+        "[[No beginning; there is an end|no-beginning]]."
+      ],
+      "comment": "The third line is open in a firm place, between two firm lines. It is pulled from behind and blocked in front. The picture is one of the most severe in the book: a cart that cannot move and a person who carries the marks of punishment. But the line answers the top line, and so the verdict turns. The start is bad, and there is a completion. The small image says: it meets the firm."
+    },
+    {
+      "label": "九四",
+      "zh": "睽孤，遇元夫，交孚，厲无咎。",
+      "gloss": {
+        "0": "to look apart; diverging",
+        "1": "orphan; alone",
+        "3": "to meet",
+        "4": "first, source, great",
+        "5": "man, husband",
+        "7": "to cross, to exchange",
+        "8": "trust; captives",
+        "10": "at the edge",
+        "12": "fault"
+      },
+      "rendering": [
+        "[[Diverging, alone|kui-gu]].",
+        "Meeting [[the first man|yuan-fu]]:",
+        "[[trust is exchanged|jiao-fu]].",
+        "At the edge; no fault."
+      ],
+      "comment": "The fourth line is firm, between two open lines, with no line below to answer it: the first line is firm too. So it is alone. Then two lines of the same kind find each other. The tradition says \"the first man\" is the beginning line. The meeting is dangerous and it carries no fault. Two that are alike do not join by attraction. They join by trust that each one gives."
+    },
+    {
+      "label": "六五",
+      "zh": "悔亡，厥宗噬膚，往何咎。",
+      "gloss": {
+        "0": "regret",
+        "1": "to be gone",
+        "3": "his, its, their",
+        "4": "ancestral temple; clan",
+        "5": "to bite",
+        "6": "skin; soft meat",
+        "8": "to go",
+        "9": "what?",
+        "10": "fault"
+      },
+      "rendering": [
+        "Regret falls away.",
+        "[[The clan bites through soft meat|shi-fu]].",
+        "Going: what fault?"
+      ],
+      "comment": "The fifth line is open, in the center of the fire trigram, the place of the ruler, and it answers the firm second line. Here the divergence gives way easily, as teeth go through tender meat. The image is of kin who eat together, perhaps at the ancestral hall. The line ends with a question that expects no answer. The small image says that to go brings cause for celebration."
+    },
+    {
+      "label": "上九",
+      "zh": "睽孤，見豕負涂，載鬼一車，先張之弧，後說之弧，匪寇婚媾，往遇雨則吉。",
+      "gloss": {
+        "1": "alone",
+        "4": "pig",
+        "5": "to carry on the back",
+        "6": "mud",
+        "8": "to load, to carry",
+        "9": "ghost; (some readings) the Gui people",
+        "11": "cart",
+        "14": "to draw (a bow)",
+        "16": "bow",
+        "19": "here read 脫: to put down, to loosen",
+        "24": "raider, bandit",
+        "25": "marriage",
+        "26": "marriage alliance",
+        "30": "rain",
+        "32": "in accord"
+      },
+      "rendering": [
+        "Diverging, alone.",
+        "Seen: [[a pig with mud on its back|pig]],",
+        "[[a cart loaded with ghosts|ghosts]].",
+        "First the bow is drawn,",
+        "then [[the bow is put down|tuo-bow]].",
+        "[[These are not raiders: a wedding party|kou-hun]].",
+        "Going, [[meeting rain|rain]]: then [[in accord|ji]]."
+      ],
+      "comment": "The top line is firm, at the height of the fire, the far end of the divergence. It is the longest line statement in this part of the book, and it tells a small story. Someone who is alone sees filth and ghosts and draws a bow. Then the sight changes, and the same figures are people who come to make a marriage. In the traditional reading, the suspicion clears. The small image says: the many doubts are gone. Then the figure turns over into [[the Household|pair]]."
+    }
+  ],
+  "notes": {
+    "small-matters": {
+      "kind": "gap",
+      "title": "小事吉: Small Matters",
+      "body": "The judgment is three characters: small, affair, in accord. 事 is a matter or an undertaking, and in early texts often a service or a rite. So the line can be a diviner's rule: for small undertakings, the result is favorable. Great affairs, such as war or the founding of a state, need a common will, and this is not the time for them. The Chinese does not say that divergence is bad. It gives the scale at which action fits. The [[Tuan|tuan]] goes further and praises the time."
+    },
+    "fire-lake": {
+      "kind": "image",
+      "title": "Fire above, Lake below",
+      "body": "The upper trigram is 離: fire, which rises. The lower is 兌: the lake or marsh, whose water sinks. The two move apart. In the family scheme of the trigrams, 離 is the middle daughter and 兌 the youngest. The Tuan says 二女同居，其志不同行: \"two women live in one house, and their purposes do not go the same way\". The picture is of sisters, each of whom is to marry into a different house. It is not a picture of enemies."
+    },
+    "tong-yi": {
+      "kind": "wings",
+      "title": "同而異: Alike, and Different",
+      "body": "The Great Image gives the cultivated one (君子: first a ruler's son, later a person of trained character) three words: 同而異. 同 is \"the same, together\". 異 is \"different, apart\". 而 joins the two and does not make one the master. The commentary tradition reads: at one with others in the main things, and different where one must be. Analects 13.23 has a related saying about harmony that is not sameness. The Image does not ask anyone to end the divergence. It asks for both at once.",
+      "src": [
+        "Analects 13.23"
+      ]
+    },
+    "name": {
+      "kind": "etymology",
+      "title": "睽: Eyes That Look Apart",
+      "body": "睽 has 目, the eye, and 癸 for the sound. The Shuowen says 目不相聽也: \"the eyes do not follow each other\", that is, the two eyes look in two directions. From this come the senses \"to stare\", \"to be apart\", \"to oppose\". The Mawangdui silk text is reported to write the name 乖, \"at odds\". English \"opposition\" is too hard and too political for this word. The hexagram is full of seeing: 見 comes three times, and the top line is about eyes that see wrongly.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "hui-wang": {
+      "kind": "gap",
+      "title": "Regret Falls Away (悔亡)",
+      "body": "悔 is regret. 亡 is \"gone\". The phrase opens the first line and the fifth. In both places there was cause for regret: a firm line with no partner, an open line in a firm place. In both, the regret does not stay. English \"repentance\", Legge's word, makes regret a moral debt. In the Chinese it is like weather. It is a condition of the moment, and here it clears."
+    },
+    "lost-horse": {
+      "kind": "image",
+      "title": "The Horse That Comes Back",
+      "body": "喪馬勿逐，自復: lose horse, do not chase, of itself return. Horses were wealth in the Zhou, and a lost horse was a serious loss. The counsel not to chase comes in other hexagrams too: 51 and 63 both say \"do not chase; in seven days it is got\". A chased horse runs farther. In this figure the horse is also that which has diverged. The text trusts that things which belong together have a tendency to return, if the gap is not made wider."
+    },
+    "e-ren": {
+      "kind": "gap",
+      "title": "惡人: An Ugly Person",
+      "body": "惡 is è, \"bad, ugly, foul\", and wù, \"to hate\". 惡人 is a person who is ugly, bad, or hated. 見 is \"to see\" and also \"to meet, to have an audience with\". [[Legge|legge]] writes \"bad men\" and adds that the subject \"will not err (in communicating with them)\". The small image says the meeting is 以辟咎, \"to keep blame away\". The line does not call the person good. It says that to see such a person carries no fault. To refuse the meeting is the thing that feeds a divergence."
+    },
+    "lane": {
+      "kind": "gap",
+      "title": "Meeting the Master in a Lane",
+      "body": "遇 is to meet without a plan, to come upon. 主 is a master, a lord, or a host. 巷 is a lane between house walls: not the court, and not the main gate. In a world of strict rites, a subordinate and a lord met in fixed places with fixed forms. A meeting in a lane is outside the form. Legge calls it a \"bye-passage\". The line gives 无咎, \"no fault\": blame does not come back on this act. A small verdict, for a small and real contact."
+    },
+    "che": {
+      "kind": "variant",
+      "title": "掣: The Ox Held",
+      "body": "The received text reads 其牛掣: \"its ox is 掣\". 掣 is to pull, to hold back by force. So the cart is dragged from behind and the ox is checked in front. Old editions are reported to have other characters in this place, and one reading makes the ox one whose horns point two ways. In each reading the cart does not go forward."
+    },
+    "tian-yi": {
+      "kind": "history",
+      "title": "天 and 劓: Two Punishments",
+      "body": "劓 is the cutting off of the nose, one of the \"five punishments\" of early China. 天 is \"sky\", but Han commentators explain it here as a punishment to the top of the body: a mark made on the forehead. The method is not certain. Legge reads \"the shaving of his head\", from a different gloss. Some scholars think 天 is a copy error for another character. The grammar allows a reading in which these things are only seen, as the top line's ghosts are seen. A marked person was an outcast: the body itself was made to \"diverge\"."
+    },
+    "no-beginning": {
+      "kind": "gap",
+      "title": "无初有終",
+      "body": "Four characters: no beginning, there is an end. 終 is an end and also a completion, a good finish. The fifth line of hexagram 57 has the same phrase. Legge fills it out: \"no good beginning, but there will be a good end\". The Chinese is barer, and it has no \"will be\". It does not say that the suffering is rewarded. It says that a thing which did not start well can still come to its completion."
+    },
+    "kui-gu": {
+      "kind": "gap",
+      "title": "睽孤: Diverging, Alone",
+      "body": "孤 is first an orphan: the Shuowen says 無父也, \"without a father\". Then it means alone, without support. Rulers used the word for themselves as a humble term. 睽孤 comes two times, in the fourth line and at the top, the two firm lines of the upper trigram. English \"isolated\" suggests a place. \"Lonely\" suggests a feeling. The Chinese word has a family in it: to be cut off from one's line. In both lines the next word is 遇 or 見: someone appears.",
+      "src": [
+        "Shuowen Jiezi"
+      ]
+    },
+    "yuan-fu": {
+      "kind": "gap",
+      "title": "元夫: The First Man",
+      "body": "元 is \"first, at the source, great\". 夫 is a man, a husband. The pair occurs only here in the book. The commentary tradition says it is the firm beginning line: 元 as \"first\". Legge writes \"the good man (represented by the first line)\", and so takes 元 as \"good\". Some Bronze Age readings see a chief, or a tall man. The rendering keeps \"first\", which matches our term for 元 elsewhere. The text has a man here, and the rendering keeps him."
+    },
+    "jiao-fu": {
+      "kind": "gap",
+      "title": "交孚: Trust Exchanged",
+      "body": "交 shows crossed legs: to cross, to meet, to exchange. 孚 is trust in the received tradition. In Bronze Age readings it is captives, and then 交孚 can be an exchange of prisoners between two parties: a concrete way to end hostility. The fifth line of hexagram 14 has a similar phrase. In both readings something passes in two directions. The trust belongs to neither side alone. It exists in the crossing."
+    },
+    "shi-fu": {
+      "kind": "wordplay",
+      "title": "噬膚: An Echo of Hexagram 21",
+      "body": "噬膚, \"to bite through soft meat\", is also in the second line of hexagram 21, 噬嗑, Biting Through. There the bite is a figure for a legal case that is easy to decide. 厥宗 is \"his clan\" or \"their ancestral temple\". So the line may show a sacrificial meal, where the kin share the meat after the offering. Legge reads the relative as a minister with whom the ruler \"unites closely\". The commentary tradition takes the image as a union with no obstacle in it."
+    },
+    "pig": {
+      "kind": "image",
+      "title": "A Pig with Mud on Its Back",
+      "body": "豕 is a pig. 負 is to carry on the back. 涂 is mud. A pig that has rolled in the mire is a common sight on a farm. To a person who is alone and afraid, on a road, perhaps at dusk, it is a foul thing that comes near. The line shows how divergence works on the eyes. The seer and the thing seen are not two separate facts. When the doubt changes, the pig is only a pig."
+    },
+    "ghosts": {
+      "kind": "history",
+      "title": "A Cart Loaded with Ghosts",
+      "body": "鬼 is a ghost, a spirit of the dead. 載鬼一車 is \"carrying ghosts, one cartful\". It is one of the strangest images in the Zhouyi. Some scholars connect 鬼 with the Guifang, a people whom the Shang and Zhou fought and who are named in hexagrams 63 and 64. Then the cart is full of foreigners. This is a hypothesis. The commentary tradition takes the ghosts as a thing that suspicion sees. In each reading the cart looks like something from another world, until it comes close."
+    },
+    "tuo-bow": {
+      "kind": "variant",
+      "title": "The Bow, or a Jug",
+      "body": "先張之弧，後說之弧: first draw the bow at them, then 說 the bow. 說 is read 脫, \"to put off, to loosen\", as in the second line of hexagram 33. So the bow is drawn and then put down. An old variant is reported for the second 弧: 壺, a wine jug. In that reading 說 is taken as \"to set out\", and the line reads: first the bow is drawn, then the jug is set out. The enemy becomes a guest. The two characters sounded alike, and both readings tell the same turn."
+    },
+    "kou-hun": {
+      "kind": "history",
+      "title": "匪寇婚媾: Not Raiders, a Marriage",
+      "body": "These four characters are a set phrase. They are also in hexagram 3, line two, and hexagram 22, line four. 寇 is armed raiders. 婚媾 is marriage, an alliance between two lines of kin. Riders who come in a group could be either. Some scholars see in the phrase a trace of a custom in which the groom's party came as if to seize the bride. This is not certain. In this line the phrase is the moment when the sight changes."
+    },
+    "rain": {
+      "kind": "image",
+      "title": "Meeting Rain",
+      "body": "遇雨, \"to meet rain\". Rain in the Changes comes when sky and earth, the firm and the open, come together, as at the end of hexagram 9. So after the marriage party, the rain is a second image of union. It is also practical: rain washes the mud from the pig. The verdict has a condition, 則, \"then\". The accord comes when one goes on and meets the rain. The word 遇, \"to meet\", occurs in [[three of the six lines|meet]]."
+    },
+    "meet": {
+      "kind": "wordplay",
+      "title": "Seeing and Meeting",
+      "body": "Two verbs carry the hexagram. 見, \"to see\", comes in the first, third, and top lines. 遇, \"to meet by chance\", comes in the second, fourth, and top lines. The name itself is a word about eyes. In the first half of the top line there is only seeing, at a distance, and the things seen are monstrous. Then there is meeting, and the things are people and rain. The figure moves from sight to contact. Sight alone keeps things apart."
+    },
+    "ji": {
+      "kind": "gap",
+      "title": "In Accord (吉)",
+      "body": "吉 occurs only two times in the hexagram: in the judgment, limited to small matters, and at the end of the top line, after a condition. It is usually translated \"good fortune\". Here it says that an act moves with the time. The time is one of divergence, and so the acts that fit are small and indirect: a meeting in a lane, a horse not chased, a bow put down. No line promises that the divergence ends by force of will."
+    },
+    "tuan": {
+      "kind": "wings",
+      "title": "The Tuan: Divergence Makes the World",
+      "body": "The Tuan turns the hexagram over. It says 天地睽而其事同也: \"sky and earth diverge, and their work is one\". 男女睽而其志通也: \"man and woman diverge, and their purposes connect\". 萬物睽而其事類也: \"the ten thousand things diverge, and their works are of a kind\". It ends 睽之時用大矣哉: \"great indeed is the use of the time of Diverging\". This is Ten Wings cosmology. Difference is not a fault to be repaired. Without it, nothing could meet."
+    },
+    "pair": {
+      "kind": "pair",
+      "title": "Diverging and the Household",
+      "body": "Turn the figure over and it is hexagram 37, 家人, the Household. The two sisters of this figure are in one house. The members of that house each have a different place. Living together and looking apart are one fact seen from two sides. A house with no divergence has no persons in it. The line-by-line opposite is hexagram 39, 蹇, Limping, where the difficulty is a block ahead and not a gap between. The top line shows the turn: the stranger is kin."
+    },
+    "legge": {
+      "kind": "legge",
+      "title": "Legge's Brackets in the Top Line",
+      "body": "Legge's top line is long, and much of it is in brackets: \"(In the subject of the third line, he seems to) see a pig bearing on its back a load of mud, (or fancies) there is a carriage full of ghosts.\" He tells the reader who the pig is, by line position, and that the sight is a fancy. This is the Song reading, and it explains the story well. But the Chinese gives the sight with no warning, as the person on the road gets it."
+    }
+  },
+  "lenses": {
+    "ground": "The scenes are from roads and lanes. A horse has strayed. An ugly person is met. A lord is met in an alley. A cart is stuck, its ox held, its driver marked by the knife. A man who is alone meets another man. Kin eat meat together. Then the long last scene: a muddy pig, a cart of ghosts or strangers, a bow drawn and put down, a wedding party, rain. [[The name|name]] is a word for eyes that look in two directions. The judgment allows small undertakings only.",
+    "flow": "The Xugua says that when the way of the house is used up, there is certain to be divergence, and so this figure follows the [[Household|pair]]. Those who lived as one begin to look in different directions, as sisters do who must marry out. The six lines do not repair this by a great act. They show small contacts, most of them by chance: [[seeing, then meeting|meet]]. At the top the distance is greatest, and there the sight turns. The next hexagram is a hard road, and help comes on it.",
+    "inner": "The top line is a full account of projection, some three thousand years before the word. A mind that feels cut off sees filth and ghosts and gets ready to shoot. The pig and the cart are not changed. The doubt is dropped, and the same shapes are a wedding party. The line does not say that the first sight was a sin or that the second is a reward. Seer and seen arise together. When \"alone\" loosens, the world that \"alone\" made loosens too.",
+    "relating": "When two people or two groups have grown apart, the hexagram advises against the two usual moves. Do not chase: the horse returns. Do not avoid: meet the person you dislike, and no blame comes. Use side doors. A talk in a lane can do what a formal meeting cannot. Like can ally with like through trust that is given. And before the bow is loosed, look again. The other party may have come for a marriage. The Image keeps both words: alike, and different.",
+    "practice": "Think of one person you now see as a pig in the mud or a cart of ghosts. Today, do one small thing that is contact and not pursuit: a short message, a greeting in a corridor, a question with no demand in it. Do not try to settle the large matter. The judgment says small matters are in accord. Then watch if the picture of the person changes."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "見惡人",
+      "body": "Legge writes \"Should he meet with bad men, he will not err (in communicating with them)\". He takes 惡人 as morally bad people, and his brackets make the line a permission for a good man to deal with them. This follows Cheng Yi, who says that in a time of division one cannot refuse all who differ. The reading has good sense in it. But 惡 is also \"ugly\" and \"hated\", and the line can be about what the eye dislikes."
+    },
+    {
+      "who": "kunst",
+      "on": "載鬼一車",
+      "body": "Bronze Age readings, such as Kunst's and Rutt's, treat the top line as a chain of omens and sights from Western Zhou life, and sometimes take 鬼 as people of the Gui tribes, and 孚 in the fourth line as captives. This reading sees the concrete world of the text: raids, prisoners, marriage parties on the road. It gives less attention to the way the line is built as one turn of perception from fear to recognition."
+    },
+    {
+      "who": "wilhelm",
+      "on": "the name",
+      "body": "Wilhelm's name for the figure is commonly cited as \"Opposition\". Following the Tuan, he stresses that opposition between things that belong together is the condition of their union, and that only small things can be done while it lasts. The reading sees the polarity thinking of the Ten Wings clearly. The English word is harder than 睽, which is first of all a squint. The figure shows estrangement and misreading more than it shows two camps."
+    },
+    {
+      "who": "ritsema",
+      "on": "遇 and 見",
+      "body": "A concordance method, such as that of Ritsema and Karcher, gives each Chinese word one English word wherever it occurs. In this hexagram that shows a thing which smoother versions hide: the repeated verbs of seeing and of meeting, and the repeated \"alone\". The reader can count them. The cost is English that is hard to read as a story. The top line needs to be read as a story, with its fear and its relief."
+    }
+  ],
+  "questions": [
+    {
+      "id": "difference-joins",
+      "claim": "Things can meet only because they differ; divergence is the ground of union.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Where does your view come from: a difference that enriched you, or one that broke something?",
+        "Hold the opposite view for a minute, the view of the Household: union needs shared roles and one way. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "ghosts-in-the-cart",
+      "claim": "When I feel cut off, I see enemies where there are none.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Recall a time when you drew the bow, in word or thought, and later saw a wedding party. What changed: the others, or the seeing?",
+        "Hold the opposite view for a minute: some carts do hold raiders, and to put down the bow is foolish. What arises?",
+        "How do you tell the two cases apart?"
+      ]
+    },
+    {
+      "id": "do-not-chase",
+      "claim": "What has strayed returns more surely when it is not chased.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "What do you chase now: a person, an approval, a lost position?",
+        "Hold the opposite view for a minute: what is not pursued is lost for good. What arises?"
+      ]
+    }
+  ],
+  "chars": {
+    "睽": {
+      "senses": [
+        "the eyes look in different directions",
+        "to stare",
+        "apart, at odds, estranged"
+      ],
+      "parts": [
+        {
+          "c": "目",
+          "m": "eye"
+        },
+        {
+          "c": "癸",
+          "m": "sound part; the tenth heavenly stem"
+        }
+      ],
+      "story": "The Shuowen defines the word by the body: the two eyes do not obey each other. From a squint the word goes on to people who look past each other, and then to any two things that move apart. The set phrase 眾目睽睽 means \"with all eyes staring\". As a hexagram name it keeps the root sense. The trouble in the figure is in how things are seen, and the cure in the last line is a second look.",
+      "shuowen": "目不相聽也。从目癸聲。",
+      "shuowenEn": "The eyes do not heed each other. From \"eye\"; 癸 gives the sound."
+    },
+    "孤": {
+      "senses": [
+        "an orphan, a child without a father",
+        "alone, solitary",
+        "a ruler's humble word for himself"
+      ],
+      "parts": [
+        {
+          "c": "子",
+          "m": "child"
+        },
+        {
+          "c": "瓜",
+          "m": "sound part; a melon"
+        }
+      ],
+      "story": "The Shuowen gives the first sense: without a father. In a society built on lineage, the loss of a father could leave a child with little protection. So \"alone\" in this word is not solitude that is chosen. It is the loss of a main support. Kings called themselves 孤 to show humility. The hexagram uses the word two times, and each time someone is met soon after.",
+      "shuowen": "無父也。从子瓜聲。",
+      "shuowenEn": "Without a father. From \"child\"; 瓜 gives the sound."
+    },
+    "弧": {
+      "senses": [
+        "a wooden bow",
+        "an arc, a curve"
+      ],
+      "parts": [
+        {
+          "c": "弓",
+          "m": "bow"
+        },
+        {
+          "c": "瓜",
+          "m": "sound part"
+        }
+      ],
+      "story": "The Shuowen says \"a wooden bow\", the simple type, as against the composite bow of horn and sinew. In old custom a wooden bow was hung at the left of the door when a boy was born. The Xici, a Ten Wings text, says that the sages strung wood to make the bow and took the idea from this hexagram, Diverging: the bow overawes the world. In the top line the bow is drawn at a doubt and then put down.",
+      "shuowen": "木弓也。从弓瓜聲。",
+      "shuowenEn": "A wooden bow. From \"bow\"; 瓜 gives the sound."
+    }
+  }
+}

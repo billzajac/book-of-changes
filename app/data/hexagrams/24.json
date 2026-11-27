@@ -1,0 +1,427 @@
+{
+  "n": 24,
+  "name": {
+    "zh": "復",
+    "py": "fù",
+    "en": "Return",
+    "literal": "to go back, to come back; again; to turn around on a road"
+  },
+  "title": "Thunder Inside the Earth",
+  "moment": "One firm line comes back at the bottom under five open ones; movement begins again in the dark, small, and it is given rest to grow.",
+  "judgment": {
+    "zh": "亨。出入无疾，朋來无咎。反復其道，七日來復，利有攸往。",
+    "gloss": {
+      "0": "an offering received; going through",
+      "2": "to go out",
+      "3": "to come in",
+      "5": "illness; harm; haste",
+      "7": "companions; a double string of cowries",
+      "8": "to come",
+      "12": "to turn back",
+      "13": "to return; again",
+      "15": "road, way",
+      "17": "seven",
+      "18": "sun, day"
+    },
+    "rendering": [
+      "Flowing through.",
+      "[[Going out, coming in: no harm.|out-in]]",
+      "[[Companions come|companions]]: no fault.",
+      "[[Turning and returning along the way.|turning-way]]",
+      "[[On the seventh day, return comes.|seven-days]]",
+      "Fitting to have somewhere to go."
+    ]
+  },
+  "image": {
+    "zh": "雷在地中，復；先王以至日閉關，商旅不行，后不省方。",
+    "rendering": [
+      "[[Thunder inside the earth|thunder-earth]]: Return.",
+      "The early kings [[shut the passes on the solstice day|solstice]].",
+      "Merchants and travelers did not move.",
+      "The ruler did not tour the regions."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初九",
+      "zh": "不遠復，无祇悔，元吉。",
+      "gloss": {
+        "0": "not",
+        "1": "far",
+        "2": "to return; again",
+        "5": "(disputed) great; to reach; only",
+        "6": "regret",
+        "8": "head, source; great",
+        "9": "in accord"
+      },
+      "rendering": [
+        "[[Not far, and returning.|not-far]]",
+        "[[No great regret.|zhi-regret]]",
+        "In accord at the source."
+      ],
+      "comment": "This is the one firm line, the line that makes the hexagram. It is the same line that hung at the top of 剝 as the uneaten fruit, now at the bottom. The turn comes early, before the way out has gone far. So there is little to regret and nothing to repair. The text gives it the largest verdict in the figure. See what [[the Great Treatise|yan-hui]] makes of it."
+    },
+    {
+      "label": "六二",
+      "zh": "休復，吉。",
+      "gloss": {
+        "0": "to rest; fine, glad",
+        "1": "to return; again",
+        "3": "in accord"
+      },
+      "rendering": [
+        "[[Return at rest.|xiu]]",
+        "In accord."
+      ],
+      "comment": "An open line in the center of the thunder trigram, in its correct place, directly above the firm line. It has no force of its own to turn with. It rests on the line below, and the return happens in it. The 小象 says 以下仁也, 'by bending down to the humane one'. The returning here is easy, and the ease is not a fault. To be near what has returned is enough."
+    },
+    {
+      "label": "六三",
+      "zh": "頻復，厲无咎。",
+      "gloss": {
+        "0": "repeated, again and again; the brink; a frown",
+        "1": "to return; again",
+        "3": "at the edge; a whetstone",
+        "5": "blame that comes back"
+      },
+      "rendering": [
+        "[[Returning again and again.|pin]]",
+        "At the edge. No fault."
+      ],
+      "comment": "An open line in a firm place, at the top of the thunder, where movement is restless. It turns back, strays, and turns back again. The text does not scold the straying. It says that the line is at the edge, which is true of anything that keeps leaving. Then it says that there is no fault, because each time, what the line does is return."
+    },
+    {
+      "label": "六四",
+      "zh": "中行獨復。",
+      "gloss": {
+        "0": "middle, center",
+        "1": "to walk; a road, a column",
+        "2": "alone, single",
+        "3": "to return; again"
+      },
+      "rendering": [
+        "[[Walking in the middle, returning alone.|middle-alone]]"
+      ],
+      "comment": "An open line in an open place. Two open lines are below it and two above: it walks in the middle of the column. It is the only open line that answers the firm first line. So among the five it alone turns toward the return. The text gives no verdict word here. The line is not promised any result. The 小象 says only 以從道也: this is how it follows the way."
+    },
+    {
+      "label": "六五",
+      "zh": "敦復，无悔。",
+      "gloss": {
+        "0": "thick, solid, generous",
+        "1": "to return; again",
+        "3": "no, without",
+        "4": "regret"
+      },
+      "rendering": [
+        "[[Thick and generous|dun-fu]], returning.",
+        "No regret."
+      ],
+      "comment": "An open line in the ruler's place, at the center of the earth trigram. It is far from the firm line and no line answers it. It returns out of its own thickness, the quality of earth. The 小象 says 中以自考也, 'in the center, it examines itself'. No one leads this line back and no one sees it. The return is slow and whole, and there is no regret."
+    },
+    {
+      "label": "上六",
+      "zh": "迷復，凶，有災眚。用行師，終有大敗，以其國君，凶；至于十年，不克征。",
+      "gloss": {
+        "0": "to lose the way; confused",
+        "1": "to return; again",
+        "3": "out of accord",
+        "6": "calamity from outside; fire from the sky",
+        "7": "a film on the eye; a fault of one's own",
+        "11": "an army",
+        "16": "defeat",
+        "20": "the state",
+        "21": "the ruler",
+        "31": "to be able; to overcome",
+        "32": "to march on campaign"
+      },
+      "rendering": [
+        "[[Lost in returning|lost]]: out of accord.",
+        "[[Calamity from outside, and a film on the eye.|zai-sheng]]",
+        "[[Used to set armies marching|army-ten]]:",
+        "in the end, a great defeat,",
+        "reaching the ruler of the state. Out of accord.",
+        "Even in ten years,",
+        "no power to march."
+      ],
+      "comment": "The top open line is the farthest from the firm line, and it has no tie to it. The moment of turning has passed below, and this line did not see it. The text is the longest in the hexagram. It shows the cost at the scale of a state: force is used when the way is lost, and the loss lasts ten years. The line does not make Return a law that punishes. It shows how far a missed turn can carry."
+    }
+  ],
+  "notes": {
+    "fu-name": {
+      "kind": "etymology",
+      "title": "復: to go and come back",
+      "body": "The Shuowen defines 復 as 往來也, 'to go and come', and gives the form as 彳, the road sign, with 复 for the sound. The older graph 复 is commonly explained as a foot under a shape with two openings: a foot that goes back the way it came. The word means to return, to restore, to answer, and, as an adverb, 'again'. All these senses are in play in the hexagram. Returning here is not going backward in time. On a round road, to go on is to come back. The 雜卦 commentary gives the name in one word: 復反也, 'Return is turning around'.",
+      "src": [
+        "Shuowen, 彳部",
+        "雜卦傳"
+      ]
+    },
+    "out-in": {
+      "kind": "gap",
+      "title": "出入无疾",
+      "body": "出入 is 'going out and coming in'. It can be the daily traffic of a house or a city gate. In the figure it is the firm line, which went out at the top of 剝 and comes in at the bottom here. 疾 has three senses. The Shuowen gives 'illness'. It also means 'harm, to hate' and 'haste'. So the phrase is 'out and in without sickness', 'with no one harming', or 'without hurry'. Legge takes the second: 'finds no one to distress him'. We write 'no harm'. The third sense suits the Great Image, where everything rests, and a reader may hear it under the first."
+    },
+    "companions": {
+      "kind": "gap",
+      "title": "朋: friends, or strings of shells",
+      "body": "朋 in later Chinese is a friend, a companion of the same kind. In Shang and Western Zhou writing it is also a unit of wealth: cowrie shells on a double string, given by the king and counted in 朋. So 朋來 is 'companions come' or, in Bronze Age readings, 'cowries come': wealth arrives. In the reading by lines, the companions are the other firm lines. One has returned, and more follow, month by month, until the figure is 乾. The same word is in the judgment of hexagram 2: 西南得朋, companions gained in the south-west. We keep 'companions' and note the shells."
+    },
+    "turning-way": {
+      "kind": "wordplay",
+      "title": "反復其道",
+      "body": "The name of the hexagram is used here inside a phrase. 反 is to turn over, to turn back. 復 is to return. 其道 is 'its way', 'their road'. Together 反復 became a common word, 'back and forth, over and over'. The phrase can mean 'turning back, it returns along its road', as a traveler goes home by the road taken out. It can also mean that the way itself is a turning and returning. The 彖 takes it so: 天行也, 'this is the sky's movement'. The Daodejing later says 反者道之動, 'turning back is the movement of the Way'. The road and the returning are one thing."
+    },
+    "seven-days": {
+      "kind": "history",
+      "title": "Seven days",
+      "body": "七日來復: 'in seven days, return comes'. Scholars differ on the seven. One reading counts lines: a firm line that leaves passes through six places, and at the seventh step it is back at the first. A second uses the Han scheme of months. From 姤 (44), where the first open line enters, there are seven figures to 復, and 'day' stands for 'month'. A third, also Han, counts six days and a fraction for each hexagram around the year. A plain reading takes it as a diviner's term of days, as in hexagrams 51 and 63, where a lost thing is got back in seven days. All agree that the return has its own time."
+    },
+    "thunder-earth": {
+      "kind": "image",
+      "title": "Thunder inside the earth",
+      "body": "The lower trigram is 震, thunder: one firm line under two open ones, the first stir. The upper is 坤, earth: three open lines. The 象 commentary says 雷在地中, 'thunder is in the middle of the earth'. This is thunder before it sounds. It is the first warmth under frozen ground at midwinter, when nothing shows on the surface. The 彖 names the qualities: 動而以順行, 'moving, and going by way of yielding'. The earth does not hold the thunder down. It covers it, as soil covers a seed. The seed and the cover are both needed for the return to grow."
+    },
+    "solstice": {
+      "kind": "wings",
+      "title": "Shutting the passes at the solstice",
+      "body": "The Great Image: 先王以至日閉關，商旅不行，后不省方. 至日 is the 'arriving day', the solstice. In the scheme of months 復 is the winter solstice, the longest night, when the light begins to come back. 關 are the border gates. On that day the gates were shut, trade stopped, and the ruler stayed home. The Wings do not greet the return with action. They guard it with stillness, because it is still small. Hexagram 20 has the same words for the royal tour in the positive: 先王以省方. Wind over the earth travels. Thunder inside the earth stays in."
+    },
+    "not-far": {
+      "kind": "gap",
+      "title": "不遠復",
+      "body": "Three characters: not, far, return. English must choose where the 'not far' goes. It can be 'returning from not far away': the line went only a little way off. It can be 'return is not far off': it comes soon. [[Legge|legge-fu]] chooses the first and adds a moral cause in brackets: 'returning (from an error) of no great extent'. The Chinese names no error. It can be a road, a season, or a breath. The firm line has been gone for only one step of the cycle, and it is the first to be back. We keep the three beats and leave out the 'from'."
+    },
+    "zhi-regret": {
+      "kind": "gap",
+      "title": "无祇悔: a disputed word",
+      "body": "祇 is the hard word of this line. In its common reading, qí, it is an earth spirit, and that makes no sense here. Old commentators give other readings. Some read it as 'great': no great regret. Some read it as 'to reach to': it does not come to regret. Some texts are reported to write other characters in its place. The Great Treatise quotes the line with this same character. We write 'no great regret', with one main line of the old glosses. This goes beside our term for 悔亡, 'regret falls away'. Here regret does not grow large in the first place."
+    },
+    "yan-hui": {
+      "kind": "wings",
+      "title": "The Great Treatise on Yan Hui",
+      "body": "The 繫辭 (part two) joins this line to the student whom Confucius loved best: 顏氏之子，其殆庶幾乎？有不善未嘗不知，知之未嘗復行也. 'The son of the Yan family: was he not close to it? If there was something not good, he always knew it. Once he knew it, he never did it again.' Then it quotes the line. This is the Ten Wings reading: return is the quick noticing of a wrong step. It is a fine reading, and it is where 'returning from error' comes from. The Zhouyi line itself has no error in it. Note also 復行, 'to do again': the hexagram's word, used here for the thing that is not done.",
+      "src": [
+        "繫辭下"
+      ]
+    },
+    "xiu": {
+      "kind": "gap",
+      "title": "休復",
+      "body": "休 is a person beside a tree. The Shuowen says 息止也。从人依木, 'to rest and stop; a person leaning on a tree'. From rest it comes to mean ease, gladness, and what is fine and blessed. So 休復 is 'resting return', or 'fine return', as Legge has it: 'the admirable return'. Or it is 'ceasing, and returning'. We choose rest, because the picture is exact for the line. The open second line leans on the firm line under it as the person leans on the tree. The 小象 calls the firm line 仁, 'humane', which is also the word for the kernel of a seed.",
+      "src": [
+        "Shuowen, 木部"
+      ]
+    },
+    "pin": {
+      "kind": "gap",
+      "title": "頻復: again and again, or at the brink",
+      "body": "頻 means 'repeatedly'. So most readers take 頻復 as returning many times, which means straying many times. The Shuowen has an older sense under the fuller form 瀕: the water's edge, where a person frowns and stops and does not go on. From that come two other old readings of this line: 'returning with a frown', in distress, and 'returning at the brink'. All three fit the verdict 厲, 'at the edge'. Hexagram 57 has a line built the same way, 頻巽, and there the result is a narrowing. Here there is no fault. The line keeps turning back.",
+      "src": [
+        "Shuowen, 瀕部"
+      ]
+    },
+    "middle-alone": {
+      "kind": "position",
+      "title": "中行獨復",
+      "body": "中行 is 'walking in the middle', or 'the middle of the road', or the center of a marching column. Line four has two open lines below it and two above, so it is the middle of the five. It is also the only open line that is in resonance with the firm first line, since the first and fourth places answer each other. 獨 is 'alone'. The others do not turn, and it does. The phrase 中行 comes in several hexagrams, and some Bronze Age readings take it as a title or a person's name. The line has no verdict word, which is rare. The act is not weighed by its result."
+    },
+    "dun-fu": {
+      "kind": "gap",
+      "title": "敦復",
+      "body": "敦 is thick, solid, generous: the quality of piled earth. The Zhouyi uses it three times, always in an upper line of a figure with earth or mountain: 敦臨 at the top of hexagram 19, 敦復 here, and 敦艮 at the top of hexagram 52. Line five is the center of the earth trigram. It has no partner, since the second line is open too. Its return does not come from being led. The 小象 says that it looks into itself from the center. Legge writes 'the noble return'. That is a word of rank for a word of earth. 'Thick' is odd English, and it is the picture."
+    },
+    "lost": {
+      "kind": "etymology",
+      "title": "迷: the way is lost",
+      "body": "The Shuowen defines 迷 as 或也; here 或 is the older writing of 惑, 'confused'. The form has 辵, walking on a road, and 米 for the sound. It is the word for losing the path. The judgment of hexagram 2 uses it for a moment that passes: 先迷後得主, 'first lost, later finding the host'. Here it is joined to 復. 迷復 can be 'lost about the return', missing the turn. It can be 'a lost one returning', too late. It can be 'returning into confusion'. We write 'lost in returning'. The line is the far end of [[不遠復, not far|not-far]]: it is very far.",
+      "src": [
+        "Shuowen, 辵部"
+      ]
+    },
+    "zai-sheng": {
+      "kind": "gap",
+      "title": "災 and 眚",
+      "body": "The line says 有災眚, 'there is 災 and 眚'. The two words are often paired, and old glosses divide them. 災 is harm that comes from outside; the Shuowen says under an older form of the word that fire from the sky is called 災. 眚 is the Shuowen's 目病生翳也, 'a disease of the eye that grows a film'. From the clouded eye it comes to mean a fault that one makes oneself. English 'calamities and errors', as in Legge, loses the eye. We keep it. The line is about not seeing the turn. The harm from outside and the film within are named together, as one condition.",
+      "src": [
+        "Shuowen, 目部",
+        "Shuowen, 火部"
+      ]
+    },
+    "army-ten": {
+      "kind": "history",
+      "title": "Armies, the ruler, ten years",
+      "body": "用行師 is 'used for moving the army': a diviner's phrase for what this result means when the question is war. The answer is a great defeat that reaches the ruler, and ten years with no strength for a campaign. Ten is a full round of numbers. The Zuozhuan (Duke Xiang, year 28) has a statesman of Zheng apply this line to a king of Chu who pressed other states and neglected his own rule. He cites it as 'Return going to 頤', which is this top line, and quotes 迷復凶. The king died that year. The story shows how the line was used: for force that goes out when the turn was missed.",
+      "src": [
+        "Zuozhuan, Xiang 28"
+      ]
+    },
+    "heart": {
+      "kind": "wings",
+      "title": "The heart of sky and earth",
+      "body": "The 彖 commentary ends with a question: 復其見天地之心乎？ 'In Return, is not the heart of sky and earth seen?' Later readers split on what that heart is. Wang Bi says that it is stillness: movement ends in the earth, and the root of things is quiet. Cheng Yi says the opposite: the first stir of the firm line is the heart, and earlier scholars missed it. Both look at the same line. One sees the earth above the thunder. One sees the thunder under the earth. The figure holds both, and 心 is a center of feeling, not a mind that plans. This is the Ten Wings layer."
+    },
+    "six-returns": {
+      "kind": "wordplay",
+      "title": "Six kinds of return",
+      "body": "Every line has the hexagram's name in it, with one word before it: 不遠復, 休復, 頻復, 獨復, 敦復, 迷復. Not far; at rest; again and again; alone; thick; lost. This is the Zhouyi's list method, and hexagram 19 does the same with 臨. The list goes from near to far. Lines one and two are close to the source. Line three wavers. Line four turns alone in the middle. Line five returns from its own center. The top line has lost the way. Only the last is out of accord. The book counts five ways of returning as sound, and they are not alike."
+    },
+    "pair-bo": {
+      "kind": "pair",
+      "title": "Return and Stripping Away",
+      "body": "復 is 剝 (23) turned over. The firm line that was last at the top is first at the bottom. The 序卦 says that stripping, at its limit above, turns back below. The 彖 uses the same words for both figures: 天行也, 'the sky's movement'. In 剝 the judgment says that it is not fitting to have somewhere to go. In 復 it says that it is fitting. It is one line, in two places. A reader who is glad at 復 and sorry at 剝 has split one breath in two. The return is small and needs cover, and the stripping was the ripening that set the seed free.",
+      "src": [
+        "序卦傳"
+      ]
+    },
+    "pair-gou": {
+      "kind": "pair",
+      "title": "Return and Meeting",
+      "body": "Change every line of 復 and it is 姤 (44), Meeting: one open line at the bottom under five firm ones. In the scheme of months they are the two solstices. At midwinter one firm line returns. At midsummer one open line returns. Each is the smallest thing in its figure, and each is the one that will grow. The Great Image of 復 shuts the gates to shelter the small firm line. The tradition is more wary of the small open line in 姤. That wariness is the moral frame. In the cycle the two arrivals are the same event, half a year apart, and each makes the other possible."
+    },
+    "legge-fu": {
+      "kind": "legge",
+      "title": "Legge's return 'from error'",
+      "body": "Legge's first line: 'its subject returning (from an error) of no great extent, which would not proceed to anything requiring repentance'. His top line: 'all astray on the subject of returning. There will be evil.' The bracketed '(from an error)' comes from the 繫辭 passage on Yan Hui and from the Song masters, who read 復 as the recovery of one's good nature. That reading is old, and it shaped Chinese moral thought. It turns a movement of the year into a matter of conscience, and 悔 into 'repentance'. In the judgment he supplies a 'subject' and 'friends'. The Chinese has only 'out, in' and 'companions come'."
+    }
+  },
+  "lenses": {
+    "ground": "The word is [[a road word|fu-name]]: to go and come back. The judgment reads as a traveler's or a trader's oracle: out and in without harm, [[companions, or strings of cowries|companions]], arriving, back along the road, and [[seven days|seven-days]]. The lines list [[six kinds of returning|six-returns]]. The last line turns to war: an army sent out, a defeat, a ruler, [[ten years|army-ten]]. The Great Image adds a rite of the calendar: on the solstice the passes are shut and no one travels. The plain scene is a journey home.",
+    "flow": "In [[剝|pair-bo]] the layers came away and one fruit was left. Between the two, in the scheme of months, is 坤, with no firm line. Then one firm line is at the bottom. This is midwinter. The light is at its least, and it has turned. Nothing is done with it yet. The gates are shut. Next comes 臨 (19) with two firm lines, then 泰 with three. After 復 in the book's order comes 无妄 (25), Without Falsehood. What has returned moves by its own nature.",
+    "inner": "Attention leaves, and it comes back. The first line says that it need not have gone far. The moment of noticing is the return, and nothing has to be added to it. Line three leaves and returns many times, and each return carries no fault. Line five returns with no one to help and no one to see. The 彖 asks whether [[the heart of sky and earth|heart]] is seen here. The one who returns and the place returned to are not two things. The turning is the way itself: [[反復其道|turning-way]].",
+    "relating": "After a break, a quarrel, or an absence, the first move back is small, and it is easily crushed by too much welcome or too many demands. The Great Image says: [[shut the gates|solstice]], and let it rest. Line two shows how others return: by leaning on the one who already has. Line four turns back alone inside a group that does not. The top line is the group or the leader that missed the turn and reaches for force. Compare [[姤|pair-gou]], where the small arrival is the open line.",
+    "body": "Breathe out fully and wait. Do not pull the next breath in. At the bottom of the out-breath there is a pause, and then the in-breath begins by itself, small, low in the belly. That beginning is the first line: thunder inside the earth. Do this three times. Notice the wish to help the breath along. The early kings shut the passes on this day. For these three breaths, nothing goes out and nothing is brought in.",
+    "practice": "Pick one thing you have drifted from: a practice, a person, a piece of work. Return to it today in the smallest form that is real: five minutes, one line, one message. Do not make up for the lost time. That is the difference between [[not far, and returning|not-far]] and [[lost in returning|lost]], where force is sent out to win everything back. Tomorrow, if you have drifted again, return again. Line three says that this carries [[no fault|pin]]."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "不遠復",
+      "body": "Legge's first line has 'its subject returning (from an error) of no great extent'. The error is in brackets, and it is the key to his whole reading: 復 is the return of a person to the right path. He takes this from the Great Treatise and from Cheng Yi and Zhu Xi, for whom the returning firm line is the good in human nature coming back. The reading gave the hexagram great weight in Chinese ethics. It narrows a word that the judgment uses for roads, days, and the sky's own movement."
+    },
+    {
+      "who": "lynn",
+      "on": "天地之心",
+      "body": "Wang Bi, whom Lynn translates, reads the 彖 commentary's 'heart of sky and earth' as stillness. Movement comes to rest in the earth, and that quiet ground is the root from which all things come. This is his best-known comment on the Changes, and it draws on the Daodejing. It sees the five open lines and the shut gates of the Great Image. The Song master Cheng Yi answered that the heart is the first stir of movement, the one firm line. Each of the two sees one trigram of the figure."
+    },
+    {
+      "who": "kunst",
+      "on": "朋來 and 七日",
+      "body": "Bronze Age readings, such as those of Kunst and Rutt, keep the judgment on the road. 朋 may be strings of cowries, so that wealth comes in. 七日 is a plain term of days, as in other lines where something lost comes back in seven. The lines are a list of omens about journeys home, and the top line is advice against a campaign. This gives back the traveler and the diviner. It has little use for the solstice and the month scheme, which are Han, or for the seed and the heart, which are the Wings."
+    },
+    {
+      "who": "hinton",
+      "on": "return as the Way's movement",
+      "body": "Readings in the Daoist line, to which Hinton's poetic version belongs, hear the Daodejing in this hexagram: turning back is how the Way moves, and things go out from the source and come home to it. On this view 復 is not a correction. It is the basic motion of the world, and the self is part of that motion. This is close to the reading that we give. It can pass too quickly over the last line, with its armies and its ten years, where the text is as concrete as a war report."
+    }
+  ],
+  "questions": [
+    {
+      "id": "return-is-small",
+      "claim": "The return begins small and unseen; it is kept by rest and stillness, not by acting on it at once.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Where does your view come from: a new start that you rushed, or one that you sheltered?",
+        "Hold the opposite view for a minute: a new beginning must be seized or it is lost. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "stripping-and-return",
+      "claim": "The return is the same line as the stripping away; to welcome one and resent the other is to split one movement.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Where does the view come from: your past, your shadow?",
+        "Hold the view of 剝, the paired hexagram: what falls away is simply gone. What arises?",
+        "Why is it worth knowing which half you favor?"
+      ]
+    },
+    {
+      "id": "again-and-again",
+      "claim": "To stray and return many times carries no fault; each return is whole.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Where does the view come from: how you were taught to treat your own lapses?",
+        "Hold the opposite view: a return that does not last was not a return. What arises?"
+      ]
+    }
+  ],
+  "chars": {
+    "復": {
+      "senses": [
+        "to return, to go back; to restore",
+        "again; to repeat; to answer"
+      ],
+      "parts": [
+        {
+          "c": "彳",
+          "m": "a road; walking"
+        },
+        {
+          "c": "复",
+          "m": "sound; the older graph, with a foot at the bottom"
+        }
+      ],
+      "story": "A road sign and an older graph that already meant 'return'. The first dictionary's gloss is two verbs, 'go' and 'come', as one act. Later Chinese uses the word for an answer to a letter, for a restored dynasty, for revenge, and for 'again'. In the Zhouyi the word comes in many lines outside this hexagram: for a road taken home in hexagram 9, and for the top of hexagram 11, where the wall goes back into the moat.",
+      "shuowen": "往來也。从彳复聲。",
+      "shuowenEn": "To go and to come. From 彳 (road); 复 gives the sound."
+    },
+    "休": {
+      "senses": [
+        "to rest, to stop",
+        "ease, gladness; fine, blessed"
+      ],
+      "parts": [
+        {
+          "c": "亻",
+          "m": "a person"
+        },
+        {
+          "c": "木",
+          "m": "a tree"
+        }
+      ],
+      "story": "A person leans on a tree. It is one of the clearest pictures in the script, and the Shuowen reads it this way. In Zhou bronzes 休 is also the king's grace, which the receiver 'extols' in the last lines of an inscription. So the word joins rest and blessing. In hexagram 12, line five, 休否 is 'the standstill comes to rest'. In this hexagram it is the second line, at rest on the first.",
+      "shuowen": "息止也。从人依木。",
+      "shuowenEn": "To rest and stop. From a person leaning on a tree."
+    },
+    "迷": {
+      "senses": [
+        "to lose the way",
+        "confused; to be charmed, absorbed"
+      ],
+      "parts": [
+        {
+          "c": "辶",
+          "m": "walking, the road"
+        },
+        {
+          "c": "米",
+          "m": "sound; grains of rice"
+        }
+      ],
+      "story": "The walking sign with a sound sign. The word is about roads first: to take a wrong path and not know where one is. Then it is about the mind. Modern Chinese uses it for a maze, 迷宮, for superstition, 迷信, and for a fan who is lost in a thing. The Changes uses it twice: for a short loss of the way in hexagram 2, and here for the turn that is missed.",
+      "shuowen": "或也。从辵米聲。",
+      "shuowenEn": "To be confused (或 here stands for 惑). From 辵 (walking); 米 gives the sound."
+    },
+    "眚": {
+      "senses": [
+        "a film or cataract on the eye",
+        "a fault of one's own making; a disaster brought on oneself"
+      ],
+      "parts": [
+        {
+          "c": "生",
+          "m": "to grow; sound"
+        },
+        {
+          "c": "目",
+          "m": "the eye"
+        }
+      ],
+      "story": "An eye with 'to grow' above it: something has grown over the eye. From the clouded eye the word passes to the harm that comes of not seeing. Commentators set it against 災, harm from outside. The Zhouyi uses 眚 in a handful of lines, for example in the judgment of the next hexagram, 25: 其匪正有眚, 'what is not true has a film on the eye'.",
+      "shuowen": "目病生翳也。从目生聲。",
+      "shuowenEn": "A disease of the eye in which a film grows. From eye; 生 gives the sound."
+    }
+  }
+}

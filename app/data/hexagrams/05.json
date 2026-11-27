@@ -1,0 +1,453 @@
+{
+  "n": 5,
+  "name": {
+    "zh": "需",
+    "py": "xū",
+    "en": "Waiting",
+    "literal": "to wait; stopped by rain; (in Bronze Age readings) wet"
+  },
+  "title": "Clouds Rise to the Sky",
+  "moment": "Firm power stands before deep water: clouds gather and do not yet fall, and the time before the crossing is lived, step by step, closer in.",
+  "judgment": {
+    "zh": "有孚，光亨。貞吉，利涉大川。",
+    "gloss": {
+      "0": "there is",
+      "1": "trust; a pledge; (Bronze Age) captives",
+      "3": "light, bright",
+      "4": "to flow through; an offering received",
+      "6": "to hold steady; to divine",
+      "7": "in accord",
+      "9": "fitting",
+      "10": "to wade, to ford",
+      "11": "great",
+      "12": "river"
+    },
+    "rendering": [
+      "There is [[trust|fu]].",
+      "[[Bright flowing through.|guangheng]]",
+      "Holding steady: [[in accord|zhenji]].",
+      "Fitting to [[cross the great river|river]]."
+    ]
+  },
+  "image": {
+    "zh": "雲上於天，需；君子以飲食宴樂。",
+    "rendering": [
+      "[[Clouds rise to the sky|clouds]]: [[waiting|xu-name]].",
+      "So [[the cultivated one|junzi]] drinks and eats,",
+      "[[feasts and is glad|yanle]]."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初九",
+      "zh": "需于郊，利用恆，无咎。",
+      "gloss": {
+        "0": "to wait",
+        "1": "at, in",
+        "2": "the outer country, far from the walls",
+        "4": "fitting",
+        "5": "to use",
+        "6": "constant, the usual",
+        "8": "there is no",
+        "9": "fault"
+      },
+      "rendering": [
+        "[[Waiting at|approach]] [[the outer fields|jiao]].",
+        "Fitting to use [[what is constant|heng-constant]].",
+        "[[No fault.|wujiu]]"
+      ],
+      "comment": "The first firm line is at the bottom of the sky trigram and farthest from the water above. The danger is known, and it is a long way off. The place is the open country beyond the town. What fits here is the ordinary: the usual work, at the usual pace. The line does not ask for readiness or for courage. It says that waiting begins in the normal day, and that this carries no fault."
+    },
+    {
+      "label": "九二",
+      "zh": "需于沙，小有言，終吉。",
+      "gloss": {
+        "0": "to wait",
+        "1": "at, on",
+        "2": "sand; a sandbank",
+        "4": "small, a little",
+        "5": "there is",
+        "6": "words, talk",
+        "8": "in the end",
+        "9": "in accord"
+      },
+      "rendering": [
+        "Waiting on [[the sand|sha]].",
+        "[[A little talk.|xiaoyan]]",
+        "In the end, in accord."
+      ],
+      "comment": "The second place is the center of the lower trigram. The ground has changed: sand means the river is near, and the footing is loose. The closer approach brings words. The line does not say whose words, or whether they are fair. They are small. The firm line in a central place stays where it is. The verdict looks past the talk to the end. The same three-part line returns in the first line of hexagram 6."
+    },
+    {
+      "label": "九三",
+      "zh": "需于泥，致寇至。",
+      "gloss": {
+        "0": "to wait",
+        "1": "at, in",
+        "2": "mud",
+        "4": "to bring about, to cause to come",
+        "5": "raider",
+        "6": "to arrive"
+      },
+      "rendering": [
+        "Waiting in [[the mud|ni]]:",
+        "this brings the raiders on."
+      ],
+      "comment": "The third place is the top of the lower trigram, right at the edge of the water. A firm line in a firm place, off center, has pressed forward as far as land goes. The feet are in mud, and a person in mud cannot move fast. The line states a cause and its result with one verb: this calls the raiders to arrive. It gives no verdict word. The small image adds that care and respect prevent defeat."
+    },
+    {
+      "label": "六四",
+      "zh": "需于血，出自穴。",
+      "gloss": {
+        "0": "to wait",
+        "1": "at, in",
+        "2": "blood",
+        "4": "to come out",
+        "5": "from",
+        "6": "a pit, a cave, a dwelling dug in earth"
+      },
+      "rendering": [
+        "Waiting in [[blood|xue-blood]].",
+        "Out from [[the pit|xue-pit]]."
+      ],
+      "comment": "The fourth line is the first open line, and the first line of the water trigram. The waiting is now inside the danger. The image is the harshest in the hexagram, and the line that holds it is open, not firm. The second phrase moves the other way: out of the pit. The text does not say how. The small image says 順以聽: going along with it, and listening. An open line in an open place does not fight the water."
+    },
+    {
+      "label": "九五",
+      "zh": "需于酒食，貞吉。",
+      "gloss": {
+        "0": "to wait",
+        "1": "at",
+        "2": "wine, millet ale",
+        "3": "food",
+        "5": "to hold steady; to divine",
+        "6": "in accord"
+      },
+      "rendering": [
+        "Waiting at [[wine and food|jiushi]].",
+        "Holding steady: in accord."
+      ],
+      "comment": "The [[fifth place|fifth]] is firm, central, and in its own kind of place. It is the middle of the water trigram, the firm line inside the danger. Here the image is a table. The waiting has not ended, and it is no longer a strain. This is the line that the Great Image follows when it speaks of drinking and eating. The center of the pit is where the waiting is most at ease, and that is in accord."
+    },
+    {
+      "label": "上六",
+      "zh": "入于穴，有不速之客三人來，敬之終吉。",
+      "gloss": {
+        "0": "to enter",
+        "1": "into",
+        "2": "a pit, a dwelling dug in earth",
+        "4": "there are",
+        "5": "not",
+        "6": "to hurry; to summon",
+        "7": "(links the phrase to 客)",
+        "8": "guest",
+        "9": "three",
+        "10": "person",
+        "11": "to come",
+        "13": "to honor, to treat with grave care",
+        "14": "them",
+        "15": "in the end",
+        "16": "in accord"
+      },
+      "rendering": [
+        "Into the pit.",
+        "[[Guests not sent for, three of them, come.|guests]]",
+        "[[Honoring them|jing]]: in the end, in accord."
+      ],
+      "comment": "The top line is open and at the end of the water trigram. Waiting is over. The line is the only one that does not begin with the word 'waiting'. The entry into the pit happens, and then something comes that was not arranged. Many readers take the three guests as the three firm lines from below, which now arrive. The line gives one act for what was not invited: to honor it. The end is in accord."
+    }
+  ],
+  "notes": {
+    "xu-name": {
+      "kind": "etymology",
+      "title": "需: Stopped by Rain",
+      "body": "The Shuowen defines 需 with a scene: 遇雨不進, 'meeting rain and not going forward', a halt to wait. The character has rain (雨) on top. The dictionary then quotes this hexagram's Great Image as its proof: 易曰：雲上於天，需. The 彖 gives a sound gloss: 需，須也, '需 is to wait'. So the oldest explanations agree on a traveler who stops because of weather. The stop is not a refusal and not a weakness. Rain is a fact, and the traveler will go on. Waiting in this hexagram is always waiting at a place: the word 于, 'at', follows the name in five lines.",
+      "src": [
+        "Shuowen Jiezi, 雨部"
+      ]
+    },
+    "xu-wet": {
+      "kind": "variant",
+      "title": "需 as 'Wet'",
+      "body": "Bronze Age readings take a different road. They read 需 as the word later written 濡, 'to get wet, to soak', which has the same sound part. Then the lines say: wet in the outer fields, wet on the sand, wet in the mud, wet with blood. The Mawangdui silk manuscript is reported to write the name with a related character, 襦, which shows that the written form was not fixed. The two readings are close in the picture. A person stopped by rain is a person getting wet. The received reading, 'waiting', is the one the Shuowen and the Ten Wings both give."
+    },
+    "fu": {
+      "kind": "gap",
+      "title": "孚: Trust",
+      "body": "The Shuowen gives 孚 two senses: 卵孚也, a bird that broods its eggs, and 一曰信也, 'another sense: trust'. The form is a claw or hand (爪) over a child (子). A brooding bird sits, and the egg hatches at its time: trust as a kind of waiting. Legge writes 'sincerity', a quality inside one person. Bronze Age readings take 孚 as the word later written 俘, 'captives' taken in war, and 有孚 as 'there are captives'. We write 'trust'. A pledge, a captive, and a brooded egg have one thing in common: a bond that holds over time. The phrase 有孚 occurs in eighteen hexagrams.",
+      "src": [
+        "Shuowen Jiezi, 爪部"
+      ]
+    },
+    "guangheng": {
+      "kind": "gap",
+      "title": "光亨: Where Does the Comma Go?",
+      "body": "The four characters 有孚光亨 have no punctuation in the old text. The text given here reads: 有孚，光亨, 'there is trust; bright flowing-through'. Some editors read 有孚光，亨: 'the trust is bright; flowing through'. 光 is light, and 亨 was one word with 享, an offering received. Legge writes 'brilliant success'. We keep 亨 as 'flowing through', as in every hexagram. The image of the figure helps the first reading. Clouds are in the sky and the water has not come down, and still the way through is bright. The waiting is not a blocked time."
+    },
+    "zhenji": {
+      "kind": "gap",
+      "title": "貞吉: Holding Steady, In Accord",
+      "body": "貞吉 is a formula of the diviners and one of the most frequent in the book. 貞 is 'to hold steady', and in its oldest sense 'to divine'. 吉 is 'in accord'. Bronze Age readings translate the pair as 'the divination is favorable'. Legge writes here 'with firmness there will be good fortune', which makes a rule: be firm and luck follows. We set the two side by side with a colon and no 'will'. 吉 is not luck. It says that the act moves with the time. This hexagram says 吉 four times, and two of them have the word 終, 'in the end', beside them."
+    },
+    "river": {
+      "kind": "history",
+      "title": "涉大川: Crossing the Great River",
+      "body": "涉 is water (氵) beside 步, a step: to wade across. North China's rivers had few bridges in the Western Zhou. A crossing was made at a ford, on foot or by raft, and after rain it was not possible. So 利涉大川 was a real question for a traveler or an army: is it fitting to cross now? The phrase occurs in ten hexagrams. It is also a threshold in any undertaking: the point after which there is no easy return. In this hexagram the river is the upper trigram itself. The whole figure waits in front of it, and the judgment says the crossing fits."
+    },
+    "clouds": {
+      "kind": "image",
+      "title": "Sky Below, Water Above",
+      "body": "The lower trigram is sky (乾): three firm lines, the power that rises. The upper trigram is water (坎): a firm line between two open lines, a pit, a danger. Read as a place, strength stands in front of deep water. Read as weather, water is above the sky: clouds. The Great Image takes the second reading. The clouds have risen, and rain has not come. Nothing can be done to make it fall. The 彖 puts the two readings together: 剛健而不陷, 'firm and strong, and so it does not sink'. The strength of the lower trigram is shown by its not rushing in."
+    },
+    "yanle": {
+      "kind": "wings",
+      "title": "飲食宴樂: The Feast",
+      "body": "This is the Ten Wings layer. Most Great Images give the cultivated one a task. This one gives a meal: to drink, to eat, to feast, to be glad. 宴 is a banquet at ease, and 樂 is music and joy, one word in Chinese. The 序卦 goes further and defines the hexagram: 需者，飲食之道也, 'waiting is the way of drinking and eating'. The Wing takes its cue from the fifth line. Its point is not pleasure as a reward. A body that waits must be fed, and a mind that cannot change the clouds can stop staring at them. Legge keeps the sense with 'eats and drinks, feasts and enjoys himself'."
+    },
+    "junzi": {
+      "kind": "gap",
+      "title": "君子: The Cultivated One at Table",
+      "body": "君子 is 'a lord's child', and later a person formed by practice. We write 'the cultivated one', with no rank and no gender. Legge writes 'the superior man'. The word here belongs to the Ten Wings, where it names the person who learns from the hexagram's shape. This image tests the English term. A 'superior man' who feasts sounds like privilege. The Chinese point is different. Cultivation shows in what a person does when nothing can be done. The clouds decide the rain. The cultivated one eats."
+    },
+    "approach": {
+      "kind": "wordplay",
+      "title": "需于…: Five Places, Closer and Closer",
+      "body": "Five lines begin with the same two characters, 需于, 'waiting at', and each names a place. 郊, the outer fields. 沙, the sand. 泥, the mud. 血, blood. 酒食, wine and food. Then the pattern breaks, and the last line begins 入于, 'entering into'. The first three places are a walk toward a river: dry land, the sandbank, the wet edge. The fourth and fifth are inside the water trigram. The refrain has the form of a counting song, and readers of the Bronze Age school take it as one. It makes waiting a movement. The one who waits is never in the same place twice."
+    },
+    "jiao": {
+      "kind": "etymology",
+      "title": "郊: The Outer Fields",
+      "body": "The Shuowen defines 郊 by distance: 距國百里爲郊, 'a hundred li from the capital is the 郊'. The character has the town radical (阝, from 邑) on the right. A Zhou city had its wall, then its near fields, then the 郊: open country that still belonged to the city, where some of the great sacrifices were held. Beyond it lay the 野, the wild. Legge writes 'the distant border'. In this line the 郊 is the first station of the approach: far from the river, in sight of home. The same word places the scene of hexagram 9, where dense clouds come from the western 郊 and give no rain.",
+      "src": [
+        "Shuowen Jiezi, 邑部"
+      ]
+    },
+    "heng-constant": {
+      "kind": "gap",
+      "title": "利用恆: Using What Is Constant",
+      "body": "The Shuowen defines 恆 as 常也, 'the constant, the usual'. It is the name of hexagram 32. 利用恆 is 'fitting to use the constant'. Legge reads a moral effort: 'it will be well for him constantly to maintain (the purpose thus shown)', and his bracket adds the purpose. The Chinese may be plainer. Use the ordinary. Do what is done every day. The small image supports this: 未失常也, 'the usual has not been lost'. Far from the danger, the fitting act is not a special state of readiness. It is the normal day, kept.",
+      "src": [
+        "Shuowen Jiezi, 二部"
+      ]
+    },
+    "wujiu": {
+      "kind": "gap",
+      "title": "无咎: No Fault",
+      "body": "咎 is blame or harm that comes back from an act. The Shuowen glosses it as 災也, 'calamity'. 无咎 says the act leaves no such debt. Legge writes 'no error', which moves the matter into a person's judgment. 无咎 is a modest verdict. It promises nothing, and it clears the way. It is the only verdict of the first line. The far edge of the fields earns no word of accord yet. That comes one step closer, at the sand, and then only 'in the end'.",
+      "src": [
+        "Shuowen Jiezi, 人部"
+      ]
+    },
+    "sha": {
+      "kind": "etymology",
+      "title": "沙: Where the Water Is Low",
+      "body": "The Shuowen reads the character by its parts: 从水从少。水少沙見, 'from water (水) and few (少): when the water is low, the sand is seen'. Sand is the riverbed shown at low water. A person on the sand stands where the river sometimes runs. The ground is dry now, and it shifts under the foot. The small image says 衍在中也, which is commonly explained as 'there is ease at the center': the firm line in the middle place is not hurried by loose ground. Legge adds in brackets that the sand is 'of the mountain stream'.",
+      "src": [
+        "Shuowen Jiezi, 水部"
+      ]
+    },
+    "xiaoyan": {
+      "kind": "gap",
+      "title": "小有言: A Little Talk",
+      "body": "The three characters are: small, there is, words. Legge fills them out: 'He will (suffer) the small (injury of) being spoken (against)'. The words may be blame, gossip, a quarrel, or a warning. The line does not say, and it does not say who speaks. Nearness to a danger makes people talk. The verdict sets a scale: the talk is small, and the end is in accord. The whole line comes back, with one change at its start, as the first line of hexagram 6, the [[pair|pair]] of this one. There the small talk is the first sound of a dispute."
+    },
+    "ni": {
+      "kind": "wings",
+      "title": "泥 and 致寇至: Who Calls the Raiders?",
+      "body": "泥 is mud: water and earth mixed, the last ground before the river. 致 is to cause to come, and 至 is to arrive; the two words are close in sound and form, and the line plays on them. The small image, from the Ten Wings, makes the cause explicit: 自我致寇, 'it is from myself that the raiders are brought'. It adds a remedy: 敬慎不敗也, 'with respect and care there is no defeat'. The line itself blames no one. It shows a position. A person stuck in mud at the edge of the water is what raiders look for. The phrase 致寇至 returns in hexagram 40."
+    },
+    "xue-blood": {
+      "kind": "gap",
+      "title": "需于血: Waiting in Blood",
+      "body": "The Shuowen defines 血 as 祭所薦牲血也: 'the blood of the animal offered at a sacrifice', and says the form shows a vessel (皿) with a mark for the blood. The first sense of the word is ritual. In the Ten Wings' list of trigram signs, water (坎) is called the sign of blood, and this line is the first of the water trigram. Legge softens the image to 'the place of blood'. Readers have seen a wound, a battle, and a rite. The line is exact about one thing only. The one who waits is now in the danger, not in front of it.",
+      "src": [
+        "Shuowen Jiezi, 血部"
+      ]
+    },
+    "xue-pit": {
+      "kind": "etymology",
+      "title": "穴: The Earth Room",
+      "body": "The Shuowen defines 穴 as 土室也, 'a room of earth'. It is a cave, a hole, an animal's den, and a dwelling dug into the ground. Houses dug partly into the loess were common in early north China, so a 穴 is not only a trap. It is also a home. The trigram of water is glossed in the Wings as 陷, 'a pit, a sinking'. Line four comes out of the pit and line six goes into it. Legge writes 'cavern' in both. The word holds both sides of this hexagram's danger: a hole one falls into, and a shelter where guests arrive.",
+      "src": [
+        "Shuowen Jiezi, 穴部"
+      ]
+    },
+    "jiushi": {
+      "kind": "image",
+      "title": "酒食: Wine and Food",
+      "body": "酒 in the Zhou was a fermented drink of millet, used in every sacrifice and feast. The Shuowen explains the word by a pun, 就也, 'to bring about', and adds a second: 吉凶所造也, 'it is what accord and discord are made from'. Wine and food are what a host sets out for the spirits and for guests. The fifth line puts this table in the middle of the water trigram. Legge writes 'the appliances of a feast'. The line does not say that the danger has passed. It says the waiting has found its center, and it joins the table to the diviners' formula: holding steady, in accord.",
+      "src": [
+        "Shuowen Jiezi, 酉部"
+      ]
+    },
+    "fifth": {
+      "kind": "position",
+      "title": "The Fifth Place: The Sky's Seat",
+      "body": "The 彖 says of this hexagram: 位乎天位，以正中也, 'it is placed in the sky's place, by being correct and central'. That is the fifth line. A firm line in an odd place is called correct. The fifth place is the center of the upper trigram and the ruler's seat, and the tradition calls the fifth and sixth places the places of sky. So the line that waits with wine and food is the governing line of the figure. It is also the firm line shut between two open lines, the shape of the water trigram. The center of the waiting and the center of the danger are one line."
+    },
+    "guests": {
+      "kind": "gap",
+      "title": "不速之客: Guests Not Sent For",
+      "body": "The Shuowen defines 速 as 疾也, 'fast'. In early texts it is also 'to urge to come, to invite'. So 不速之客 are guests who were not summoned, and perhaps guests who do not hurry. The phrase passed from this line into the modern language, where it means an unexpected or unwelcome visitor. The line does not call them unwelcome. A traditional reading counts them: the three firm lines of the lower trigram, which have waited at fields, sand, and mud, and now come up. Legge adds a motive in brackets: they come '(to his help)'. The text leaves their purpose open.",
+      "src": [
+        "Shuowen Jiezi, 辵部"
+      ]
+    },
+    "jing": {
+      "kind": "etymology",
+      "title": "敬: Grave Care",
+      "body": "The Shuowen glosses 敬 as 肅也: grave, solemn, drawn up straight. It is the attitude of a person at a sacrifice: full attention, no ease. English 'respect' is thinner, and 'reverence' brings a church. 敬 is something done with the whole body in front of what is not under one's control. The line has it as a verb with an object, 敬之, 'to honor them'. It can be read as a condition or as an instruction, and the Chinese does not choose. The small image of line three uses the same word for the remedy at the mud: 敬慎. The hexagram's answer to danger and to guests is one word.",
+      "src": [
+        "Shuowen Jiezi, 茍部"
+      ]
+    },
+    "pair": {
+      "kind": "pair",
+      "title": "需 and 訟: Waiting and Dispute",
+      "body": "Turn this hexagram upside down and it becomes hexagram 6, Dispute. The same two trigrams, sky and water, change places. Here water is above the sky as cloud, and the two will meet as rain. There the sky rises and the water falls, and they move apart. Here the judgment says it is fitting to cross the great river. There it says it is not. Waiting and contending are one situation seen from two ends: a need that is not yet met. One side gives the need time. The other presses a claim. Neither is the right answer always. This hexagram itself shows the cost of pressing, in the mud of line three, and the cost of waiting, in blood."
+    },
+    "legge-note": {
+      "kind": "legge",
+      "title": "Legge's Waiting Subject",
+      "body": "Legge begins each line: 'shows its subject waiting'. In line one he adds that it will be well 'constantly to maintain (the purpose thus shown)'. In line six the three guests come '(to his help)'. In the judgment 有孚 becomes 'the sincerity which is declared in it'. Each addition gives the scene a hero with a purpose, who waits correctly and is helped. The Chinese gives places: fields, sand, mud, blood, a table, a pit. His 'sincerity' follows the Song reading of 孚 as an inner truthfulness. It is one fair sense of the word. It drops the bond between two sides that 孚 always implies."
+    }
+  },
+  "lenses": {
+    "ground": "A traveler is stopped by rain before a river. That is the Shuowen's picture of the name. The lines walk toward the water: outer fields, sandbank, mud. Raiders are near. Then come blood and a pit, a table with wine and food, and three guests nobody sent for. Some scholars read the name as [[wet|xu-wet]], and the scenes hold either way. The judgment uses three stock phrases of the diviners: there is a bond that holds, the divination accords, it is fitting to ford. In the Western Zhou a river crossing depended on the weather and on patience. Nobody could command the water level. The text is practical about this, and it is not sad.",
+    "flow": "The moment comes after hexagram 4, where a spring came out under a mountain. Now the water is a river and a cloud. The process is an approach in [[five stations|approach]], and each station changes what waiting is. Far off, it is the usual day. Closer, it draws talk. At the edge, it draws attack. Inside the danger it is blood, and at the center it is a meal. At the end it is no longer waiting: something enters, and something arrives. Turned over, the figure is its [[pair|pair]], Dispute, where the same need presses a claim and does not give it time.",
+    "inner": "Waiting is often lived as an empty stretch before the real thing. The hexagram does not treat it so. Each line is a full place with its own ground under the feet. The Great Image is the sharpest statement: clouds are up, nothing can be done about rain, and the cultivated one eats and is glad. This is not distraction. It is the end of the argument with time. The fifth line shows it from inside: at the center of the pit there is a table. The trust named in the first two characters of the judgment is this. It does not predict the rain. It stays whole while the clouds are in the sky. [[Legge|legge-note]] gives the waiting a hero and a purpose.",
+    "relating": "Much of the hexagram is about how nearness changes relations. At a distance there is no fault. A step closer, people talk. At the edge, an exposed and stuck position invites those who take advantage, and the small image puts the cause at home: I brought them. The last line turns to hospitality. Three come who were not asked. In a family or a team these are the unplanned arrivals: a relative, a new colleague, a piece of news. The line gives one act, to honor them, and it promises nothing fast. Accord comes 'in the end'.",
+    "body": "Stand as if at the edge of water you cannot cross yet. Notice the lean forward: the weight on the toes, the lifted chest, the held breath. That is the mud of line three. Bring the weight back to the whole foot. Let the belly soften and the breath drop. Then sit, eat one thing slowly, and taste it. The Great Image means this literally. A body that is fed and at ease can wait far longer than one that strains, and it sees more.",
+    "practice": "Name one thing you are waiting for that you cannot hurry. Decide which station you are at: outer fields, sand, mud, blood, or the table. If it is the fields, do today's ordinary work and nothing extra. If it is the mud, step back to firmer ground. Then set a real table tonight. Eat and drink with attention, alone or with others. If someone or something arrives unasked, treat it as a guest."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "有孚",
+      "body": "Legge writes 'with the sincerity which is declared in it, there will be brilliant success'. 孚 is 'sincerity' throughout his version. He follows the Song masters, for whom 孚 is truthfulness at the center of the heart, shown here by the firm line in the middle of the upper trigram. The reading sees a quality that waiting needs. It hides the two-sided nature of the word. 孚 in early Chinese is a bond between parties, and it may once have named the captives who were the proof of a victory."
+    },
+    {
+      "who": "wilhelm",
+      "on": "the name 需",
+      "body": "Wilhelm's name for this hexagram is commonly cited as 'Waiting', with 'Nourishment' added in brackets. The second word comes from the Ten Wings, which define the hexagram as the way of eating and drinking. He reads the clouds as the promise of rain that feeds all things, and the waiting as inner certainty. This sees the unity that the tradition found between patience and being fed. It joins the Great Image, the 序卦, and the line statements into one voice, so the reader cannot tell which layer says what."
+    },
+    {
+      "who": "kunst",
+      "on": "需 and 孚",
+      "body": "Bronze Age readings, such as Kunst's and Rutt's, take 需 as the word for getting wet and 孚 as captives. The judgment then opens with a report of prisoners and an offering, and the lines follow someone who is soaked at one place after another. The reading sees a concrete world of rain, mud, raids, and sacrifice, and it fits the refrain well. It sets aside the sense of waiting, which the Shuowen and the Ten Wings both attest, and with it the reading on which all later Chinese thought about timing drew."
+    }
+  ],
+  "questions": [
+    {
+      "id": "waiting-is-full",
+      "claim": "Waiting is not empty time before the real thing; it is a place with its own ground.",
+      "prompts": [
+        "Do you agree or disagree? Find one case from your own life.",
+        "Where does your view come from: a long wait that was worth it, or one that cost you years?",
+        "Hold the opposite view for a minute, in the voice of hexagram 6: a need that is not pressed is a need that is ignored. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "feast-under-clouds",
+      "claim": "When nothing can be done, to eat, drink, and be glad is the right use of the time.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "What do you do with your body while you wait for news you cannot hurry?",
+        "Hold the opposite view for a minute: ease before the outcome is denial. What arises?",
+        "Who taught you that worry is a form of care?"
+      ]
+    },
+    {
+      "id": "uninvited",
+      "claim": "What arrives unasked, at the end of a long wait, is to be honored before it is understood.",
+      "prompts": [
+        "Do you agree or disagree?",
+        "Recall an uninvited guest, event, or change. How did you receive it, and what came of that?",
+        "Hold the opposite view for a minute: a house has a door for a reason. What arises?",
+        "Where is the line, for you, between honoring a guest and failing to guard the wall?"
+      ]
+    }
+  ],
+  "chars": {
+    "需": {
+      "senses": [
+        "to wait; the name of hexagram 5",
+        "to need, to require (the common modern sense)",
+        "(Bronze Age reading, as 濡) to get wet"
+      ],
+      "parts": [
+        {
+          "c": "雨",
+          "m": "rain"
+        },
+        {
+          "c": "而",
+          "m": "sound, in the Shuowen's analysis; commonly explained as a beard or a standing figure"
+        }
+      ],
+      "story": "Rain above, and below it a form the Shuowen takes only as sound. Many modern scholars see a person standing in the rain. The dictionary explains the word by a traveler who meets rain and stops, and it quotes the Great Image of this hexagram. The modern sense, 'to need', grew from the wait: what one waits for is what one needs.",
+      "shuowen": "遇雨不進",
+      "shuowenEn": "Meeting rain and not going forward."
+    },
+    "孚": {
+      "senses": [
+        "trust, good faith; a pledge",
+        "to brood eggs, to hatch",
+        "(Bronze Age reading, as 俘) captives"
+      ],
+      "parts": [
+        {
+          "c": "爫",
+          "m": "a claw, a hand from above"
+        },
+        {
+          "c": "子",
+          "m": "a child, a young one"
+        }
+      ],
+      "story": "A hand or claw over a young one. The Shuowen sees a bird on its eggs, and gives 'trust' as a second sense. A later scholar's note explains the link: a bird hatches its eggs without fail, on the day. Scholars of bronze inscriptions see a hand that seizes a person. The Changes uses the word in many of its hexagrams.",
+      "shuowen": "卵孚也。从爪从子。一曰信也。",
+      "shuowenEn": "To brood eggs. From 爪 and from 子. Another sense: trust."
+    },
+    "沙": {
+      "senses": [
+        "sand",
+        "a sandbank, a beach"
+      ],
+      "parts": [
+        {
+          "c": "氵",
+          "m": "water"
+        },
+        {
+          "c": "少",
+          "m": "few, little"
+        }
+      ],
+      "story": "The Shuowen reads the two parts as a sentence: water, little. When the water is low, the sand shows. The character keeps the river inside the word for dry ground. In the second line the one who waits stands on a bank that the river has left for now.",
+      "shuowen": "水少沙見。",
+      "shuowenEn": "When the water is low, the sand is seen."
+    },
+    "穴": {
+      "senses": [
+        "a cave, a hole, a den",
+        "a dwelling dug in earth",
+        "a pit; (later) a grave; an acupuncture point"
+      ],
+      "parts": [
+        {
+          "c": "宀",
+          "m": "a roof"
+        },
+        {
+          "c": "八",
+          "m": "sound, in the Shuowen's analysis"
+        }
+      ],
+      "story": "A roof over an opening. The Shuowen calls it a room of earth. The word covers a shelter and a trap, and this hexagram uses both: one line comes out of the pit, and the last line goes in and finds guests there.",
+      "shuowen": "土室也。从宀八聲。",
+      "shuowenEn": "A room of earth. From 宀; 八 gives the sound."
+    }
+  }
+}

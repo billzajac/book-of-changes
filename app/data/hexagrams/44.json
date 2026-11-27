@@ -1,0 +1,376 @@
+{
+  "n": 44,
+  "name": {
+    "zh": "姤",
+    "py": "gòu",
+    "en": "Meeting",
+    "literal": "to meet, to come upon; a pairing"
+  },
+  "title": "Wind Under the Sky",
+  "moment": "The time when one open line comes in under five firm lines, and what was absent is met again, unplanned, at the lowest place.",
+  "judgment": {
+    "zh": "女壯，勿用取女。",
+    "gloss": {
+      "0": "woman",
+      "1": "strong, in full strength",
+      "3": "do not",
+      "4": "to use",
+      "5": "to take; to take in marriage (= 娶)",
+      "6": "woman, wife"
+    },
+    "rendering": [
+      "[[The woman is in her strength|nv-zhuang]].",
+      "[[Do not use this to take a wife|qu-nv]]."
+    ]
+  },
+  "image": {
+    "zh": "天下有風，姤；后以施命誥四方。",
+    "rendering": [
+      "[[Under the sky, wind|wind-sky]]: Meeting.",
+      "[[The sovereign|hou]], by this,",
+      "sends out commands and proclaims them to the four quarters."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初六",
+      "zh": "系于金柅，貞吉，有攸往，見凶，羸豕，孚，蹢躅。",
+      "gloss": {
+        "0": "to tie, to fasten",
+        "2": "bronze, metal",
+        "3": "a brake or stop for a cart; a spindle",
+        "5": "hold steady",
+        "6": "in accord",
+        "9": "a place (to go)",
+        "10": "to go",
+        "12": "to see; to appear",
+        "13": "out of accord",
+        "15": "lean, thin; (some read) tethered",
+        "16": "pig",
+        "18": "trust; truly",
+        "20": "(with 躅) to pace to and fro, to stamp",
+        "21": "(with 蹢) to stamp in one place"
+      },
+      "rendering": [
+        "Tied to a [[bronze brake|jin-ni]].",
+        "Holding steady: in accord.",
+        "With somewhere to go,",
+        "what is out of accord comes into view.",
+        "[[A lean pig, sure to pace and stamp|zhi-zhu]]."
+      ],
+      "comment": "The one open line, at the beginning, in a firm place. It is the new arrival that the whole hexagram is about. The text gives it a brake and gives it no cage. Held, it is in accord; sent off at once, it shows trouble. The lean pig is hunger with energy in it. The line does not blame the pig. It says what a hungry animal does, and the 小象 names the pull: 柔道牽也, 'the way of the open draws'."
+    },
+    {
+      "label": "九二",
+      "zh": "包有魚，无咎，不利賓。",
+      "gloss": {
+        "0": "to wrap; a wrapper; (some read) kitchen",
+        "1": "there is",
+        "2": "fish",
+        "5": "fault",
+        "8": "fitting",
+        "9": "guest"
+      },
+      "rendering": [
+        "[[In the wrap, a fish|bao-fish]].",
+        "No fault.",
+        "[[Not fitting for guests|bin]]."
+      ],
+      "comment": "A firm line in an open place, at the center of the lower trigram. It is the nearest neighbor of the open line, and the meeting happens here first. The fish is in this line's wrap, though the open line's formal partner is line four. Nearness decides the matter. There is no fault in it. The limit follows: what has just been met is not yet a dish to set before guests. See [[who meets the open line|who-meets]]."
+    },
+    {
+      "label": "九三",
+      "zh": "臀无膚，其行次且，厲，无大咎。",
+      "gloss": {
+        "0": "buttocks",
+        "2": "skin",
+        "5": "to walk",
+        "6": "(sound word, with 且) halting",
+        "7": "(second syllable of 次且) halting",
+        "9": "at the edge",
+        "12": "great",
+        "13": "fault"
+      },
+      "rendering": [
+        "No skin on the buttocks,",
+        "and the walk is [[halting|ziju]].",
+        "At the edge.",
+        "No great fault."
+      ],
+      "comment": "A firm line in a firm place, at the top of the lower trigram. It has no partner above, and line two stands between it and the open line. It can neither settle nor get to the meeting. The image is the same as at the fourth line of 夬. The discomfort is real, and the line is at the edge. Because it does not reach what it wants, it also does little harm."
+    },
+    {
+      "label": "九四",
+      "zh": "包无魚，起凶。",
+      "gloss": {
+        "0": "to wrap; a wrapper",
+        "1": "no, without",
+        "2": "fish",
+        "4": "to rise, to start",
+        "5": "out of accord"
+      },
+      "rendering": [
+        "In the wrap, no fish.",
+        "[[Rising up|qi]]: out of accord."
+      ],
+      "comment": "A firm line in an open place, at the bottom of the upper trigram. By position this line is the partner of the open line, and the fish should be here. It is in line two's wrap. To rise up and claim it is out of accord. The 小象 gives a political sense: 遠民也, 'far from the people'. The one above has lost touch with the one below, and a formal right does not replace nearness."
+    },
+    {
+      "label": "九五",
+      "zh": "以杞包瓜，含章，有隕自天。",
+      "gloss": {
+        "0": "with, by means of",
+        "1": "willow; (others) matrimony vine",
+        "2": "to wrap",
+        "3": "melon, gourd",
+        "5": "to hold in the mouth, to contain",
+        "6": "pattern, brightness",
+        "8": "there is",
+        "9": "to fall from a height",
+        "10": "from",
+        "11": "sky"
+      },
+      "rendering": [
+        "[[A melon wrapped in willow|qi-gua]].",
+        "[[Holding the pattern within|han-zhang]].",
+        "[[Something falls from the sky|yun]]."
+      ],
+      "comment": "The firm fifth line is central and in its correct place. It is far from the open line and does not chase it. It covers a soft, ripening thing with pliant branches and keeps its own brightness inside. Then something comes down from the sky by itself. The sky is the upper trigram, and this line is its center. The meeting that lines three and four could not force arrives here as a fall, without pursuit."
+    },
+    {
+      "label": "上九",
+      "zh": "姤其角，吝，无咎。",
+      "gloss": {
+        "0": "to meet",
+        "1": "its, the",
+        "2": "horn",
+        "4": "a narrowing",
+        "7": "fault"
+      },
+      "rendering": [
+        "[[Meeting with the horns|jiao]].",
+        "A narrowing.",
+        "No fault."
+      ],
+      "comment": "A firm line at the top, in an open place. It is as far from the open line as a line can be. It meets with the hardest and highest part of an animal, the horn. A horn makes contact and takes nothing in. The 小象 says the line is 'at the top and at its limit'. This is a tight place, and it carries no fault. To stay out of a meeting is also a way through the time."
+    }
+  ],
+  "notes": {
+    "gou-name": {
+      "kind": "etymology",
+      "title": "姤 and 遘: to meet",
+      "body": "The 彖 defines the name: 姤，遇也, 'to meet, to come upon'. 遇 is a meeting on the road, not arranged. The Shuowen has an older form 遘, with the walking radical, glossed 遇也. The form 姤, with 女 'woman' and 后, is listed in the transmitted Shuowen as 偶也, 'a pair, a mate'. The Mawangdui silk manuscript is reported to write the name with the character 狗, 'dog', which is probably a loan for the sound. The woman radical in the received name may reflect the judgment more than the original word.",
+      "src": [
+        "Shuowen, 遘 and 姤"
+      ]
+    },
+    "nv-zhuang": {
+      "kind": "gap",
+      "title": "女壯: the woman is in her strength",
+      "body": "The two characters are 'woman' and 'strong'. 壯 is strength in its prime. It is the same word as in 大壯 (34), Great Strength, and in the first and third lines of 夬 (43), where it describes firm lines. Here it is given to the one open line. In the figure, a single open line enters under five firm lines and all five turn toward it. That is strength. The Chinese states it as a fact. It has no word for 'too' and no word for 'bold'."
+    },
+    "qu-nv": {
+      "kind": "gap",
+      "title": "勿用取女: the hard sentence",
+      "body": "取 is 'to take' and was the early way to write 娶, 'to take a wife'. 勿用 is a direct 'do not use'. So the oracle says: this is not a moment to use for a marriage. As a divination answer it is an ordinary one, and the received text of 蒙 (4) has the same four words at its third line. A marriage is a long bond, and this hexagram is about a chance meeting. Later commentary made the sentence a judgment on a kind of woman. See [[the two voices of the 彖|tuan-two]] and [[Legge|legge-gou]]. The Chinese gives a timing. It does not describe a character."
+    },
+    "tuan-two": {
+      "kind": "wings",
+      "title": "The 彖 Speaks Twice",
+      "body": "The 彖 explains 勿用取女 with 不可與長也: 'one cannot stay long with it'. Song commentators built on this. For them the open line is a forward woman, or a small person entering the court, and the firm lines must hold it back. That reading is part of the history of the book, and we do not endorse it. The same 彖 goes on: 天地相遇，品物咸章也, 'sky and earth meet, and all the kinds of things show their pattern'. It ends: 姤之時義大矣哉, 'great is the meaning of the time of Meeting'. The Wings praise meeting itself."
+    },
+    "wind-sky": {
+      "kind": "image",
+      "title": "Wind Under the Sky",
+      "body": "The upper trigram is 乾, the sky. The lower trigram is 巽, the wind, which also means to enter. Wind moves under the whole sky and touches everything. It meets each thing without choosing. The 彖 sees in this the meeting of sky and earth, by which things come to show themselves. The lower trigram's single open line is the wind's way in: it enters from below, at the smallest gap. Compare 觀 (20), where wind moves over the earth."
+    },
+    "hou": {
+      "kind": "gap",
+      "title": "后: the sovereign",
+      "body": "Most Great Images begin with 君子, the cultivated one. This one has 后. In early texts 后 is a ruler, male or female in principle, and only later is it fixed as 'queen'. The Shuowen explains the word with a phrase very close to this Image: 施令以告四方, 'issues orders to announce to the four quarters'. So the wind under the sky becomes the ruler's word reaching every place. The Image, a Ten Wings text, reads the meeting from above, as the way a center meets its people."
+    },
+    "jin-ni": {
+      "kind": "gap",
+      "title": "金柅: the bronze brake",
+      "body": "金 in Zhou texts is bronze, the metal of bells and vessels. It is not gold. 柅 is rare. Commentators explain it in two ways: a block or drag that stops a cart wheel, or a spindle on which thread is wound. Legge has 'a metal drag'. In both, something that would run on is held to a fixed thing. We write 'brake'. On the spindle reading the image is a thread tied to its spool, and the lower trigram 巽 is linked with thread in later lore."
+    },
+    "zhi-zhu": {
+      "kind": "variant",
+      "title": "The Lean Pig",
+      "body": "The line ends 羸豕孚蹢躅. 蹢躅 is a sound-word for stepping to and fro in one place; the Shuowen cites it under 蹢. Some copies write the word with two other characters, 𨅙𨄃, also built on the foot. 羸 is 'lean, weak', and some read it as a loan for a word meaning 'tethered'. 孚 here is taken by most readers as 'truly, surely'. Bronze Age readings keep its other sense and see a captive animal. The pig is restless either way."
+    },
+    "bao-fish": {
+      "kind": "gap",
+      "title": "包有魚: a fish in the wrap",
+      "body": "包 is to wrap, and a wrapper or bundle. Some old commentators read it as 庖, a kitchen: 'in the kitchen there is a fish'. Legge has 'a wallet of fish'. Fish in the early songs are commonly explained as an image of plenty and of union between a woman and a man. Commentators take the fish here as the open line itself, a creature of water and of the open side. Line two has it, and line four does not. We keep 'wrap', which is plain and does not decide."
+    },
+    "bin": {
+      "kind": "gap",
+      "title": "不利賓: not for guests",
+      "body": "賓 is a guest received with ceremony. The Shuowen glosses it 所敬也, 'one who is honored'. The sentence has two readings. The fish should not be served to guests: it is a private thing. Or it is not fitting to act as a guest here, that is, to go out visiting. The 小象 takes the first: 義不及賓也, 'it is right that it does not reach the guests'. Song readers said the firm line must keep the open line from the other firm lines. The plainer sense is that a first meeting is not yet public."
+    },
+    "ziju": {
+      "kind": "wordplay",
+      "title": "The Sore Walker Again",
+      "body": "臀无膚，其行次且 stood at the fourth line of 夬 (43). This hexagram is that one turned over, so its fourth line becomes the third line here, and the sentence comes with it. 次且 is a sound-word, also written 趑趄, for a walk that starts and stops. The Zhouyi repeats lines in this way in several inverse pairs, such as 損 and 益. It is strong evidence that the makers of the text saw each pair as one figure."
+    },
+    "qi": {
+      "kind": "gap",
+      "title": "起凶: rising up",
+      "body": "起 is to get up, to start, to raise. 起凶 can be 'to rise up is out of accord' or 'out of accord arises'. In the first, the line is warned not to start a move, a quarrel, or a campaign to get the fish back. In the second, trouble simply begins from the lack. We take the first and note the second. Our fixed term for 凶 holds here: the rising goes against the time. The line is not called wicked."
+    },
+    "qi-gua": {
+      "kind": "variant",
+      "title": "以杞包瓜: willow and melon",
+      "body": "The line reads 以杞包瓜, 'with 杞, wrap a melon'. Some copies write 苞 for 包. 杞 is glossed in the Shuowen as the matrimony vine, and in other early texts it is a kind of willow whose branches are woven into baskets. Legge sees a tall tree shading a gourd. A melon is a fruit of high summer that ripens on the ground and spoils fast. Many commentators take it as the open line. 包 links this line to the fish in lines two and four."
+    },
+    "han-zhang": {
+      "kind": "wordplay",
+      "title": "含章: an echo of Earth",
+      "body": "含 is to hold in the mouth. 章 is a pattern, a design, a brightness that shows. The phrase 含章 stands at the third line of 坤 (2): 含章，可貞, 'holding the pattern within; it can be held steady'. There it belongs to an open line of the earth hexagram. Here a firm line at the center of the sky trigram takes the same stance. The 彖 says that when sky and earth meet, things 'show their pattern', 咸章. The fifth line holds the pattern in until the meeting comes."
+    },
+    "yun": {
+      "kind": "etymology",
+      "title": "隕: falling from the sky",
+      "body": "隕 is to fall from a height. It is the word used for meteorites in the Spring and Autumn annals. The Shuowen quotes this very line under the character: 《易》曰：有隕自天. The sentence has no subject. Something falls. Commentators supply a blessing, a mandate, or the ripe melon dropping. Bronze Age readings see an omen such as a falling star. We write 'something' and keep it open. The 小象 says 志不舍命, 'the aim does not let go of what is ordained'.",
+      "src": [
+        "Shuowen, 隕"
+      ]
+    },
+    "jiao": {
+      "kind": "image",
+      "title": "Meeting with the Horns",
+      "body": "The top line of a hexagram is often named by the top of a body: a head, a horn. 晉 (35) has 'advancing with the horns' at its top line, and 大壯 (34) has a ram that butts a hedge. A horn is a point of contact that does not feel. To meet with the horns is to meet at arm's length, or to meet by clashing. The line is firm, high, and far from the open line. The verdict is mild: a narrowing, and no fault."
+    },
+    "who-meets": {
+      "kind": "position",
+      "title": "Who Meets the Open Line",
+      "body": "By the rule of pairs, line one answers line four. In this hexagram the open first line has a second relation that is stronger: line two sits right above it. The line texts follow nearness. Line two has the fish, and line four has none. Line three is close and blocked. Lines five and six are far away, and each finds its own way to stand: one covers and waits, and one meets with horns. Five firm lines give five different answers to one arrival."
+    },
+    "pair-guai": {
+      "kind": "pair",
+      "title": "姤 and 夬: arriving and leaving",
+      "body": "This hexagram turned over is 夬 (43), where the single open line is at the top and about to leave. Here it is at the bottom and has just come. In the Han calendar scheme 夬 is the third month, 乾 the fourth, 姤 the fifth. The 序卦 says 決必有所遇: 'after a breach there is sure to be a meeting'. The 雜卦 sets them side by side: 夬 is 剛決柔, the firm cuts through the open; 姤 is 柔遇剛, the open meets the firm. The open line is the same line. Only the direction differs."
+    },
+    "pair-fu": {
+      "kind": "pair",
+      "title": "姤 and 復: the two turning points",
+      "body": "Change every line and this hexagram becomes 復 (24), Return: one firm line coming in under five open lines. In the calendar scheme 復 holds the winter solstice, when light begins to grow, and 姤 holds the summer solstice, when shade begins to grow. The tradition greeted the first with joy and the second with suspicion. That is a preference for one half of the year. A summer with no first cool breath would have no autumn and no harvest. The firm and the open each return at the height of the other."
+    },
+    "legge-gou": {
+      "kind": "legge",
+      "title": "Legge's Bold Female",
+      "body": "Legge writes that the hexagram 'shows a female who is bold and strong', and that it will not be good to marry '(such) a female'. The word 'bold' and the bracketed 'such' are his. They turn a statement about a time into a type of woman to avoid. He follows the Song commentators, and his notes speak of the open line as a danger to good men. The view has a long record in China, and Legge did not invent it. A reader should know it comes from the commentary. The two characters 女壯 do not carry it."
+    },
+    "try-meet": {
+      "kind": "practice",
+      "title": "Notice the Arrival",
+      "body": "Something small and new has entered this week: a thought, a wish, a person, a symptom, a change in mood. Find it. Do not act on it today, and do not push it out. Give it a brake, as the first line does: write it down, name it to one trusted person, set a day to look at it again. Then notice the reaction to it. Is the urge to grasp it, to block it, or to keep a distance with horns out? Each line of the hexagram is one of these."
+    }
+  },
+  "lenses": {
+    "ground": "[[The name|gou-name]] means a meeting that is not arranged. The judgment is an answer about marriage: the woman is strong, and this is not the occasion for a wedding. The lines are a set of household images. A cart or spindle is tied to bronze. A hungry pig stamps. A fish lies in a wrap, or it is missing. Someone walks on raw skin. A melon ripens under willow, and something drops from the sky. The last image is an animal's horn.",
+    "flow": "The hexagram follows [[Cutting Through|pair-guai]]. The open line that left at the top comes back at the bottom. All six places were firm for one step, and that fullness did not hold. The moment is very early: one line, the lowest place. What it turns into is shown by the calendar. After this month the open lines grow, one at a time, until the year turns again at [[Return|pair-fu]]. The first line's brake does not stop this process. It gives the process a pace.",
+    "inner": "A mind that is settled, clear, and all of one kind is met by something it did not invite: a desire, a doubt, a softness. The usual reactions are in the lines. One is to grab it, and one is to resent not having it. One is to start a fight over it, and one is to hold it off with horns. The fifth line does something else. It [[holds its own pattern within|han-zhang]], gives the soft thing cover, and lets what comes from the sky come. Nothing is expelled and nothing is chased.",
+    "relating": "The hexagram is about the newcomer, and about how a set group receives one. It is also where the tradition placed some of its fear of women. The [[later reading|tuan-two]] took a strong woman as a threat to order, and [[Legge|legge-gou]] passed that on. The text itself says less and sees more. It says the one who arrives is strong. It says do not rush to a permanent bond. It shows that [[nearness outweighs rank|who-meets]], and that a claim made from far away fails.",
+    "practice": "Do [[Notice the Arrival|try-meet]]. For one meeting today, use the second line's rule: let the thing be private first. Do not announce the new idea, the new friend, or the new plan to the guests yet. For one thing that seems owed and has not come, read the fourth line. Then see whether the fifth line's way is open: cover what is ripening, and wait."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "女壯，勿用取女",
+      "body": "Legge has 'a female who is bold and strong' and advises against marrying '(such) a female'. His frame is that of Cheng Yi and Zhu Xi: one dark line advancing on five bright ones, a warning to rulers and husbands. The reading does see the structure, and it sees that the line at the bottom has real power over the rest. It adds a moral ranking of the open and the firm that the two characters do not state, and it fixes a passing time into a kind of person."
+    },
+    {
+      "who": "shaughnessy",
+      "on": "the name 姤",
+      "body": "Work on the excavated manuscripts, such as Shaughnessy's, shows that the hexagram's name was not fixed in early copies. The Mawangdui silk text is reported to write it with the character for 'dog', a sound loan. This matters for the judgment. If the name was first of all a word for 'to meet', written in several ways, then the woman radical of the received form is a later choice of scribes, and it may have drawn the reading of the whole hexagram toward the marriage sentence."
+    },
+    {
+      "who": "redmond",
+      "on": "勿用取女",
+      "body": "Bronze Age readings, such as Redmond's and Rutt's, treat the judgment as a routine prognostication about a marriage, one of many in the Zhouyi, and they give close attention to what the text shows of women's lives in Zhou society. On this view 'strong' may be a plain description, or a reason an arranged match would not suit. These readings remove the later moral weight. They have less to say about the figure of one open line under five firm ones."
+    }
+  ],
+  "questions": [
+    {
+      "id": "meet-do-not-bind",
+      "claim": "What arrives by chance can be met fully without being bound into something permanent at once.",
+      "prompts": [
+        "Agree or disagree?",
+        "Where does your view come from: a meeting you held too fast, or one you let pass?",
+        "Hold the view of Cutting Through for a minute: decide now, in the open, and settle it. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "strength-of-the-one",
+      "claim": "The one who enters alone at the lowest place can be the strongest presence in the room.",
+      "prompts": [
+        "Do you agree?",
+        "When you were the newcomer, how did the group respond to you: grasping, blocking, horns?",
+        "Hold the opposite: strength belongs to the many and the established. What arises?",
+        "Whose strength do you find it hard to state as a plain fact?"
+      ]
+    }
+  ],
+  "chars": {
+    "遘": {
+      "senses": [
+        "to meet, to come upon"
+      ],
+      "parts": [
+        {
+          "c": "辶",
+          "m": "walking, movement"
+        },
+        {
+          "c": "冓",
+          "m": "sound; a framework of crossed timbers"
+        }
+      ],
+      "story": "This is the older written form of the hexagram name, as reported for early editions. The walking radical shows a meeting on the way. The sound part 冓 is also in 構 'to build' and 媾 'to wed', words for things that interlock. The received form 姤 replaces the road with a woman.",
+      "shuowen": "遇也。从辵冓聲。",
+      "shuowenEn": "To meet. From 'walking'; 冓 gives the sound."
+    },
+    "后": {
+      "senses": [
+        "sovereign, ruler",
+        "queen (later)",
+        "written for 後 'after' in simplified script"
+      ],
+      "parts": [
+        {
+          "c": "一",
+          "m": "one"
+        },
+        {
+          "c": "口",
+          "m": "mouth: the one who gives the word"
+        }
+      ],
+      "story": "The Shuowen explains the character as a person who issues commands, and its gloss uses nearly the same words as this hexagram's Great Image. The founders of the Xia are called 后 in old texts. The right half of the name 姤 is this character.",
+      "shuowen": "繼體君也。象人之形。施令以告四方",
+      "shuowenEn": "The lord who carries on the line. It shows the form of a person. He issues orders to announce to the four quarters."
+    },
+    "隕": {
+      "senses": [
+        "to fall from a height",
+        "a meteorite; to perish"
+      ],
+      "parts": [
+        {
+          "c": "阝",
+          "m": "mound, height"
+        },
+        {
+          "c": "員",
+          "m": "sound"
+        }
+      ],
+      "story": "The height radical on the left marks a fall from above. The Shuowen entry is notable because it cites the fifth line of this hexagram as its example. It is one of many places where Xu Shen, about 100 CE, quotes the Changes to show a word in use.",
+      "shuowen": "從高下也。从𨸏員聲。《易》曰：“有隕自天。”",
+      "shuowenEn": "To come down from a height. From 'mound'; 員 gives the sound. The Changes says: 'Something falls from the sky.'"
+    }
+  }
+}

@@ -1,0 +1,358 @@
+{
+  "n": 54,
+  "name": {
+    "zh": "歸妹",
+    "py": "guī mèi",
+    "en": "Marrying the Maiden",
+    "literal": "to send a younger sister, a young woman, to her marriage"
+  },
+  "title": "The Moon Almost Full",
+  "moment": "A young woman is sent into a household where the first place is already taken; feeling moves ahead of form, and the far end must be seen from the start.",
+  "judgment": {
+    "zh": "征凶，无攸利。",
+    "gloss": {
+      "0": "to march out, to set out on campaign",
+      "1": "out of accord",
+      "3": "no, without",
+      "4": "a place; that which",
+      "5": "fitting"
+    },
+    "rendering": [
+      "[[Marching out: out of accord.|hard-judgment]]",
+      "Nowhere that is fitting."
+    ]
+  },
+  "image": {
+    "zh": "澤上有雷，歸妹；君子以永終知敝。",
+    "rendering": [
+      "[[Thunder above the lake|thunder-lake]]: [[Marrying the Maiden|guimei-name]].",
+      "The cultivated one [[looks to the far end|far-end]],",
+      "and knows what wears out."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初九",
+      "zh": "歸妹以娣，跛能履，征吉。",
+      "gloss": {
+        "0": "to marry (of a woman); to send in marriage",
+        "1": "younger sister; a young woman",
+        "2": "as, by means of, with",
+        "3": "a younger sister who goes with the bride as a secondary wife",
+        "5": "lame",
+        "6": "able to",
+        "7": "to tread, to walk",
+        "9": "to march out",
+        "10": "in accord"
+      },
+      "rendering": [
+        "The maiden is married, [[as the younger co-wife|co-wife]].",
+        "[[Lame, and able to walk.|lame-one-eye]]",
+        "Marching out: in accord."
+      ],
+      "comment": "The firm line at the bottom. She enters the house in the second place, behind the bride. The line compares this to a lame leg that still walks. The whole judgment says that marching out is out of accord. This line alone says that it is in accord. A person who does not hold the first place and knows it can move, where the hexagram as a whole cannot. See [[what the lines favor|what-lines-favor]]."
+    },
+    {
+      "label": "九二",
+      "zh": "眇能視，利幽人之貞。",
+      "gloss": {
+        "0": "one eye small or dim",
+        "1": "able to",
+        "2": "to see, to look",
+        "4": "fitting",
+        "5": "dark, shaded, hidden",
+        "6": "person",
+        "8": "to hold steady"
+      },
+      "rendering": [
+        "[[One eye dim, and able to see.|lame-one-eye]]",
+        "Fitting: the holding steady",
+        "of [[one who lives in the shade|shade-person]]."
+      ],
+      "comment": "The firm line in the center of the lower trigram. The sight is partial, and it is still sight. The line does not ask this person to come out into the light, or to pretend to two good eyes. It says that a hidden life, kept steadily, is fitting here. The Small Image says that the constant way has not changed. [[Some copies write one word of this line differently.|missing-neng]]"
+    },
+    {
+      "label": "六三",
+      "zh": "歸妹以須，反歸以娣。",
+      "gloss": {
+        "0": "to marry",
+        "1": "the maiden",
+        "3": "to wait; or a word for a woman of low rank",
+        "5": "to turn back",
+        "8": "the younger co-wife"
+      },
+      "rendering": [
+        "The maiden is married, [[and waits|wait-or-maid]].",
+        "She turns back,",
+        "and is married as the younger co-wife."
+      ],
+      "comment": "The open line at the top of the lower trigram, an open line in a firm place. The first arrangement does not hold, and the Small Image says that it does not fit. She goes back and comes again in the second place. The line gives no verdict of accord or fault. It reports a reversal, and it leaves open if the second arrangement is a loss or a way through."
+    },
+    {
+      "label": "九四",
+      "zh": "歸妹愆期，遲歸有時。",
+      "gloss": {
+        "0": "to marry",
+        "2": "to overstep, to miss",
+        "3": "a set date, an appointed time",
+        "5": "late, slow",
+        "7": "to have",
+        "8": "time, season"
+      },
+      "rendering": [
+        "The maiden's marriage [[passes its set date|past-date]].",
+        "A late marriage",
+        "has its time."
+      ],
+      "comment": "The firm line at the base of the upper trigram. The date goes by, and there is no wedding. The line does not call this a failure. It says that a late marriage has a time of its own. The Small Image reads a will in the delay: 有待而行, \"there is something to wait for, and then one goes\". This is the one line in the hexagram where the maiden appears to choose."
+    },
+    {
+      "label": "六五",
+      "zh": "帝乙歸妹，其君之袂，不如其娣之袂良，月幾望，吉。",
+      "gloss": {
+        "0": "the high lord; a title of Shang kings",
+        "1": "Yi, a day-name",
+        "6": "the lord; here the lady, the chief bride",
+        "8": "sleeve",
+        "10": "not",
+        "11": "to equal, to be like",
+        "16": "fine, good",
+        "18": "the moon",
+        "19": "almost",
+        "20": "the full moon",
+        "22": "in accord"
+      },
+      "rendering": [
+        "[[Di Yi gives the maiden in marriage.|di-yi]]",
+        "The [[sleeves of the lady|sleeves]]",
+        "are not as fine as the sleeves of her younger co-wife.",
+        "[[The moon is almost full.|moon]]",
+        "In accord."
+      ],
+      "comment": "The open line in the center of the upper trigram. A king gives a daughter or a sister in marriage, and her dress is plainer than the dress of the woman who follows her. The line looks at the sleeves and makes no rule from them. It adds a moon that is not yet full. The fullness that is almost reached is the accord. A full moon has only one way to go."
+    },
+    {
+      "label": "上六",
+      "zh": "女承筐无實，士刲羊无血，无攸利。",
+      "gloss": {
+        "0": "the woman",
+        "1": "to hold up, to present",
+        "2": "a basket",
+        "4": "fruit; content; what is real",
+        "6": "the young man, the gentleman",
+        "7": "to stab, to cut",
+        "8": "a sheep",
+        "10": "blood",
+        "13": "a place; that which",
+        "14": "fitting"
+      },
+      "rendering": [
+        "The woman holds up a basket: [[nothing in it|empty-rite]].",
+        "The man stabs a sheep: no blood.",
+        "Nowhere that is fitting."
+      ],
+      "comment": "The open line at the top. Both partners make the gestures of an offering, and both gestures are empty. The line does not blame the woman or the man. It gives each of them one clause of the same length. The form is complete and nothing is in it. The last words repeat the judgment. The end that the Great Image asked about is shown here."
+    }
+  ],
+  "notes": {
+    "guimei-name": {
+      "kind": "gap",
+      "title": "歸妹: Who Is the Subject?",
+      "body": "歸 is \"to go to one's home\", and of a woman \"to marry\". 妹 is a younger sister, and by extension a young woman. The two words can be read \"the maiden marries\" or \"to marry off the maiden\", with a family or a king as the one who sends her. Line five has the second grammar: a king gives her. So the name holds a question that the hexagram does not close: does she go, or is she sent? Our name keeps the verb transitive. Our lines keep her as the grammatical subject where the Chinese allows it."
+    },
+    "hard-judgment": {
+      "kind": "gap",
+      "title": "One of the Hardest Judgments",
+      "body": "The judgment is six characters, and it has no \"flowing through\" and no \"holding steady\". It names one act, 征, a march or an expedition, and calls it out of accord. It does not say that the maiden is at fault, or that the marriage is. The Tuan gives reasons from the lines: 位不當也, \"the places do not fit\", and 柔乘剛也, \"open lines ride on firm lines\". Those are Ten Wings reasons. In the Zhouyi layer, the verdict is on forward action in this moment. Several of the lines then find an accord inside it."
+    },
+    "great-meaning": {
+      "kind": "wings",
+      "title": "The Tuan Praises What the Judgment Warns Of",
+      "body": "The Tuan begins: 歸妹，天地之大義也。天地不交，而萬物不興。歸妹，人之終始也. \"Marrying the maiden is the great meaning of sky and earth. If sky and earth do not meet, the ten thousand things do not arise. Marrying the maiden is the end and the beginning of people.\" So the commentary sets the highest praise over the harshest judgment. The two layers do not agree in tone, and we do not make them agree. The union is the source of life, and the moment is not one for a march."
+    },
+    "thunder-lake": {
+      "kind": "image",
+      "title": "Thunder Over the Lake",
+      "body": "The lower trigram is 兌: the lake, joy, and in the 說卦 the youngest daughter. The upper trigram is 震: thunder, movement, the eldest son. The Tuan says 說以動: \"joy, and so movement\". Feeling leads and action follows it. In hexagram 53 stillness was below and gentle entering above. Here the order of cause is turned round. The image itself is plain weather: thunder passes over water, and the surface of the lake shakes after it."
+    },
+    "far-end": {
+      "kind": "wings",
+      "title": "To See the End From the Start",
+      "body": "永終知敝 is the Great Image. 永 is long, lasting. 終 is the end. 敝 is what is worn, torn, or spoiled. 君子, the cultivated one, was first a ruler's son and later any person of cultivation. The sentence can be read: \"makes the end last, and knows what wears out\". Or: \"from the far end, knows the flaw\". Both readings ask for a long view at the moment when feeling is strongest. The Ten Wings do not say that the feeling is wrong. They say that a bond has a time-line, and that a wise person looks along it."
+    },
+    "co-wife": {
+      "kind": "history",
+      "title": "娣: The Younger Sister Who Goes With the Bride",
+      "body": "Among Zhou nobles, a bride of high rank was accompanied by younger sisters or nieces from her own house, who became secondary wives of the same husband. Later ritual texts describe this custom and its terms. 娣 is the younger sister in that role. The Shuowen defines 娣 simply as \"a younger sister\". The custom tied two ruling houses with several bonds at once. The lines report it and its ranks as facts of their world. This translation does not present that order as a model.",
+      "src": [
+        "Shuowen Jiezi, 女部"
+      ]
+    },
+    "lame-one-eye": {
+      "kind": "wordplay",
+      "title": "The Lame and the One-Eyed, Again",
+      "body": "The lame leg that can walk and the dim eye that can see appear together in hexagram 10 履, in the third line: 眇能視，跛能履. There the pair steps on the tail of a tiger and is bitten: out of accord. Here the two images are divided between lines one and two, and both are favorable. The same limited power has opposite results. In hexagram 10 it overreaches. Here it knows its measure and acts inside it."
+    },
+    "missing-neng": {
+      "kind": "variant",
+      "title": "眇能視: able to see",
+      "body": "The line reads 眇能視, \"one eye dim, and able to see\", which matches 跛能履 in line one and the same phrase in hexagram 10. Some copies write 而 for 能: \"one eye dim, and yet it sees\". Legge translates \"blind of one eye, and yet able to see\". Both forms keep the point of the line: the sight is partial, and it is still sight."
+    },
+    "shade-person": {
+      "kind": "gap",
+      "title": "幽人: One Who Lives in the Shade",
+      "body": "幽 is dark, deep, shaded, out of sight. 幽人 is a person who lives apart: by choice as a recluse, or by force as a prisoner. The same words are in hexagram 10, second line: 幽人貞吉. [[Legge|legge-ancillary]] makes the person \"a solitary widow\", which the Chinese does not say. In a hexagram about a woman in a second place, the phrase may mean a wife who is not seen at the front of the house. The line calls her steadiness fitting."
+    },
+    "wait-or-maid": {
+      "kind": "variant",
+      "title": "須: To Wait, or a Woman of Low Rank",
+      "body": "須 is disputed. Its basic sense, by the Shuowen, is the beard, and it is borrowed for \"to wait\" and \"must\". So one reading is: the maiden is to be married and has to wait. Old commentators also read it as a word for a woman of low standing, and the Mawangdui manuscript is reported to write a character with the woman sign here. Then the line says: she is sent as a servant, and returns as a co-wife. Legge has \"in a mean position\". We translate \"wait\" and note the other reading."
+    },
+    "past-date": {
+      "kind": "gap",
+      "title": "愆期: Past the Date",
+      "body": "愆 is to exceed, to miss, to be at fault with respect to a limit. 期 is an agreed date. The same two words are in Ode 58 of the Book of Odes (氓), where a woman says to her suitor: 匪我愆期，子無良媒. \"It is not I who put off the date; you have no good go-between.\" In the ode, the delay is a matter of correct form, and the story ends badly after a hasty union. This line may draw on the same language of courtship."
+    },
+    "di-yi": {
+      "kind": "history",
+      "title": "Di Yi Gives a Bride",
+      "body": "帝乙 is the name of the next-to-last king of the Shang. The same four characters, 帝乙歸妹, are in hexagram 11, fifth line. In 1929 the historian Gu Jiegang proposed that the lines remember a real event: a Shang king gave a woman of his house in marriage to the Zhou leader who was later called King Wen. An ode about King Wen's wedding (Ode 236) speaks of a daughter of a great state. Many scholars accept the link. It is not proved. The line shows that the Zhouyi holds memories from before the conquest."
+    },
+    "sleeves": {
+      "kind": "image",
+      "title": "The Sleeves",
+      "body": "君 is \"lord\", and here it is the chief bride, the lady of the house. 袂 is the sleeve, the showy part of a ceremonial robe. Her sleeves are not as fine as the sleeves of the 娣 who follows her. The commentary tradition reads this as the modesty of a princess who marries below her rank. Some Bronze Age readings take it as a sign that the second woman is in fact preferred. The line only states the comparison. The rank and the fineness are not in the same person."
+    },
+    "moon": {
+      "kind": "wordplay",
+      "title": "The Moon Almost Full",
+      "body": "月幾望 comes three times in the Zhouyi: here, in hexagram 9 at the top line, and in hexagram 61 at the fourth line. 望 is the full moon, the fifteenth night. 幾 is \"nearly\". Some manuscripts and editions are reported to read 既望, \"already full\", in one or more of these places. The moon is a common image of the open, receiving side that takes its light from the sun. The line gives the accord to the night before fullness. After the full moon comes the waning."
+    },
+    "empty-rite": {
+      "kind": "history",
+      "title": "A Basket and a Sheep",
+      "body": "The scene is commonly explained as an offering in the ancestral temple, in which a wife presents a basket of grain or fruit and a husband kills the victim. Legge's notes refer to two odes for the two acts. Here the basket has no 實, no fruit or content, and the sheep gives no blood. An offering without blood is not an offering. The line can be an omen about a betrothal that fails. It can also be a picture of a marriage that keeps its ceremonies after its life is gone."
+    },
+    "what-lines-favor": {
+      "kind": "position",
+      "title": "What the Lines Favor",
+      "body": "The verdicts in this hexagram do not follow rank. The two lines with 吉, \"in accord\", are line one, the younger co-wife, and line five, where the lady's sleeves are the plainer ones. The top line, with the full form of the rite, is the one with nothing in it. The Tuan explains the judgment by \"wrong\" places: in lines two to five, each firm line is in an even place and each open line is in an odd place. That is the later system. The line texts give accord to the one who is not full and not first."
+    },
+    "pair-gradual": {
+      "kind": "pair",
+      "title": "The Sudden Marriage and the Slow One",
+      "body": "Hexagram 53 漸, Gradual Advance, is this hexagram turned upside down, and it is also its opposite, line for line. There: 女歸吉, \"a woman goes to her new home: in accord\". Here: \"marching out: out of accord\". The 雜卦 says 歸妹，女之終也, \"the end of a woman\", which is commonly explained as her arrival at her final home. The commentary tradition ranks the pair as right order and wrong order. But the 序卦 joins them: an advance must have a place to arrive. Form without feeling ends as the empty basket. Feeling without form ends there too. Each hexagram is the inside of the other."
+    },
+    "legge-ancillary": {
+      "kind": "legge",
+      "title": "Legge's Ranks",
+      "body": "Legge writes that the younger sister is \"married off in a position ancillary to the real wife\", and in line three \"in a mean position\". For 幽人 he gives \"a solitary widow\". For the judgment: \"action will be evil, and in no wise advantageous\". These choices bring in a Victorian scale of the real wife, the mean place, and evil. The Chinese words are 娣, 須, 幽人, and 凶. Not one of the four is a moral word. His notes on the last line are careful about the rite."
+    }
+  },
+  "lenses": {
+    "ground": "A noble house sends a young woman to be married. In four lines she is named with her place: as the younger co-wife, as one who waits, as one whose date has passed, as the lady whose sleeves are plain. Around her are a lame walker, a dim eye, a king of the Shang, a moon, a basket, and a sheep. The lines are a set of marriage omens from the Western Zhou. See [[the custom of the co-wife|co-wife]] and [[Di Yi|di-yi]].",
+    "flow": "The moment follows Gradual Advance and reverses it. There each step waited for its place. Here joy moves first and the movement follows, as [[thunder shakes the lake|thunder-lake]]. So the hexagram begins at the point where a slow way would end: the arrival. The lines then ask what an arrival is worth. The 序卦 says that one who finds a home grows great, and so Abundance comes next. See [[the pair|pair-gradual]].",
+    "inner": "The second place is hard for the part of a person that needs to be first. The lines keep finding accord in exactly that place: the lame walk, the dim sight, the shaded life, the plain sleeves, the moon before it is full. A contemplative reading does not take this as a rule to be humble. It sees that what is not full can still receive. The top line shows the reverse: the complete form, and nothing in it. See [[what the lines favor|what-lines-favor]].",
+    "relating": "Many people enter a house, a team, or a family where the main place is taken: a second marriage, a step-parent, a new hire under an old favorite. The hexagram speaks from inside that position, and it does not say that the position is just. It says that a march for the first place is out of accord, and that there is real power in the second. It also says, with [[the Tuan|great-meaning]], that the union is the root of life. A fair reading keeps the women of the text in view as persons. They are not symbols of a \"lower\" principle.",
+    "practice": "Find one place in your life where you are not first: in a family, at work, in a friendship. Today, do one thing from that place without trying to change the order. Walk as the lame one walks, inside your real range. In the evening, ask the question of the Great Image: where does this bond go in ten years, and [[what part of it wears out|far-end]]?"
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "歸妹以娣",
+      "body": "Legge renders the first line with the phrase \"married off in a position ancillary to the real wife\". He explains the custom correctly in his notes. But his English ranks the women as real and ancillary, and the Chinese has one word, 娣, a kinship term. His judgment calls action \"evil\". Legge follows the Song view that this hexagram shows an improper union. That view is old and Chinese. The line texts, with their two verdicts of accord for the secondary wife, do not fully support it."
+    },
+    {
+      "who": "wilhelm",
+      "on": "歸妹",
+      "body": "The name commonly cited from the Wilhelm and Baynes version turns the two characters into a figure, the young woman who marries. The reading follows the Tuan and the Song commentary: a relation that begins from inclination and not from formal right, and so needs tact and a long view. It is humane within its frame. It tends to make the maiden a type and her low place natural, where the text shows several different women in different cases."
+    },
+    {
+      "who": "redmond",
+      "on": "帝乙歸妹",
+      "body": "Bronze Age readings that attend to the social world of the text, such as Redmond's, take the hexagram as evidence for Western Zhou marriage among nobles: brides sent between houses, sisters who go with them, and the rites of the ancestral temple. Such readings follow the link of line five to a Shang king. They show the women as historical persons in a system of alliance. They leave aside the later cosmology, in which the marriage stands for the meeting of sky and earth."
+    }
+  ],
+  "questions": [
+    {
+      "id": "second-place",
+      "claim": "There is more room to act well from the second place than in a fight for the first.",
+      "prompts": [
+        "Agree or disagree?",
+        "Where does this view come from: your wisdom, or your fear to claim a place?",
+        "Hold the opposite view for a minute: nobody should accept a second place, and the order itself must change. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "feeling-first",
+      "claim": "A bond that begins from feeling alone must see its own end from the start, or it becomes an empty basket.",
+      "prompts": [
+        "Agree or disagree?",
+        "Hold the view of Gradual Advance for a minute: only form built by stages can carry feeling. What arises?",
+        "Which have you trusted more in your life, the feeling or the form?",
+        "What rite do you still perform that has nothing in it?"
+      ]
+    }
+  ],
+  "chars": {
+    "妹": {
+      "senses": [
+        "a younger sister",
+        "a young woman, a maiden"
+      ],
+      "parts": [
+        {
+          "c": "女",
+          "m": "woman"
+        },
+        {
+          "c": "未",
+          "m": "sound; also \"not yet\""
+        }
+      ],
+      "story": "The Shuowen defines 妹 as a younger sister and gives 未 as the sound part. 未 alone means \"not yet\", and it is the word in the name of the last hexagram, 未濟, Not Yet Across. Readers have long heard that sense inside 妹: the woman who is not yet grown, not yet settled. This is a reader's echo and not the dictionary's etymology. In this hexagram she is defined by a relation, the younger one, and by a movement, 歸.",
+      "shuowen": "女弟也。从女未聲。",
+      "shuowenEn": "A female younger sibling. From 女, with 未 as the sound."
+    },
+    "娣": {
+      "senses": [
+        "a younger sister",
+        "a younger sister who accompanies a bride as a secondary wife",
+        "the wife of a husband's younger brother (later)"
+      ],
+      "parts": [
+        {
+          "c": "女",
+          "m": "woman"
+        },
+        {
+          "c": "弟",
+          "m": "younger brother; also the sound"
+        }
+      ],
+      "story": "The Shuowen gives 娣 the same definition as 妹, \"a female younger sibling\", and says that 弟 is both a meaning part and the sound. The word is built as \"woman\" plus \"younger brother\": a younger one in the female line. In the ritual texts it becomes a term of rank inside a marriage. Three of the six lines use the word. The hexagram looks at a household from the place of the one who came second.",
+      "shuowen": "女弟也。从女从弟，弟亦聲。",
+      "shuowenEn": "A female younger sibling. From 女 and from 弟; 弟 is also the sound."
+    },
+    "眇": {
+      "senses": [
+        "one eye small or weak",
+        "tiny, fine, subtle"
+      ],
+      "parts": [
+        {
+          "c": "目",
+          "m": "eye"
+        },
+        {
+          "c": "少",
+          "m": "few, small; also the sound"
+        }
+      ],
+      "story": "The Shuowen says \"one eye is small\". The character is an eye with the word for \"little\". The word does not mean blind. It means sight that is reduced on one side, so depth is hard to judge. From this come the later senses \"minute\" and \"subtle\": things that a person must narrow the eyes to see. The second line gives this partial sight to a person who lives out of view, and finds it sufficient.",
+      "shuowen": "一目小也。从目从少，少亦聲。",
+      "shuowenEn": "One eye is small. From 目 and from 少; 少 is also the sound."
+    }
+  }
+}

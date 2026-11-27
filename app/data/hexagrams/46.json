@@ -1,0 +1,358 @@
+{
+  "n": 46,
+  "name": {
+    "zh": "升",
+    "py": "shēng",
+    "en": "Rising",
+    "literal": "to go up, to climb; a measure of grain"
+  },
+  "title": "Wood Grows Within the Earth",
+  "moment": "The time when what has gathered begins to go up, step by step and unhindered, as a seedling pushes through yielding soil.",
+  "judgment": {
+    "zh": "元亨，用見大人，勿恤，南征吉。",
+    "gloss": {
+      "0": "source; great",
+      "1": "flowing through; offering",
+      "3": "to use",
+      "4": "to see, to meet",
+      "5": "great",
+      "6": "person",
+      "8": "do not",
+      "9": "to worry, to grieve",
+      "11": "south",
+      "12": "to march, to campaign",
+      "13": "in accord"
+    },
+    "rendering": [
+      "[[At the source, flowing through|yuan-heng]].",
+      "[[Of use for seeing the great person|yong-jian]].",
+      "Do not worry.",
+      "[[Marching south|nan-zheng]]: in accord."
+    ]
+  },
+  "image": {
+    "zh": "地中生木，升；君子以順德，積小以高大。",
+    "rendering": [
+      "[[Within the earth, wood grows|wood-earth]]: Rising.",
+      "The cultivated one, by this,",
+      "follows the grain of inner power,",
+      "and [[heaps up the small into the high and great|ji-xiao]]."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初六",
+      "zh": "允升，大吉。",
+      "gloss": {
+        "0": "trust, assent; truly",
+        "1": "to rise",
+        "3": "great",
+        "4": "in accord"
+      },
+      "rendering": [
+        "[[Rising, in trust|yun]].",
+        "Greatly in accord."
+      ],
+      "comment": "An open line at the beginning, the root of the wood trigram. It has no formal partner, since the fourth line is open too. It has something nearer: two firm lines directly above it, which are rising and take it with them. The 小象 says 上合志也, 'it joins its aim with those above'. The root does not push the tree up. It agrees with the growth, and that agreement is the whole of its act."
+    },
+    {
+      "label": "九二",
+      "zh": "孚乃利用禴，无咎。",
+      "gloss": {
+        "0": "trust",
+        "1": "then",
+        "2": "fitting",
+        "3": "to use",
+        "4": "the simple seasonal offering",
+        "7": "fault"
+      },
+      "rendering": [
+        "With trust, it is fitting to use [[the summer offering|yue]].",
+        "No fault."
+      ],
+      "comment": "A firm line in an open place, at the center of the lower trigram. It answers the open fifth line, which is the top of the steps. The sentence is the same as in the second line of [[Gathering|pair-cui]]. There an open line was drawn to a firm center. Here a firm line rises toward an open one. In both, the plain offering is enough because trust is present. The 小象 adds: 有喜也, 'there is joy'."
+    },
+    {
+      "label": "九三",
+      "zh": "升虛邑。",
+      "gloss": {
+        "0": "to rise, to go up into",
+        "1": "empty; a great mound",
+        "2": "city, settlement"
+      },
+      "rendering": [
+        "Rising into [[an empty city|xu-yi]]."
+      ],
+      "comment": "A firm line in a firm place, at the top of the lower trigram. Above it are the three open lines of the earth, and nothing stands in its way. The line has no verdict at all. The text says neither 'in accord' nor 'out of accord'. The 小象 says only 无所疑也, 'there is nothing to doubt'. The ease is complete. Whether an unopposed entry is a gain is left for the one who enters to find out."
+    },
+    {
+      "label": "六四",
+      "zh": "王用亨于岐山，吉无咎。",
+      "gloss": {
+        "0": "king",
+        "1": "to use; to make (an offering)",
+        "2": "to offer (= 享)",
+        "3": "at, on",
+        "4": "Qi (a mountain)",
+        "5": "mountain",
+        "7": "in accord",
+        "9": "fault"
+      },
+      "rendering": [
+        "The king makes offering at [[Mount Qi|qishan]].",
+        "In accord.",
+        "No fault."
+      ],
+      "comment": "An open line in an open place, at the bottom of the upper trigram, next below the ruler's place. The rising pauses here for a rite. A mountain is height already there, and the king goes up it to give. The 小象 calls this 順事, 'service that goes along'. In the middle of a climb, the line turns the climb into an offering. Nothing is taken at this height."
+    },
+    {
+      "label": "六五",
+      "zh": "貞吉，升階。",
+      "gloss": {
+        "0": "hold steady",
+        "1": "in accord",
+        "3": "to rise",
+        "4": "steps, a stair"
+      },
+      "rendering": [
+        "Holding steady: in accord.",
+        "Rising [[by the steps|jie]]."
+      ],
+      "comment": "An open line in a firm place, at the center of the upper trigram. This is the ruler's place, and an open line holds it. It answers the firm second line below. The image is a stair to a hall, where each step is the same height. The steadiness is named before the rising. The 小象 says 大得志也, 'the aim is greatly gained'. The highest seat in this hexagram is reached by the most ordinary kind of climbing."
+    },
+    {
+      "label": "上六",
+      "zh": "冥升，利于不息之貞。",
+      "gloss": {
+        "0": "dark, dim, unseeing",
+        "1": "to rise",
+        "3": "fitting",
+        "4": "in, for",
+        "5": "not",
+        "6": "to rest, to cease; to breathe",
+        "8": "steadiness; a divining"
+      },
+      "rendering": [
+        "[[Rising in the dark|ming]].",
+        "Fitting: [[a steadiness that does not rest|bu-xi]]."
+      ],
+      "comment": "An open line at the top, in its correct place. There are no more steps, and the rising goes on anyway, without sight. The text gives no blame. It says what fits such a moment: steadiness that does not stop. The 小象 is cooler: 消不富也, 'it wanes, and there is no wealth in it'. Growth past the top spends what was stored. This is the hinge to [[the next hexagram|sheng-kun]], where the climber is hemmed in."
+    }
+  ],
+  "notes": {
+    "sheng-name": {
+      "kind": "etymology",
+      "title": "升: a measure, and to rise",
+      "body": "The Shuowen explains 升 as a measure of volume, 十龠也, 'ten flutes-full', and says the form is a picture of the measuring scoop. The sense 'to go up' is commonly explained as a borrowed use of the same sound, and later scribes wrote 昇 and 陞 to keep the senses apart. The Mawangdui silk manuscript is reported to name this hexagram 登, 'to climb, to mount'. A reader of Chinese may still hear grain being measured out in the name: a rising that is counted scoop by scoop.",
+      "src": [
+        "Shuowen, 升"
+      ]
+    },
+    "yuan-heng": {
+      "kind": "gap",
+      "title": "元亨: at the source, flowing through",
+      "body": "元 is the head, the origin. 亨 was one word with 享, 'to make an offering, to be received'. The offering reaches its goal, and so things go through. Legge writes 'great progress and success'. We keep the two words apart: the source, and the flowing. The judgment here stops after these two. The formula's other half, 利貞, is absent, and 貞 comes only in lines five and six. The 彖 calls the time 大亨, 'greatly flowing'. Rising starts with the flow, and the holding steady comes later."
+    },
+    "yong-jian": {
+      "kind": "gap",
+      "title": "用見大人: of use for seeing the great person",
+      "body": "The usual phrase in the Zhouyi is 利見大人, 'fitting to see the great person'. This judgment has 用, 'to use', in place of 利. It is the only judgment with this wording. The sense is commonly taken as 'make use of this time to go and see'. We keep the received 用 and do not make it a command: the Chinese has no 'do' here. The 大人 is a person of weight, of any gender, whom one goes up to meet. The next words are a direct instruction in the Chinese: 勿恤, do not worry."
+    },
+    "nan-zheng": {
+      "kind": "history",
+      "title": "南征: marching south",
+      "body": "征 is a military expedition. The Zhou heartland lay in the Wei valley, and several Western Zhou kings campaigned toward the south, as bronze inscriptions and later histories record. So 南征 may recall a real direction of royal war. Commentators add other senses. The south is the side of the sun, and a ruler faces south. In the later trigram compass the lower trigram 巽 stands in the southeast and the upper trigram 坤 in the southwest. The 彖 says only 志行也, 'the aim moves'. The south is the direction in which this growth has room."
+    },
+    "wood-earth": {
+      "kind": "image",
+      "title": "Wood Within the Earth",
+      "body": "The lower trigram is 巽, which is wind and also wood. The upper trigram is 坤, the earth. A seed is under the soil and grows upward through it. The earth does not resist. It gives way and feeds the root at the same time. The 彖 names the two qualities: 巽而順, 'entering and yielding'. So the rising in this hexagram is not a conquest of anything. The thing that rises and the thing it rises through are both soft, and neither could act alone."
+    },
+    "ji-xiao": {
+      "kind": "wings",
+      "title": "順德，積小以高大",
+      "body": "This is the Great Image, a Ten Wings text. 順德 is 'to go along with 德', the inner power or character. Some editions are reported to read 慎德, 'to be careful of 德'. 積小以高大 is 'to pile up the small and so reach the high and great'. A tree adds one thin ring each year. The Wings take the growth of wood as a model for the growth of a person. The image has no leap in it. The same thought is behind the steps of line five."
+    },
+    "yun": {
+      "kind": "etymology",
+      "title": "允: in trust",
+      "body": "允 is glossed in the Shuowen with one word, 信也: 'trust, good faith'. In the oldest documents it also works as an adverb, 'truly, indeed'. So 允升 can be 'truly rising', 'rising with assent', or 'trusted, and so rising'. Legge takes the trust as coming from above: 'with the welcome (of those above him)'. We write 'rising, in trust' and do not say whose trust. It is a different word from 孚 in line two. 允 is nearer to consent, and 孚 is nearer to a bond.",
+      "src": [
+        "Shuowen, 允"
+      ]
+    },
+    "yue": {
+      "kind": "history",
+      "title": "禴: the plain seasonal offering",
+      "body": "禴 is one of the seasonal offerings to the ancestors, set by different early sources in summer or in spring. All describe it as a modest rite, without large animals. The sentence 孚乃利用禴 stands here and at the second line of 萃 (45). The two hexagrams are one figure turned over, and the two second lines share their words. In 既濟 (63) the fifth line says that a neighbor's slaughtered ox is not equal to the other neighbor's 禴. The book returns three times to this small rite."
+    },
+    "xu-yi": {
+      "kind": "gap",
+      "title": "虛邑: an empty city, or a city on a mound",
+      "body": "虛 in later Chinese is 'empty, hollow'. The Shuowen gives an older sense, 大丘也, 'a great mound', and the word is also written 墟, the site of an old or ruined town. So 升虛邑 can be 'going up into an empty city' or 'climbing to the city on the hill'. On the first reading, the line enters where no one resists. On the second, it is a plain ascent to a settlement on high ground. We give the first and note the second. The text gives no verdict with either.",
+      "src": [
+        "Shuowen, 虛"
+      ]
+    },
+    "qishan": {
+      "kind": "history",
+      "title": "Mount Qi",
+      "body": "岐山 is the mountain in the west, in modern Shaanxi, below which the Zhou people settled before the conquest of Shang. It was their home ground and a place of offering. The line reads 王用亨于岐山, and the 小象 quotes it so. Some copies write 享 here. 亨 is the same word as 享, 'to make an offering'. The top line of 隨 (17) has the same sentence with 'the western mountain'. Legge supplies a subject who is 'employed by the king'."
+    },
+    "jie": {
+      "kind": "image",
+      "title": "The Steps",
+      "body": "階 is a flight of steps to a raised hall. The Shuowen glosses it with 陛, the stair of a palace. Zhou halls stood on platforms of pounded earth. A guest went up the western steps and the host the eastern ones, one step at a time, with both feet brought together on each step. So 升階 is a slow and formal ascent. Nothing is skipped. It is the Great Image's 'heaping up the small' shown as architecture. The line sets 'holding steady' in front of the climbing."
+    },
+    "ming": {
+      "kind": "gap",
+      "title": "冥升: rising in the dark",
+      "body": "冥 is dark, dim, and so unseeing. The Shuowen glosses it 幽也, 'obscure'. The word stands at one other top line in the book: 冥豫 in 豫 (16), 'delight in the dark'. In both places a movement that suited the hexagram continues past its end, with eyes closed. Legge has 'advancing upwards blindly'. A kinder reading is possible: to rise at night, when nothing can be seen and the work goes on. We write 'in the dark', which holds both. The verdict is 'fitting', with a condition."
+    },
+    "bu-xi": {
+      "kind": "gap",
+      "title": "不息之貞: steadiness without rest",
+      "body": "息 is to rest and to cease. It also means to breathe, and in some texts to grow. 不息之貞 is 'a steadiness that does not cease', or in the older sense of 貞, 'a divining that is not ended'. The Great Image of 乾 (1) uses the same two words: 自強不息, 'strengthening oneself without cease'. Here they belong to an open line. The sentence can be read as praise of effort. It can also be read as the one safe use of blind rising: let only the steadiness continue, and let the climbing stop."
+    },
+    "no-warning": {
+      "kind": "position",
+      "title": "A Hexagram Without a Warning",
+      "body": "No line of this hexagram has 凶, 悔, 吝, or 厲. That is uncommon in the book. The structure explains the ease. The two firm lines, second and third, are below, and three open lines lie above them like loose soil. Lines two and five answer, and so do three and six. The 彖 says 柔以時升, 'the open rises by the time'. The only shadow is at the top. The absence of warnings is itself worth noting. Easy ascent gives no signal when it has gone far enough."
+    },
+    "pair-cui": {
+      "kind": "pair",
+      "title": "升 and 萃: Rising and Gathering",
+      "body": "Turn this hexagram over and it is 萃 (45), Gathering: a lake on the earth. The 雜卦 says 萃聚而升不來也, 'Gathering collects, and Rising does not come back'. Gathering moves toward a center. Rising moves up and out of sight. The 序卦 puts them in order: 聚而上者謂之升, 'what has gathered and goes up is called Rising'. Each needs the other. Height with no gathered mass under it is the top line here. A mass that never rises is a lake that goes stale. The second lines of both share one sentence."
+    },
+    "pair-wuwang": {
+      "kind": "pair",
+      "title": "升 and 无妄: effort and no design",
+      "body": "Change every line and this hexagram becomes 无妄 (25), Without Falsehood: thunder moving under the sky. 升 is slow growth with an aim, built up from small things. 无妄 is action that comes all at once and has no plan in it, and its lines warn against going somewhere on purpose. The two are complements. A life that only accumulates is closed to what arrives undesigned. A life with no steps has nothing for the sudden moment to move. The Changes holds both and ranks neither."
+    },
+    "tuan-shi": {
+      "kind": "wings",
+      "title": "柔以時升: the open rises by the time",
+      "body": "The 彖 begins 柔以時升: 'the open, by the time, rises'. This is unusual. In most hexagrams the Wings speak of the firm as the side that advances. Here the rising belongs to the open lines, which fill the upper trigram, and to the soft wood. The word 時, 'time, season', is the key. Wood grows in its season and not by will. The 彖 continues 巽而順，剛中而應: 'entering and yielding; the firm is central and is answered'. The firm second line gives the push, and the open fifth line gives the room."
+    },
+    "sheng-kun": {
+      "kind": "pair",
+      "title": "Rising That Does Not Stop",
+      "body": "The 序卦 gives the next turn: 升而不已必困, 'rising that does not stop must come to be hemmed in'. So 困 (47) follows, a lake with no water. Rising and exhaustion are a pair in time, as gathering and rising are. The top line here already shows the change: the climb goes on in the dark and, as the 小象 says, it wanes. This is not a penalty for ambition. A tree has a height, and a stair has a top step. Past that point the same movement has a different name."
+    },
+    "legge-sheng": {
+      "kind": "legge",
+      "title": "Legge's Officer on the Way Up",
+      "body": "Legge reads the hexagram as the career of a good officer. His first line advances 'with the welcome (of those above him)'. His fourth is 'employed by the king to present his offerings'. His fifth 'ascends the stairs (with all due ceremony)'. The brackets build a court around each line. This is the Song reading, and it fits the stair and the king. The older images are plainer and larger: a seedling, an open town, a mountain rite. Legge's 'advancing upwards blindly' at the top makes a moral fault of what the text calls dark."
+    },
+    "try-step": {
+      "kind": "practice",
+      "title": "One Step, Both Feet",
+      "body": "Choose one thing that is growing: a skill, a savings, a piece of work, a recovery. Today add one small unit to it and stop. Do it as a guest climbed a Zhou stair: one step, then both feet together on that step, before the next. Do not look up to see how far the top is. Tomorrow, the same. At the end of a week, ask the top line's question: is there still a step under the foot, or has the climbing gone on in the dark?"
+    }
+  },
+  "lenses": {
+    "ground": "[[The name|sheng-name]] is a grain scoop borrowed for 'going up'. The judgment is brisk. Things flow from the source, a visit to a person of weight is in season, there is no cause for worry, and a march to the south is in accord. The lines are a climb through real places. There is a rite with a plain offering, an open town, the king's offering on the home mountain of the Zhou, and the steps of a hall. At the end the going up continues at night. [[Legge|legge-sheng]] makes of these a career.",
+    "flow": "The 序卦 says that what has gathered and goes up is called Rising. So the moment grows out of [[Gathering|pair-cui]]: the mass is there, and now it moves upward. Inside the hexagram the movement is from root to stair. Trust comes at the base, then an offering, then free passage, a pause for a rite, and the steps. Then the top is passed. [[What comes next is being hemmed in|sheng-kun]]. The rise is one half of a wave, and it [[carries no warning|no-warning]] of its crest.",
+    "inner": "A seed does not decide to grow, and the soil does not decide to let it. The 彖 says [[the open rises by the time|tuan-shi]]. Seen this way, progress is not a self that overcomes resistance. There is a season, a root that agrees, and ground that gives. The third line is the test of this view. When nothing resists at all, is anyone there to be pleased? The [[complement, 无妄|pair-wuwang]], drops even the aim.",
+    "body": "Stand and feel the feet first, as the first line does: the root [[agrees|yun]] before anything lifts. Let the spine lengthen from below, with the weight still sinking into the ground. This is wood within earth: the upward line and the downward give are one event. On a stair today, take each step fully. Notice the moment on the top step when the leg reaches for one more that is not there.",
+    "practice": "Do [[One Step, Both Feet|try-step]] for a week. Use the judgment once: there is a person of weight whom it would be right to see, and the worry about asking is the only obstacle. The Chinese says 'do not worry'. Go and see them. And at one high point this week, do as the king does at [[Mount Qi|qishan]]. Stop climbing and give something."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "冥升",
+      "body": "Legge renders the top line as 'advancing upwards blindly' and then finds advantage in 'a ceaseless maintenance of firm correctness'. For him and for Zhu Xi the line is a person who cannot stop seeking promotion, and the remedy is moral firmness. The reading sees the danger of a climb with no top. It hides the other side of 冥, which is simply night. The Chinese blames no one here, and it calls something in the line fitting."
+    },
+    {
+      "who": "shaughnessy",
+      "on": "the name 升 and 用見大人",
+      "body": "Translations built on the excavated manuscripts, such as Shaughnessy's, show this hexagram under another name. The Mawangdui silk text is reported to call it 登, 'to climb', a different word with nearly the same sense. This suggests that the meaning 'ascend' was stable and the written character was not. It also sets aside the grain-measure sense that the received character brings with it."
+    },
+    {
+      "who": "kunst",
+      "on": "南征 and 岐山",
+      "body": "Bronze Age readings, such as Kunst's and Rutt's, hear Zhou history in this hexagram: a royal campaign toward the south, an ascent to a town on a mound, and the king's sacrifice at Mount Qi in the old homeland. 亨 in line four is the offering itself. These readings give the hexagram a map. The idea of rising as slow growth, which the Great Image draws from wood in the earth, belongs to the later layer and is kept separate."
+    }
+  ],
+  "questions": [
+    {
+      "id": "small-steps",
+      "claim": "What is high and great is made of small things added in season, with no leap.",
+      "prompts": [
+        "Agree or disagree?",
+        "Where does your view come from: something you built slowly, or a sudden change that made you?",
+        "Hold the view of Gathering for a minute: stop going up, and come back to the center with the others. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "easy-ascent",
+      "claim": "When nothing resists a rise, the ease itself gives no sign of where the rise should end.",
+      "prompts": [
+        "Do you agree?",
+        "Recall an empty city you walked into. What did you find there?",
+        "Hold the opposite: lack of resistance is the clearest sign of a right path. What arises?",
+        "What would tell you that you are on the top step?"
+      ]
+    }
+  ],
+  "chars": {
+    "升": {
+      "senses": [
+        "a measure of volume, about a pint in early times",
+        "to go up, to rise (borrowed sense)"
+      ],
+      "parts": [
+        {
+          "c": "斗",
+          "m": "a dipper, a larger measure"
+        }
+      ],
+      "story": "The Shuowen treats the character as a drawing of a measuring scoop, related to 斗, the dipper. 'To rise' is a second word of the same sound that used the same sign. Modern Chinese still uses 升 for the litre and for promotion.",
+      "shuowen": "十龠也。从斗，亦象形。",
+      "shuowenEn": "Ten 龠 (a small measure). From 'dipper'; it is also a picture."
+    },
+    "階": {
+      "senses": [
+        "steps, a flight of stairs",
+        "a rank, a stage"
+      ],
+      "parts": [
+        {
+          "c": "阝",
+          "m": "mound, raised ground"
+        },
+        {
+          "c": "皆",
+          "m": "sound; also 'all, each alike'"
+        }
+      ],
+      "story": "The mound radical marks built-up earth. Steps were cut or laid into the platform of a hall. The word passed easily to ranks in an office, as in 階級, 'class, grade'. The fifth line uses the physical stair.",
+      "shuowen": "陛也。从𨸏皆聲。",
+      "shuowenEn": "A palace stair. From 'mound'; 皆 gives the sound."
+    },
+    "冥": {
+      "senses": [
+        "dark, obscure",
+        "the unseen; deep; the underworld (later)"
+      ],
+      "parts": [
+        {
+          "c": "冖",
+          "m": "a cover"
+        },
+        {
+          "c": "日",
+          "m": "sun"
+        },
+        {
+          "c": "六",
+          "m": "six"
+        }
+      ],
+      "story": "The Shuowen explains the form by the moon: after the sixteenth day it begins to darken. Whatever the true origin of the graph, the sense is light that is covered. The word is used for the top lines of 豫 (16) and of this hexagram.",
+      "shuowen": "幽也。从日从六，冖聲。",
+      "shuowenEn": "Obscure. From 'sun' and 'six'; 冖 gives the sound."
+    }
+  }
+}

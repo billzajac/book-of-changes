@@ -1,0 +1,378 @@
+{
+  "n": 56,
+  "name": {
+    "zh": "旅",
+    "py": "lǚ",
+    "en": "The Traveler",
+    "literal": "a troop under a banner; to be on the road, to lodge away from home"
+  },
+  "title": "Fire on the Mountain",
+  "moment": "The great house is gone and the road begins: a guest moves from lodging to lodging, holds little, and passes on like fire across a mountain.",
+  "judgment": {
+    "zh": "小亨，旅貞吉。",
+    "gloss": {
+      "0": "small",
+      "1": "flowing through; an offering received",
+      "3": "a traveler, a sojourner; a troop",
+      "4": "to hold steady; a steady divining",
+      "5": "in accord"
+    },
+    "rendering": [
+      "[[A small flowing through.|small-through]]",
+      "[[The traveler|lv-name]]'s steadiness: in accord."
+    ]
+  },
+  "image": {
+    "zh": "山上有火，旅；君子以明慎用刑，而不留獄。",
+    "rendering": [
+      "[[Fire on the mountain|fire-mountain]]: the Traveler.",
+      "The cultivated one is clear and careful with penalties,",
+      "and [[does not let cases linger|no-linger]]."
+    ]
+  },
+  "lines": [
+    {
+      "label": "初六",
+      "zh": "旅瑣瑣，斯其所取災。",
+      "gloss": {
+        "0": "the traveler",
+        "1": "small bits; petty (doubled)",
+        "4": "this",
+        "6": "that which",
+        "7": "to take, to draw to oneself",
+        "8": "disaster"
+      },
+      "rendering": [
+        "The traveler, [[petty, petty|petty]]:",
+        "this is what draws the disaster."
+      ],
+      "comment": "The open line at the bottom, the start of the road. On the road a person has little, and the small things take all the attention: the price, the bag, the slight. The line says that the disaster is drawn by this, and it is not sent from outside. The Small Image names the cause as an exhausted will. The traveler is small in means. The line warns about smallness of view."
+    },
+    {
+      "label": "六二",
+      "zh": "旅即次，懷其資，得童僕貞。",
+      "gloss": {
+        "0": "the traveler",
+        "1": "to come to, to reach",
+        "2": "a stage, a lodging on a march",
+        "4": "to hold at the breast, to carry close",
+        "6": "goods, money, means",
+        "8": "to get",
+        "9": "a youth; a young bondservant",
+        "10": "a servant",
+        "11": "steady; a steady divining"
+      },
+      "rendering": [
+        "The traveler reaches a [[lodging|lodging]],",
+        "with the [[means|means]] held close,",
+        "and gains [[a young servant who is steady|servant]]."
+      ],
+      "comment": "The open line in the center of the lower trigram, in its correct place. This is the best that the road gives: a roof for the night, the money still in the coat, and one person who can be relied on. The line has no word of accord. It only lists the three things. For a traveler, enough is the full measure, and the line does not ask for more."
+    },
+    {
+      "label": "九三",
+      "zh": "旅焚其次，喪其童僕，貞厲。",
+      "gloss": {
+        "0": "the traveler",
+        "1": "to burn",
+        "3": "the lodging",
+        "5": "to lose",
+        "7": "a youth; a young bondservant",
+        "8": "the servant",
+        "10": "to hold steady",
+        "11": "at the edge"
+      },
+      "rendering": [
+        "The traveler: [[the lodging burns|lodging-burns]].",
+        "The young servant is lost.",
+        "Holding steady: at the edge."
+      ],
+      "comment": "The firm line at the top of the lower trigram, next to the fire above. All that the second line gained is undone: the roof, and the person. The Small Image gives a reason: the traveler has treated those below in the manner of a traveler, as people who are met in passing. A guest who is hard has no place to stand. To hold steady now is itself a danger."
+    },
+    {
+      "label": "九四",
+      "zh": "旅于處，得其資斧，我心不快。",
+      "gloss": {
+        "0": "the traveler",
+        "1": "at, in",
+        "2": "a place to stop, to stay for a time",
+        "4": "to get",
+        "6": "means, money",
+        "7": "an axe",
+        "9": "I, my",
+        "10": "heart",
+        "12": "glad, at ease"
+      },
+      "rendering": [
+        "The traveler stays [[in a stopping place|stopping-place]],",
+        "and gains [[means and an axe|axe]].",
+        "[[My heart is not glad.|my-heart]]"
+      ],
+      "comment": "The firm line at the base of the upper trigram. There is shelter again, and money, and a tool that is also a weapon. By the count of things, this line has more than the second line. But the traveler speaks in the first person, and says that the heart is not glad. A stopping place is not a home. The axe is needed, and that already tells what the place is like."
+    },
+    {
+      "label": "六五",
+      "zh": "射雉一矢亡，終以譽命。",
+      "gloss": {
+        "0": "to shoot with a bow",
+        "1": "a pheasant",
+        "2": "one",
+        "3": "an arrow",
+        "4": "to be lost, to be gone; to die",
+        "6": "in the end",
+        "7": "by, with",
+        "8": "praise",
+        "9": "a command; a mandate"
+      },
+      "rendering": [
+        "Shooting a pheasant:",
+        "[[one arrow, gone|one-arrow]].",
+        "In the end: praise, and a mandate."
+      ],
+      "comment": "The open line in the center of the upper trigram, the trigram of fire and brightness, whose bird is the pheasant. This is the only line without the word \"traveler\". Something is spent, one arrow, and then come praise and a charge from above. The guest has found a way to be received. The Small Image says 上逮也: it reaches upward. The center, held with an open line, connects."
+    },
+    {
+      "label": "上九",
+      "zh": "鳥焚其巢，旅人先笑後號咷。喪牛于易，凶。",
+      "gloss": {
+        "0": "a bird",
+        "1": "to burn",
+        "3": "a nest in a tree",
+        "5": "traveler",
+        "6": "person",
+        "7": "first",
+        "8": "to laugh",
+        "9": "afterward",
+        "10": "to cry out, to wail",
+        "11": "to sob",
+        "13": "to lose",
+        "14": "an ox, cattle",
+        "16": "ease; change; or a place name, Yi",
+        "18": "out of accord"
+      },
+      "rendering": [
+        "A bird: [[its nest burns|nest]].",
+        "The traveler [[first laughs, then wails and weeps|laugh-wail]].",
+        "[[The ox is lost at Yi.|ox-yi]]",
+        "Out of accord."
+      ],
+      "comment": "The firm line at the top, the tip of the flame. A nest is the highest and lightest of homes, and it burns. The traveler, at ease in a high place, laughs, and then cries. The ox, the one slow and solid possession, is lost. The Small Image says that a traveler at the top must burn. To be a guest and to stand above the hosts do not go together."
+    }
+  ],
+  "notes": {
+    "lv-name": {
+      "kind": "etymology",
+      "title": "旅: People Under a Banner",
+      "body": "The Shuowen defines 旅 as a military unit of five hundred men. It explains the character as a banner with two people under it, \"together\". The common early explanation is a troop that follows its flag. A troop is always away from home. From this come the senses of a group on the move, a merchant caravan, and one person who lodges in a strange place. English \"wanderer\" suggests free choice and no aim. The 旅 has an aim and has no home ground. We write \"traveler\".",
+      "src": [
+        "Shuowen Jiezi, 㫃部"
+      ]
+    },
+    "small-through": {
+      "kind": "gap",
+      "title": "小亨: Small, and Through",
+      "body": "亨 is \"flowing through\": the offering is received. 小亨 can mean that the flow is a small one, or that there is flow in small matters, or that a small offering is received. Hexagram 57, which follows, begins with the same two words. On the road nothing great can be founded. Small things can go through: a meal, a night, a meeting. The judgment does not present this as a lack. It gives the scale of the moment."
+    },
+    "time-meaning": {
+      "kind": "wings",
+      "title": "Great Is the Time of the Traveler",
+      "body": "The Tuan explains the judgment by the lines: 柔得中乎外，而順乎剛，止而麗乎明. \"The open line gains the center in the outer trigram and goes along with the firm ones. There is stillness, and a clinging to the light.\" Then it ends with a formula that it gives to only a few hexagrams: 旅之時義大矣哉, \"great indeed is the meaning of the time of the Traveler\". The Ten Wings do not treat the homeless moment as a minor one. It is called great."
+    },
+    "fire-mountain": {
+      "kind": "image",
+      "title": "Fire on the Mountain",
+      "body": "The lower trigram is 艮, the mountain, which stays. The upper trigram is 離, fire, which clings to what it burns and then moves on. A fire on a mountain is seen from far away, and it does not stay in one place. [[The Tuan|time-meaning]] reads the two trigrams as two qualities of a good guest: still within, and attached to brightness. The image also holds the danger of the lines. Three of them have fire, and two have something that burns."
+    },
+    "no-linger": {
+      "kind": "wings",
+      "title": "Cases That Do Not Linger",
+      "body": "The Great Image says 明慎用刑，而不留獄: \"clear and careful in the use of penalties, and no case is kept waiting\". 君子, the cultivated one, was first a ruler's son and later any person of cultivation. Fire gives the clarity. The mountain gives the care. The word 留, \"to keep, to detain\", is the link to the traveler. A person held for trial is a guest by force, in the worst of lodgings. The Great Image of hexagram 55 also speaks of cases. The Ten Wings read the pair as two sides of justice: to decide, and not to delay."
+    },
+    "petty": {
+      "kind": "wordplay",
+      "title": "瑣瑣: Small Change",
+      "body": "瑣 is commonly explained as the sound of small pieces of jade, and so \"fragments, trifles\". Doubled, 瑣瑣 is a sound-word for a mean and fussy manner. It can describe the traveler, who is petty, or the affairs of the traveler, which are trivial. [[Legge|legge-docility]] uses both: \"mean and meanly occupied\". The line then uses a strong verb, 取, \"to take\". The disaster is fetched by the traveler's own hand."
+    },
+    "lodging": {
+      "kind": "gap",
+      "title": "次: A Stage on the March",
+      "body": "次 is the place where a march stops. An early chronicle defines the military terms: one night is a 舍, two nights a 信, and more than two nights a 次. So the word keeps the old sense of 旅 as a troop on campaign. The Shuowen explains 次 as \"not going forward\". It is not a house and not an inn in the later sense. It is the place where the movement pauses. In line three this same place burns.",
+      "src": [
+        "Shuowen Jiezi, 欠部"
+      ]
+    },
+    "means": {
+      "kind": "gap",
+      "title": "資: What a Traveler Carries",
+      "body": "The Shuowen defines 資 as goods or wealth. The character has 貝, the cowrie shell that served as money, and 次 as the sound, which is also the word for the lodging in this line. 懷 is to hold at the breast, inside the robe. So the picture is exact: a traveler sleeps with the purse against the chest. The same word 資 returns in line four, with the axe. English \"property\" is too settled a word. We write \"means\".",
+      "src": [
+        "Shuowen Jiezi, 貝部"
+      ]
+    },
+    "servant": {
+      "kind": "variant",
+      "title": "童僕: the young servant",
+      "body": "The text has 童僕 in both lines: 得童僕貞 in line two and 喪其童僕 in line three, and the Small Image repeats 得童僕貞. Some copies write 僮, with the person radical, for 童. 童 is a youth, and in early texts also a bondservant. 童僕 is a young servant, or servants in general. The grammar of 得童僕貞 is open: \"gains a young servant's steadiness\", or \"gains a young servant; steady\". We translate \"a young servant who is steady\". Legge has \"good and trusty servants\"."
+    },
+    "lodging-burns": {
+      "kind": "gap",
+      "title": "Who Burns the Lodging?",
+      "body": "旅焚其次 is four words: traveler, burn, the, lodging. Classical Chinese does not mark active and passive. So the line can say that the traveler burns the lodging, or that the lodging of the traveler is burned. Legge takes the first: \"the stranger, burning his lodging-house\". The Small Image leans the same way, and lays the loss on the traveler's own manner. We use a form that leaves the agent open. In the experience of a person on the road, the two are often not separate."
+    },
+    "stopping-place": {
+      "kind": "gap",
+      "title": "處 and 次: Two Kinds of Stop",
+      "body": "Line two has 次, a stage on a march. Line four has 處, \"to stay, to dwell for a time\". The Small Image for line four says 未得位也: \"the place is not yet gained\". So 處 here is a place where one stops and is not established. The fourth line is a firm line in an even place, and it is the first line of the outer trigram: across a border, and not at the center. The traveler has shelter and no standing."
+    },
+    "axe": {
+      "kind": "variant",
+      "title": "資斧: Money and an Axe",
+      "body": "資斧 is read in several ways. The plain reading is \"means and an axe\": money, and a tool to cut firewood, clear a camp, and defend it. Some old commentators are reported to read 齊斧, \"a sharp axe\". Others take the phrase as money in the shape of an axe. The same two characters are in hexagram 57, top line, where they are lost. In later literary Chinese, 資斧 is simply the word for travel expenses. That later word comes from this line."
+    },
+    "my-heart": {
+      "kind": "wordplay",
+      "title": "A Voice Says \"My\"",
+      "body": "我心不快, \"my heart is not glad\". The word 我 is rare in the line texts. In hexagram 52, second line, the same phrase has 其, \"the heart is not glad\", said about a part of the body that cannot move as it wants. Here somebody speaks. The lines often sound like fragments of songs, and this may be one. The traveler, who was \"the traveler\" in each line until now, becomes for four characters an \"I\" with a heavy heart."
+    },
+    "one-arrow": {
+      "kind": "gap",
+      "title": "One Arrow, Gone",
+      "body": "射雉一矢亡 can be read in two ways. First: a pheasant is shot, and it dies with one arrow. Second: a pheasant is shot at, and one arrow is lost. 亡 means both \"to die\" and \"to be lost\". Legge takes the second: \"He will lose his arrow, but in the end he will obtain praise.\" The commentary tradition mostly agrees: a small cost, and a large result. 命 at the end is a command or charge from a ruler. The pheasant is the bird of the trigram 離 in the 說卦, and a pheasant was a gift that a guest of rank brought at a first visit."
+    },
+    "nest": {
+      "kind": "image",
+      "title": "The Nest",
+      "body": "The Shuowen says: a bird's home in a tree is a 巢, and a home in a hole is a 窠. A nest is a home with no ground under it. The top line is the top of 離, the fire trigram, so the tradition sees the flame reach the highest branch. The second and third lines gave the traveler a lodging and burned it. This line does not say \"lodging\". It says \"nest\", and the creature is now a bird. The Small Image: 其義焚也, \"its sense is burning\".",
+      "src": [
+        "Shuowen Jiezi, 巢部"
+      ]
+    },
+    "laugh-wail": {
+      "kind": "wordplay",
+      "title": "First Laughing, Then Wailing",
+      "body": "先笑後號咷 is the exact reverse of a line in hexagram 13, 同人, Fellowship. There, in the fifth line, people \"first wail and weep, and afterward laugh\", when the great armies succeed in meeting. Here the laugh is first and the tears are last. The Zhouyi uses the same four words in two orders for two moments: a bond that is found after grief, and an ease that is lost at its height. Each order needs the other to be understood."
+    },
+    "ox-yi": {
+      "kind": "history",
+      "title": "The Ox Lost at Yi",
+      "body": "喪牛于易 has a twin in hexagram 34, fifth line: 喪羊于易, \"the sheep is lost at Yi\". The commentary tradition reads 易 as \"ease\": the ox is lost through carelessness. Legge makes the ox a moral quality. In the twentieth century, Wang Guowei found in the oracle bones a Shang ancestor named Wang Hai, and Gu Jiegang connected him with these two lines. Old stories say that Wang Hai herded cattle as a guest among the people of Youyi (有易), and was killed there, and the herds were taken. Many scholars accept this. The line then keeps a legend of a guest who lost everything in a foreign land."
+    },
+    "pair-abundance": {
+      "kind": "pair",
+      "title": "The Road and the Full House",
+      "body": "This hexagram is hexagram 55 豐, Abundance, turned upside down. The 序卦 says that one who goes to the limit of greatness loses the dwelling, and so the Traveler follows. The 雜卦 says 豐，多故也；親寡，旅也: \"Abundance has many ties; few who are near: that is the Traveler\". The pair is not riches against poverty with one of them better. The full house ended silent and screened. The road has a small flow, clear sight, and a heart that is sometimes not glad. Each condition holds what the other lacks. The opposite figure, line by line, is hexagram 60 節, Measure: the traveler with no fixed limits faces the one who lives inside limits."
+    },
+    "legge-docility": {
+      "kind": "legge",
+      "title": "Legge's Ox",
+      "body": "Legge translates the top line: \"He has lost his ox(-like docility) too readily and easily.\" The brackets turn an animal into a virtue. He follows the Song reading, in which a traveler should be humble and soft, and the ox stands for that softness. The reading has a real point about guests. But Legge wrote before the oracle bones were found. He could not know that 易 may be a place and the ox may be a herd. His \"stranger\" in the other lines is a good, plain word."
+    }
+  },
+  "lenses": {
+    "ground": "A person on the road, in the Western Zhou: a merchant, an envoy, an exile, or a soldier far from the main force. The lines go through the facts of that life. There is a lodging for the night, money in the coat, a servant, a fire, an axe, a pheasant shot, a nest that burns, and cattle lost in a foreign place. See [[the troop under a banner|lv-name]] and [[the ox lost at Yi|ox-yi]].",
+    "flow": "The moment comes out of Abundance. The great house was screened and silent, and now there is no house. The lines show the road as a set of stops: a good one, a burned one, an uneasy one. At the fifth line the traveler is received. At the top the traveler climbs too high and the nest burns. The 序卦 goes on: a traveler has nowhere to be taken in, and so comes 巽, the wind that enters by yielding. See [[the pair|pair-abundance]].",
+    "inner": "Every person is a guest: in a body, in a house, in a span of years. Later Chinese poets used the word 旅 in this sense, and spoke of sky and earth as an inn. Read this way, the hexagram is not about a special misfortune. It describes how to hold things when nothing is one's own ground: with little, clearly, without pettiness, and without the laugh of the one who thinks the high nest is safe. The steadiness that the judgment names is carried inside. No place gives it. See [[fire on the mountain|fire-mountain]].",
+    "relating": "A guest lives by the goodwill of hosts. The third line and the top line both lose everything, and the Small Image gives the same cause for both: the traveler stood above the people of the place. The second and fifth lines are open lines at the centers, and both are received. This holds for a new employee, a person who marries into a family, and a migrant. It also holds for the hosts. The [[Great Image|no-linger]] tells those who have power over a stranger to be clear and careful, and not to keep the stranger waiting.",
+    "practice": "Today, be a guest in one place where you usually act as the owner: your kitchen, your desk, your street. Notice what you would carry if you had to leave within the hour. Notice one petty count that you keep, and drop it for the day. If you meet somebody who is far from home, shorten that person's wait by one step."
+  },
+  "translators": [
+    {
+      "who": "legge",
+      "on": "喪牛于易",
+      "body": "Legge reads the last line as a lesson in manners: the stranger \"has lost his ox(-like docility) too readily and easily\". The whole hexagram becomes advice to a traveler to be humble and correct. This is the Song reading, and it is consistent through all six lines. It shows how to live as a guest. It cannot see, because the evidence was still in the ground, that the line may hold the name of a place and the story of a Shang ancestor."
+    },
+    {
+      "who": "wilhelm",
+      "on": "旅",
+      "body": "The name commonly cited from the Wilhelm and Baynes version suggests a person who roams. The commentary speaks of the stranger in a foreign land who must be careful and reserved, and reads fire on the mountain as a thing that does not stay. It is a wise reading of exile, and it follows the Tuan. The English name adds a romantic tone. The Chinese word began as a troop on the march and has no such tone."
+    },
+    {
+      "who": "kunst",
+      "on": "喪牛于易",
+      "body": "Bronze Age readings, such as those of Kunst and Rutt, follow the work of Wang Guowei and Gu Jiegang and take 易 in this line as Youyi, the land where the Shang ancestor Wang Hai is said to have lost his herds and his life. The burning nest and the laugh that turns to weeping then belong to one old story. This shows the Zhouyi as a keeper of legend. It leaves open why the same line was heard for two thousand years as a warning about ease."
+    }
+  ],
+  "questions": [
+    {
+      "id": "hold-little",
+      "claim": "A person who holds little and expects to move on sees more clearly than one who is settled.",
+      "prompts": [
+        "Agree or disagree?",
+        "Where does this view come from: a real freedom, or a fear to stay?",
+        "Hold the view of Abundance for a minute: only a full house can feed others and keep a rite. What arises?",
+        "Why is it worth knowing which side you favor?"
+      ]
+    },
+    {
+      "id": "guest-above",
+      "claim": "A guest who takes the high place loses the nest; the road is safe only for those who stay low.",
+      "prompts": [
+        "Agree or disagree?",
+        "Where are you a guest who acts as the owner?",
+        "Hold the opposite view: a stranger must stand tall or be used. When did that prove true?",
+        "Whom do you keep waiting, as a host?"
+      ]
+    }
+  ],
+  "chars": {
+    "旅": {
+      "senses": [
+        "a troop of soldiers; a brigade",
+        "to travel, to lodge away from home; a traveler",
+        "a group, the many"
+      ],
+      "parts": [
+        {
+          "c": "㫃",
+          "m": "a banner that flies from a pole (the left and top part)"
+        },
+        {
+          "c": "从",
+          "m": "two people, one behind the other: to follow"
+        }
+      ],
+      "story": "The Shuowen gives the army sense first: five hundred men make a 旅. It explains the form as a banner and two people who go together. In the old script the two figures stand under the flag. The word then widens to any group on the move, and to the single person who lodges on the way. Modern Chinese keeps both ends: 旅 is a brigade, and 旅行 is a journey. The lone traveler of the lines still carries the memory of a company.",
+      "shuowen": "軍之五百人爲旅。从㫃从从。从，俱也。",
+      "shuowenEn": "Five hundred men of an army make a 旅. From 㫃 (banner) and 从 (to follow). 从 means \"together\"."
+    },
+    "巢": {
+      "senses": [
+        "a nest in a tree",
+        "to nest; a den, a hideout"
+      ],
+      "parts": [
+        {
+          "c": "巛",
+          "m": "the top part: commonly explained as birds, or twigs, in the nest"
+        },
+        {
+          "c": "果",
+          "m": "the lower part: the nest on a tree (木)"
+        }
+      ],
+      "story": "The Shuowen separates two bird homes: a 巢 is in a tree, and a 窠 is in a hole. It calls the character a picture on top of the sign for a tree. A nest is built again each year, from what is at hand, on something that moves in the wind. For the last image of a hexagram about lodging, the text chooses the lightest home there is, and sets fire to it.",
+      "shuowen": "鳥在木上曰巢，在穴曰窠。从木，象形。",
+      "shuowenEn": "A bird's place in a tree is called 巢; in a hole it is called 窠. From 木; a picture."
+    },
+    "資": {
+      "senses": [
+        "goods, wealth, money",
+        "means, resources; to supply",
+        "natural gifts (later)"
+      ],
+      "parts": [
+        {
+          "c": "次",
+          "m": "sound; also \"a stage, a lodging\""
+        },
+        {
+          "c": "貝",
+          "m": "a cowrie shell: money, value"
+        }
+      ],
+      "story": "The Shuowen defines the word with one other word, 貨, goods. The lower part is the cowrie, the money of the Bronze Age. The upper part gives the sound, and it is the same 次 that names the lodging of the traveler in lines two and three. A reader of the Chinese sees \"lodging\" written inside \"means\" in the same line. The traveler has two supports, a place to stop and a purse, and the two words share a form.",
+      "shuowen": "貨也。从貝次聲。",
+      "shuowenEn": "Goods. From 貝, with 次 as the sound."
+    }
+  }
+}
