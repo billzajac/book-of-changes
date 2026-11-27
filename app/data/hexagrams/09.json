@@ -6,15 +6,15 @@
     "en": "Small Holding",
     "literal": "the small rears, stores, holds back"
   },
-  "title": "Dense Clouds, No Rain Yet",
+  "title": "Dense Clouds, No Rain",
   "moment": "One open line holds five firm ones: force gathers like cloud from the west, held gently, until the hold turns to rain.",
   "judgment": {
     "zh": "亨。密雲不雨，自我西郊。",
     "gloss": {
-      "0": "the offering goes through",
+      "0": "to flow through; an offering received",
       "2": "dense, close-packed",
       "3": "clouds",
-      "4": "not (yet)",
+      "4": "not",
       "5": "rain; to rain",
       "7": "from",
       "8": "our, my",
@@ -31,8 +31,8 @@
   "image": {
     "zh": "風行天上，小畜，君子以懿文德。",
     "rendering": [
-      "[[Wind moves across the sky|wind-sky]]: [[Small Holding|name-xu]].",
-      "The cultivated one, by this,",
+      "[[Wind moves above the sky|wind-sky]]: [[Small Holding|name-xu]].",
+      "[[The cultivated one|junzi]], by this,",
       "makes fine the pattern of [[inner power|de]]."
     ]
   },
@@ -45,13 +45,14 @@
         "1": "from; or: self, own",
         "2": "road, way",
         "4": "what? how?",
+        "5": "that, its (here it gives the question force)",
         "6": "fault, blame that comes back",
         "8": "in accord"
       },
       "rendering": [
         "[[Returning by the road|own-road]].",
         "What fault is in that?",
-        "In accord."
+        "[[In accord|accord]]."
       ],
       "comment": "The beginning line is firm and wants to rise. The one open line above answers it and holds it. So the line turns back to the road it came by. The text asks a question and does not wait for an answer. A return this early costs nothing. The firm force is not lost. It is kept on its own road."
     },
@@ -97,6 +98,7 @@
         "4": "to go away",
         "5": "alarm, dread",
         "6": "to go out",
+        "8": "there is no",
         "9": "fault"
       },
       "rendering": [
@@ -116,10 +118,11 @@
         "3": "-like (makes a describing word)",
         "5": "rich, full",
         "6": "with, by means of",
+        "7": "its, their",
         "8": "neighbor"
       },
       "rendering": [
-        "Trust, [[tied hand to hand|luan]].",
+        "There is trust, [[bound together|luan]].",
         "[[Rich with the neighbors|neighbors]]."
       ],
       "comment": "The fifth line is firm, central, and in its right place. It stands next to the open fourth line and joins it. Trust here is a tie between people, like a rope of hands. Wealth does not stay in one house. The small image says: not rich alone (不獨富也). What is gathered in this moment is gathered together."
@@ -142,27 +145,27 @@
         "14": "almost",
         "15": "the full moon",
         "17": "lord",
-        "18": "son; 君子 the cultivated one",
+        "18": "child, son",
         "19": "to march, to go on campaign",
         "20": "out of accord"
       },
       "rendering": [
-        "[[Rain now, rest now|rain-comes]].",
+        "[[Already rain, already rest|rain-comes]].",
         "[[Inner power honored, a full load|load]].",
         "A wife's steadiness: [[at the edge|edge]].",
         "[[The moon is almost full|moon]].",
-        "For the cultivated one, to march is out of accord."
+        "For the cultivated one, to march is [[out of accord|accord]]."
       ],
-      "comment": "The top line ends the holding. The cloud of the judgment becomes rain, and the movement settles. The same line shows the next turn. A full load, a nearly full moon: each is at the point where it starts to become its opposite. So the line warns both sides. To keep holding is at the edge. To march out is out of accord. See [[cloud and rain|pair-cloud-rain]]."
+      "comment": "The top line ends the holding. The cloud of the judgment becomes rain, and the movement settles. The same line shows the next turn. A full load, a nearly full moon: each is at the point where it starts to become its opposite. So the line marks both sides. A wife's steadiness is at the edge, and one reading hears there a hold kept too long. For the cultivated one, to march is out of accord. See [[cloud and rain|pair-cloud-rain]]."
     }
   ],
   "notes": {
     "name-xu": {
       "kind": "etymology",
       "title": "畜: to rear, to store, to hold back",
-      "body": "畜 is one word with a field of senses. As a noun it is livestock (chù). As a verb (xù) it is to rear animals, to store up, and to hold in. The Shuowen says 田畜也, the stock of the field. The hexagram name joins it with 小, small. The grammar is open: the small one holds, or a small amount is held, or the holding is small. English must choose. 'Small Holding' keeps the farm in the word. Hexagram 26, 大畜, is the named partner: the great holding.",
+      "body": "畜 is one word with a field of senses. As a noun it is livestock (chù). As a verb (xù) it is to rear animals, to store up, and to hold in. The Shuowen says 田畜也, the stock of the field. The hexagram name joins it with 小, small. The grammar is open: the small one holds, or a small amount is held, or the holding is small. English must choose. 'Small Holding' keeps the farm in the word. Hexagram 26, 大畜, Great Rearing, is the named partner: the same word with 大, great.",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen Jiezi, 田部"
       ]
     },
     "heng": {
@@ -173,14 +176,14 @@
     "clouds": {
       "kind": "image",
       "title": "Dense clouds, no rain",
-      "body": "密雲不雨: four characters, no verb of time. The clouds are thick. Rain has not fallen. The Chinese does not say 'not yet' or 'never'. The picture is a farmer's sky in a dry season. The force for rain is there, and something holds it up. The same four characters come back at hexagram 62, line five. In this hexagram the top line answers them: [[rain now, rest now|rain-comes]]. The judgment and the top line are the two ends of one weather."
+      "body": "密雲不雨: four characters, no verb of time. The clouds are thick. Rain has not fallen. The Chinese does not say 'not yet' or 'never'. The picture is a farmer's sky in a dry season. The force for rain is there, and something holds it up. The same four characters come back at hexagram 62, line five. In this hexagram the top line answers them: [[already rain, already rest|rain-comes]]. The judgment and the top line are the two ends of one weather."
     },
     "west": {
       "kind": "history",
       "title": "Our western fields",
       "body": "自我西郊: 'from our west 郊'. The 郊 is the open land outside a walled town, where some rites were held. The Shuowen defines 郊 as land a hundred li from the capital. The Zhou homeland lay in the west, by Mount Qi. The commentary tradition hears King Wen in the word 我, speaking as a captive of the Shang king. That is legend, and the text does not name him. The Tuan reads the phrase as a statement about timing: 施未行也, the giving has not yet gone out.",
       "src": [
-        "Shuowen Jiezi",
+        "Shuowen Jiezi, 邑部",
         "Tuan zhuan"
       ]
     },
@@ -194,22 +197,35 @@
       "title": "德: inner power",
       "body": "德 is often put into English as 'virtue'. In modern English that word means moral merit, and it brings a contest of good and bad. The older sense of 德 is closer to the Latin virtus in 'the virtue of a herb': the power that a thing has by its nature, and the pull that a person of settled character has on others. We write 'inner power'. 文德 is that power in its outward pattern: speech, manner, the arts of peace. The phrase is from the Great Image, a Ten Wings text."
     },
+    "junzi": {
+      "kind": "gap",
+      "title": "君子: the cultivated one",
+      "body": "君子 is 'a lord's son'. In the Western Zhou it names a noble. In the Ten Wings it names a person formed by practice. We write 'the cultivated one', with no rank and no gender. Legge writes 'the superior man'. The word stands twice in this hexagram, in two layers. In the Great Image it has the later sense: one who learns from the figure and makes the pattern of [[inner power|de]] fine. In the top line it stands in the older text, and the scene is a campaign: a noble who marches. Both senses can be heard there."
+    },
     "own-road": {
       "kind": "gap",
       "title": "復自道: two readings",
       "body": "自 can mean 'from' and it can mean 'self, own'. So 復自道 reads as 'returning from the road' or 'returning by the same road', and also as 'returning to its own way'. The first reading is a scene: a traveler turns back. The second is the commentary reading, and Legge follows it: 'returning and pursuing his own course'. We render the scene and keep the road. The word 復 is also the name of hexagram 24, Return. The same turning back opens this hexagram, at the first line."
     },
+    "accord": {
+      "kind": "gap",
+      "title": "吉 and 凶: in accord, out of accord",
+      "body": "吉 is our 'in accord' and 凶 is 'out of accord'. Legge writes 'good fortune' and 'evil'. Those words make a prize of the first and a penalty of the second. In a divination the two words answer a narrower question: does this act, at this time, move with the way things are moving? This hexagram shows the point with one pair. The first two lines return, and each is 吉. At the top the cultivated one marches, and that is 凶. Returning is not good in itself, and marching is not bad in itself. Under a sky that holds its rain, one moves with the time and the other moves against it."
+    },
     "led": {
       "kind": "gap",
       "title": "牽: led on a rope",
-      "body": "牽 pictures an ox led by a rope through its nose ring; the lexicon gives 'drag, pull, lead by hand'. 牽復 is two characters: led, return. English wants to know who leads and who is led. The Chinese does not say. Commentators give two answers. One: the first line draws the second back with it, and the two return linked. The other: the line is pulled back by the open line above. We write 'led back' and leave the hand on the rope unnamed."
+      "body": "The Shuowen defines 牽 as 引前也, 'to draw forward'. It explains the form as an ox (牛) with a line for the rope that leads it. 牽復 is two characters: led, return. English wants to know who leads and who is led. The Chinese does not say. Commentators give two answers. One: the first line draws the second back with it, and the two return linked. The other: the line is pulled back by the open line above. We write 'led back' and leave the hand on the rope unnamed.",
+      "src": [
+        "Shuowen Jiezi, 牛部"
+      ]
     },
     "spokes": {
       "kind": "variant",
       "title": "輿說輻: the cart and its spokes",
-      "body": "The line reads 輿說輻，夫妻反目: the cart (輿) sheds (說, read as 脫) its 輻. 輻 are the spokes of the wheel; the Shuowen defines 輻 as 輪轑也. Some old editions are reported to read 輹 here, the fitting that ties the cart box to the axle. Hexagrams 26 and 34 use 輹. Legge follows that reading: 'the strap beneath which has been removed'. A lost axle fitting can be put back. A wheel without spokes can not turn.",
+      "body": "The line reads 輿說輻，夫妻反目: the cart (輿) sheds (說, read as 脫) its 輻. 輻 are the spokes of the wheel; the Shuowen defines 輻 as 輪轑也. Some old editions are reported to read 輹 here, the fitting that ties the cart box to the axle. Hexagrams 26 and 34 use 輹. Legge follows that reading: 'the strap beneath which has been removed'. A lost axle fitting can be put back. A wheel without spokes cannot turn.",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen Jiezi, 車部"
       ]
     },
     "eyes": {
@@ -222,13 +238,13 @@
       "title": "孚: trust, pledge, captive",
       "body": "孚 is one of the most argued words in the book. The Shuowen gives two senses: 卵孚也, a bird that broods its eggs, and 一曰信也, 'some say: trust'. The commentary tradition reads trust, the reliability of a hen on the nest. Bronze Age readings take 孚 as 俘, captives taken in war, and they read 有孚 as 'there are captives'. Both are bonds: one holds by faith, one by rope. In this line blood and dread stand next to the word, so the older scene is not far away.",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen Jiezi, 爪部"
       ]
     },
     "blood": {
-      "kind": "variant",
+      "kind": "gap",
       "title": "血 blood, or 恤 worry",
-      "body": "The line says 血去惕出: blood goes, alarm leaves. Many commentators, old and modern, read 血 as a loan for 恤, worry or grief. Then the phrase is 'worry goes, alarm leaves', two words for one feeling. Hexagram 59, top line, has a close parallel (渙其血去逖出), and the same question comes up there. We keep 'blood', the character that is written. The reader can hold both: the wound that does not happen, and the fear of it that goes out the door."
+      "body": "The line says 血去惕出: blood goes, alarm leaves. Many commentators, old and modern, read 血 as a loan for 恤, worry or grief. Then the phrase is 'worry goes, alarm leaves', two words for one feeling. Hexagram 59, top line, has a close parallel (渙其血，去逖出), and the same question comes up there. We keep 'blood', the character that is written. The reader can hold both: the wound that does not happen, and the fear of it that goes out the door."
     },
     "no-fault": {
       "kind": "gap",
@@ -243,17 +259,17 @@
     "luan": {
       "kind": "etymology",
       "title": "攣如: tied together",
-      "body": "The Shuowen defines 攣 as 係也, to tie, and gives 手, hand, as its meaning part. The modern senses are 'tangled, cramped, bent'. 如 after a word makes it a describing word: 'tied-like'. So 有孚攣如 is trust that holds like hands that grip each other, or like a cord. Hexagram 61, line five, has the same four characters. Bronze Age readings see a line of bound captives in them. The commentary tradition sees hearts joined. We write 'tied hand to hand', which both readings can use.",
+      "body": "The Shuowen defines 攣 as 係也, to tie, and gives 手, hand, as its meaning part. The modern senses are 'tangled, cramped, bent'. 如 after a word makes it a describing word: 'tied-like'. So 有孚攣如 is trust that holds like hands that grip each other, or like a cord. Hexagram 61, line five, has the same four characters. Bronze Age readings see a line of bound captives in them. The commentary tradition sees hearts joined. The hand is in the character and not in the scene. We write 'bound together', which both readings can use.",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen Jiezi, 手部"
       ]
     },
     "neighbors": {
       "kind": "wordplay",
       "title": "富以其鄰: a phrase that returns",
-      "body": "富以其鄰 is 'rich, 以 the neighbors'. 以 can mean 'with', 'by means of', or 'to use, to lead'. So the line can say that wealth is shared with the neighbors, or that wealth comes through them. The Shuowen says 五家爲鄰: five households make a 鄰. The phrase comes back twice with 不, 'not', in front: at hexagram 11, line four, and at hexagram 15, line five (不富以其鄰). The three lines are worth reading together. Wealth in this book is a thing that moves between houses.",
+      "body": "富以其鄰 is 'rich, 以 the neighbors'. 以 can mean 'with', 'by means of', or 'to use, to lead'. So the line can say that wealth is shared with the neighbors, or that wealth comes through them. The Shuowen says 五家爲鄰: five households make a 鄰. The phrase comes back twice with 不, 'not', in front: at hexagram 11, line four (不富以其鄰), and at hexagram 15, line five (不富，以其鄰). The three lines are worth reading together. Wealth in this book is a thing that moves between houses.",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen Jiezi, 邑部"
       ]
     },
     "rain-comes": {
@@ -269,22 +285,22 @@
     "edge": {
       "kind": "gap",
       "title": "婦貞厲: steady, at the edge",
-      "body": "貞 in the oracle bones is to divine, to put a question to the test. Later it is to hold firm. 厲 is a whetstone: grinding, danger, an edge. So 婦貞厲 can be a diviner's note, 'a divining about a wife: danger', or a statement, 'for a wife to hold firm is dangerous'. The woman is in the Chinese text, and we keep her. The line does not say that she is wrong. It says that the hold has done its work, and to hold on past the rain is at the edge."
+      "body": "貞 in the oracle bones is to divine, to put a question to the test. Later it is to hold firm. 厲 is a whetstone: grinding, danger, an edge. So 婦貞厲 can be a diviner's note, 'a divining about a wife: danger', or a statement, 'for a wife to hold firm is dangerous'. The woman is in the Chinese text, and we keep her. The phrase puts the wife's steadiness, or a divining about a wife, at the edge. It does not say that she is wrong. One reading hears restraint that goes on after the rain has come. That is a reading. The text names only the wife, the steadiness, and the edge."
     },
     "moon": {
       "kind": "image",
       "title": "The moon almost full",
-      "body": "望 is the full moon, the day when sun and moon face each other across the sky. 幾 is 'almost'. The phrase 月幾望 comes three times in the book: here, at hexagram 54, line five, and at hexagram 61, line four. Some old texts are reported to write 既, 'already', for 幾, which makes the moon full. In both cases the picture is a turning point. A moon near the full is at its greatest light, and the next change is to wane. The open, moon side of the figure is at its fullest here."
+      "body": "望 is the full moon, the day when sun and moon face each other across the sky. 幾 is 'almost'. The phrase 月幾望 comes three times in the book: here, at hexagram 54, line five, and at hexagram 61, line four. Some old texts are reported to write 既, 'already', for 幾, which makes the moon full. In both cases the picture is a turning point. A moon near the full is close to its greatest light. After the full it wanes. The open, moon side of the figure is at its fullest here."
     },
     "pair-cloud-rain": {
       "kind": "pair",
       "title": "Cloud and rain, holding and letting go",
-      "body": "The hexagram starts with cloud and no rain, and it ends with rain and rest. It is easy to rank the two: rain is the aim, holding is the delay. The text does not rank them. The judgment says 'flowing through' while the cloud is still held. And when the rain comes, the top line warns at once, because a full thing turns. Holding makes the rain; rain ends the holding and starts the next dry sky. The same is true of the lines: one open line and five firm ones need each other for there to be any holding. The figure turned over is hexagram 10, Treading, where the one open line steps instead of holds. With every line changed it is hexagram 16, where the one firm line releases."
+      "body": "The hexagram starts with cloud and no rain, and it ends with rain and rest. It is easy to rank the two: rain is the aim, holding is the delay. The text does not rank them. The judgment says 'flowing through' while the cloud is still held. And when the rain comes, the top line warns at once, because a full thing turns. Holding makes the rain; rain ends the holding and starts the next dry sky. The same is true of the lines: one open line and five firm ones need each other for there to be any holding. The figure turned over is hexagram 10, Treading, where the one open line steps instead of holds. With every line changed it is hexagram 16, Delight, where one firm line moves five open ones."
     }
   },
   "lenses": {
-    "ground": "A dry season in the Wei River country. Thick cloud comes up from the west, from the fields outside the town, and no rain falls. Under that sky the lines show small scenes of a farm world: a traveler turns back on the road, an ox comes back on its rope, a cart loses its wheel, a married pair quarrel, neighbors tie their trust and share their grain. At the end the rain falls and people stay in. A wife divines, the moon is near the full, and a lord is told that this is no time to march.",
-    "flow": "The moment before this one is 比 (hexagram 8): people gather around a center. A gathering has to be fed, and so a store builds up; the Xugua, a Ten Wings text, makes this link. The holding here is small. One open line can not stop five firm ones. It can slow them, turn them back, and tie them with trust. Force gathers as cloud. At the top the hold lets go as rain, and the figure turns over into Treading (hexagram 10), where the same open line has to walk among the firm.",
+    "ground": "A dry season in the Wei River country. Thick cloud comes up from the west, from the fields outside the town, and no rain falls. Under that sky the lines show small scenes of a farm world: a traveler turns back on the road, an ox comes back on its rope, a cart sheds its spokes, a married pair quarrel, neighbors tie their trust and share their grain. At the end the rain falls and people stay in. A wife divines, the moon is near the full, and a lord is told that this is no time to march.",
+    "flow": "The moment before this one is 比 (hexagram 8): people gather around a center. A gathering has to be fed, and so a store builds up; the Xugua, a Ten Wings text, makes this link. The holding here is small. One open line cannot stop five firm ones. It can slow them, turn them back, and tie them with trust. Force gathers as cloud. At the top the hold lets go as rain, and the figure turns over into Treading (hexagram 10), where the same open line has to walk among the firm.",
     "inner": "There is a strong push to act, and something small holds it back: a doubt, a word from another person, a sense that the time is not ripe. The usual view makes the push the self and the hold an obstacle. The hexagram shows one sky. The cloud and the thing that keeps it from raining are the same weather. To see this is to stop fighting the hold. The lines that return are in accord. The line that pushes breaks its wheel. Nothing is added to make the rain come.",
     "relating": "The fourth and fifth lines show how a small voice holds a strong group. It does not out-shout the group. It has trust, and trust removes the fear of blood. Then the firm line next to it ties in, and wealth moves to the neighbors. The third line shows the other case: two who share a house and pull against each other, and the cart that carries both stops. In a family or a team, look for the one quiet hold that the others can answer. Then check if the group answers it or fights it.",
     "practice": "Find one thing today that is 'dense cloud, no rain': a message not yet sent, a decision that is nearly ripe. Do not force it and do not drop it. Do one small act of 懿文德 in its place: tidy the words, the desk, the plan. At the end of the day, note what changed in the thing that was held."

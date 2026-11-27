@@ -16,7 +16,7 @@
       "3": "fitting",
       "4": "to hold steady; to divine",
       "6": "do not",
-      "7": "to use, to act on",
+      "7": "to use; to put into effect, to act on",
       "8": "there is",
       "9": "a place where",
       "10": "to go",
@@ -25,10 +25,10 @@
       "14": "a lord of a domain"
     },
     "rendering": [
-      "[[Source, flowing through.|formula]]",
+      "[[Source. Flowing through.|formula]]",
       "Fitting to hold steady.",
       "",
-      "[[Do not use this to go somewhere.|wuyong-wang]]",
+      "[[Do not act on having somewhere to go.|wuyong-wang]]",
       "Fitting to [[set up lords|jianhou]]."
     ]
   },
@@ -68,9 +68,11 @@
         "0": "stuck, as a sprout in hard soil",
         "1": "-like (makes a word of manner)",
         "2": "to turn back, to make no headway",
+        "3": "-like (makes a word of manner)",
         "5": "to ride; a team of four horses",
         "6": "horse",
         "7": "to part, to wheel about",
+        "8": "-like (makes a word of manner)",
         "10": "not",
         "11": "raider",
         "12": "marriage",
@@ -118,7 +120,7 @@
       },
       "rendering": [
         "[[After the deer, and no forester|lu]]:",
-        "only deeper into the forest.",
+        "only entering the middle of the forest.",
         "[[The cultivated one|junzi]] [[reads the first sign|ji-sign]]:",
         "better to let go.",
         "Going on: [[a narrowing|lin]]."
@@ -203,7 +205,7 @@
     "zhun-tun": {
       "kind": "wordplay",
       "title": "屯: Two Readings, One Character",
-      "body": "The character has two sounds. Read zhūn, it is the hexagram's name: stuck, as a sprout is stuck. Read tún, it means to gather, to store, to station troops; a 屯 is still a garrison village in modern Chinese. The Unihan data gives tún as the common reading. Tradition reads the hexagram name zhūn. The line statements use both senses. In line two, 屯如 is 'stuck-like'. In line five, [[屯其膏|gao]] is 'to hoard the fat'. The 序卦 joins them: 屯者，盈也, '屯 is fullness'. A thing can be stuck because too much is gathered in one place."
+      "body": "The character has two sounds. Read zhūn, it is the hexagram's name: stuck, as a sprout is stuck. Read tún, it means to gather, to store, to station troops; a 屯 is still a garrison village in modern Chinese. In modern Chinese tún is the common reading. Tradition reads the hexagram name zhūn. The line statements use both senses. In line two, 屯如 is 'stuck-like'. In line five, [[屯其膏|gao]] is 'to hoard the fat'. The 序卦 joins them: 屯者，盈也, '屯 is fullness'. A thing can be stuck because too much is gathered in one place."
     },
     "formula": {
       "kind": "gap",
@@ -213,7 +215,7 @@
     "wuyong-wang": {
       "kind": "gap",
       "title": "勿用有攸往: Not for Going",
-      "body": "勿用 is 'do not use'. 有攸往 is the diviners' phrase for a planned journey or undertaking: 'there is somewhere to go'. Together: do not use this for an undertaking. It is one of the Zhouyi's few direct instructions, and it has no subject. Legge softens it and adds a condition: 'any movement in advance should not be (lightly) undertaken'. The Chinese has no 'lightly'. The instruction is also local. Line four of this same hexagram says that going is in accord. The judgment speaks of the whole moment, and each line speaks from its place."
+      "body": "勿用 is 'do not use'. 有攸往 is the diviners' phrase for a planned journey or undertaking: 'there is somewhere to go'. 勿用 stands before the whole phrase and has no object of its own, so English 'do not use this' would point at nothing. We write: do not act on having somewhere to go. It is one of the Zhouyi's few direct instructions, and it has no subject. Legge softens it and adds a condition: 'any movement in advance should not be (lightly) undertaken'. The Chinese has no 'lightly'. The instruction is also local. Line four of this same hexagram says that going is in accord. The judgment speaks of the whole moment, and each line speaks from its place."
     },
     "jianhou": {
       "kind": "history",
@@ -308,8 +310,8 @@
     },
     "xiaozhen": {
       "kind": "gap",
-      "title": "小貞吉，大貞凶: Accord by Scale",
-      "body": "吉 is our 'in accord' and 凶 is 'out of accord'. The Shuowen defines 凶 as 惡也 and explains the form as ground that has caved in, with something fallen into the pit. Most versions write 'good fortune' and 'misfortune', or as Legge has it here, 'evil'. This line shows why those words do not fit. The same act, 貞, is in accord when small and out of accord when great. Nothing is good or bad in itself. Bronze Age readings take 小貞 and 大貞 as 'a divination on a minor matter' and 'on a major matter'. Our reading and theirs agree on the point: accord depends on scale and time.",
+      "title": "吉 and 凶: Accord by Scale",
+      "body": "吉 is our 'in accord' and 凶 is 'out of accord'. The Shuowen defines 凶 as 惡也 and explains the form as ground that has caved in, with something fallen into the pit. Most versions write 'good fortune' and 'misfortune', or as Legge has it here, 'evil'. Line five shows why those words do not fit: 小貞吉，大貞凶. The same act, 貞, is in accord when small and out of accord when great. The verdict follows the scale of the matter. Bronze Age readings take 小貞 and 大貞 as 'a divination on a minor matter' and 'on a major matter'. Our reading and theirs agree on the point: accord depends on scale and time.",
       "src": [
         "Shuowen Jiezi, 凶部"
       ]
@@ -347,7 +349,7 @@
     "ground": "The character 屯 is a shoot that bends under a crust of soil. The lines show a rough country in its first days. Horses arrive and mill about. A marriage party is taken for raiders. A woman has no child for ten years. A noble chases a deer into forest with no guide. Fat is stored and not shared. Someone weeps blood. The judgment gives the Zhou answer to such a country: do not march through it; [[set up lords|jianhou]] at fixed points. The refrain of the horses and the [[repeated 如|ru]] sound like a song. This old layer has no theory of beginnings. It has a frontier.",
     "flow": "The moment comes straight from the first pair. Sky and earth were pure, and here [[their lines first mix|tuan]]. The [[序卦|xugua]] calls the result fullness: everything arrives at once and nothing has its place. The process in the six lines is slow sorting. The root stays. Arrivals are misread, then understood. A chase is dropped. One going succeeds. Richness gathers and is not yet given. At the top, circling with no outcome ends in tears, and the figure turns over into its [[pair|pair]], hexagram 4. The beginning does not get solved. It gets lived through until it is a different question.",
     "inner": "A beginning feels like being stuck. The mind wants to read this as a fault: in the plan, in the self, in the world. The hexagram reads it as the normal state of something newly alive. The practice it shows is not force and not waiting for clarity. It is the cultivated one of line three, who notices the first small sign and lets the deer go. And it is the Great Image: threads sorted by hand. There is no one outside the tangle who sorts it. The sorting is the tangle becoming cloth. [[Legge's version|legge-note]] adds owners and motives that the lines do not have.",
-    "relating": "Line two is a lesson in first impressions. The party at the gate looks like a raid and is an offer of alliance. In a new team, a new marriage, or a new post, most early signals are hard to read, and fear reads them first. The line also gives the time scale: ten years. Bonds formed in a hard beginning are slow. Line five shows the other side. Someone holds the resources and they do not flow yet. The text does not accuse. It says that small matters can be settled now and large ones cannot. Line four is the invitation: when the alliance is sought, go.",
+    "relating": "Line two is a lesson in first impressions. The party at the gate looks like a raid and is an offer of alliance. In a new team, a new marriage, or a new post, most early signals are hard to read, and fear reads them first. The line also gives the time scale: ten years. Bonds formed in a hard beginning are slow. Line five shows the other side. Someone holds the resources and they do not flow yet. The text does not accuse. Its verdict is for holding steady in small matters and against holding steady in great ones. Line four is the invitation: when the alliance is sought, go.",
     "practice": "Take one thing that is new and tangled: a project, a move, a relationship in its first months. Write down each thread of it on its own line, as the image says: one thread, one line. Do not solve any of them. Then mark one fixed point that can be set up this week, a small 'lord': a regular hour, a named person, a single rule. Leave the rest circling. Note which thread you most want to chase into the forest."
   },
   "translators": [
@@ -410,7 +412,7 @@
           "m": "the ground line that the sprout pierces"
         }
       ],
-      "story": "The Shuowen draws the picture: a shoot goes through the ground line and its tail curls with the effort. Then the dictionary quotes this hexagram's own commentary as its proof. So the oldest Chinese dictionary reads the character through the Changes. The second sense, to gather and to garrison, lives on in place names across north China.",
+      "story": "The Shuowen draws the picture: a shoot goes through the ground line and its tail curls with the effort. Then the dictionary quotes this hexagram's own commentary as its proof. So the Han dictionary of characters reads the character through the Changes. The second sense, to gather and to garrison, lives on in place names across north China.",
       "shuowen": "難也。象艸木之初生。屯然而難。从屮貫一。一，地也。尾曲。",
       "shuowenEn": "Difficulty. It pictures grass and trees at their first birth, bent and in difficulty. A sprout pierces 一. 一 is the ground. The tail is curled."
     },

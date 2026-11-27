@@ -49,7 +49,7 @@
         "The army sets out [[by the pitch-pipes|lv]].",
         "[[Not sound|pizang]]: [[out of accord|xiong]]."
       ],
-      "comment": "The first line is open and at the bottom: the moment of departure. Before any fighting, the text speaks of order. An army is many people who must move as one, and that is settled at the start or not at all. The line gives no advice on courage or on the enemy. It gives one test. If the order with which the host sets out is not sound, the campaign is already out of accord."
+      "comment": "The first line is open and at the bottom: the moment of departure. Before any fighting, the text speaks of order. An army is many people who must move as one, and the line looks at this at the moment of setting out. The line gives no advice on courage or on the enemy. It gives one test. If the order with which the host sets out is not sound, the campaign is already out of accord."
     },
     {
       "label": "九二",
@@ -114,7 +114,7 @@
         "2": "game, birds and beasts; to capture",
         "4": "fitting",
         "5": "to seize, to hold",
-        "6": "words; to speak; (Bronze Age) to question",
+        "6": "words; to speak; (read as 訊) to question",
         "8": "there is no",
         "9": "fault",
         "11": "eldest, senior",
@@ -135,7 +135,7 @@
         "the younger son carts corpses.",
         "[[Holding steady: out of accord.|zhenxiong]]"
       ],
-      "comment": "The fifth line is open, at the center of the upper trigram, in the ruler's place. This is the one who sends the army and does not go. The line has two parts. First, a cause: something is in the field that does not belong there, and to seize it carries no fault. Second, a division of command: one leads, and another ends with the dead. With command split in this way, to hold the course is out of accord."
+      "comment": "The fifth line is open, at the center of the upper trigram, in the ruler's place. This is the one who sends the army and does not go. The line has two parts. First, a cause: something is in the field that does not belong there, and to seize it carries no fault. Second, a contrast: the eldest son leads, and the younger son carts the dead. The small image calls the second appointment unfitting. With the army in such hands, to hold the course is out of accord."
     },
     {
       "label": "上六",
@@ -144,7 +144,7 @@
         "0": "great",
         "1": "lord, ruler",
         "2": "to have; there is",
-        "3": "a command, a mandate",
+        "3": "a command, a charge",
         "5": "to open, to found",
         "6": "a state, a domain",
         "7": "to receive, to carry on",
@@ -155,7 +155,7 @@
         "13": "to use"
       },
       "rendering": [
-        "[[The great lord|dajun]] has the mandate:",
+        "[[The great lord|dajun]] has a command:",
         "[[states opened, houses carried on|kaiguo]].",
         "[[The small person: do not use.|xiaoren]]"
       ],
@@ -182,12 +182,12 @@
     "ji": {
       "kind": "gap",
       "title": "貞 … 吉: Two Ways to Cut the Line",
-      "body": "The judgment is seven characters. 貞 is 'to hold steady', and in its oldest sense 'to divine'. 吉 is 'in accord'. The line can be cut as 貞，丈人吉: 'holding steady; for the elder, in accord'. Bronze Age readings take this as a diviner's record: 'the divination: favorable for the elder'. It can also be cut as 貞丈人，吉: 'a steady elder: in accord'. Legge writes 'good fortune', which makes 吉 a reward. In a divination about war, 吉 answers one question: does this campaign, under this person, move with the time? The 彖 glosses 貞 as 正, 'correct', and builds a theory of just war on it."
+      "body": "The judgment is six characters. 貞 is 'to hold steady', and in its oldest sense 'to divine'. 吉 is 'in accord'. The line can be cut as 貞，丈人吉: 'holding steady; for the elder, in accord'. Bronze Age readings take this as a diviner's record: 'the divination: favorable for the elder'. It can also be cut as 貞丈人，吉: 'a steady elder: in accord'. Legge writes 'good fortune', which makes 吉 a reward. In a divination about war, 吉 answers one question: does this campaign, under this person, move with the time? The 彖 glosses 貞 as 正, 'correct', and builds a theory of just war on it."
     },
     "wujiu": {
       "kind": "gap",
       "title": "无咎: No Fault, Four Times",
-      "body": "咎 is blame or harm that comes back from an act, and 无咎 says the act leaves none. Legge writes 'no error'. The verdict comes four times in this hexagram: in the judgment and in lines two, four, and five. That is unusual, and it fits the subject. War is the act that most surely leaves a debt. The text does not call any use of the army good in itself. Where it approves, it says the lesser thing: here, in this place, no blame comes back. The 彖 ends with a question that shows the same care: 吉又何咎矣, 'in accord, and what fault could there be?'"
+      "body": "咎 is blame or harm that comes back from an act, and 无咎 says the act leaves none. Legge writes 'no error'. The verdict comes four times in this hexagram: in the judgment and in lines two, four, and five. That is unusual, and it fits the subject. War is the act that most surely leaves a debt. The text does not call any use of the army good in itself. It says 吉 twice, in the judgment and at line two, and each time it adds 无咎 at once. Even where the army is in accord, the text still asks whether blame comes back. The 彖 ends with a question that shows the same care: 吉又何咎矣, 'in accord, and what fault could there be?'"
     },
     "image": {
       "kind": "image",
@@ -219,7 +219,7 @@
     "xiong": {
       "kind": "gap",
       "title": "凶: Out of Accord",
-      "body": "凶 is our 'out of accord'. The Shuowen defines it as 惡也 and explains the form as ground that has caved in. Legge writes 'evil': 'If these be not good, there will be evil.' In English that word makes a moral power of what is a description. 凶 says that an act goes against the way the time is moving, and that harm follows as a result and not as a punishment. This hexagram says 凶 three times: for an army that sets out in disorder, for an army that carts corpses, and for a command that is divided. All three are failures of unity. None is a sin.",
+      "body": "凶 is our 'out of accord'. The Shuowen defines it as 惡也 and explains the form as ground that has caved in. Legge writes 'evil': 'If these be not good, there will be evil.' In English that word makes a moral power of what is a description. 凶 says that an act goes against the way the time is moving, and that harm follows as a result and not as a punishment. This hexagram says 凶 three times: for an army that sets out in disorder, for an army that carts corpses, and for an army in the hands of an unfit appointment. All three are failures of order and of leading. None is a sin.",
       "src": [
         "Shuowen Jiezi, 凶部"
       ]
@@ -264,22 +264,22 @@
     "zhiyan": {
       "kind": "gap",
       "title": "利執言: Seize and Question",
-      "body": "執 is to seize and hold, and it is the usual word for taking a prisoner. 言 is 'words' or 'to speak'. The two together are hard. The commentary tradition reads 'to hold to one's words': to declare the charge against the offender before attacking. Others take 言 as an empty particle and read only 'fitting to seize them', as Legge does. Bronze Age readings point to a phrase in bronze inscriptions for taking captives to be questioned, and read the same here. We write 'seize and question', which follows the last and stays close to the two characters. On any reading, the act is limited and has a cause, and it carries no fault."
+      "body": "執 is to seize and hold, and it is the usual word for taking a prisoner. 言 is 'words' or 'to speak'. The two together are hard. The commentary tradition reads 'to hold to one's words': to declare the charge against the offender before attacking. Others take 言 as an empty particle and read only 'fitting to seize them', as Legge does. Bronze Age readings point to 執訊, a phrase in bronze inscriptions for taking captives to be questioned. They read 言 here as standing for 訊, 'to question'. We write 'seize and question', which follows the last and stays close to the two characters. On any reading, the act is limited and has a cause, and it carries no fault."
     },
     "sons": {
       "kind": "gap",
       "title": "長子 and 弟子: Elder and Younger",
-      "body": "長子 is the eldest son, the heir. 弟子 is 'younger-brother son': a younger son, and later the common word for a disciple. The small image explains the first by position: 以中行也, 'he acts from the center', which points to the firm second line. It says of the second: 使不當也, 'the appointment does not fit'. Legge reads many younger men who idle in office. The Chinese sets two short clauses side by side and adds no 'if' and no 'but'. One leads. One carts the dead. The line does not rank elder over younger as persons. It shows an army with two heads, and the result."
+      "body": "長子 is the eldest son, the heir. 弟子 is 'younger-brother son': a younger son, and later the common word for a disciple. The small image explains the first by position: 以中行也, 'he acts from the center', which points to the firm second line. It says of the second: 使不當也, 'the appointment does not fit'. Legge reads many younger men who idle in office. The Chinese sets two short clauses side by side and adds no 'if' and no 'but'. One leads. One carts the dead. The small image does rank the two appointments, by fitness for this command and not by birth. The later reading of 輿尸 as 'many in charge' hears a warning against divided command. The plain reading contrasts leading with carting the dead."
     },
     "zhenxiong": {
       "kind": "gap",
       "title": "貞凶: Steady, and Out of Accord",
-      "body": "貞凶 is a set pair, the reverse of 貞吉. 貞 is 'to hold steady', and in the oldest sense 'to divine'. Bronze Age readings take the pair as 'the divination: ominous'. Legge writes 'however firm and correct he may be, there will be evil'. His version shows the problem that the old moral reading has here: how can correctness end badly? Our terms answer it more simply. To hold a course steady is not always in accord. When the command is split, holding on is the wrong act for the time. 貞 is not a virtue. It is an act, and it has its moments."
+      "body": "貞凶 is a set pair, the reverse of 貞吉. 貞 is 'to hold steady', and in the oldest sense 'to divine'. Bronze Age readings take the pair as 'the divination: ominous'. Legge writes 'however firm and correct he may be, there will be evil'. His version shows the problem that the old moral reading has here: how can correctness end badly? Our terms answer it more simply. To hold a course steady is not always in accord. When the appointment does not fit and the carts carry the dead, holding on is the wrong act for the time. 貞 is not a virtue. It is an act, and it has its moments."
     },
     "dajun": {
       "kind": "history",
       "title": "大君: The Great Lord",
-      "body": "君 is a lord, one who gives orders. The character is commonly explained as a hand that holds a staff (尹) over a mouth (口). 大君 is 'the great lord': the king, the one above the lords of the domains. The term comes in three hexagrams, here and in 10 and 19. The line does not use 王, 'the king', as line two does. Some readers see only a change of word, and some see the king in his role as giver of commands. 有命 is 'has a command' or 'holds the mandate'. The 命 that was conferred three times in line two is now given out to others. The cycle of the charge closes."
+      "body": "君 is a lord, one who gives orders. The character is commonly explained as a hand that holds a staff (尹) over a mouth (口). 大君 is 'the great lord': the king, the one above the lords of the domains. The term comes in three hexagrams, here and in 10 and 19. The line does not use 王, 'the king', as line two does. Some readers see only a change of word, and some see the king in his role as giver of commands. 有命 is 'has a command': the ruler issues the charge. We do not write 'the mandate', which in English points to the sky's mandate. The 命 that was conferred three times in line two is now given out to others. The cycle of the charge closes."
     },
     "kaiguo": {
       "kind": "history",
@@ -298,22 +298,22 @@
     },
     "pair": {
       "kind": "pair",
-      "title": "師 and 比: Army and Alliance",
-      "body": "Turn this hexagram upside down and it becomes hexagram 8, 比, the standing side by side. Each has one firm line and five open lines. Here the firm line is below, at the second place: a commander among the troops. There it is above, at the fifth place: a king to whom others come. An army binds people by order and for a time. An alliance binds them by nearness and by choice. Each leads to the other. The top line of this hexagram founds the domains that hexagram 8 gathers. A second pair runs inside the figure: the ruler who charges and the commander who acts. The text gives accord to neither alone. It gives it to the answer between them."
+      "title": "師 and 比: The Army and Side by Side",
+      "body": "Turn this hexagram upside down and it becomes hexagram 8, 比, Side by Side. Each has one firm line and five open lines. Here the firm line is below, at the second place: a commander among the troops. There it is above, at the fifth place: a king to whom others come. An army binds people by order and for a time. Standing side by side binds them by nearness and by choice. Each leads to the other. The top line of this hexagram founds the domains that hexagram 8 gathers. A second pair runs inside the figure: the ruler who charges and the commander who acts. The text gives accord to neither alone. It gives it to the answer between them."
     }
   },
   "lenses": {
     "ground": "This is the Zhou army as the diviners knew it. Farmers are called up from the fields under their lords. The host sets out to the sound of the [[pitch-pipes|lv]]. A commander stands in the middle of it, and the king sends him a charge, three times. Carts bring back the dead. The army halts and camps for some days. There is game in the fields, and captives are taken. One son leads and one comes home with corpses. At the end the great lord hands out domains. The judgment is a divination before a campaign: it accords, if the leader is a person of weight. [[Legge's version|legge-note]] has no corpses in it.",
-    "flow": "The moment follows Dispute. A claim that words could not settle has become a matter for arms. The process in the lines is a whole campaign, from first order to last settlement. It begins with tuning. It finds its center in line two. It passes through the worst outcome in line three and a halt in line four. In line five the cause is named and the command is split. In line six the army is dissolved into land and households. The Great Image shows the before and the after as one state: water in the earth. The army rises from the people and goes back into them. Turned over, it becomes its [[pair|pair]], hexagram 8.",
+    "flow": "The moment follows Dispute. A claim that words could not settle has become a matter for arms. The process in the lines is a whole campaign, from first order to last settlement. It begins with tuning. It finds its center in line two. It passes through the worst outcome in line three and a halt in line four. In line five the cause is named, and one appointment fits and one does not. In line six the army is dissolved into land and households. The Great Image shows the before and the after as one state: water in the earth. The army rises from the people and goes back into them. Turned over, it becomes its [[pair|pair]], hexagram 8.",
     "inner": "A person has an army too: many drives, fears, and skills that do not move as one. The hexagram does not say to defeat them. It asks what stands in the middle. The second line is a center that is firm, placed low, and in contact with all the rest. The fifth line is the open place that gives the charge and does not do the fighting. When the center is lost, the line says 'carts corpses': effort that returns with dead weight. The [[Great Image|rongmin]] gives the daily practice, which is not discipline. It is to hold and to feed the many in oneself, so that there is water when it is needed.",
-    "relating": "The hexagram is a study of delegated authority. The one who decides and the one who acts are two people, and both must know it. The king confers the charge clearly and more than once, and then leaves the commander in the middle of the work. Line five shows the failure: two people sent to lead one task. The first line gives the rule for any shared effort. Agree on the order before setting out. The last line gives the rule for the end. The qualities that win a hard fight are not the ones to build on afterward. Reward them, and do not make them the foundation. The [[彖|tuan]] calls even a just campaign a poison.",
+    "relating": "The hexagram is a study of delegated authority. The one who decides and the one who acts are two people, and both must know it. The king confers the charge clearly and more than once, and then leaves the commander in the middle of the work. Line five shows the failure: a task given to a person it does not fit. A later reading sees two people sent to lead one task. The first line gives the rule for any shared effort. Agree on the order before setting out. The last line gives the rule for the end. The qualities that win a hard fight are not the ones to build on afterward. Reward them, and do not make them the foundation. The [[彖|tuan]] calls even a just campaign a poison.",
     "practice": "Take one task that involves several people or several parts of your week. Before you start, do what the first line says: set the pitch. Write down, in two lines, the order of work and who decides. Check that there is one center and not two. Midway, stop for a set time, as the fourth line camps, and look at the cost so far. When the task is done, give thanks to whatever drove it hard, and decide what will hold the result in ordinary days."
   },
   "translators": [
     {
       "who": "legge",
       "on": "師或輿尸",
-      "body": "Legge writes that 'the host may, possibly, have many inefficient leaders', and in line five that younger men '(idly occupy offices assigned to them)'. He follows the Song masters, who read 輿 as 'the many' and 尸 as 'to preside'. The reading keeps one theme through the hexagram, the unity of command, and it has good authority. It also takes the corpses out of the only hexagram about war. A reader of his version would not know that the plain sense of the two characters is a cart and the dead."
+      "body": "Legge writes that 'the host may, possibly, have many inefficient leaders', and in line five that younger men '(idly occupy offices assigned to them)'. He follows the Song masters, who read 輿 as 'the many' and 尸 as 'to preside'. The reading keeps one theme through the hexagram, the unity of command, and it has good authority. It also takes the corpses out of the hexagram named for the army. A reader of his version would not know that the plain sense of the two characters is a cart and the dead."
     },
     {
       "who": "lynn",
@@ -339,7 +339,7 @@
     },
     {
       "id": "no-fault-is-the-most",
-      "claim": "The most that can be said for any use of force is that it carries no fault.",
+      "claim": "Even a use of force that is in accord must still answer whether it carries fault.",
       "prompts": [
         "Do you agree or disagree?",
         "Recall a time you used force of some kind: a hard decision, a raised voice, a rule imposed. Was it without fault?",
