@@ -27,7 +27,7 @@ generated block of `sw.js`, so cache names start with it. Core tests in
 - `core/ui.js`: `h()` (text only through `textContent`), `fill()` (skips null), toasts, the update banner, `keepAboveKeyboard()`.
 - `core/router.js`: `startRouter(routes)` and `registerServiceWorker()`.
 - `core/sheet.js`: the bottom sheet with a back stack, breadcrumbs, browser-history steps, pull-down and swipe-back. Pass a `key`; opening a key that is already open does not nest (the sheet blinks and says so), and a key deeper in the trail jumps back to it.
-- `core/markup.js` + `core/notes.js`: `[[visible text|noteId]]` marks, tappable Han characters with occurrence glosses, note and character sheets. Configure with `configureNotes({ kindLabel, getLexicon, charLinks })`.
+- `core/markup.js` + `core/notes.js`: `[[visible text|noteId]]` marks, tappable Han characters with occurrence glosses, note and character sheets. Configure with `configureNotes({ kindLabel, getLexicon, charLinks, charHead })`; `charHead(c, entry)` returns a node for the character sheet, right under the big character (this app: the pronunciation buttons), or null.
 - `core/journal.js`: `makeJournal({ app, isUnit })`: entries, draws, tombstones, a merge that every device agrees on, export and import, `putBack()` (the Undo of `remove()`, stamped after the tombstone), and the parts sync uses (`syncCore`, `sameCore`, `snapshot`, `wipeLocal`).
 - `core/theme.js`: light / dark / follows-the-phone, keyed by `<html data-app>`.
 - `sw.js` + `build-precache.mjs`: offline copy and the update flow.
@@ -80,6 +80,16 @@ generated block of `sw.js`, so cache names start with it. Core tests in
   `text/search.js` (`LABEL`, `FILTERS`, `SUGGEST`, `INTRO`, with no DOM, so a test proves every
   suggestion finds a result); a view that passes `renderResult(doc)` (where each result leads); the
   `#/search` route; and the header button (`a.search-btn`).
+
+- `core/audio.js` + `scripts/core/vendor-audio.py`: Mandarin pronunciation, for texts in Han characters.
+  `sayButton(py, char)` plays a recorded syllable (audio-cmn by Chen Wang, CC BY-SA) and falls back to the
+  device's own Chinese voice. Before a sound starts, `say()` sends `SOUND_EVENT` (`app:sound`) on `window`,
+  so another player can stop; it counts `say` with the character and the reading. The syllables live in
+  `app/audio/` with `index.json` and `LICENSE.txt`; `sw.js` caches them on first use and never precaches
+  them. The pack supplies: `py` readings in its lexicon; `python3 -I scripts/core/vendor-audio.py [app]`
+  after the lexicon grows (it downloads only the syllables the lexicon uses); `charHead` in
+  `configureNotes()` to put the buttons on the character sheet; and the credit on its About page. A text
+  in another script does not use it.
 
 ## What a text pack must provide
 

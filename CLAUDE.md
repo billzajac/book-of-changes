@@ -21,6 +21,7 @@ npm run dev          # wrangler dev on http://localhost:8787 with local D1 (Work
 scripts/analytics.sh 7 [--local]   # usage report from D1 (last 7 days)
 npm run sources      # refetch and reparse sources (rarely)
 scripts/subset-fonts.sh             # after content changes (needs fonttools)
+python3 -I scripts/core/vendor-audio.py   # syllable recordings for new lexicon readings (downloads from GitHub)
 node scripts/dev/drive.mjs <url> <outdir> '<steps json>'   # headless Chrome at 390 px
 ```
 
@@ -30,7 +31,8 @@ Run `npm test` and `npm run check` before you say a change is done. Run
 ## Layout
 
 - `app/js/core/` is text-agnostic (router, `h()`, sheet, notes, journal,
-  theme, analytics client, sync client and UI, search engine and page). `scripts/check-core.mjs` enforces it. Do not
+  theme, analytics client, sync client and UI, search engine and page,
+  pronunciation). `scripts/check-core.mjs` enforces it. Do not
   import pack code there.
 - `app/js/text/` is the I Ching pack: `hexagram.js` (trigrams, King Wen table,
   relations, `readCast`), `cast.js` (yarrow and coins), `figure.js` (SVG
@@ -108,4 +110,12 @@ Run `npm test` and `npm run check` before you say a change is done. Run
   index are cached on first use by `sw.js`, never precached. Rebuild the index
   after content changes. A search query never reaches analytics: the route
   drops `?q=`, and the `search` event carries only the filter.
+- **Pronunciation**: `app/audio/<syllable>.mp3` (audio-cmn by Chen Wang, CC BY-SA;
+  `app/audio/LICENSE.txt`) for the readings in the lexicon. `python3 -I
+  scripts/core/vendor-audio.py` adds new ones and rewrites `app/audio/index.json`;
+  run it after the lexicon grows. `app/js/core/audio.js` maps pinyin to a file
+  (the same rule as the script), falls back to the device's Chinese voice, and
+  sends `app:sound` before a sound starts. The character sheet shows one button
+  per reading (`charHead` in `text/pack.js`). `sw.js` caches the syllables on
+  first use; they are never precached.
 - **Template.** The list of future texts is in `docs/TODO.md` (Meditations is next).

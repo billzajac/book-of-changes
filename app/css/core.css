@@ -159,6 +159,12 @@ button.crumb { text-decoration: underline dotted var(--ink-3); text-underline-of
 .r-links { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .5rem; }
 .r-links a { display: inline-flex; align-items: center; min-height: 38px; padding: .25rem .85rem; font-size: .82rem; color: var(--ink-2); border: 1px solid var(--rule); border-radius: 999px; text-decoration: none; }
 
+/* Pronunciation: one play button per Mandarin reading, under the big character on its sheet */
+.say-row { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin: .3rem 0 .4rem; }
+.say-btn { appearance: none; display: inline-flex; align-items: center; gap: .1rem; min-height: var(--tap); padding: .3rem .95rem; border: 1px solid var(--seal); border-radius: 999px; background: none; color: var(--seal); font: inherit; font-size: .95rem; cursor: pointer; }
+.say-btn .say-icon { font-size: .75em; }
+.say-btn.playing { background: var(--wash); }
+
 /* Narrow phones: keep the top bar (brand, four links, search, theme) inside the screen. */
 @media (max-width: 26rem) {
   .bar { gap: .3rem; padding-left: .6rem; padding-right: .5rem; }
