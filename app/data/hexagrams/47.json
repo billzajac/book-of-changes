@@ -16,6 +16,7 @@
       "3": "great",
       "4": "person",
       "5": "in accord",
+      "7": "no, without",
       "8": "fault",
       "10": "there is",
       "11": "words, speech",
@@ -34,8 +35,8 @@
     "rendering": [
       "[[A lake with no water|lake-dry]]: Hemmed In.",
       "The cultivated one, by this,",
-      "[[gives life itself over|zhi-ming]]",
-      "to follow the aim through."
+      "[[hands life over|zhi-ming]]",
+      "and carries the aim through."
     ]
   },
   "lines": [
@@ -45,19 +46,22 @@
       "gloss": {
         "0": "buttocks",
         "1": "hemmed in",
+        "2": "at, on, by",
         "3": "stump, trunk above the root",
         "4": "tree, wood",
         "6": "to enter",
+        "7": "into",
         "8": "dark, hidden",
         "9": "valley",
         "11": "three",
         "12": "year, harvest",
+        "13": "not",
         "14": "to see, to meet face to face"
       },
       "rendering": [
-        "Buttocks hemmed in on [[a bare stump|stump]].",
+        "Buttocks hemmed in on [[a tree stump|stump]].",
         "Entering a dark valley:",
-        "for three years, no one is seen."
+        "for three years, no meeting."
       ],
       "comment": "An open line at the beginning, in a firm place, at the bottom of the water trigram. It is the lowest point of the pit. The body sits, and the seat gives no rest. Then it goes further down, into a valley without light. The line has a partner in the firm fourth, and that help [[comes slowly|jin-che]]. The text gives no verdict here, neither 'out of accord' nor 'fault'. It gives a length of time."
     },
@@ -66,21 +70,26 @@
       "zh": "困于酒食，朱紱方來，利用亨祀，征凶，无咎。",
       "gloss": {
         "0": "hemmed in",
+        "1": "at, in, by",
         "2": "wine, millet ale",
         "3": "food",
         "5": "crimson, vermilion",
         "6": "ritual knee-cover; seal cord",
         "7": "just now; a region",
         "8": "to come",
+        "10": "fitting",
+        "11": "to use; to carry out (a rite)",
         "12": "to offer (= 享)",
         "13": "sacrifice",
         "15": "to march out",
-        "16": "out of accord"
+        "16": "out of accord",
+        "18": "no, without",
+        "19": "fault"
       },
       "rendering": [
         "[[Hemmed in at wine and food|wine]].",
         "The [[crimson knee-covers|fu]] are just now coming.",
-        "Fitting to use this for [[offering and sacrifice|heng-si]].",
+        "Fitting to make [[offering and sacrifice|heng-si]].",
         "Marching out: out of accord.",
         "No fault."
       ],
@@ -91,13 +100,19 @@
       "zh": "困于石，據于蒺藜，入于其宮，不見其妻，凶。",
       "gloss": {
         "0": "hemmed in",
+        "1": "by, at",
         "2": "stone, rock",
         "4": "to lean on, to hold to",
+        "5": "on",
         "6": "(with 藜) caltrop, a thorny creeper",
         "7": "(with 蒺) caltrop; alone, goosefoot",
         "9": "to enter",
+        "10": "into",
+        "11": "its, one's own",
         "12": "house, dwelling",
+        "14": "not",
         "15": "to see",
+        "16": "its, one's own",
         "17": "wife",
         "19": "out of accord"
       },
@@ -115,9 +130,10 @@
       "zh": "來徐徐，困于金車，吝，有終。",
       "gloss": {
         "0": "to come",
-        "1": "slowly",
-        "2": "slowly (doubled)",
+        "1": "slowly (first of a pair)",
+        "2": "slowly (second of the pair)",
         "4": "hemmed in",
+        "5": "by, at",
         "6": "bronze, metal",
         "7": "carriage, cart",
         "9": "a narrowing",
@@ -139,13 +155,15 @@
         "0": "to cut off the nose",
         "1": "to cut off the foot",
         "3": "hemmed in",
+        "4": "by, at",
         "5": "red",
         "6": "ritual knee-cover",
         "8": "then",
         "9": "slowly",
         "10": "there is",
-        "11": "release (= 脫); joy (= 悅)",
+        "11": "release (read tuō, = 脫); or joy (read yuè, = 悅)",
         "13": "fitting",
+        "14": "to use; to carry out (a rite)",
         "15": "sacrifice",
         "16": "sacrifice"
       },
@@ -153,7 +171,7 @@
         "[[Nose cut, foot cut|yi-yue]].",
         "Hemmed in by the red knee-covers.",
         "Then, slowly, there is [[release|shuo]].",
-        "Fitting to use this for sacrifice."
+        "Fitting to make sacrifice."
       ],
       "comment": "The firm fifth line is central and in its correct place. It is the ruler's seat, and here the seat is the trap. In line two the knee-covers of rank were coming. In this line they hem in. The line has no partner below, since line two is also firm. The damage is stated first and the release second, with the word 'slowly' between. Like line two, it ends at the altar. The 小象 says it 'receives blessing'."
     },
@@ -162,14 +180,17 @@
       "zh": "困于葛藟，于臲卼，曰動悔。有悔，征吉。",
       "gloss": {
         "0": "hemmed in",
+        "1": "by, at",
         "2": "kudzu, a creeping vine",
         "3": "a creeper",
+        "5": "on, in",
         "6": "(with 卼) tottering, unsteady",
         "7": "unsteady",
         "9": "to say; it is said",
         "10": "to move",
         "11": "regret",
         "13": "there is",
+        "14": "regret",
         "16": "to march out",
         "17": "in accord"
       },
@@ -189,7 +210,7 @@
       "title": "困: a tree inside a wall",
       "body": "困 is 木, a tree, inside 囗, an enclosure. The Shuowen glosses it 故廬也, 'an old hut', and explains the form as wood within an enclosure. Many scholars read the picture more simply: a tree that cannot spread. The word means to be surrounded, exhausted, at the end of one's means. It is the modern word for 'sleepy' as well. We write 'Hemmed In' and use it for every 困 in the hexagram, so that the reader hears the name each time it returns.",
       "src": [
-        "Shuowen, 困"
+        "Shuowen Jiezi, 囗部"
       ]
     },
     "heng": {
@@ -205,7 +226,7 @@
     "words": {
       "kind": "gap",
       "title": "有言不信: words not believed",
-      "body": "言 is speech. 信 is 'to believe' and 'to be worthy of belief'. So the phrase is 'there are words; they are not believed', or 'what is said is not reliable'. The Chinese does not say whose words. In straits, explanations do not help, whether one's own or those of others. The upper trigram 兌 is the mouth in the 說卦. The 彖 comments: 尚口乃窮也, 'to rely on the mouth is the way to run out'. The same words 聞言不信 stood at the fourth line of 夬 (43)."
+      "body": "言 is speech. 信 is 'to believe' and 'to be worthy of belief'. So the phrase is 'there are words; they are not believed', or 'what is said is not reliable'. The Chinese does not say whose words. In straits, explanations do not help, whether one's own or those of others. The upper trigram 兌 is the mouth in the 說卦. The 彖 comments: 尚口乃窮也, 'to rely on the mouth is the way to run out'. A related phrase, 聞言不信, 'hearing words and not believing', stood at the fourth line of 夬 (43)."
     },
     "lake-dry": {
       "kind": "image",
@@ -215,17 +236,20 @@
     "zhi-ming": {
       "kind": "wings",
       "title": "致命遂志",
-      "body": "This is the Great Image, a Ten Wings text. 致 is to hand over, to bring to the end. 命 is life, and also what is ordained, the mandate. 遂 is to carry through. 志 is the heart's aim. So: hand over 命 and carry the aim through. Legge and the Song tradition read it as a readiness to give up one's life for one's purpose. A quieter reading is also old: accept fully what is given, and follow the aim inside that. In both, the dry lake leaves one thing to hold, and it is the aim."
+      "body": "This is the Great Image, a Ten Wings text. 致 is to hand over, to bring to the end. 命 is life, and also what is ordained, the mandate. 遂 is to carry through. 志 is the heart's aim. So: hand over 命 and carry the aim through. Kong Yingda reads it as holding to the way to the death (守道而死). The Song tradition and Legge follow him: a readiness to give up one's life for one's purpose. A quieter reading is also old: accept fully what is given, and follow the aim inside that. In both, the dry lake leaves one thing to hold, and it is the aim."
     },
     "stump": {
       "kind": "image",
       "title": "The Stump and the Dark Valley",
-      "body": "株 is the part of a tree at the ground: the stump or the base of the trunk. The Shuowen glosses it 木根也, 'the root of a tree'. 株木 is a tree with nothing above, no shade and no fruit. The line puts the lowest part of the body on it. 幽谷 is a hidden valley. 三歲 is three years, or three harvests, a common phrase in the Zhouyi for a long, bounded time. 不覿 can be 'sees no one' or 'is not seen'. We keep both with 'no one is seen'."
+      "body": "株 is the part of a tree at the ground: the stump or the base of the trunk. The Shuowen glosses it 木根也, 'the root of a tree'. 株木 is the stump of a tree: nothing stands above it, no shade and no fruit. The line puts the lowest part of the body on it. 幽谷 is a hidden valley. 三歲 is three years, or three harvests, a common phrase in the Zhouyi for a long, bounded time. 不覿 is 'does not meet face to face'. It can be 'meets no one' or 'is not seen'. Wang Bi takes the second: the one in trouble hides, and comes out when the trouble ends. We write 'no meeting', which leaves the side open.",
+      "src": [
+        "Shuowen Jiezi, 木部"
+      ]
     },
     "wine": {
       "kind": "gap",
       "title": "困于酒食: at wine and food",
-      "body": "于 is 'at, in, by'. So the phrase can mean hemmed in by wine and food, that is, by too much of them or by the duties of feasting. It can also mean hemmed in as to wine and food, that is, without enough. Commentators divide. Legge has 'straitened amidst his wine and viands'. 需 (5) has a line about waiting at wine and food, where the table is ease. We write 'at' and leave it open. The next sentence brings official honor, so the first reading is the more common: a comfortable trap."
+      "body": "于 is 'at, in, by'. So the phrase can mean hemmed in by wine and food, that is, by too much of them or by the duties of feasting. It can also mean hemmed in as to wine and food, that is, without enough. Commentators divide. Legge has 'straitened amidst his wine and viands'. 需 (5) has a line about waiting at wine and food, where the table is ease. We write 'at' and leave it open. The next sentence brings official honor, so the first reading is the more common: a comfortable trap. Wang Bi has it in a strong form: so much comes to this line that the plenty is too much to bear."
     },
     "fu": {
       "kind": "history",
@@ -235,7 +259,7 @@
     "heng-si": {
       "kind": "gap",
       "title": "Offering, and an odd pair of verdicts",
-      "body": "亨祀 in line two and 祭祀 in line five both mean sacrifice. 亨 here is the verb 'to offer', the same word as the first character of the judgment. Then line two says 征凶，无咎: 'marching out: out of accord. No fault.' The two verdicts seem to clash. Commentators explain that the going out does not fit the time, and the person is still not to blame. Others take 无咎 as the result of the offering. We keep both phrases in the order of the Chinese and do not join them."
+      "body": "亨祀 in line two and 祭祀 in line five both mean sacrifice. 亨 here is the verb 'to offer', the same word as the first character of the judgment. 利用 is 'fitting to use': it is fitting to carry out the rite. The Chinese names no other thing that is used. Then line two says 征凶，无咎: 'marching out: out of accord. No fault.' The two verdicts seem to clash. Wang Bi reads them as one thought: to march out when the table is already full is out of accord, and there is no one else to blame (凶誰咎乎). Other commentators take 无咎 as the result of the offering. We keep both phrases in the order of the Chinese and do not join them."
     },
     "jili": {
       "kind": "variant",
@@ -250,22 +274,28 @@
     "jin-che": {
       "kind": "variant",
       "title": "來徐徐，困于金車",
-      "body": "The line reads 來徐徐，困于金車, and the 小象 quotes 來徐徐. Some copies write 荼荼 for 徐徐, and 轝 for 車. 徐徐 is 'slowly, slowly'. 金車 is a carriage fitted with bronze, the vehicle of a high noble; 金 is bronze in Zhou usage. The line can mean that the one coming is delayed by such a carriage in the road, or delayed inside one, slowed by rank. Legge puts the carriage in front of the first line. 徐 returns in line five."
+      "body": "The line reads 來徐徐，困于金車, and the 小象 quotes 來徐徐. Some copies write 荼荼 for 徐徐, and 轝 for 車. 徐徐 is 'slowly, slowly'; Wang Bi calls it the language of doubt and fear. 金車 is a carriage fitted with bronze, the vehicle of a high noble; 金 is bronze in Zhou usage. Wang Bi takes the carriage as the firm second line, which stands between this line and its partner. The line can mean that the one coming is delayed by such a carriage in the road, or delayed inside one, slowed by rank. Legge puts the carriage in front of the first line. 徐 returns in line five."
     },
     "yi-yue": {
       "kind": "gap",
       "title": "劓刖: nose and foot",
-      "body": "劓 is the punishment of cutting off the nose. 刖 is the cutting off of a foot. The Shuowen glosses 刖 with one word, 絕也, 'to sever'. Both were legal penalties in early China. In the ruler's place the line can mean that the ruler inflicts them, or suffers them in a figure: cut off above and below. Some old commentators are reported to read the two characters as a sound-word for unease, the same word as 臲卼 in the top line. We render the plain meaning."
+      "body": "劓 is the punishment of cutting off the nose. 刖 is the cutting off of a foot. The Shuowen glosses 刖 with one word, 絕也, 'to sever'. Both were legal penalties in early China. In the ruler's place the line can mean that the ruler inflicts them, or suffers them in a figure: cut off above and below. Some old commentators are reported to read the two characters as a sound-word for unease, the same word as 臲卼 in the top line. We render the plain meaning.",
+      "src": [
+        "Shuowen Jiezi, 刀部"
+      ]
     },
     "shuo": {
       "kind": "gap",
       "title": "說: release, or joy",
-      "body": "說 writes three words in early texts: 'to speak', 'to be glad' (later 悅), and 'to get free of' (later 脫). The line has 乃徐有說, 'then, slowly, there is 說'. After mutilation and enclosure, both 'release' and 'joy' make sense, and the tradition holds both. We write 'release' because the hexagram is about being bound. The upper trigram 兌 is named with the same root, gladness and the open mouth. A reader of Chinese hears all of it: loosening, gladness, and speech returning."
+      "body": "說 writes three words in early texts: 'to speak' (shuō), 'to be glad' (yuè, later 悅), and 'to get free of' (tuō, later 脫). The line has 乃徐有說, 'then, slowly, there is 說'. After mutilation and enclosure, both 'release' and 'joy' make sense, and the tradition holds both. Kong Yingda reads gladness: when the ruler stops forcing, others slowly come over, and there is joy. We write 'release', read tuō, because the hexagram is about being bound. The upper trigram 兌 is named with the same root, gladness and the open mouth. A reader of Chinese hears all of it: loosening, gladness, and speech returning."
     },
     "gelei": {
       "kind": "image",
       "title": "Creeping Vines",
-      "body": "葛 is kudzu, whose fibers were woven into summer cloth. 藟 is another creeper; the Shuowen quotes the Odes for it, 莫莫葛藟, 'thick, thick the creepers'. Together they are the tangle that covers a tree or a bank. In the songs such vines are often an image of clinging and of kin who hold together. As a binding they are the weakest in this hexagram. Stone, bronze, and rank have given way to plants. The 小象 says of the line 未當也, 'it has not yet found what fits'."
+      "body": "葛 is kudzu, whose fibers were woven into summer cloth. 藟 is another creeper; the Shuowen quotes the Odes for it, 莫莫葛藟, 'thick, thick the creepers'. Together they are the tangle that covers a tree or a bank. In the songs such vines are often an image of clinging and of kin who hold together. As a binding they are the weakest in this hexagram. Stone, bronze, and rank have given way to plants. The 小象 says of the line 未當也, 'it has not yet found what fits'.",
+      "src": [
+        "Shuowen Jiezi, 艸部"
+      ]
     },
     "niewu": {
       "kind": "wordplay",
@@ -290,7 +320,7 @@
     "pair-bi": {
       "kind": "pair",
       "title": "困 and 賁: stripped and adorned",
-      "body": "Change every line and this hexagram becomes 賁 (22), Adornment: fire at the foot of the mountain, a time of pattern, color, and fine dress. In 賁 the question is how much ornament the plain substance can carry. Here the ornaments of life, food, a carriage, the red knee-covers, have turned into walls. The two are complements. Adornment with nothing under it is a trap. Being stripped shows what was under the dress. Each time holds the other as its unlit side."
+      "body": "Change every line and this hexagram becomes 賁 (22), Adorning: fire at the foot of the mountain, a time of pattern, color, and fine dress. In 賁 the question is how much ornament the plain substance can carry. Here the ornaments of life, food, a carriage, the red knee-covers, have turned into walls. The two are complements. Ornament with nothing under it is a trap. Being stripped shows what was under the dress. Each time holds the other as its unlit side."
     },
     "de-bian": {
       "kind": "wings",
@@ -320,12 +350,12 @@
     {
       "who": "legge",
       "on": "困 and 致命遂志",
-      "body": "Legge renders 困 as 'straitened' in every line, and in his notes the hexagram shows good men distressed by the small. The tradition he follows reads the Great Image as readiness to give up life for a purpose. This is the Song reading at its most heroic, and it gives the time dignity. It hides the other face of the lines: three of the six enclosures are wine, a noble's carriage, and the dress of rank. In the Chinese, comfort and honor hem in as well as hardship."
+      "body": "Legge renders 困 as 'straitened' in every line. The tradition he follows reads the Great Image as readiness to give up life for a purpose. Kong Yingda already reads the Image so, and the Song commentators keep the reading. It is heroic, and it gives the time dignity. It hides the other face of the lines: three of the six enclosures are wine, a noble's carriage, and the dress of rank. In the Chinese, comfort and honor hem in as well as hardship."
     },
     {
       "who": "kunst",
       "on": "亨 and 劓刖",
-      "body": "Bronze Age readings, such as Kunst's and Rutt's, take the lines as omens and events with little moral comment: a punishment by mutilation, a sacrifice, an encounter with officials in red, a man who finds his wife gone. 亨 is an offering and 貞 a divination. These readings restore the hardness of the scene, and the law of the time is visible in them. They do not look for the paradox that the 彖 finds in the judgment, flow inside enclosure."
+      "body": "Bronze Age readings, such as Kunst's and Rutt's, take the lines as omens and events with little moral comment: a punishment by mutilation, a sacrifice, an encounter with officials in red, a person who comes home and does not find the wife. 亨 is an offering and 貞 a divination. These readings restore the hardness of the scene, and the law of the time is visible in them. They do not look for the paradox that the 彖 finds in the judgment, flow inside enclosure."
     },
     {
       "who": "wilhelm",
@@ -411,7 +441,7 @@
       "parts": [
         {
           "c": "月",
-          "m": "sound (here a form of 'flesh' in some explanations)"
+          "m": "sound"
         },
         {
           "c": "刂",

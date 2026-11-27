@@ -15,6 +15,10 @@
       "1": "day; sun",
       "2": "then, only then",
       "3": "trust; a bond",
+      "5": "source; great",
+      "6": "flowing through; an offering received",
+      "8": "fitting",
+      "9": "to hold steady; a steady divining",
       "11": "regret",
       "12": "to be gone, to fall away"
     },
@@ -41,6 +45,7 @@
         "1": "to use; with",
         "2": "yellow, the color of the center",
         "3": "ox",
+        "4": "of (the ox's)",
         "5": "hide; here the noun"
       },
       "rendering": [
@@ -54,10 +59,13 @@
       "zh": "已日乃革之，征吉，无咎。",
       "gloss": {
         "0": "finished; done",
+        "1": "day",
         "2": "only then",
         "3": "to change; here the verb",
+        "4": "it (the object of 革)",
         "6": "to march out, to set out on campaign",
         "7": "in accord",
+        "9": "no, without",
         "10": "fault, blame that comes back"
       },
       "rendering": [
@@ -75,9 +83,11 @@
         "1": "out of accord",
         "3": "to hold steady; a steady divining",
         "4": "at the edge; a whetstone",
+        "6": "change; here it describes 言, the talk",
         "7": "words, talk",
         "8": "three",
         "9": "to come to, to complete; a round",
+        "11": "there is",
         "12": "trust"
       },
       "rendering": [
@@ -94,6 +104,7 @@
       "gloss": {
         "0": "regret",
         "1": "to fall away",
+        "3": "there is",
         "4": "trust",
         "5": "to alter, to correct",
         "6": "a command; the mandate; a life",
@@ -117,6 +128,7 @@
         "3": "to change form",
         "5": "not yet",
         "6": "to read the oracle",
+        "7": "there is",
         "8": "trust"
       },
       "rendering": [
@@ -124,19 +136,25 @@
         "[[Before any divining|before-divining]],",
         "there is trust."
       ],
-      "comment": "The firm fifth line is in the center of the upper trigram, in its correct place. The change is now complete and visible, like the new coat of a tiger. No oracle is asked, because the pattern can be read by every eye. The Small Image says that the tiger pattern shines (炳). The change does not argue for itself."
+      "comment": "The firm fifth line is in the center of the upper trigram, in its correct place. The change is now complete and visible, like the new coat of a tiger. Trust is there before any oracle is asked. Kong Yingda says that the pattern is plain to see. The Small Image says that the tiger pattern shines (炳). The change does not argue for itself."
     },
     {
       "label": "上六",
       "zh": "君子豹變，小人革面，征凶，居貞吉。",
       "gloss": {
-        "0": "ruler, lord",
+        "0": "ruler, lord; with 子: the cultivated one",
+        "1": "son; with 君: the cultivated one",
         "2": "leopard",
         "3": "to change form",
-        "5": "small",
+        "5": "small; with 人: the small person",
+        "6": "person",
+        "7": "to change; here the verb",
         "8": "face; to face toward",
+        "10": "to march out",
+        "11": "out of accord",
         "13": "to stay, to dwell",
-        "14": "to hold steady"
+        "14": "to hold steady",
+        "15": "in accord"
       },
       "rendering": [
         "The cultivated one changes [[like a leopard|leopard]].",
@@ -159,7 +177,7 @@
     "done-day": {
       "kind": "variant",
       "title": "Which Day?",
-      "body": "The text given here prints 已日, \"the day that is finished\". Many editions print 巳日, and some scholars read 己日. 己 is the sixth of the ten day-stems, the day just past the middle of the ten-day week. Other scholars read 巳 as 祀, \"the day of the sacrifice\". These three characters look almost the same, and copyists mixed them. All the readings agree on one point: the change has its day, and trust does not come before that day."
+      "body": "The received text reads 已日, \"the day that is finished\". Wang Bi reads it so: on the day itself there is no trust, and when the day is done there is trust. Many editions print 巳日, and some scholars read 己日. 己 is the sixth of the ten day-stems, the day just past the middle of the ten-day week. Other scholars read 巳 as 祀, \"the day of the sacrifice\". These three characters look almost the same, and copyists mixed them. All the readings agree on one point: the change has its day, and trust does not come before that day."
     },
     "trust": {
       "kind": "gap",
@@ -177,7 +195,7 @@
     "fire-lake": {
       "kind": "image",
       "title": "Fire in the Lake",
-      "body": "The lower trigram is 離 (fire) and the upper is 兌 (lake). Fire rises and water sinks, so the two meet. The Tuan says 水火相息. 息 means \"to put out\", and it also means \"to breathe, to grow\". So the phrase holds two readings: water and fire end each other, and water and fire give each other breath. The Tuan adds a second picture: two daughters live in one house, and their wills do not agree. Both pictures are from the Ten Wings layer."
+      "body": "The lower trigram is 離 (fire) and the upper is 兌 (lake). Fire rises and water sinks, so the two meet. The Tuan says 水火相息. 息 means \"to put out\", and it also means \"to grow, to give rise to\". So the phrase has two old readings. In one, water and fire put each other out. In the other, which is Wang Bi's, 息 is the birth of change: water and fire fight, and change is born of the fight (水火相戰，而後生變). The Tuan adds a second picture: two daughters live in one house, and their wills do not agree. Both pictures are from the Ten Wings layer."
     },
     "calendar": {
       "kind": "wings",
@@ -197,22 +215,22 @@
     "three-uses": {
       "kind": "wordplay",
       "title": "One Word, Three Uses",
-      "body": "The word 革 moves through the hexagram and changes its work. In the first line 革 is a thing: a strap of hide that binds. In the second line 革 is an act: 革之, \"change it\". In the third line 革言 is talk about the change. In the top line 革面 is a face that changes. The hexagram does to its own name what the name says. The top lines also set 虎變, 豹變, and 革面 in a row of three matched phrases."
+      "body": "The word 革 moves through the hexagram and changes its work. In the first line 革 is a thing: a strap of hide that binds. In the second line and the top line 革 is an act: 革之, \"change it\", and 革面, \"to change the face\". In the third line 革 describes talk: 革言, words about the change. So one word is a noun, a verb, and a modifier. The hexagram does to its own name what the name says. The top lines also set 虎變, 豹變, and 革面 in a row of three matched phrases."
     },
     "march": {
       "kind": "gap",
       "title": "征: Marching Out",
-      "body": "征 is a military word: an army sets out to punish or to take. The term table has no entry for 征, so we use \"marching out\". The word comes three times in this hexagram, and the answer changes: in accord in the second line, out of accord in the third line and the top line. The same act fits one moment and does not fit another. The text does not rank acting above waiting."
+      "body": "征 is a military word: an army sets out to punish or to take. We write \"marching out\" in every place. The word comes three times in this hexagram, and the answer changes: in accord in the second line, out of accord in the third line and the top line. The same act fits one moment and does not fit another. The text does not rank acting above waiting."
     },
     "line-two-place": {
       "kind": "position",
       "title": "The Second Line and the Fifth",
-      "body": "The second line is an open line in an even place, and it is the center of the lower trigram. The fifth line is a firm line in an odd place, and it is the center of the upper trigram. The commentary tradition calls each line \"central and correct\", and says that the two lines answer each other. This is the position reading of Wang Bi and of the Small Image, which says 行有嘉: \"the going meets with praise\". It belongs to the later layer."
+      "body": "The second line is an open line in an even place, and it is the center of the lower trigram. The fifth line is a firm line in an odd place, and it is the center of the upper trigram. The commentary tradition calls each line \"central and correct\", and says that the two lines answer each other. This is the position reading of Wang Bi, who says that the two lines share the center and answer each other as open and firm. The Small Image says only 行有嘉: \"the going meets with praise\". The reading belongs to the later layer."
     },
     "three-rounds": {
       "kind": "gap",
       "title": "Three Rounds of Talk",
-      "body": "革言三就 is four words: change, words, three, 就. The word 就 means \"to approach\" and \"to complete\". The commentary tradition reads this: the talk about the change is completed three times, and then people trust it. Legge has \"three times fully discussed\". Some Bronze Age readings take the phrase in other ways, and the old sense is not certain. Our line keeps the open grammar. The text does not say who talks."
+      "body": "革言三就 is four words: change, words, three, 就. The word 就 means \"to approach\" and \"to complete\". Song commentators are reported to read: the talk about the change is gone over three times, and then people trust it. Legge has \"three times fully discussed\". Wang Bi reads the three as the three lines above, which all follow the change: their word is given three times, and it is true. Some Bronze Age readings take the phrase in other ways, and the old sense is not certain. Our line keeps the open grammar. The text does not say who talks."
     },
     "mandate": {
       "kind": "history",
@@ -222,17 +240,17 @@
     "tiger": {
       "kind": "image",
       "title": "The Tiger Changes",
-      "body": "變 is a change of form. The commentary tradition explains 虎變 with the coat of the tiger: the tiger sheds its coat with the season, and the new stripes are bright and clear. The Small Image says 其文炳也, \"the pattern shines\". 文 means the pattern on a hide, and later it means writing and culture. So the line holds an animal and a civilization in one word. [[Legge puts the stripes in brackets|legge-brackets]], because the Chinese only says \"tiger change\"."
+      "body": "變 is a change of form. Commentators explain 虎變 with the coat of the tiger. Kong Yingda speaks of a pattern that is bright to look at. Song commentators are reported to add that the tiger sheds its coat with the season. The Small Image says 其文炳也, \"the pattern shines\". 文 means the pattern on a hide, and later it means writing and culture. So the line holds an animal and a civilization in one word. [[Legge puts the stripes in brackets|legge-brackets]], because the Chinese only says \"tiger change\"."
     },
     "before-divining": {
       "kind": "history",
-      "title": "The Oracle Is Not Asked",
-      "body": "未占 means \"not yet divined\". This is commonly noted as the only place in the line texts where the word 占 comes. A book of divination says here that divination is not needed. When a change is ripe and visible, the bond is already present. This small phrase supports a reading of the whole book: the oracle shows the tendency of a moment, and a clear moment shows itself."
+      "title": "Before the Oracle Is Asked",
+      "body": "未占 means \"not yet divined\". 占 comes in no other line text or judgment of the book. The line says that trust is there before the divining. Wang Bi explains: the change meets the heart of the time (合時心也). Kong Yingda goes further: the oracle need not be troubled (不勞占決), because the trust shows itself. That stronger sense is his. The line has only 未, \"not yet\". On his reading, a clear moment shows itself, and the oracle is for moments that are not clear."
     },
     "leopard": {
       "kind": "image",
       "title": "The Leopard",
-      "body": "The Shuowen says that the leopard is like a tiger with round markings. The Small Image says 其文蔚也: the pattern is rich and close. The tiger pattern is large and bright; the leopard pattern is fine and dense. The commentary tradition reads a difference of scale, not of worth: the great change at the fifth line, the detailed change at the top. Both animals change the whole coat.",
+      "body": "The Shuowen says that the leopard is like a tiger with round markings. The Small Image says 其文蔚也: the pattern is rich and close. The tiger pattern is large and bright; the leopard pattern is fine and dense. Kong Yingda ranks the two. The cultivated one cannot found a new order as the great person of the fifth line does, but adds finish to the great work, as the close pattern of the leopard does. The line itself sets 君子 before 小人. It also gives each a change: the coat for one, the face for the other.",
       "src": [
         "Shuowen Jiezi, 豸部"
       ]
@@ -240,22 +258,22 @@
     "face": {
       "kind": "gap",
       "title": "To Change the Face",
-      "body": "革面 is \"to change the face\" or \"to turn the face\". The Small Image reads it as obedience: 順以從君也, \"to follow the ruler\". Later Chinese has the idiom 洗心革面, \"to wash the heart and change the face\", for a full change of life. Many English versions add \"only\", so that the small person changes the face and nothing more. The Chinese has no \"only\". A change of face may be shallow, and it may be the first step."
+      "body": "革面 is \"to change the face\" or \"to turn the face\". The Small Image reads it as obedience: 順以從君也, \"to follow the ruler\". Later Chinese has the idiom 洗心革面, \"to wash the heart and change the face\", for a full change of life. Kong Yingda adds \"only\" (但): the small person can only change the look of the face, to go along with those above. Many English versions follow him. The line has no \"only\". A change of face may be shallow, and it may be the first step."
     },
     "pair-cauldron": {
       "kind": "pair",
       "title": "The Hide and the Cauldron",
-      "body": "Turn this hexagram upside down and it becomes hexagram 50 鼎, the Cauldron. The 雜卦 says 革，去故也；鼎，取新也: \"the Hide puts off the old; the Cauldron takes up the new\". The two acts are one movement, seen from two ends. A change that only removes leaves an empty place. A new form that does not remove the old is only paint. The sequence also runs from 48 井, the Well: the 序卦 says a well must be cleaned out in time. The opposite figure, line by line, is hexagram 4 蒙."
+      "body": "Turn this hexagram upside down and it becomes hexagram 50 鼎, the Cauldron. The 雜卦 says 革，去故也；鼎，取新也: \"the Hide puts off the old; the Cauldron takes up the new\". The two acts are one movement, seen from two ends. A change that only removes leaves an empty place. A new form that does not remove the old is only paint. The sequence also runs from 48 井, the Well: the 序卦 says 井道不可不革, \"the way of the well cannot go without change\". The opposite figure, line by line, is hexagram 4 蒙."
     },
     "legge-brackets": {
       "kind": "legge",
       "title": "Legge and the Tiger",
-      "body": "Legge renders the fifth line: \"the great man (producing his changes) as the tiger (does when he) changes (his stripes)\". The brackets show how much English he added to four Chinese characters. He also turns the scene into a statement about a \"subject\" who acts, and the judgment into a promise: \"There will be great progress and success.\" The Chinese has no future tense here and no subject. It shows a pattern that has become visible."
+      "body": "Legge renders the fifth line: \"the great man (producing his changes) as the tiger (does when he) changes (his stripes)\". The brackets show how much English he added to four Chinese characters. In the other lines he supplies a \"subject\" who acts, and he makes the judgment a promise: \"There will be great progress and success.\" The fifth line names its own subject, 大人. The judgment names no one who acts, and it has no word for a future time. The Small Image speaks of a pattern that shines."
     }
   },
   "lenses": {
     "ground": "The name is a craft word. A hide is stripped, scraped, and worked, and it becomes leather. The first line shows the finished material as a strap. Then the word turns into a verb. The upper lines bring two big cats with new coats. Behind the text stands the largest change that the Zhou knew: their own conquest of the Shang, which the [[Tuan names|mandate]]. The judgment gives one condition, a day, and one result, [[trust|trust]].",
-    "flow": "The moment comes out of the Well. A well holds still while the town changes, and in time the well itself must be cleaned out. Then comes the stripping. The six lines move in order: bound, waiting for the day, talking three rounds, the mandate is changed, the tiger, the leopard. After that the line says \"stay\". The change then turns into the [[Cauldron|pair-cauldron]], where the new thing is cooked and set in place.",
+    "flow": "The moment comes out of the Well. A well holds still while the town changes, and the 序卦 says that the way of the well cannot go without change. Then comes the stripping. The six lines move in order: bound, waiting for the day, talking three rounds, the mandate is changed, the tiger, the leopard. After that the line says \"stay\". The change then turns into the [[Cauldron|pair-cauldron]], where the new thing is cooked and set in place.",
     "inner": "A snake does not decide to shed its skin. The skin becomes tight because the animal has grown. Read in this way, the hexagram does not show a self that changes its life by force. It shows a form that no longer fits what lives inside it. The work is to notice the tightness, to wait for the day, and not to hold the old skin when it comes loose. The one who changes and the change are not two things.",
     "relating": "In a family or a team, a change that one side forces is felt as an attack. The third line gives another way: the change is spoken, heard, and spoken again, three rounds, until there is a bond. The [[Tuan pictures|fire-lake]] two sisters in one house whose wills do not meet. Neither sister is wrong. The house itself must change shape. Trust is not the price of the change. It is the sign that the day has come.",
     "practice": "Find one thing that has become too tight: a habit, a rule, a title, a way to speak to one person. Do not change it today. Say the change aloud to one person who is affected, and listen. Do this on three days. Then see if the day has come. If the bond is there, the change needs little force. If the bond is not there, the talk is not finished."
@@ -274,7 +292,7 @@
     {
       "who": "kunst",
       "on": "孚",
-      "body": "Bronze Age readings, such as those of Kunst and Rutt, take 孚 as captives, not as trust. The judgment and four lines then speak about prisoners on a day of sacrifice, and 革 stays close to hides and leather. This reading shows how concrete the old text may have been. It cannot show why the Tuan, a few centuries later, heard in the same words the change of a mandate."
+      "body": "Bronze Age readings, such as those of Kunst and Rutt, take 孚 as captives, not as trust. On that reading the judgment and three lines speak of captives, and 革 stays close to hides and leather. A separate proposal reads the day of the judgment as a day of sacrifice. These readings show how concrete the old text may have been. They cannot show why the Tuan, a few centuries later, heard in the same words the change of a mandate."
     }
   ],
   "questions": [
@@ -331,7 +349,7 @@
           "m": "sound"
         }
       ],
-      "story": "The Shuowen explains 變 with one word, 更, \"to replace, to change\". The same word explains 革 in the Shuowen entry for the hide. In the Ten Wings, 變 and 化 make a pair: 變 is the visible turn, and 化 is the slow change that nobody sees. The tiger and the leopard take 變. The change in these two lines is the kind that shows.",
+      "story": "The Shuowen explains 變 with one word, 更, \"to replace, to change\". The same word explains 革 in the Shuowen entry for the hide. The Ten Wings often pair 變 with 化, and later commentators tell the two apart in several ways. Here the Small Image explains the 變 of the tiger and of the leopard by a pattern that can be seen. The tiger and the leopard take 變. The change in these two lines is the kind that shows.",
       "shuowen": "更也。从攴䜌聲。",
       "shuowenEn": "To change. From 攴, with 䜌 as the sound."
     },

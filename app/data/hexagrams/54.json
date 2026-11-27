@@ -7,7 +7,7 @@
     "literal": "to send a younger sister, a young woman, to her marriage"
   },
   "title": "The Moon Almost Full",
-  "moment": "A young woman is sent into a household where the first place is already taken; feeling moves ahead of form, and the far end must be seen from the start.",
+  "moment": "A young woman is sent into a household where the first place is already taken; feeling moves ahead of form, and the Great Image looks to the far end.",
   "judgment": {
     "zh": "征凶，无攸利。",
     "gloss": {
@@ -56,12 +56,13 @@
       "label": "九二",
       "zh": "眇能視，利幽人之貞。",
       "gloss": {
-        "0": "one eye small or dim",
+        "0": "one eye small or dim; blind in one eye",
         "1": "able to",
         "2": "to see, to look",
         "4": "fitting",
         "5": "dark, shaded, hidden",
         "6": "person",
+        "7": "of (it links 幽人 to 貞)",
         "8": "to hold steady"
       },
       "rendering": [
@@ -77,25 +78,30 @@
       "gloss": {
         "0": "to marry",
         "1": "the maiden",
-        "3": "to wait; or a word for a woman of low rank",
+        "2": "with, by way of",
+        "3": "to wait (Wang Bi); or a word for a woman of low rank",
         "5": "to turn back",
+        "6": "to marry; to go back",
+        "7": "as, by way of",
         "8": "the younger co-wife"
       },
       "rendering": [
-        "The maiden is married, [[and waits|wait-or-maid]].",
+        "The maiden's marriage [[waits|wait-or-maid]].",
         "She turns back,",
         "and is married as the younger co-wife."
       ],
-      "comment": "The open line at the top of the lower trigram, an open line in a firm place. The first arrangement does not hold, and the Small Image says that it does not fit. She goes back and comes again in the second place. The line gives no verdict of accord or fault. It reports a reversal, and it leaves open if the second arrangement is a loss or a way through."
+      "comment": "The open line at the top of the lower trigram, an open line in a firm place. Wang Bi reads: the first place in the house is held, the time has not come, and so there is waiting. She turns back, and goes later in the second place. The Small Image says that the place does not fit. The line gives no verdict of accord or fault. It reports a reversal, and it leaves open if the second arrangement is a loss or a way through."
     },
     {
       "label": "九四",
       "zh": "歸妹愆期，遲歸有時。",
       "gloss": {
         "0": "to marry",
+        "1": "the maiden",
         "2": "to overstep, to miss",
         "3": "a set date, an appointed time",
         "5": "late, slow",
+        "6": "to marry",
         "7": "to have",
         "8": "time, season"
       },
@@ -112,10 +118,18 @@
       "gloss": {
         "0": "the high lord; a title of Shang kings",
         "1": "Yi, a day-name",
+        "2": "to give in marriage",
+        "3": "younger sister; the maiden",
+        "5": "her, the",
         "6": "the lord; here the lady, the chief bride",
+        "7": "of",
         "8": "sleeve",
         "10": "not",
         "11": "to equal, to be like",
+        "12": "her",
+        "13": "the younger co-wife",
+        "14": "of",
+        "15": "sleeve",
         "16": "fine, good",
         "18": "the moon",
         "19": "almost",
@@ -138,11 +152,14 @@
         "0": "the woman",
         "1": "to hold up, to present",
         "2": "a basket",
+        "3": "no, without",
         "4": "fruit; content; what is real",
         "6": "the young man, the gentleman",
         "7": "to stab, to cut",
         "8": "a sheep",
+        "9": "no, without",
         "10": "blood",
+        "12": "no, without",
         "13": "a place; that which",
         "14": "fitting"
       },
@@ -163,7 +180,7 @@
     "hard-judgment": {
       "kind": "gap",
       "title": "One of the Hardest Judgments",
-      "body": "The judgment is six characters, and it has no \"flowing through\" and no \"holding steady\". It names one act, 征, a march or an expedition, and calls it out of accord. It does not say that the maiden is at fault, or that the marriage is. The Tuan gives reasons from the lines: 位不當也, \"the places do not fit\", and 柔乘剛也, \"open lines ride on firm lines\". Those are Ten Wings reasons. In the Zhouyi layer, the verdict is on forward action in this moment. Several of the lines then find an accord inside it."
+      "body": "The judgment is five characters, and it has no \"flowing through\" and no \"holding steady\". It names one act, 征, a march or an expedition, and calls it out of accord. It does not say that the maiden is at fault, or that the marriage is. Kong Yingda reads the march as a co-wife who pushes forward for favor. The Tuan gives reasons from the lines: 位不當也, \"the places do not fit\", and 柔乘剛也, \"open lines ride on firm lines\". Those are Ten Wings reasons. In the Zhouyi layer, the verdict is on forward action in this moment. Several of the lines then find an accord inside it."
     },
     "great-meaning": {
       "kind": "wings",
@@ -206,7 +223,10 @@
     "wait-or-maid": {
       "kind": "variant",
       "title": "須: To Wait, or a Woman of Low Rank",
-      "body": "須 is disputed. Its basic sense, by the Shuowen, is the beard, and it is borrowed for \"to wait\" and \"must\". So one reading is: the maiden is to be married and has to wait. Old commentators also read it as a word for a woman of low standing, and the Mawangdui manuscript is reported to write a character with the woman sign here. Then the line says: she is sent as a servant, and returns as a co-wife. Legge has \"in a mean position\". We translate \"wait\" and note the other reading."
+      "body": "須 is disputed. Its basic sense, by the Shuowen, is the beard, and it is borrowed for \"to wait\" and \"must\". So one reading is: the maiden is to be married and has to wait. Wang Bi takes it so: the time has not come, she goes back, and she goes later as a 娣. Old commentators also read it as a word for a woman of low standing, and the Mawangdui manuscript is reported to write a character with the woman sign here. Then the line says: she is sent as a servant, and returns as a co-wife. Legge has \"in a mean position\". We translate \"waits\" and note the other reading.",
+      "src": [
+        "Shuowen Jiezi, 須部"
+      ]
     },
     "past-date": {
       "kind": "gap",
@@ -221,7 +241,7 @@
     "sleeves": {
       "kind": "image",
       "title": "The Sleeves",
-      "body": "君 is \"lord\", and here it is the chief bride, the lady of the house. 袂 is the sleeve, the showy part of a ceremonial robe. Her sleeves are not as fine as the sleeves of the 娣 who follows her. The commentary tradition reads this as the modesty of a princess who marries below her rank. Some Bronze Age readings take it as a sign that the second woman is in fact preferred. The line only states the comparison. The rank and the fineness are not in the same person."
+      "body": "君 is \"lord\", and here it is the chief bride, the lady of the house. 袂 is the sleeve, the showy part of a ceremonial robe. Her sleeves are not as fine as the sleeves of the 娣 who follows her. Song commentators are reported to read this as the modesty of a princess who marries below her rank. Wang Bi reads the sleeves as the king's adornment of her, and says that her match is still less fine than the younger one's. Some Bronze Age readings take it as a sign that the second woman is in fact preferred. The line only states the comparison. The rank and the fineness are not in the same person."
     },
     "moon": {
       "kind": "wordplay",
@@ -231,12 +251,12 @@
     "empty-rite": {
       "kind": "history",
       "title": "A Basket and a Sheep",
-      "body": "The scene is commonly explained as an offering in the ancestral temple, in which a wife presents a basket of grain or fruit and a husband kills the victim. Legge's notes refer to two odes for the two acts. Here the basket has no 實, no fruit or content, and the sheep gives no blood. An offering without blood is not an offering. The line can be an omen about a betrothal that fails. It can also be a picture of a marriage that keeps its ceremonies after its life is gone."
+      "body": "The scene is commonly explained as an offering in the ancestral temple, in which a wife presents a basket of grain or fruit and a husband kills the victim. Here the basket has no 實, no fruit or content, and the sheep gives no blood, so neither act is completed. Wang Bi reads by position: the line has nothing above to receive from, and no partner below to answer. The line can be an omen about a betrothal that fails. It can also be a picture of a marriage that keeps its ceremonies after its life is gone."
     },
     "what-lines-favor": {
       "kind": "position",
       "title": "What the Lines Favor",
-      "body": "The verdicts in this hexagram do not follow rank. The two lines with 吉, \"in accord\", are line one, the younger co-wife, and line five, where the lady's sleeves are the plainer ones. The top line, with the full form of the rite, is the one with nothing in it. The Tuan explains the judgment by \"wrong\" places: in lines two to five, each firm line is in an even place and each open line is in an odd place. That is the later system. The line texts give accord to the one who is not full and not first."
+      "body": "The verdicts in this hexagram do not follow rank. The two lines with 吉, \"in accord\", are line one, the younger co-wife, and line five, where the lady's sleeves are the plainer ones. The top line, with the full form of the rite, is the one with nothing in it. The Tuan explains the judgment by \"wrong\" places: in lines two to five, each firm line is in an even place and each open line is in an odd place. That is the later system. The line texts give accord to one who is not first, and to one who is not full."
     },
     "pair-gradual": {
       "kind": "pair",
@@ -246,7 +266,7 @@
     "legge-ancillary": {
       "kind": "legge",
       "title": "Legge's Ranks",
-      "body": "Legge writes that the younger sister is \"married off in a position ancillary to the real wife\", and in line three \"in a mean position\". For 幽人 he gives \"a solitary widow\". For the judgment: \"action will be evil, and in no wise advantageous\". These choices bring in a Victorian scale of the real wife, the mean place, and evil. The Chinese words are 娣, 須, 幽人, and 凶. Not one of the four is a moral word. His notes on the last line are careful about the rite."
+      "body": "Legge writes that the younger sister is \"married off in a position ancillary to the real wife\", and in line three \"in a mean position\". For 幽人 he gives \"a solitary widow\". For the judgment: \"action will be evil, and in no wise advantageous\". These choices bring in a Victorian scale of the real wife, the mean place, and evil. The Chinese words are 娣, 須, 幽人, and 凶. Not one of the four is a moral word."
     }
   },
   "lenses": {
@@ -260,7 +280,7 @@
     {
       "who": "legge",
       "on": "歸妹以娣",
-      "body": "Legge renders the first line with the phrase \"married off in a position ancillary to the real wife\". He explains the custom correctly in his notes. But his English ranks the women as real and ancillary, and the Chinese has one word, 娣, a kinship term. His judgment calls action \"evil\". Legge follows the Song view that this hexagram shows an improper union. That view is old and Chinese. The line texts, with their two verdicts of accord for the secondary wife, do not fully support it."
+      "body": "Legge renders the first line with the phrase \"married off in a position ancillary to the real wife\". He explains the custom correctly in his notes. But his English ranks the women as real and ancillary, and the Chinese has one word, 娣, a kinship term. His judgment calls action \"evil\". Legge follows the Song view that this hexagram shows an improper union. That view is old and Chinese. The line texts do not fully support it. They give accord to the younger co-wife in line one, and in line five to the royal bride whose sleeves are the plainer. 娣 is still a rank."
     },
     {
       "who": "wilhelm",
@@ -350,7 +370,7 @@
           "m": "few, small; also the sound"
         }
       ],
-      "story": "The Shuowen says \"one eye is small\". The character is an eye with the word for \"little\". The word does not mean blind. It means sight that is reduced on one side, so depth is hard to judge. From this come the later senses \"minute\" and \"subtle\": things that a person must narrow the eyes to see. The second line gives this partial sight to a person who lives out of view, and finds it sufficient.",
+      "story": "The Shuowen says \"one eye is small\". The character is an eye with the word for \"little\". The word can also mean blind in one eye. In both senses the sight is weak or gone on one side, and 能視 says that seeing is still possible. From this come the later senses \"minute\" and \"subtle\": things that a person must narrow the eyes to see. The second line gives this partial sight to a person who lives out of view, and finds it sufficient.",
       "shuowen": "一目小也。从目从少，少亦聲。",
       "shuowenEn": "One eye is small. From 目 and from 少; 少 is also the sound."
     }

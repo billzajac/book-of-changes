@@ -33,16 +33,23 @@
       "label": "初六",
       "zh": "鼎顛趾，利出否，得妾以其子，无咎。",
       "gloss": {
+        "0": "the cauldron",
         "1": "to turn over; the top of the head",
         "2": "foot, toes",
+        "4": "fitting",
         "5": "to put out, to go out",
         "6": "what is bad or stale; blocked",
+        "8": "to get, to gain",
         "9": "a secondary wife; a woman servant",
-        "12": "child, son"
+        "10": "with; by way of, on account of",
+        "11": "her",
+        "12": "child, son",
+        "14": "no, without",
+        "15": "fault"
       },
       "rendering": [
         "The cauldron turned over, feet up:",
-        "fitting, to get the [[stale dregs|dregs]] out.",
+        "fitting to get the [[stale dregs|dregs]] out.",
         "A [[secondary wife is taken, with her child|second-wife]].",
         "No fault."
       ],
@@ -52,15 +59,21 @@
       "label": "九二",
       "zh": "鼎有實，我仇有疾，不我能即，吉。",
       "gloss": {
-        "2": "fruit; full, solid, real",
-        "4": "I, my; we, our",
+        "0": "the cauldron",
+        "1": "to have, to hold",
+        "2": "contents; the food that fills a vessel; (also) fruit, solid",
+        "4": "my",
         "5": "a mate, a counterpart; also an enemy",
+        "6": "to have",
         "7": "illness, affliction; to hate",
+        "9": "not",
+        "10": "me",
+        "11": "can, to be able",
         "12": "to come near, to reach",
         "14": "in accord"
       },
       "rendering": [
-        "The cauldron holds something real.",
+        "The cauldron has food in it.",
         "[[My counterpart|counterpart]] is afflicted",
         "and cannot come near me.",
         "In accord."
@@ -71,16 +84,22 @@
       "label": "九三",
       "zh": "鼎耳革，其行塞，雉膏不食，方雨虧悔，終吉。",
       "gloss": {
+        "0": "the cauldron",
         "1": "ear; the lug of a vessel",
         "2": "to change, to strip; hide",
+        "4": "its",
         "5": "to go, to move",
         "6": "blocked, stopped up",
         "8": "pheasant",
         "9": "fat, rich meat",
+        "10": "not",
+        "11": "to eat",
         "13": "just now, about to",
         "14": "rain",
         "15": "to wane, to lessen",
-        "18": "the end"
+        "16": "regret",
+        "18": "the end",
+        "19": "in accord"
       },
       "rendering": [
         "The cauldron: [[its ears are changed|ears-changed]].",
@@ -95,11 +114,13 @@
       "label": "九四",
       "zh": "鼎折足，覆公餗，其形渥，凶。",
       "gloss": {
+        "0": "the cauldron",
         "1": "to snap, to break",
         "2": "leg, foot",
         "4": "to overturn, to spill",
         "5": "the duke, the lord",
         "6": "a stew of rice and meat",
+        "8": "its",
         "9": "form, shape, body",
         "10": "soaked, drenched; glossy",
         "12": "out of accord"
@@ -116,6 +137,7 @@
       "label": "六五",
       "zh": "鼎黃耳金鉉，利貞。",
       "gloss": {
+        "0": "the cauldron",
         "1": "yellow, the color of the center",
         "2": "ear, lug",
         "3": "metal; in this age, bronze",
@@ -134,10 +156,12 @@
       "label": "上九",
       "zh": "鼎玉鉉，大吉，无不利。",
       "gloss": {
+        "0": "the cauldron",
         "1": "jade",
         "2": "the bar that lifts a cauldron",
         "4": "great",
         "5": "in accord",
+        "7": "nothing, no",
         "8": "not",
         "9": "fitting"
       },
@@ -161,12 +185,12 @@
     "figure-picture": {
       "kind": "image",
       "title": "The Six Lines Draw the Vessel",
-      "body": "The Tuan begins: 鼎，象也, \"the Cauldron is a picture\". The commentary tradition reads the six lines as the vessel itself. The open line at the bottom is the legs. The three firm lines above it are the full belly. The open fifth line is the pair of ears. The firm top line is the carrying bar. Few hexagrams are read as a drawing of their own name. This reading belongs to the Ten Wings layer, but the line texts agree with it: feet, content, ears, bar."
+      "body": "The Tuan begins: 鼎，象也, \"the Cauldron is an image\". Wang Bi glosses the word as 法象, a model to follow. Later commentators are reported to go further and read the six lines as a drawing of the vessel. The open line at the bottom is the legs. The three firm lines above it are the full belly. The open fifth line is the pair of ears. The firm top line is the carrying bar. This drawing is a commentary reading, later than the Tuan. The line texts go some way with it: feet at the bottom, contents in line two, a bar at the top. But line three, in the belly, also speaks of ears."
     },
     "yuanji": {
       "kind": "variant",
       "title": "Three Words or Two?",
-      "body": "The judgment is 元吉，亨. The Tuan, when it repeats the judgment, says only 元亨, without 吉. For this reason Song commentators, Cheng Yi among them, are reported to treat the 吉 as a word that entered the text by mistake. We keep the received text and translate what stands there. With 吉, the judgment is one of the shortest and most open in the book: accord at the source, and the offering goes through."
+      "body": "The judgment is 元吉，亨. The Tuan, when it repeats the judgment, says only 元亨, without 吉. For this reason Song commentators, Cheng Yi among them, are reported to treat the 吉 as a word that entered the text by mistake. Wang Bi keeps 吉 and explains the order: accord comes first, and then the flowing through. We keep the received text and translate what stands there. With 吉, the judgment is one of the shortest and most open in the book: accord at the source, and the offering goes through."
     },
     "heng-cook": {
       "kind": "wordplay",
@@ -186,27 +210,27 @@
     "settle-mandate": {
       "kind": "wings",
       "title": "To Make the Mandate Firm",
-      "body": "正位凝命 is the Great Image. 正位: to make the position correct, as a cauldron must stand level. 凝 is the word for a liquid that thickens and sets, as fat sets when a stew cools. 命 is a command, a mandate, and also a life. So the phrase can be read as public duty: to make the mandate firm. Later readers also took it as inner work: to let the life gather and set. Both readings come after the Zhouyi text."
+      "body": "正位凝命 is the Great Image. 正位: to make the position correct, as a cauldron must stand level. 凝 is the word for a liquid that thickens and sets, as fat sets when a stew cools. 命 is a command, a mandate, and also a life. Wang Bi glosses 凝 as \"strict and ordered\" and reads a public duty: to set the ranks right and give commands their weight. So the phrase can be read: to make the mandate firm. Later readers also took it as inner work: to let the life gather and set. Both readings come after the Zhouyi text."
     },
     "dregs": {
       "kind": "gap",
       "title": "否: The Stale Dregs",
-      "body": "否 here is read pǐ: what is bad, blocked, or spoiled. The same character is the name of hexagram 12, Standstill. In a cooking pot, 否 is the old residue. The line says that it is fitting to get it out, and the overturned vessel does exactly this. The Small Image says 未悖也: \"this is not yet against the order\". An event that looks like a fall can be the first step of the cooking."
+      "body": "否 here is read pǐ: what is bad, blocked, or spoiled. Wang Bi glosses it as \"what is not good\". The same character is the name of hexagram 12, No Passage. In a cooking pot, 否 is the old residue. The line says that it is fitting to get it out, and the overturned vessel does exactly this. The Small Image says 未悖也: \"this is not yet against the order\". An event that looks like a fall can be the first step of the cooking."
     },
     "second-wife": {
       "kind": "history",
       "title": "妾: The Secondary Wife",
-      "body": "妾 is a woman of lower standing in a household: a secondary wife or a bondwoman. 得妾以其子 can mean \"gets a secondary wife together with her child\" or \"gets a secondary wife for the sake of a child\". The commentary tradition reads the second: a house without an heir gains one through her. The line reports a custom of its age and says \"no fault\". It does not say that the custom is right for all ages. The Small Image reads 以從貴: the low follows what is of worth."
+      "body": "妾 is a woman of lower standing in a household: a secondary wife or a bondwoman. 得妾以其子 can mean \"gets a secondary wife together with her child\" or \"gets a secondary wife for the sake of a child\". Kong Yingda reads a third way: a secondary wife who has a worthy son rises through her son (母以子貴) and becomes mistress of the house. Like the cauldron on its head, this turns the usual order over, and it carries no fault. The line reports a custom of its age. It does not say that the custom is right for all ages. The Small Image puts 以從貴, \"so as to follow what is of worth\", under 利出否, the clearing of the dregs. Kong Yingda applies those words to the wife as well."
     },
     "counterpart": {
       "kind": "gap",
       "title": "仇: Mate or Enemy",
-      "body": "仇 has two readings. Read qiú, it is a mate, a partner, the other half of a pair. Read chóu, it is an enemy. 疾 also has two senses: an illness, and hatred. So the middle of the line can say \"my partner is ill\" or \"my enemy hates me\". Legge takes the second: \"My enemy dislikes me\". We write \"counterpart\" and \"afflicted\" to keep both open. In each reading, somebody cannot come near, and the vessel stays full."
+      "body": "仇 has two readings. Read qiú, it is a mate, a partner, the other half of a pair. Read chóu, it is an enemy. 疾 also has two senses: an illness, and hatred. So the middle of the line can say \"my partner is ill\" or \"my enemy hates me\". Legge takes the second: \"My enemy dislikes me\". Wang Bi takes the first sense of each: the mate is the fifth line, and its affliction keeps it away, so the full vessel is not overfilled. We write \"counterpart\" and \"afflicted\" to keep both open. In each reading, somebody cannot come near, and the vessel stays full."
     },
     "ears-changed": {
       "kind": "wordplay",
       "title": "The Name of the Last Hexagram Returns",
-      "body": "The verb in 鼎耳革 is 革, the name of hexagram 49. Inside the Cauldron, the Hide comes back for a moment. The ears of the vessel are being stripped or changed, so the bar has nothing to pass through. The Small Image says 失其義也: the ear has lost its purpose. Change is the right act in hexagram 49. In the middle of the cooking, the same act blocks the way. The text reads an act by its moment."
+      "body": "The verb in 鼎耳革 is 革, the name of hexagram 49. Inside the Cauldron, the Hide comes back for a moment. The ears of the vessel are being stripped or changed, so the bar has nothing to pass through. Wang Bi reads the change as a filling: the ear should be empty to take the bar, and this firm line makes it solid. The Small Image says 失其義也: the ear has lost its purpose. Change is the right act in hexagram 49. In the middle of the cooking, the same act blocks the way. The text reads an act by its moment."
     },
     "pheasant": {
       "kind": "image",
@@ -226,7 +250,7 @@
     "drenched": {
       "kind": "variant",
       "title": "What Is Soaked?",
-      "body": "The line reads 其形渥, \"its form is soaked\": the vessel, or the person, is covered with the spilled stew. [[Legge reads the soaked form|legge-shame]] as a face red with shame. Some copies write 刑, \"punishment\", for 形, and some Han scholars are reported to read 其刑剭, \"the punishment is a heavy one\", a penalty for the officer who spilled the duke's meal. The characters sound alike. The two readings give a mess and a sentence. We translate the plain mess."
+      "body": "The line reads 其形渥, \"its form is soaked\": the vessel, or the person, is covered with the spilled stew. Wang Bi glosses 渥 as \"wet through\" and has the body soaked. [[Legge reads the soaked form|legge-shame]] as a face red with shame. Some copies write 刑, \"punishment\", for 形, and some Han scholars are reported to read 其刑剭, \"the punishment is a heavy one\", a penalty for the officer who spilled the duke's meal. The characters sound alike. The two readings give a mess and a sentence. We translate the plain mess."
     },
     "yellow-ears": {
       "kind": "image",
@@ -262,7 +286,7 @@
     "legge-shame": {
       "kind": "legge",
       "title": "Legge and the Fourth Line",
-      "body": "Legge renders 其形渥 in the fourth line as \"Its subject will be made to blush for shame.\" He follows the Song reading in which the soaked form is the face of the officer. His judgment is nine English words for three Chinese ones, in the future tense: \"Ting gives the intimation of great progress and success.\" He spells the vessel \"caldron\". The moral reading of line four is old and Chinese, from the Great Treatise. Legge did not invent it, but his \"subject\" makes every line a person."
+      "body": "Legge renders 其形渥 in the fourth line as \"Its subject will be made to blush for shame.\" He follows a later reading, reported for the Song commentators, in which the soaked form is the face of the officer. His judgment is nine English words for three Chinese ones: \"Ting gives the intimation of great progress and success.\" He spells the vessel \"caldron\". The moral reading of line four is old and Chinese, from the Great Treatise. Legge did not invent it, but his \"subject\" makes every line a person."
     }
   },
   "lenses": {
@@ -342,7 +366,7 @@
           "m": "sound"
         }
       ],
-      "story": "A rare word for a plain tool. The Shuowen explains it by its work and cites this hexagram by name as the place where the word is used. The bar is the last part to be added and the first to be used when the food is ready. In the fifth line the bar is bronze, and in the top line it is jade. The vessel is the same in both lines. Only the way to lift it changes.",
+      "story": "A rare word for a plain tool. The Shuowen explains it by its work and says that 鉉 is the name that the Changes gives the tool. The bar is the last part to be added and the first to be used when the food is ready. In the fifth line the bar is bronze, and in the top line it is jade. The vessel is the same in both lines. Only the way to lift it changes.",
       "shuowen": "舉鼎也。《易》謂之鉉，《禮》謂之鼏。从金玄聲。",
       "shuowenEn": "It lifts the cauldron. The Changes calls it 鉉; the Rites call it 鼏. From 金, with 玄 as the sound."
     }
