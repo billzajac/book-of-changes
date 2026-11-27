@@ -1,0 +1,157 @@
+// The precache list and block (scripts/build-precache.mjs), and the service worker that reads them.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync, mkdtempSync, mkdirSync } from 'node:fs';
+import { basename, dirname, join } from 'node:path';
+import { tmpdir } from 'node:os';
+import vm from 'node:vm';
+import { LAZY, listFiles, readApp, precacheBlock, build } from '../../scripts/build-precache.mjs';
+
+const root = new URL('../../', import.meta.url);
+const read = (p) => readFileSync(new URL(p, root), 'utf8');
+const blockValues = (src) => new Function(`${src}\nreturn { APP, VERSION, MODEL_VERSION, SEARCH_VERSION, AUDIO_VERSION, FILES };`)();
+
+function tree(files) {
+  const dir = mkdtempSync(join(tmpdir(), 'precache-'));
+  for (const [f, body] of Object.entries(files)) { mkdirSync(dirname(join(dir, f)), { recursive: true }); writeFileSync(join(dir, f), body); }
+  return dir;
+}
+
+test('lazy folders, dotfiles, sw.js, index.html, and the phone frame are not precached', () => {
+  const dir = tree({
+    'index.html': 'x', 'sw.js': 'x', 'phone.html': 'x', 'phone.js': 'x', '.assetsignore': 'x', 'css/.DS_Store': 'x', '.well-known/a.txt': 'x',
+    'model/m.bin': 'x', 'data/search/vecs.bin': 'x', 'audio/ba1.mp3': 'x', 'audio/listen/01.zh.mp3': 'x', 'icons/src/icon.svg': 'x',
+    'js/app.js': 'x', 'data/text.json': 'x', 'icons/icon-192.png': 'x',
+  });
+  assert.deepEqual(listFiles(dir), ['data/text.json', 'icons/icon-192.png', 'js/app.js']);
+  const real = listFiles();
+  assert.ok(real.includes('js/app.js'));
+  for (const f of real) {
+    assert.ok(!LAZY.some((d) => f.startsWith(d)), f);
+    assert.ok(!basename(f).startsWith('.'), f);
+  }
+  for (const f of ['sw.js', 'index.html', 'phone.html', 'phone.js']) assert.ok(!real.includes(f), f);
+});
+
+test('files the deploy leaves out are not precached', () => {
+  const ignored = read('app/.assetsignore').split('\n').map((l) => l.trim()).filter(Boolean);
+  assert.ok(ignored.length > 0);
+  const files = listFiles();
+  for (const line of ignored) assert.ok(!files.some((f) => f === line || basename(f) === line), line);
+  assert.ok(!read('app/sw.js').includes('".assetsignore"'));
+});
+
+test('readApp reads data-app and refuses a page without it', () => {
+  assert.equal(readApp('<html lang="en" data-app="myapp">'), 'myapp');
+  assert.throws(() => readApp('<html>'));
+  assert.throws(() => readApp('<html lang="en"><body data-app="myapp">'));
+});
+
+test('the block names the app, the versions, and the files', () => {
+  const b = precacheBlock({ app: 'x', version: 'v', model: 'm', search: 's', audio: 'a', files: ['./'] });
+  assert.ok(b.startsWith('// <precache>\n'));
+  assert.ok(b.endsWith('// </precache>'));
+  for (const s of ["const APP = 'x';", "const MODEL_VERSION = 'm';", 'const FILES = [']) assert.ok(b.includes(s), s);
+  assert.deepEqual(blockValues(b), { APP: 'x', VERSION: 'v', MODEL_VERSION: 'm', SEARCH_VERSION: 's', AUDIO_VERSION: 'a', FILES: ['./'] });
+});
+
+test('build writes the block; the version follows the page and the precached files, each lazy folder has its own', () => {
+  const sw = '// head\n// <precache>\n// </precache>\nconst CACHE = `${APP}-${VERSION}`;\n';
+  const dir = tree({ 'index.html': '<html data-app="myapp">', 'sw.js': sw, 'js/a.js': 'a', 'audio/ba1.mp3': '1', 'audio/listen/01.zh.mp3': 'z', 'model/m.json': 'm' });
+  const run = () => { const r = build(dir); return { r, v: blockValues(readFileSync(join(dir, 'sw.js'), 'utf8').split('\nconst CACHE')[0]) }; };
+  const first = run();
+  assert.deepEqual(first.r, { app: 'myapp', version: first.v.VERSION, files: ['js/a.js'] });
+  assert.equal(first.v.APP, 'myapp');
+  assert.deepEqual(first.v.FILES, ['./', 'js/a.js']);
+  assert.match(first.v.VERSION, /^[0-9a-f]{12}$/);
+  for (const k of ['MODEL_VERSION', 'SEARCH_VERSION', 'AUDIO_VERSION']) assert.match(first.v[k], /^[0-9a-f]{8}$/, k);
+  assert.ok(readFileSync(join(dir, 'sw.js'), 'utf8').startsWith('// head\n// <precache>\n'));
+
+  writeFileSync(join(dir, 'index.html'), '<html data-app="myapp"><title>new</title>');
+  const second = run();
+  assert.notEqual(second.v.VERSION, first.v.VERSION); // the page is precached as './'
+  writeFileSync(join(dir, 'audio/listen/01.zh.mp3'), 'z2');
+  const third = run();
+  assert.deepEqual([third.v.VERSION, third.v.AUDIO_VERSION], [second.v.VERSION, second.v.AUDIO_VERSION]); // recordings are versioned apart
+  writeFileSync(join(dir, 'audio/ba1.mp3'), '2');
+  writeFileSync(join(dir, 'model/m.json'), 'm2');
+  const fourth = run();
+  assert.equal(fourth.v.VERSION, third.v.VERSION);
+  assert.notEqual(fourth.v.AUDIO_VERSION, third.v.AUDIO_VERSION);
+  assert.notEqual(fourth.v.MODEL_VERSION, third.v.MODEL_VERSION);
+  assert.throws(() => build(tree({ 'index.html': '<html data-app="myapp">', 'sw.js': '// no markers\n' })));
+});
+
+test('sw.js never answers /api/ and names caches by APP only', () => {
+  const src = read('app/sw.js');
+  assert.match(src, /if \(url\.pathname\.startsWith\('\/api\/'\)\) return;/);
+  assert.match(src, /`\$\{APP\}-\$\{VERSION\}`/);
+  assert.ok(!src.includes(readApp(read('app/index.html')) + '-'));
+});
+
+// ---- The service worker, run in a sandbox with in-memory caches ----
+
+const ORIGIN = 'https://app.example';
+// In a service worker a relative URL resolves against the worker's own address.
+class SwRequest extends Request { constructor(input, init) { super(typeof input === 'string' ? new URL(input, `${ORIGIN}/`).href : input, init); } }
+function loadSw(fetchLog) {
+  const on = {};
+  const store = new Map();
+  const keyOf = (r, ignoreSearch) => { const u = new URL(typeof r === 'string' ? r : r.url, `${ORIGIN}/`); if (ignoreSearch) u.search = ''; return u.href; };
+  const open = (name) => {
+    if (!store.has(name)) store.set(name, new Map());
+    const m = store.get(name);
+    return {
+      match: async (r, o) => m.get(keyOf(r, o?.ignoreSearch))?.clone(),
+      put: async (r, res) => { m.set(keyOf(r), res); },
+      addAll: async (list) => { for (const r of list) m.set(keyOf(r), new Response(`file ${keyOf(r)}`)); },
+    };
+  };
+  const ctx = vm.createContext({
+    self: { addEventListener: (t, f) => { on[t] = f; }, skipWaiting() {}, clients: { claim: async () => {}, matchAll: async () => [] }, registration: { scope: `${ORIGIN}/` } },
+    caches: { open: async (n) => open(n), keys: async () => [...store.keys()], delete: async (n) => store.delete(n) },
+    fetch: async (req) => { fetchLog.push(new URL(req.url).pathname); return new Response(`net ${req.url}`, { status: 200 }); },
+    importScripts() {}, location: new URL(`${ORIGIN}/`), URL, Request: SwRequest, Response, console,
+  });
+  vm.runInContext(read('app/sw.js'), ctx);
+  const names = vm.runInContext('({ CACHE, MODEL_CACHE, SEARCH_CACHE, AUDIO_CACHE, APP })', ctx);
+  const run = async (type, extra = {}) => { const waits = []; on[type]({ waitUntil: (p) => waits.push(p), ...extra }); await Promise.all(waits); };
+  async function get(path) {
+    let answer = null;
+    const waits = [];
+    on.fetch({ request: new Request(`${ORIGIN}${path}`), respondWith: (p) => { answer = Promise.resolve(p); }, waitUntil: (p) => waits.push(p) });
+    const res = answer && await answer;
+    await Promise.all(waits);
+    return res;
+  }
+  return { store, names, run, get };
+}
+
+test('the worker leaves /api/ alone, keeps each lazy folder in its own cache, and serves the rest from the precache', async () => {
+  const fetched = [];
+  const sw = loadSw(fetched);
+  await sw.run('install');
+  fetched.length = 0;
+  assert.equal(await sw.get('/api/session'), null);
+  assert.deepEqual(fetched, []);
+  const m1 = await sw.get('/model/m.json');
+  assert.equal(await m1.text(), `net ${ORIGIN}/model/m.json`);
+  assert.ok(sw.store.get(sw.names.MODEL_CACHE).has(`${ORIGIN}/model/m.json`));
+  await sw.get('/model/m.json');
+  assert.deepEqual(fetched, ['/model/m.json']); // the second time comes from its cache
+  await sw.get('/data/search/index.json');
+  await sw.get('/audio/ba1.mp3');
+  assert.ok(sw.store.get(sw.names.SEARCH_CACHE).has(`${ORIGIN}/data/search/index.json`));
+  assert.ok(sw.store.get(sw.names.AUDIO_CACHE).has(`${ORIGIN}/audio/ba1.mp3`));
+  assert.equal(await (await sw.get('/js/app.js?x=1')).text(), `file ${ORIGIN}/js/app.js`);
+  assert.equal(await (await sw.get('/')).text(), `file ${ORIGIN}/`);
+  assert.deepEqual(fetched, ['/model/m.json', '/data/search/index.json', '/audio/ba1.mp3']);
+});
+
+test('activate drops old caches of this app only', async () => {
+  const sw = loadSw([]);
+  const { APP, CACHE, MODEL_CACHE, SEARCH_CACHE, AUDIO_CACHE } = sw.names;
+  for (const n of [CACHE, MODEL_CACHE, SEARCH_CACHE, AUDIO_CACHE, `${APP}-0123456789ab`, `${APP}-model-0000aaaa`, 'other-1']) sw.store.set(n, new Map());
+  await sw.run('activate');
+  assert.deepEqual([...sw.store.keys()].sort(), [CACHE, MODEL_CACHE, SEARCH_CACHE, AUDIO_CACHE, 'other-1'].sort());
+});

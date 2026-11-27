@@ -1,25 +1,92 @@
-// Rewrite the precache list and version between the markers in app/sw.js. (Core script.)
+// Write the precache block into app/sw.js: the app id (from <html data-app>), a content version, one
+// version per lazy folder, and the files to precache. (Core script.)
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { join, relative } from 'node:path';
+import { join, relative, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const app = new URL('../app/', import.meta.url).pathname;
-const SKIP = [/^sw\.js$/, /^phone\.(html|js)$/, /^icons\/src\//, /\.DS_Store$/];
-const files = [];
-(function walk(d) {
-  for (const f of readdirSync(d)) {
-    const p = join(d, f);
-    if (statSync(p).isDirectory()) walk(p);
-    else { const r = relative(app, p); if (!SKIP.some((re) => re.test(r))) files.push(r); }
-  }
-})(app);
-files.sort();
-const hash = createHash('sha256');
-for (const f of files) hash.update(f).update(readFileSync(join(app, f)));
-const version = hash.digest('hex').slice(0, 12);
-const list = ['./', ...files.filter((f) => f !== 'index.html')];
-const sw = readFileSync(join(app, 'sw.js'), 'utf8');
-const block = `// <precache>\nconst VERSION = '${version}';\nconst FILES = ${JSON.stringify(list, null, 1)};\n// </precache>`;
-const out = sw.replace(/\/\/ <precache>[\s\S]*?\/\/ <\/precache>/, block);
-writeFileSync(join(app, 'sw.js'), out);
-console.log(`precache ${version}: ${list.length} files`);
+const APP_DIR = fileURLToPath(new URL('../app/', import.meta.url));
+// Never precached: the service worker itself, the page (precached as './'), the dev phone frame, icon sources.
+const SKIP = [/^sw\.js$/, /^index\.html$/, /^phone\.(html|js)$/, /^icons\/src\//];
+// Cached on first use, never at install: the search model, the search index, and audio (sw.js keeps a cache for each).
+export const LAZY = ['model/', 'data/search/', 'audio/'];
+const MARKERS = /\/\/ <precache>[\s\S]*?\/\/ <\/precache>/;
+const posixRel = (from, p) => relative(from, p).split(sep).join('/');
+
+/** The app id in <html data-app="…">; storage keys and cache names start with it. */
+export function readApp(indexHtml) {
+  const m = /<html\b[^>]*\sdata-app=(["'])([\w.-]+)\1/.exec(indexHtml);
+  if (!m) throw new Error('index.html: the <html> tag needs data-app="<app id>"');
+  return m[2];
+}
+
+/** 8 hex over every file under <root>/<dir> (name and bytes), in a stable order; `skip` names paths inside <dir>. */
+function hashDir(root, dir, skip = []) {
+  const h = createHash('sha256');
+  const walk = (d) => {
+    let names;
+    try { names = readdirSync(d).sort(); } catch { return; } // no such folder yet
+    for (const name of names) {
+      if (name.startsWith('.')) continue;
+      const p = join(d, name);
+      if (skip.includes(posixRel(join(root, dir), p))) continue;
+      if (statSync(p).isDirectory()) walk(p);
+      else { h.update(posixRel(root, p)); h.update(readFileSync(p)); }
+    }
+  };
+  walk(join(root, dir));
+  return h.digest('hex').slice(0, 8);
+}
+
+/** The files to precache, relative to the app folder. Names that start with '.' are never deployed, so never listed. */
+export function listFiles(dir = APP_DIR) {
+  const out = [];
+  const walk = (d) => {
+    for (const name of readdirSync(d)) {
+      if (name.startsWith('.')) continue;
+      const p = join(d, name);
+      if (statSync(p).isDirectory()) { walk(p); continue; }
+      const rel = posixRel(dir, p);
+      if (!SKIP.some((re) => re.test(rel)) && !LAZY.some((l) => rel.startsWith(l))) out.push(rel);
+    }
+  };
+  walk(dir);
+  return out.sort();
+}
+
+export function precacheBlock({ app, version, model, search, audio, files }) {
+  return [
+    '// <precache>',
+    `const APP = '${app}';`,
+    `const VERSION = '${version}';`,
+    `const MODEL_VERSION = '${model}';`,
+    `const SEARCH_VERSION = '${search}';`,
+    `const AUDIO_VERSION = '${audio}';`,
+    `const FILES = ${JSON.stringify(files, null, 1)};`,
+    '// </precache>',
+  ].join('\n');
+}
+
+export function build(dir = APP_DIR) {
+  const app = readApp(readFileSync(join(dir, 'index.html'), 'utf8'));
+  const files = listFiles(dir);
+  const h = createHash('sha256');
+  for (const f of ['index.html', ...files]) { h.update(f); h.update(readFileSync(join(dir, f))); }
+  const version = h.digest('hex').slice(0, 12);
+  const block = precacheBlock({
+    app, version,
+    model: hashDir(dir, 'model'), search: hashDir(dir, 'data/search'),
+    audio: hashDir(dir, 'audio', ['listen']), // Listen recordings have their own cache, pruned by data/listen.json
+    files: ['./', ...files],
+  });
+  const swPath = join(dir, 'sw.js');
+  const sw = readFileSync(swPath, 'utf8');
+  if (!MARKERS.test(sw)) throw new Error('sw.js: the // <precache> and // </precache> markers are missing');
+  writeFileSync(swPath, sw.replace(MARKERS, () => block));
+  return { app, version, files };
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const { app, version, files } = build();
+  console.log(`precache ${version}: ${files.length + 1} files (app ${app})`);
+}

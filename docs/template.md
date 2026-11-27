@@ -9,12 +9,18 @@ This app is the second text built on the engine of the Tao Te Ching app
 
 | Part | Where | Changes per text? |
 |---|---|---|
-| **Core** | `app/js/core/`, `app/css/core.css`, `app/sw.js`, `scripts/build-precache.mjs`, `scripts/check-core.mjs`, `worker/` | No. Copy it as it is. |
-| **Text pack** | `app/js/text/`, `app/js/views/`, `app/js/app.js`, `app/css/app.css`, `app/data/`, `sources/`, `scripts/` (other), `docs/translation-style.md`, `docs/creation-brief.md` | Yes. |
+| **Core** | `app/js/core/`, `app/css/core.css`, `app/sw.js`, `scripts/build-precache.mjs`, `scripts/check-core.mjs`, `scripts/core/`, `worker/index.js`, `worker/sync.js`, `worker/analytics.js`, `worker/*.sql`, `tests/core/` | No. Copy it as it is. |
+| **Text pack** | `app/js/text/`, `app/js/views/`, `app/js/app.js`, `app/css/app.css`, `app/data/`, `sources/`, `scripts/` (other), `worker/pack.js`, `wrangler.jsonc`, `tests/` (other), `docs/translation-style.md`, `docs/creation-brief.md` | Yes. |
 
-`node scripts/check-core.mjs` fails if a core file imports from the pack or
-names this text. Keep it that way: when a core file needs to know something
-about the text, pass it in (see `configureNotes()` and `makeJournal()`).
+`node scripts/check-core.mjs` scans every core file in the table, and every
+file under `app/js/`. It fails when a core file imports a file that is not
+core, names a text or a name left over from the Tao app, or quotes the app id
+from `<html data-app>`. It also fails when a file under `app/js/` uses
+`innerHTML`. Keep it that way: when a core file needs to know something about
+the text, pass it in (see `configureNotes()` and `makeJournal()`). The core
+reads the app id at run time: `build-precache.mjs` writes it into the
+generated block of `sw.js`, so cache names start with it. Core tests in
+`tests/core/` use a test app (`app: 'test'`), so they travel with the core.
 
 ## What the core gives you
 

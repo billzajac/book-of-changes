@@ -1,5 +1,5 @@
 // Journal store: localStorage, merge-safe export/import. (Core: the text pack says what a "unit" is.)
-// Same merge rules as the Tao app: last writer wins by time, tie-break by text; deletions are tombstones.
+// Merge rules: last writer wins by time, tie-break by text; deletions are tombstones. Every device merges the same way.
 
 export function uuid() {
   if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID();
@@ -22,7 +22,7 @@ function after(prev, now) {
 
 /**
  * @param {object} o
- * @param {string} o.app       storage prefix and export file name, e.g. "changes"
+ * @param {string} o.app       storage prefix and export file name, e.g. "myapp"
  * @param {(n:number)=>boolean} o.isUnit  is n a valid unit number (a passage, a section, a figure)?
  * @param {(d:object)=>object} [o.sanitizeDraw]  drop draw fields the text pack cannot trust (an imported file may hold anything)
  */
