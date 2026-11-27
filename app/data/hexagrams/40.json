@@ -17,11 +17,15 @@
       "4": "there is no",
       "5": "a place that",
       "6": "to go",
+      "8": "its, one's (makes 來復 a noun phrase)",
       "9": "to come",
       "10": "to return",
       "11": "in accord",
+      "13": "there is",
       "14": "a place where",
-      "17": "early; at dawn"
+      "15": "to go",
+      "17": "early; at dawn",
+      "18": "in accord"
     },
     "rendering": [
       "[[Fitting in the southwest|sw]].",
@@ -50,7 +54,7 @@
       "rendering": [
         "[[No fault|wu-jiu]]."
       ],
-      "comment": "The beginning line has two characters, and no other line statement in the book is shorter. The line is open and at the bottom, and it answers the firm fourth line. The hard time has just ended. Nothing needs to be done, and nothing that was done needs to be answered for. The small image points to the place where the firm and the open meet, and says that by the sense of that place there is no fault."
+      "comment": "The beginning line has two characters. Four other line statements in the book are as short, and none is shorter. The line is open and at the bottom, and it answers the firm fourth line. It gives only a verdict: no act, no image, no person. Wang Bi places it at the first moment of release, when firm and open begin to come apart. The small image points to that border, and says that by the sense of the place there is no fault."
     },
     {
       "label": "九二",
@@ -87,8 +91,8 @@
         "9": "a narrowing"
       },
       "rendering": [
-        "[[A load on the back, and riding in a carriage|fu-cheng]]:",
-        "this [[brings the raiders|zhi-kou]].",
+        "[[Carrying a load, and riding in a carriage|fu-cheng]]:",
+        "this [[causes raiders to arrive|zhi-kou]].",
         "Holding steady: [[a narrowing|lin]]."
       ],
       "comment": "The third line is open in a firm place, at the top of the water trigram, between two firm lines. It sits on one and under the other. The picture is of someone who has gone up in the world and still holds the pack, or someone who shows what should be put away. In a time of release, a thing that is held tight and shown is an invitation. The small image says: \"I myself brought the fighters. Who else is to blame?\""
@@ -106,7 +110,7 @@
         "7": "trust"
       },
       "rendering": [
-        "[[Loose your thumb|mu]].",
+        "[[Loosen your thumb|mu]].",
         "A friend arrives, and then there is [[trust|fu]]."
       ],
       "comment": "The fourth line is firm, the first line of the thunder trigram: the place where the movement starts. It answers the open beginning line, and the open third line presses on it from below. One small attachment has to be let go before the real ally can come. The image is from the hand or the foot: a grip of one digit. The small image notes that the line is not in its correct place, and so it has a tie that does not belong."
@@ -117,19 +121,21 @@
       "gloss": {
         "0": "ruler",
         "1": "son",
+        "2": "a particle of stress (also written 惟): indeed, it is; (root sense) a cord, to tie",
         "3": "there is; to have",
         "4": "release",
         "6": "in accord",
+        "8": "there is",
         "9": "trust; proof",
         "10": "in, toward",
         "11": "small",
         "12": "person"
       },
       "rendering": [
-        "The cultivated one: there is release. In accord.",
-        "There is trust, [[even in the small person|xiaoren]]."
+        "The cultivated one: [[indeed there is release|wei]]. In accord.",
+        "There is trust [[in the small person|xiaoren]]."
       ],
-      "comment": "The fifth line is open, in the center of the thunder trigram, the ruler's place, and it answers the firm second line. Here the release is done by the one who has the power to bind. The text does not say that the small person is driven out. It says there is trust there. The small image reads the result: the small person steps back. When the hold really ends, the opposition has nothing to push against."
+      "comment": "The fifth line is open, in the center of the thunder trigram, the ruler's place, and it answers the firm second line. 維 is a particle of stress: release is what the cultivated one has. The text does not say that the small person is driven out. It says there is trust there. Wang Bi reads that the small persons submit with no resentment. The small image reads the result: the small person steps back."
     },
     {
       "label": "上六",
@@ -139,11 +145,15 @@
         "1": "to use; thereby",
         "2": "to shoot",
         "3": "hawk, falcon",
+        "5": "at, on",
         "6": "high",
         "7": "city wall, rampart",
+        "8": "'s (joins wall and top)",
         "9": "on top",
         "11": "to catch, to hit",
+        "12": "it (the hawk)",
         "14": "there is no",
+        "15": "not",
         "16": "fitting"
       },
       "rendering": [
@@ -159,9 +169,10 @@
     "name": {
       "kind": "etymology",
       "title": "解: To Cut Apart, to Untie",
-      "body": "解 has three parts: 角, a horn; 刀, a knife; 牛, an ox. It is commonly explained as cutting up an ox, with the horn taken off. In the Zhuangzi the cook Ding \"releases\" (解) an ox for his lord: the blade goes through the spaces at the joints and meets nothing. From this come the senses to untie, to solve, to explain, to dissolve. Read xiè, the word means \"to ease off\". \"Deliverance\" and \"liberation\" bring in a rescuer and a prison. The Chinese has a knot and a blade that finds the gaps.",
+      "body": "解 has three parts: 角, a horn; 刀, a knife; 牛, an ox. It is commonly explained as cutting up an ox, with the horn taken off. In the Zhuangzi the cook Ding \"releases\" (解) an ox for his lord: the blade goes through the spaces at the joints and meets nothing. From this come the senses to untie, to solve, to explain, to dissolve. Read xiè, the word means \"to ease off\". Kong Yingda records two readings for the name, one for the untying of a difficulty and one for the ease after it. Xiè is the reading commonly reported for the hexagram name in old recitation; jiě is usual today. \"Deliverance\" and \"liberation\" bring in a rescuer and a prison. The Chinese has a knot and a blade that finds the gaps.",
       "src": [
-        "Zhuangzi, ch. 3"
+        "Zhuangzi, ch. 3",
+        "Kong Yingda, 周易正義"
       ]
     },
     "sw": {
@@ -177,7 +188,7 @@
     "su": {
       "kind": "gap",
       "title": "夙: Early",
-      "body": "夙 is the time before full light, early morning, and so \"early, promptly\". The second case of the judgment: if there is still somewhere to go, a matter that must be finished, then to do it early is in accord. The Chinese does not say \"quickly\" in the sense of haste. It says at dawn, before the day's other business. Release has a short season. What is left over from the hard time is dealt with at once, and then it is over."
+      "body": "夙 is the time before full light, early morning, and so \"early, promptly\". The second case of the judgment: if there is still somewhere to go, a matter that must be finished, then to do it early is in accord. The word is a time of day: at dawn, before the day's other business. Wang Bi glosses it by 速, \"quick\". Release has a short season. What is left over from the hard time is dealt with at once, and then it is over."
     },
     "thunder-rain": {
       "kind": "image",
@@ -196,21 +207,28 @@
     },
     "wu-jiu": {
       "kind": "position",
-      "title": "The Shortest Line",
-      "body": "无咎, \"no fault\", is the whole statement. 咎 is blame that comes back on an act. The line has no image, no act, and no person. The tradition explains it by position: an open line at the very bottom, at the moment the difficulty ends, which answers a firm line above. The small image says 剛柔之際, \"at the border of firm and open\". It is a line about a moment in which nothing is owed."
+      "title": "Two Characters",
+      "body": "无咎, \"no fault\", is the whole statement. 咎 is blame that comes back on an act. The line has no image, no act, and no person. The tradition explains it by position: an open line at the very bottom, at the moment the difficulty ends, which answers a firm line above. The small image says 剛柔之際, \"at the border of firm and open\". Wang Bi adds that in this moment offenses are about to be pardoned, 將赦罪厄, and so a low line with no rank has no fault. The pardon is his link to the Great Image. The line does not state it.",
+      "src": [
+        "Wang Bi, 周易正義"
+      ]
     },
     "foxes": {
       "kind": "image",
       "title": "Three Foxes",
-      "body": "田 is a field, and as a verb to hunt. The fox in Chinese lore is clever, hard to catch, and close to the uncanny. The Shuowen calls it an animal that ghosts ride. Hexagram 64 is built on a small fox that crosses a river. The commentary tradition reads the three foxes as sly persons around a ruler, or as the doubts that remain after a danger. Three is a full count. A Bronze Age reading sees a successful hunt, with fox fur as its prize.",
+      "body": "田 is a field, and as a verb to hunt. The fox in Chinese lore is clever, hard to catch, and close to the uncanny. The Shuowen (犬部) calls it an animal that ghosts ride. Hexagram 64 is built on a small fox that crosses a river. Wang Bi calls the fox 隱伏之物, \"a thing that hides\". Later readers make the three foxes sly persons around a ruler, or the doubts that remain after a danger. Kong Yingda says that three is a full count: the catch is complete. A Bronze Age reading sees a successful hunt, with fox fur as its prize.",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen, 犬部",
+        "Wang Bi; Kong Yingda, 周易正義"
       ]
     },
     "yellow-arrow": {
       "kind": "image",
       "title": "The Yellow Arrow",
-      "body": "黃 is yellow, the color of the loess soil, and in later thought the color of the center. The second line is a center line, and the small image takes the color in that sense. An arrow is straight. So the tradition reads \"the central and the straight\". [[Legge|legge]] writes \"yellow ( = golden) arrows\". The arrow may have a bronze head, and bronze was called \"metal\" or \"yellow metal\". The fourth line of hexagram 21 finds a metal arrow in dried meat."
+      "body": "黃 is yellow, the color of the loess soil, and in later thought the color of the center. The second line is a center line, and the small image takes the color in that sense. Wang Bi says 黃，理中之稱也。矢，直也: yellow is a name for the center, and an arrow is straight. So he reads \"the central and the straight\". [[Legge|legge]] writes \"yellow ( = golden) arrows\". The arrow may have a bronze head, and bronze was called \"metal\" or \"yellow metal\". The fourth line of hexagram 21 finds a metal arrow in dried meat.",
+      "src": [
+        "Wang Bi, 周易正義"
+      ]
     },
     "ji": {
       "kind": "gap",
@@ -227,7 +245,7 @@
     },
     "zhi-kou": {
       "kind": "gap",
-      "title": "致寇至: Bringing the Raiders",
+      "title": "致寇至: Causing Raiders to Arrive",
       "body": "致 is to cause to come, to send for. 寇 is armed robbers, raiders. 至 is to arrive. The same three characters are in the third line of hexagram 5, where someone waits in the mud. The verb is the important word. The raiders are not bad luck from outside. They are brought. The small image says so in the first person: 自我致戎, \"I myself brought the fighters\". This is one of the few places where a commentary speaks as \"I\"."
     },
     "lin": {
@@ -238,7 +256,10 @@
     "mu": {
       "kind": "gap",
       "title": "解而拇: Whose Thumb?",
-      "body": "而 is usually \"and\" or \"but\". Here commentators read it as 爾, \"your\". So the line speaks to someone directly, which is rare, and the rendering keeps \"your\" because the Chinese is read so. 拇 is the thumb, and also the big toe. The first line of hexagram 31 has the same word, for a feeling that starts in the toe. The tradition takes the thumb as a small hanger-on, the open line below."
+      "body": "而 is usually \"and\" or \"but\". Here commentators read it as 爾, \"your\"; Kong Yingda says 而，汝也. So the line speaks to someone directly, which is rare, and the rendering keeps \"your\" because the Chinese is read so. 拇 is the thumb, and also the big toe. Kong Yingda takes the toe here; the rendering keeps the hand. The first line of hexagram 31 has the same word, for a feeling that starts in the toe. Wang Bi takes it as a small hanger-on, the open line below.",
+      "src": [
+        "Wang Bi; Kong Yingda, 周易正義"
+      ]
     },
     "fu": {
       "kind": "gap",
@@ -248,7 +269,10 @@
     "xiaoren": {
       "kind": "gap",
       "title": "有孚于小人",
-      "body": "小人 is the small person: a commoner, and also the narrow view in anyone. 于 is \"in, at, toward\". So the phrase can say: there is trust toward the small person. It can say: the small person comes to trust. Or it can say: the proof of the release is seen in the small person. The small image takes the last: 小人退也, \"the small person steps back\". Legge has \"confidence in him will be shown even by the small men\". The rendering adds \"even\" for English. The line does not say that anyone is defeated."
+      "body": "小人 is the small person: a commoner, and also the narrow view in anyone. 于 is \"in, at, toward\". So the phrase can say: there is trust toward the small person. It can say: the small person comes to trust. Or it can say: the proof of the release is seen in the small person. The small image takes the last: 小人退也, \"the small person steps back\". Wang Bi and Kong Yingda take the second: the small persons trust and submit. Legge has \"confidence in him will be shown even by the small men\". His \"even\" is not in the Chinese. The line does not say that anyone is defeated.",
+      "src": [
+        "Wang Bi; Kong Yingda, 周易正義"
+      ]
     },
     "hawk": {
       "kind": "wings",
@@ -266,7 +290,7 @@
     "tuan": {
       "kind": "wings",
       "title": "The Tuan: Moving Out of Danger",
-      "body": "The Tuan reads the trigrams as an act: 險以動，動而免乎險, \"danger, and so movement; movement, and so free of the danger\". Water is the danger, and thunder is the movement. Then it widens: 天地解而雷雨作, \"sky and earth release, and thunder and rain arise\". It ends 解之時義大矣哉, \"great indeed is the sense of the time of Release\". The Xugua, a second Ten Wings text, gives a quieter gloss: 解者，緩也, \"release is an easing\"."
+      "body": "The Tuan reads the trigrams as an act: 險以動，動而免乎險, \"danger, and so movement; movement, and so free of the danger\". Water is the danger, and thunder is the movement. Then it widens: 天地解而雷雨作, \"sky and earth release, and thunder and rain arise\". It ends 解之時義大矣哉, \"great indeed is the sense of the time of Release\". Wang Bi's text has no 義 in this sentence, and his note remarks on it. The Xugua, a second Ten Wings text, gives a quieter gloss: 解者，緩也, \"release is an easing\"."
     },
     "catch": {
       "kind": "wordplay",
@@ -282,13 +306,21 @@
       "kind": "pair",
       "title": "Release and Limping",
       "body": "Turn the figure over and it is hexagram 39, 蹇, Limping: water on the mountain, the way blocked. The same southwest is fitting in both. A knot and its loosening are one event in time. There is no release unless something was bound, and the limping gathered the friends who now arrive. The line-by-line opposite is hexagram 37, the Household, where things are bound into roles. To bind and to loosen need each other. A reading that makes release the \"good\" one forgets the third line."
+    },
+    "wei": {
+      "kind": "variant",
+      "title": "維: A Small Word That Stresses",
+      "body": "君子維有解 has five characters, and the third is 維. Kong Yingda says 維，辭也: \"維 is a particle\". It stresses what follows, as \"indeed\" or \"it is\" does. A variant 惟, the usual form of the same particle, is reported for this place. The small image leaves the word out: 君子有解. The root sense of 維 is a cord, a thing that ties, and some modern readers take that sense here: the ties of the lord are loosened. In a hexagram named \"to untie\", the old ear may hear the two senses. Legge has no word for it.",
+      "src": [
+        "Kong Yingda, 周易正義"
+      ]
     }
   },
   "lenses": {
-    "ground": "[[The name|name]] is a butcher's and a weaver's word: to cut apart at the joints, to undo a knot. The judgment gives a direction and two plain rules about travel. The lines are mostly a hunt. Three foxes are taken in the field, and a bronze-colored arrow is found. A hawk is shot from a high wall by a duke. Between the hunts, there is a porter who rides in a carriage and draws robbers, a thumb that is told to let go, and a lord who releases. The first line says only: no fault.",
+    "ground": "[[The name|name]] is a butcher's and a weaver's word: to cut apart at the joints, to undo a knot. The judgment gives a direction and two plain rules about travel. Two lines are hunts. Three foxes are taken in the field, and a bronze-colored arrow is found. A hawk is shot from a high wall by a duke. Between the hunts, there is a porter who rides in a carriage and draws robbers, a thumb that is told to let go, and a lord who releases. The first line says only: no fault.",
     "flow": "The Xugua says that things cannot stay in difficulty to the end, and so Release follows [[Limping|pair]]. The pool on the mountain becomes rain. The movement of the figure is quick, and it is over quickly. First nothing is owed. Then that which still hides is cleared, that which is still carried is named as a risk, and a small grip is opened. The center lets go. The last line removes the last predator with one shot. After the loosening comes hexagram 41, Decrease: the giving up of something. The [[two hunts|catch]] frame the whole.",
     "inner": "A tension that has lasted a long time becomes a habit of the body and of thought. When the cause ends, the habit goes on. The hexagram is about that second release. The judgment says that if nothing is left to do, the correct act is to come back to the ordinary. The third line shows the person who is free and still carries the pack. To pardon, in the Image, is the same act as to open the thumb. The one who lets the other go is also released.",
-    "relating": "After a conflict ends, a group has a short time in which things can be made easy again. The Image is direct: pardon the errors, and go lightly on the offenses. Do not keep the ledger of the hard time open. The fourth line adds that a real ally arrives only when a convenient small attachment is dropped. The fifth says that when the one in charge really lets go, those who opposed step back, because trust takes the place of pressure. Finish what must be finished early, and then stop.",
+    "relating": "After a conflict ends, a group has a short time in which things can be made easy again. The Image is direct: pardon the errors, and go lightly on the offenses. Do not keep the ledger of the hard time open. The fourth line adds that a real ally arrives only when a convenient small attachment is dropped. The fifth sets release by the one in charge beside trust in the small person, and the small image adds that those who opposed step back. Finish what must be finished early, and then stop.",
     "body": "Make a fist and hold it hard for ten breaths. Then let go, and see that the hand stays partly closed. The thumb is the last to open. Open it on purpose. Release in the body has two steps: the effort ends, and then the leftover hold is found and loosened. After hard work, shake the limbs as rain shakes a tree. Breathe out with sound, like distant thunder, and let the belly be soft.",
     "practice": "Choose one old matter that is in fact over: a quarrel, a debt of blame, a watchfulness that was once needed. Today, close its account. Say or write one sentence of pardon, to the other person or only to yourself. If one last step truly remains, do it this morning. If none remains, go back to ordinary work. In the evening, look for what you still carry on your back."
   },

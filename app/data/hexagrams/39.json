@@ -15,8 +15,10 @@
       "1": "west",
       "2": "south",
       "4": "not",
+      "5": "fitting",
       "6": "east",
       "7": "north",
+      "9": "fitting",
       "10": "to see, to have audience with",
       "11": "great",
       "12": "person",
@@ -27,7 +29,7 @@
       "[[Fitting in the southwest|sw-ne]].",
       "Not fitting in the northeast.",
       "Fitting to see [[the great person|daren]].",
-      "Holding steady: [[in accord|ji]]."
+      "[[Holding steady|zhen]]: [[in accord|ji]]."
     ]
   },
   "image": {
@@ -61,6 +63,7 @@
         "0": "king",
         "1": "servant, minister",
         "2": "limping; hardship",
+        "3": "limping; hardship (the word said again)",
         "5": "not",
         "6": "the body, one's own person",
         "7": "'s",
@@ -70,7 +73,7 @@
         "The king's servant, [[limping and limping|jianjian]]:",
         "[[it is not on the servant's own account|fei-gong]]."
       ],
-      "comment": "The second line is open, central, and correct, and it answers the firm fifth line, the king in the middle of the water. This is the one line that does not have the words \"going\" and \"coming\". The servant has no choice between them. The duty lies straight through the hardship. The line gives no verdict. The small image says only: in the end, no blame."
+      "comment": "The second line is open, central, and correct, and it answers the firm fifth line, the king in the middle of the water. This is the only line with neither \"going\" nor \"coming\". Wang Bi reads a servant who does not keep away from harm while the king is in difficulty. The line gives no verdict. The small image says only: in the end, no blame."
     },
     {
       "label": "九三",
@@ -94,13 +97,13 @@
         "0": "to go",
         "1": "limping",
         "2": "to come",
-        "3": "to link, to join; carts in a line"
+        "3": "to link, to join; carts in a line; (old gloss) slow, hard going"
       },
       "rendering": [
         "Going: limping.",
         "Coming: [[a joining|lian]]."
       ],
-      "comment": "The fourth line is open and correct, the first line of the water trigram. It has entered the danger. To go farther alone is hard. To come back is to link with the firm third line below and to stand beside the fifth line above. The small image calls its place \"solid\". The line shows that a turn back is not always a retreat. Here it is the way to connect."
+      "comment": "The fourth line is open and correct, the first line of the water trigram. It has entered the danger. Readers divide on 連. Wang Bi reads more hardship: to go finds no answering line, to come is to ride on the firm third, and both are hard. A later reading takes 連 as a link with the firm third line below. The small image calls the place \"solid\". For Wang Bi this means that the hardship is not the line's own fault."
     },
     {
       "label": "九五",
@@ -115,7 +118,7 @@
         "[[Great limping|da-jian]]:",
         "[[friends come|peng]]."
       ],
-      "comment": "The fifth line is firm, central, and correct, in the middle of the water trigram: the deepest point of the pit. It cannot go, and it cannot come back. So the hardship is called great, and the movement is done by others. The help arrives at the center of the difficulty and not at its edge. The small image says: because of the measure of the center."
+      "comment": "The fifth line is firm, central, and correct, in the middle of the water trigram: the deepest point of the pit. The line has no \"going\". The hardship is called great, and the movement is done by others. Wang Bi gives a link: the line does not change its measure, and so those of one purpose gather. The line itself only sets the two facts side by side. The small image says: because of the measure of the center."
     },
     {
       "label": "上六",
@@ -136,7 +139,7 @@
         "Coming: [[something great|shuo]]. In accord.",
         "Fitting to see the great person."
       ],
-      "comment": "The top line is open and [[in its correct place|positions]], at the end of the water and of the figure. Beyond it there is nothing more to go to. It answers the firm third line and stands on the firm fifth. To come back toward them is the largest result of all the lines, and the first use of 吉 in the line statements. The last phrase repeats the judgment. From here the figure turns over into [[Release|pair]]."
+      "comment": "The top line is open and [[in its correct place|positions]], at the end of the water and of the figure. Beyond it there is nothing more to go to. It answers the firm third line and stands on the firm fifth. Wang Bi says that to come is the end of the difficulty. 碩 is \"great\", and this is the only 吉 in the line statements. The last phrase repeats the judgment. From here the figure turns over into [[Release|pair]]."
     }
   ],
   "notes": {
@@ -148,17 +151,20 @@
     "sw-ne": {
       "kind": "history",
       "title": "Southwest and Northeast",
-      "body": "The same two directions are in the judgment of hexagram 2, and the southwest is in hexagram 40. No one is certain what they meant at first. In the later trigram compass the southwest is 坤, the earth: open, level land. The northeast is 艮, the mountain. So the commentary tradition reads: go toward the easy ground. Some modern scholars see history: the Zhou homeland and its allies were to the west and south, and the Shang power was to the east and north. The line gives only the bearings."
+      "body": "The same two directions are in the judgment of hexagram 2, and the southwest is in hexagram 40. No one is certain what they meant at first. In the later trigram compass the southwest is 坤, the earth: open, level land. The northeast is 艮, the mountain. Wang Bi says it in two words each: 西南，地也，東北，山也, \"the southwest is earth, the northeast is mountain\". So the commentary tradition reads: go toward the easy ground. Some modern scholars see history: the Zhou homeland and its allies were to the west and south, and the Shang power was to the east and north. The line gives only the bearings.",
+      "src": [
+        "Wang Bi, 周易正義"
+      ]
     },
     "daren": {
       "kind": "gap",
       "title": "The Great Person (大人)",
-      "body": "大人 in the Zhouyi is a person of high rank or power, someone whom it is useful to see: a lord, a judge, perhaps a diviner. 見 is \"to see\" and \"to be received by\". Later readers took the phrase as a person of great character, and here as the firm fifth line. The phrase comes two times, in the judgment and in the top line. When the way is blocked, the text does not say \"push harder\". It says: go and see someone larger than the difficulty."
+      "body": "大人 in the Zhouyi is a person of high rank or power, someone whom it is useful to see: a lord, a judge, perhaps a diviner. 見 is \"to see\" and \"to be received by\". Later readers took the phrase as a person of great character; Kong Yingda says that only such a person can bring the many through difficulty. Some take it here as the firm fifth line. The phrase comes two times, in the judgment and in the top line. When the way is blocked, the text does not say \"push harder\". It says: go and see someone larger than the difficulty."
     },
     "ji": {
       "kind": "gap",
       "title": "In Accord (吉)",
-      "body": "吉 is usually \"good fortune\". In this translation it says that an act moves with the time. In this hexagram the word is rare: once in the judgment, with \"holding steady\", and once in the top line, with \"coming\". No line that goes forward has it. Accord, in a time of limping, is on the side of the turn back. This is a statement about this time. In the next hexagram, to go early is in accord."
+      "body": "吉 is usually \"good fortune\". In this translation it says that an act moves with the time. In this hexagram the word is rare: once in the judgment, with \"holding steady\", and once in the top line, with \"coming\". No line that goes forward has it. Accord, in a time of limping, is on the side of the turn back. This is a statement about this time. In the next hexagram, when there is somewhere to go, an early start is in accord; when there is nowhere to go, the return is."
     },
     "mountain-water": {
       "kind": "image",
@@ -176,7 +182,10 @@
     "xiu-de": {
       "kind": "gap",
       "title": "修德: Not \"Cultivating Virtue\"",
-      "body": "修 is to repair, to trim, to put in order. 德 is usually translated \"virtue\". In early Chinese it is an inner power or quality: that by which a person acts on others without force. In this Ten Wings passage the sense is ethical: the care of one's character. \"Virtue\" in English also suggests merit earned, and this translation avoids that word. The rendering says \"tends the power within\". The top-line image of hexagram 37 uses 反身 too."
+      "body": "修 is to repair, to trim, to put in order. 德 is usually translated \"virtue\". In early Chinese it is an inner power or quality: that by which a person acts on others without force. In this Ten Wings passage the sense is ethical: the care of one's character. \"Virtue\" in English also suggests merit earned, and this translation avoids that word. Wang Bi says 除難莫若反身脩德: to remove a difficulty, nothing is as good as this. The rendering says \"tends the power within\", the words this translation uses for 德 in the Great Images; the tending is the care of character. The top-line image of hexagram 37 uses 反身 too.",
+      "src": [
+        "Wang Bi, 周易正義"
+      ]
     },
     "wang-lai": {
       "kind": "gap",
@@ -186,7 +195,7 @@
     "yu": {
       "kind": "gap",
       "title": "譽: Praise",
-      "body": "譽 is praise, a good name, reputation among others. The character has 言, \"speech\", at the bottom: praise is something said. In the Changes it is not always welcome. The fourth line of hexagram 2 has \"no blame, no praise\" as the safe state. Here praise is the first of four things that \"come\" when the going stops."
+      "body": "譽 is praise, a good name, reputation among others. The character has 言, \"speech\", at the bottom: praise is something said. In the Changes it is not always welcome. The fourth line of hexagram 2 has \"no fault, no praise\" as the safe state. Here praise is the first of four things that \"come\" when the going stops."
     },
     "frame": {
       "kind": "wordplay",
@@ -201,7 +210,7 @@
     "fei-gong": {
       "kind": "gap",
       "title": "匪躬之故: Two Readings",
-      "body": "匪 is \"is not\". 躬 is the body, one's own person. 故 is a cause or reason. The usual reading: the servant's hardship is not for the servant's own sake. It is for the king. An alternative reading: the hardship is not caused by the servant. The trouble is the time's, and the servant is not at fault. The small image, \"in the end no blame\", fits the two. The rendering takes the first reading. Its words \"the servant's own\" are our addition for English."
+      "body": "匪 is \"is not\". 躬 is the body, one's own person. 故 is a cause or reason. The usual reading: the servant's hardship is not for the servant's own sake. It is for the king. Kong Yingda words it as a refusal: the servant does not, for the sake of self, fail to go to the king's aid. An alternative reading: the hardship is not caused by the servant. The trouble is the time's, and the servant is not at fault. The small image, \"in the end no blame\", fits the two. The rendering takes the first reading. Its words \"the servant's own\" are our addition for English."
     },
     "fan": {
       "kind": "gap",
@@ -211,12 +220,18 @@
     "lian": {
       "kind": "gap",
       "title": "連: A Joining",
-      "body": "連 is written with 車, a cart, and the \"walking\" sign. Its senses are to link, to connect, one after another. 來連 is \"to come and be joined\". The line does not say with whom. The commentary tradition names the third line below, or the fifth above. Some old glosses take 連 as itself a word for slow, hard going, and then the line says that to come back is hard too. The rendering follows the main tradition."
+      "body": "連 is written with 車, a cart, and the \"walking\" sign. Its senses are to link, to connect, one after another. 來連 is then \"to come and be joined\", and the line does not say with whom. Later readers name the third line below, or the fifth above. The older commentaries read another sense. Kong Yingda quotes Ma Rong, 連亦難也, \"連 is also difficulty\", and Zheng Xuan, \"slow and long\". Wang Bi agrees: 往來皆難, \"going and coming are both hard\". The rendering keeps the plain sense of the character, \"a joining\". The older reading stands beside it.",
+      "src": [
+        "Wang Bi; Kong Yingda, 周易正義"
+      ]
     },
     "da-jian": {
       "kind": "position",
       "title": "The Fifth Line: The Middle of the Pit",
-      "body": "The upper trigram 坎 is water and danger, and its picture is one firm line between two open lines. That firm line is the fifth line of this figure. It is central, in its correct place, and in the ruler's position. It is also the line that is most deeply in the difficulty. The tradition does not see a contradiction. The one who holds the center of a hard time has the \"great limping\", and is the one to whom the others come."
+      "body": "The upper trigram 坎 is water and danger, and its picture is one firm line between two open lines. That firm line is the fifth line of this figure. It is central, in its correct place, and in the ruler's position. It is also the line that is most deeply in the difficulty. Wang Bi does not see a contradiction. The one who is alone in the middle of the danger has the \"great limping\"; that one does not change its measure, and those of one purpose gather.",
+      "src": [
+        "Wang Bi, 周易正義"
+      ]
     },
     "peng": {
       "kind": "gap",
@@ -226,9 +241,9 @@
     "shuo": {
       "kind": "gap",
       "title": "碩: Great, Ripe",
-      "body": "碩 has 頁, the head, and the Shuowen says 頭大也, \"the head is large\". The general sense is large, full, eminent. The top line of hexagram 23 has 碩果, a large fruit that is not eaten. So 來碩 is \"coming: greatness\", or a great result. Some readers take it as a great person, and join it to the next phrase. The rendering says \"something great\" and leaves it open.",
+      "body": "碩 has 頁, the head, and the Shuowen (頁部) says 頭大也, \"the head is large\". The general sense is large, full, eminent. The top line of hexagram 23 has 碩果, a large fruit that is not eaten. So 來碩 is \"coming: greatness\", or a great result. Some readers take it as a great person, and join it to the next phrase. The rendering says \"something great\" and leaves it open.",
       "src": [
-        "Shuowen Jiezi"
+        "Shuowen, 頁部"
       ]
     },
     "tuan": {
@@ -250,13 +265,21 @@
       "kind": "legge",
       "title": "Legge's \"Remains Stationary\"",
       "body": "For the third and fourth lines Legge writes that the subject, on advancing, meets \"(greater) difficulties\", and then \"He remains stationary, and returns\", or \"unites\". The Chinese has four characters: go, limp, come, and one more. There is no \"remains stationary\" in it. Legge puts in the moral of the Tuan, which is to see danger and stop. The lines are more active than his version. In them, coming is a movement, and it has a result each time."
+    },
+    "zhen": {
+      "kind": "gap",
+      "title": "Holding Steady (貞)",
+      "body": "貞 in the Shang oracle bones is \"to divine, to test\". Later readers take it as \"steady, correct\". In this hexagram the word comes once, in the judgment, with 吉. The [[Tuan|tuan]] reads 當位貞吉，以正邦也: \"in the right places, steady and in accord: by this the state is set right\". Wang Bi explains that the lines stand in their correct places, and that a difficulty is crossed by what is correct: 難由正濟. So in the commentaries 貞 here is a way to stand in a hard time. In the old layer it can be the divining itself.",
+      "src": [
+        "Wang Bi, 周易正義"
+      ]
     }
   },
   "lenses": {
-    "ground": "[[The name|name]] is a lame leg. The judgment gives compass bearings and says to see a great person. Then a chant: going is limping, coming is praise; going is limping, coming is a turning back; a joining; something great. Between the verses stand two figures with no way back. One is a king's servant who limps on and on, for a cause that is not the servant's own. One is someone in great hardship to whom friends come. The scene could be a campaign in hard country, or any journey that the land has stopped.",
-    "flow": "The Xugua says that divergence is certain to bring difficulty, and so Limping follows hexagram 38. People who look apart cannot move a load together. The road closes. Within the figure, the movement is a series of returns. Each \"coming\" is larger than the one before it: a good name, a homecoming, an alliance, a greatness. The stop gathers what the divergence scattered. When enough has gathered, the figure turns over, and thunder and rain break the block in [[Release|pair]].",
+    "ground": "[[The name|name]] is a lame leg. The judgment gives compass bearings and says to see a great person. Then a chant: going is limping, coming is praise; going is limping, coming is a turning back; a joining; something great. Between the verses stand two figures outside the chant. One is a king's servant who limps on and on, for a cause that is not the servant's own. One is someone in great hardship to whom friends come. The scene could be a campaign in hard country, or any journey that the land has stopped.",
+    "flow": "The Xugua says that divergence is certain to bring difficulty, and so Limping follows hexagram 38. People who look apart cannot move a load together. The road closes. Within the figure, the movement is a series of returns. The four things that come are different: a good name, a homecoming, a joining, something great. They can be read as support that gathers. The stop gathers what the divergence scattered. When enough has gathered, the figure turns over, and thunder and rain break the block in [[Release|pair]].",
     "inner": "The usual response to a block is to locate it outside and push. The Great Image locates nothing. It turns the attention around, to the one who walks. This is not a hunt for a guilty self. Lame leg and steep road are one event. When the push stops, there is at once more room: the water on the mountain is a still pool. The lines say that things come to a person who can stop. Stopping is a form of movement in this figure.",
-    "relating": "A team that hits a wall usually splits into those who say \"push on\" and those who say \"give up\". The hexagram has a third position, and it has several versions. Come back and be thought well of. Come back to the people who rely on you. Come back and link up. And it has respect for the two who cannot come back: the one whose duty goes through the trouble, and the one at the center who must hold and wait for friends. Ask for help from someone larger than the problem.",
+    "relating": "A team that hits a wall usually splits into those who say \"push on\" and those who say \"give up\". The hexagram has a third position, and it has several versions. Come back and be thought well of. Come back to the people who rely on you. Come back and link up. And it has two lines outside the refrain: the servant who limps on for a cause that is not the servant's own, and the one in great hardship to whom friends come. Ask for help from someone larger than the problem.",
     "body": "Walk slowly and let one leg be \"lame\": shorten its step and feel how the whole body arranges itself around the limit. Hurry makes the limp worse. Attention makes the limp a rhythm. In sitting practice, when the knee or the back says stop, the Image applies: turn back to the body and tend it. The mountain trigram is the still legs and seat. The water trigram is the breath that pools above them and gets deep.",
     "practice": "Find one thing today that does not move when it is pushed. Stop the push for one full day. In that day, do three small things from the lines. Ask one person with a wider view for a meeting. Join one ally who has the same block. And ask one question, with no blame in it: what in my way of walking is part of this?"
   },
@@ -284,7 +307,7 @@
       "prompts": [
         "Do you agree or disagree?",
         "Where does your view come from: a time when stopping saved you, or a time when it cost you a chance?",
-        "Hold the opposite view for a minute, the view of Release: blocks are there to be broken, and early action is in accord. What arises?",
+        "Hold the opposite view for a minute, the view of Release: when there is somewhere to go, an early start is in accord. What arises?",
         "Why is it worth knowing which side you favor?"
       ]
     },
@@ -299,7 +322,7 @@
     },
     {
       "id": "friends-come",
-      "claim": "Help arrives at the center of a difficulty when someone holds that center and does not run.",
+      "claim": "Companions can arrive in the middle of a great difficulty.",
       "prompts": [
         "Do you agree or disagree?",
         "Have you been the one who stayed in the middle? Who came?",
@@ -343,7 +366,7 @@
           "m": "head"
         }
       ],
-      "story": "The Shuowen says \"the head is large\". A large head stood for a person of stature, and the word spread to anything big and full: the \"big rat\" of Ode 113, the great uneaten fruit at the top of hexagram 23. In the top line of this hexagram it is the last and largest of the four things that come when the going stops. Modern Chinese keeps it in the word for a master's degree.",
+      "story": "The Shuowen says \"the head is large\". A large head stood for a person of stature, and the word spread to anything big and full: the \"big rat\" of Ode 113, the great uneaten fruit at the top of hexagram 23. In the top line of this hexagram it is the last of the four things that come when the going stops. Modern Chinese keeps it in the word for a master's degree.",
       "shuowen": "頭大也。从頁石聲。",
       "shuowenEn": "The head is large. From \"head\"; 石 gives the sound."
     },

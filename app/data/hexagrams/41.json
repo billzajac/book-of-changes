@@ -11,23 +11,33 @@
   "judgment": {
     "zh": "有孚，元吉。无咎，可貞，利有攸往。曷之用？二簋可用享。",
     "gloss": {
+      "0": "there is; with",
       "1": "trust; a bond",
       "3": "source; great",
       "4": "in accord",
+      "6": "there is no",
       "7": "fault, blame that returns",
+      "9": "can, may; possible",
       "10": "hold steady; divine",
+      "12": "fitting",
+      "13": "to have; there is",
       "14": "a place (to go)",
+      "15": "to go",
       "17": "what? how?",
+      "18": "marks the object put first: \"what is it that is used?\"",
       "19": "to use",
+      "21": "two",
       "22": "grain bowl for offerings",
+      "23": "can, may",
+      "24": "to use; thereby",
       "25": "to offer; to be received"
     },
     "rendering": [
       "With [[trust|fu]]: [[in accord at the source|yuanji]].",
-      "No fault. [[It can be held steady|ke-zhen]].",
+      "No fault. [[Holding steady is possible|ke-zhen]].",
       "Fitting to have somewhere to go.",
       "",
-      "What is there to use?",
+      "What to use?",
       "[[Two bowls of grain|two-gui]] can serve for the offering."
     ]
   },
@@ -36,7 +46,7 @@
     "rendering": [
       "[[Below the mountain, a lake|lake-mountain]]: Decrease.",
       "The cultivated one, by this,",
-      "[[curbs anger and stops up craving|cheng-fen]]."
+      "[[curbs anger and stops up desire|cheng-fen]]."
     ]
   },
   "lines": [
@@ -48,15 +58,18 @@
         "1": "task, service",
         "2": "quickly",
         "3": "to go",
+        "5": "there is no",
+        "6": "fault",
         "8": "to pour by measure; to weigh",
-        "9": "to lessen"
+        "9": "to lessen",
+        "10": "it"
       },
       "rendering": [
-        "The task [[set down|yi-shi]], going quickly:",
+        "The task [[ended|yi-shi]], going quickly:",
         "no fault.",
         "Lessening it [[by measure|zhuo]]."
       ],
-      "comment": "A firm line at the beginning, in its correct place. It answers the open fourth line above, whose sickness wants quick help. The line stops its own work and goes. Then it adds a limit: pour the decrease by measure, as wine is poured into a cup. Giving has a right amount. The 小象 says the two lines 'join their aims'. See [[how the six lines answer|answering]] one another in this figure."
+      "comment": "A firm line at the beginning, in its correct place. It answers the open fourth line above, whose sickness wants quick help. Its task ended, the line goes. Then it adds a limit: pour the decrease by measure, as wine is poured into a cup. Giving has a right amount. The 小象 says the two lines 'join their aims'. See [[how the six lines answer|answering]] one another in this figure."
     },
     {
       "label": "九二",
@@ -68,7 +81,8 @@
         "4": "out of accord",
         "6": "not",
         "7": "to lessen",
-        "8": "to add to"
+        "8": "to add to",
+        "9": "it"
       },
       "rendering": [
         "Fitting to hold steady.",
@@ -82,34 +96,45 @@
       "zh": "三人行，則損一人；一人行，則得其友。",
       "gloss": {
         "0": "three",
+        "1": "person, people",
         "2": "to walk, to travel",
         "4": "then",
         "5": "to lessen",
         "6": "one",
+        "7": "person",
+        "9": "one",
+        "10": "person",
+        "11": "to walk, to travel",
+        "13": "then",
         "14": "to gain, to find",
+        "15": "its, one's",
         "16": "friend, companion"
       },
       "rendering": [
-        "Three walk together:",
-        "then they are [[fewer by one|three-one]].",
-        "One walks alone:",
-        "then that one [[finds the friend|three-rhyme]]."
+        "Three people walk:",
+        "then [[lessened by one|three-one]].",
+        "One person walks:",
+        "then [[finding one's friend|three-rhyme]]."
       ],
-      "comment": "The open third line is the top of the lower trigram, and it answers the firm top line. In the old derivation it is the line that moved: [[one of three firm lines went up|from-tai]], and one open line came down to take the place. Loss on one side made a pair on the other. The line states this as a plain rule of numbers, with no praise and no blame."
+      "comment": "The open third line is the top of the lower trigram, and it answers the firm top line. In a later derivation it is the line that moved: [[one of three firm lines went up|from-tai]], and one open line came down to take the place. Wang Bi counts in another way: the three are the open third, fourth, and fifth lines, and the third goes up alone to its partner. The line gives the numbers with no verdict word."
     },
     {
       "label": "六四",
       "zh": "損其疾，使遄有喜，无咎。",
       "gloss": {
         "0": "to lessen",
+        "1": "its, one's; the",
         "2": "sickness; haste",
         "4": "to cause, to send",
         "5": "quickly",
-        "7": "joy, gladness"
+        "6": "there is",
+        "7": "joy, gladness",
+        "9": "there is no",
+        "10": "fault"
       },
       "rendering": [
-        "Lessening the [[sickness|ji]].",
-        "Let it be quick, and there is gladness.",
+        "Lessening the [[sickness|ji]],",
+        "making it quick: there is gladness.",
         "No fault."
       ],
       "comment": "An open line in an open place, at the bottom of the upper trigram. Here decrease is plainly a gain: what is lessened is an illness. The quick help is the first line, which hurried up from below. The same word 遄, 'quickly', stands in both lines and ties them together. Decrease has no fixed value. What matters is what is taken away."
@@ -120,8 +145,10 @@
       "gloss": {
         "0": "someone; perhaps",
         "1": "to add to",
+        "2": "it",
         "4": "ten",
         "5": "a double string of cowries",
+        "6": "'s; of (a turtle of ten 朋)",
         "7": "turtle, turtle shell",
         "8": "not",
         "9": "to be able",
@@ -131,7 +158,7 @@
       },
       "rendering": [
         "Someone adds to it:",
-        "[[a turtle worth ten strings of cowries|ten-peng]].",
+        "[[a turtle worth ten double strings of cowries|ten-peng]].",
         "It cannot be refused.",
         "In accord at the source."
       ],
@@ -144,11 +171,18 @@
         "0": "not",
         "1": "to lessen",
         "2": "to add to",
+        "3": "it",
+        "5": "there is no",
+        "6": "fault",
         "8": "hold steady",
         "9": "in accord",
+        "11": "fitting",
+        "12": "to have; there is",
         "13": "a place (to go)",
+        "14": "to go",
         "16": "to gain",
         "17": "servant, minister",
+        "18": "there is no; without",
         "19": "house, household, clan"
       },
       "rendering": [
@@ -173,13 +207,19 @@
     },
     "ke-zhen": {
       "kind": "gap",
-      "title": "可貞: it can be held steady",
-      "body": "貞 in Shang oracle bones means to divine, to put a question to the test. The Ten Wings read it as steadiness and correctness. 可貞 can mean 'a divining is possible here' or 'this can be held to'. We use the second and keep the first in view. The word 可, 'can', is modest. It gives permission. It does not give a command. Decrease is a state that can be held for a time; the text does not say for ever."
+      "title": "可貞: holding steady is possible",
+      "body": "貞 in Shang oracle bones means to divine, to put a question to the test. The Ten Wings read it as steadiness and correctness. 可貞 can mean 'a divining is possible here' or 'this can be held to'. We use the second and keep the first in view. The word 可, 'can', is modest. It gives permission. It does not give a command. Kong Yingda reports that earlier scholars took 无咎 and 可貞 as two statements, and that Wang Bi joins them: with no fault, the matter can be made correct.",
+      "src": [
+        "Kong Yingda, 周易正義"
+      ]
     },
     "two-gui": {
       "kind": "history",
       "title": "Two Bowls",
-      "body": "A 簋 is a round grain vessel used in offerings to the ancestors. Many bronze examples from the Western Zhou survive, and their inscriptions record gifts and appointments. Ritual texts of later date assign as many as eight 簋 to the highest rank at a feast. Two is the small number. The judgment asks what to use when there is little, and it answers: the small set will do. The 彖 adds a limit: 二簋應有時, 'two bowls answer to their time'. The plain rite fits a lean season. It is not a rule for every season."
+      "body": "A 簋 is a round grain vessel used in offerings to the ancestors. Many bronze examples from the Western Zhou survive, and their inscriptions record gifts and appointments. Ritual texts of later date assign as many as eight 簋 to the highest rank at a feast. Two is the small number. The judgment asks what to use, and it answers: the small set will do. Wang Bi hears the question as 何以豐為, \"what need is there for abundance?\", and calls the two bowls 質薄之器, plain and thin vessels. The 彖 adds a limit: 二簋應有時, 'two bowls answer to their time'. The plain rite fits a lean season. It is not a rule for every season.",
+      "src": [
+        "Wang Bi, 周易正義"
+      ]
     },
     "lake-mountain": {
       "kind": "image",
@@ -189,67 +229,86 @@
     "cheng-fen": {
       "kind": "wings",
       "title": "懲忿窒欲",
-      "body": "This line belongs to the Great Image, a part of the Ten Wings. It is later than the line statements. 懲 is to check or curb. 忿 is anger. 窒 is to stop up a hole. 欲 is craving. The Wings turn the outward decrease of the old text into an inward one. Song Neo-Confucians made this phrase a motto of self-discipline. Note what the four characters do not say. They do not call anger or desire bad. They name two things that swell, and the work of making them less."
+      "body": "This line belongs to the Great Image, a part of the Ten Wings. It is later than the line statements. 懲 is to check or curb. 忿 is anger. 窒 is to stop up a hole. 欲 is desire, a wanting. The Wings turn the outward decrease of the old text into an inward one. Song Neo-Confucians made this phrase a motto of self-discipline. Note what the four characters do not say. They do not call anger or desire bad. Wang Bi says only that nothing is better to lessen than these two. They name two things that swell, and the work of making them less."
     },
     "yi-shi": {
       "kind": "variant",
-      "title": "已事: the task set down",
-      "body": "The line begins 已事遄往, and the 小象 quotes it so. 已 means 'to stop' or 'already done', so the phrase is 'stop the task' or 'the task finished'. Some copies write 祀, 'sacrifice', and some old commentators are reported to read it so: 'the business of the sacrifice, go quickly'. That reading fits the two bowls of the judgment. We cannot settle it."
+      "title": "已事: the task ended",
+      "body": "The line begins 已事遄往, and the 小象 quotes it so. 已 means \"to stop\" or \"to be finished\". Wang Bi and Kong Yingda read \"finished\": when the task is done, go quickly. Kong adds that to drop the task and go is a great fault. Legge reads \"stop\": \"suspending his own affairs\". The rendering says \"ended\", which leaves the two open. The Shuowen (辵部) quotes the line under 遄 as 㠯事遄往. Some copies are reported to write 祀, \"sacrifice\": \"the business of the sacrifice, go quickly\". That reading fits the two bowls of the judgment. The question stays open.",
+      "src": [
+        "Shuowen, 辵部",
+        "Wang Bi; Kong Yingda, 周易正義"
+      ]
     },
     "zhuo": {
       "kind": "etymology",
       "title": "酌: to pour by measure",
-      "body": "酌 has the wine jar 酉 on the left and the ladle 勺 on the right. Its first sense is to ladle wine into a cup. A cup holds only so much, so the word came to mean 'to weigh, to consider how much'. Both senses work in the line. The decrease is poured out like wine at a rite, and the amount is judged. The text does not give the amount. It leaves the measure to the moment."
+      "body": "酌 has the wine jar 酉 on the left and the ladle 勺 on the right. Its first sense is to serve wine: the Shuowen (酉部) says 盛酒行觴也, \"to fill with wine and pass the cup\". The word also means \"to weigh, to consider how much\". A cup holds only so much, and that is a ready picture for the second sense; the link is likely, and no old source states it. Both senses work in the line. The decrease is poured out like wine at a rite, and the amount is judged. The text does not give the amount. It leaves the measure to the moment.",
+      "src": [
+        "Shuowen, 酉部"
+      ]
     },
     "zheng": {
       "kind": "gap",
       "title": "征: marching out",
-      "body": "征 is a military word: to go on campaign against another territory. It is not in our term table, and we render it 'marching out' in every hexagram where it occurs. In the Zhouyi it often stands for any strong forward action that crosses a border. 征凶 does not say that action is wrong in general. It says that in this place, at this time, the forward push moves against the grain. Legge writes that 'action on his part will be evil', which makes it a moral verdict."
+      "body": "征 is a military word: to go on campaign against another territory. This translation keeps the military picture and writes 'marching' or 'marching out'. In the Zhouyi the word often stands for a strong forward action that crosses a border. 征凶 does not say that action is wrong in general. It says that in this place, at this time, the forward push moves against the grain. Legge writes that 'action on his part will be evil', which makes it a moral verdict."
     },
     "fu-sun": {
       "kind": "gap",
       "title": "弗損益之: two readings",
-      "body": "The four characters are 'not', 'lessen', 'add', 'it'. Two readings are possible. One: 'without lessening, add to it', an increase that costs the giver nothing. Two: 'neither lessen it nor add to it', which leaves the matter as it is. Most commentators take the first, and we follow them. The phrase stands in line two and again at the top. Its place in a hexagram named Decrease is the point: at the center and at the end, decrease is no longer the way to give."
+      "body": "The four characters are 'not', 'lessen', 'add', 'it'. Two readings are possible. One: 'without lessening, add to it', an increase that costs the giver nothing. Two: 'neither lessen it nor add to it', which leaves the matter as it is. Wang Bi takes the first: the firm line is not lessened, and it adds. The rendering follows him. The phrase stands in line two and again at the top. Its place in a hexagram named Decrease is the point: at the center and at the end, decrease is no longer the way to give.",
+      "src": [
+        "Wang Bi, 周易正義"
+      ]
     },
     "three-one": {
       "kind": "wings",
       "title": "The Xici on Three and One",
-      "body": "The 繫辭 quotes this line and comments: 言致一也, 'it speaks of arriving at one'. Before the quotation it says 天地絪縕，萬物化醇, 'sky and earth mingle, and the ten thousand things ferment and grow rich'. The Wings read the line as a law of pairing. Two can join fully. A third makes the bond uneven, so one leaves; a lone one draws a partner. This is the Ten Wings layer. The Zhouyi line itself may be a traveler's proverb."
+      "body": "The 繫辭 quotes this line and comments: 言致一也, 'it speaks of arriving at one'. Before the quotation it says 天地絪縕，萬物化醇, 'sky and earth mingle, and the ten thousand things ferment and grow rich'. The Wings read the line as a law of pairing. Two can join fully. A third makes the bond uneven, so one leaves; a lone one draws a partner. Wang Bi applies it to the lines: the open third goes up alone and finds the firm top line. This is the layer of the Wings and the commentaries. The Zhouyi line itself may be a traveler's proverb."
     },
     "three-rhyme": {
       "kind": "wordplay",
       "title": "A Line Built as a Pair",
-      "body": "The line is two matched halves: 三人行，則損一人 and 一人行，則得其友. Each half has the same frame, 人行則. Only the numbers and the verbs change. 損, 'to lose', is set against 得, 'to gain'. The second half begins with the 一人 that ends the first, so the one who is lost and the one who walks alone can be read as the same person. The grammar makes loss and gain two parts of a single journey."
+      "body": "The line is two matched halves: 三人行，則損一人 and 一人行，則得其友. Each half has the same frame, 人行則. The numbers, the verbs, and the objects change. 損, 'to lose', is set against 得, 'to gain'. The second half begins with the 一人 that ends the first, so the one who is lost and the one who walks alone can be read as the same person. The grammar makes loss and gain two parts of a single journey."
     },
     "ji": {
       "kind": "gap",
       "title": "疾: sickness, and speed",
-      "body": "疾 means illness. It also means fast, and in some texts hate or flaw. We render 'sickness', as the 小象 and most commentators do. The second sense is still heard, because the next clause has 遄, 'quickly'. A reader of Chinese hears both: the illness is lessened, and the haste is part of the cure. Some readers take the sickness as a fault of character that a friend helps to reduce. The line does not say which kind of illness it is."
+      "body": "疾 means illness. It also means fast, and in some texts hate or flaw. We render 'sickness', as the 小象 and most commentators do. The second sense is still heard, because the next clause has 遄, 'quickly'. A reader of Chinese hears both: the illness is lessened, and the haste is part of the cure. 使 is \"to cause\": the quickness is made, and then there is gladness. Kong Yingda reads the sickness as the ache of waiting for the partner below. Other readers take it as a fault of character that a friend helps to reduce. The line does not say which kind of illness it is.",
+      "src": [
+        "Kong Yingda, 周易正義"
+      ]
     },
     "ten-peng": {
       "kind": "history",
-      "title": "A Turtle Worth Ten Strings",
-      "body": "朋 is commonly explained as a double string of cowrie shells, a unit of value in Shang and Western Zhou. Bronze inscriptions record royal gifts counted in 朋. Turtle shells were the material of the most solemn divination. So 十朋之龜 is commonly read as a turtle worth ten strings: a costly oracle shell. Legge reads 'ten pairs of tortoise shells'. A second parsing takes the turtle as subject: 'even ten strings' worth of turtle cannot go against this'. Then the oracle itself agrees."
+      "title": "A Turtle of Ten 朋",
+      "body": "朋 is commonly explained as a double string of cowrie shells, a unit of value in Shang and Western Zhou. Bronze inscriptions record royal gifts counted in 朋. Turtle shells were the material of the most solemn divination. So modern readers commonly take 十朋之龜 as a turtle worth ten such strings: a costly oracle shell. The old commentaries read other things. Wang Bi says 朋，黨也, \"朋 is a group\", and calls the turtle a thing that settles doubt: the wise all bring their counsel. Kong Yingda reports that Ma Rong and Zheng Xuan found ten kinds of turtle here, as listed in the Erya. Legge reads 'ten pairs of tortoise shells'. A second parsing takes the turtle as subject: a turtle of this worth cannot go against it. Then the oracle itself agrees.",
+      "src": [
+        "Wang Bi; Kong Yingda, 周易正義"
+      ]
     },
     "no-home": {
       "kind": "gap",
       "title": "得臣无家: servants, no household",
-      "body": "臣 is a servant or minister. 家 is a house, a family, and in the Zhou world a lineage with land. The phrase is commonly explained in two ways. The servants gained have no house of their own to favor, so they serve the whole. Or the one at the top gains followers and does not turn them into a private clan. Both readings remove the fence around the gain. We keep the bare words. English wants to know whose household; the Chinese does not say."
+      "body": "臣 is a servant or minister. 家 is a house, a family, and in the Zhou world a lineage with land. The phrase is commonly explained in two ways. The servants gained have no house of their own to favor, so they serve the whole. Or the one at the top gains followers and does not turn them into a private clan. Wang Bi gives a form of the second: with servants gained, all under the sky is one, and so there is no separate house. Both readings remove the fence around the gain. We keep the bare words. English wants to know whose household; the Chinese does not say.",
+      "src": [
+        "Wang Bi, 周易正義"
+      ]
     },
     "pair-sun-yi": {
       "kind": "pair",
       "title": "損 and 益: Decrease and Increase",
-      "body": "Hexagram 41 turned upside down is hexagram 42, 益, Increase. They are one figure seen from two ends. The 彖 here says 損下益上, 'lessen below, add above'. The 彖 of 42 says 損上益下, 'lessen above, add below'. So every decrease is an increase somewhere, and the reverse. The 雜卦 calls the two 盛衰之始, 'the beginnings of fullness and of decline', and it does not say which is which. The same turtle sentence stands at line five here and at line two there. Neither hexagram is the good one."
+      "body": "Hexagram 41 turned upside down is hexagram 42, 益, Increase. They are one figure seen from two ends. The 彖 here says 損下益上, 'lessen below, add above'. The 彖 of 42 says 損上益下, 'lessen above, add below'. In each 彖 the decrease of one side is the increase of the other, and the direction is opposite in the two. The 雜卦 calls the two 盛衰之始, 'the beginnings of fullness and of decline', and it does not say which is which. The same turtle sentence stands at line five here and at line two there. Neither hexagram is the good one."
     },
     "from-tai": {
       "kind": "wings",
       "title": "Where the Figure Comes From",
-      "body": "The 彖 says 損下益上，其道上行: 'lessen below, add above; its way moves upward'. Later commentators drew a picture from this. Start with 泰 (11), three firm lines below and three open lines above. Move the third firm line to the top. The result is this hexagram. The lower trigram lost a firm line, and the upper trigram gained one. This derivation is a Ten Wings and Han idea. The Zhouyi itself does not state it. It is still a clear way to see who gives here."
+      "body": "The 彖 says 損下益上，其道上行: 'lessen below, add above; its way moves upward'. Later commentators drew a picture from this. Start with 泰 (11), three firm lines below and three open lines above. Move the third firm line to the top. The result is this hexagram. The lower trigram lost a firm line, and the upper trigram gained one. The 彖 gives only the direction. The picture from 泰 is later; it is reported from Han commentators and is common in Song readings. The Zhouyi itself does not state it. It is still a clear way to see who gives here."
     },
     "with-time": {
       "kind": "pair",
       "title": "Full and Empty Move with the Time",
-      "body": "The 彖 ends: 損益盈虛，與時偕行. 'Lessening and adding, filling and emptying, go along together with the time.' Four words name two pairs: decrease and increase, full and empty. None is the fixed state. A full thing empties; an empty thing fills. The complement of this hexagram, with every line changed, is 咸 (31), mutual feeling, where mountain and lake change places. A reading that praises only giving up, or only gaining, stops a cycle at one point and calls it a law."
+      "body": "The 彖 ends: 損益盈虛，與時偕行. 'Lessening and adding, filling and emptying, go along together with the time.' Four words name two pairs: decrease and increase, full and empty. None is the fixed state. Wang Bi says that lessening and adding are 非道之常, \"not the constant of the way\". A full thing empties; an empty thing fills. The complement of this hexagram, with every line changed, is 咸 (31), Mutual Feeling, where mountain and lake change places. A reading that praises only giving up, or only gaining, stops a cycle at one point and calls it a law."
     },
     "answering": {
       "kind": "position",
@@ -259,7 +318,7 @@
     "legge-sun": {
       "kind": "legge",
       "title": "Legge's Sermon on Giving",
-      "body": "Legge opens the judgment with 'if there be sincerity (in him who employs it), there will be great good fortune'. His brackets add a man who uses decrease as a policy. In his notes the hexagram is about the duty of subjects to contribute to the ruler. This follows the Song commentators, and it is one true layer of the tradition. It hides the plainer scene: a small rite, two bowls, and the statement that this is enough. It also turns 吉 into a reward."
+      "body": "Legge opens the judgment with 'if there be sincerity (in him who employs it), there will be great good fortune'. His brackets add a man who uses decrease as a policy. In this reading the hexagram is about what those below give to those above. Kong Yingda already speaks of a minister who lessens himself to serve the one above, and the Song commentators continue it. It is one true layer of the tradition. It hides the plainer scene: a small rite, two bowls, and the statement that this is enough. It also turns 吉 into a reward."
     },
     "try-less": {
       "kind": "practice",
@@ -268,17 +327,17 @@
     }
   },
   "lenses": {
-    "ground": "The scene is a rite in a lean time. Someone asks what can be used for the offering, and the answer is two bowls of grain. Around this stand small events of giving. A task is put down to help someone. A sickness is reduced. A party of three becomes two. A costly turtle shell arrives as a gift. At the end, servants are gained and no estate is built. The judgment gives the time its strongest approval: [[in accord at the source|yuanji]]. See [[Take One Thing Away|try-less]] for a way to test it.",
+    "ground": "The scene is a rite in a lean time. Someone asks what can be used for the offering, and the answer is two bowls of grain. Around this stand small events of giving. A task is ended, and someone goes quickly. A sickness is reduced. A party of three becomes two. A costly turtle shell arrives as a gift. At the end, servants are gained and no estate is built. The judgment gives the time its strongest approval: [[in accord at the source|yuanji]]. See [[Take One Thing Away|try-less]] for a way to test it.",
     "flow": "Decrease follows Release (40) in the sequence, and the 序卦 says that what is loosened is sure to lose something. Then it says 損而不已必益: decrease that does not stop must turn to increase. The lines show the turn. Lines one and three give by losing. Lines two and six give [[without losing|fu-sun]]. By the top line the flow has changed direction. The 彖 names the rule: [[filling and emptying go with the time|with-time]]. The moment is a transfer, and the transfer is already on its way back.",
-    "inner": "Loss is frightening when there is a separate self that owns things. The hexagram does not start from that view. The lake and the mountain are one piece of land. When the low part gives to the high part, nothing leaves the whole. The Great Image applies this to [[anger and craving|cheng-fen]]: two movements that insist on 'mine'. When they are made less, the text does not promise a prize. There is only more room, and the same field.",
-    "relating": "In a family or a team, someone is always giving up time, credit, or comfort for another. The hexagram asks for [[trust|fu]] first, because a transfer without trust is only a taking. It also asks for measure: line one gives quickly and then weighs how much. Line three is direct about groups. Three is one too many for full closeness, and one alone draws a partner. This is not a judgment on anyone. It describes how bonds settle into pairs.",
-    "practice": "Before the next act of giving, ask the question of the judgment: what is there to use? Name the smallest form that would still be a real offering. Two bowls, not eight. Then give that, on time, and stop. Afterward, check the fourth line: did the decrease reduce a sickness, or did it only reduce the giver? Adjust the measure the next time."
+    "inner": "Loss is frightening when there is a separate self that owns things. A contemplative reading starts from another view. The lake and the mountain are one piece of land. When the low part gives to the high part, in this reading nothing leaves the whole. The Great Image applies this to [[anger and desire|cheng-fen]]: two movements that insist on 'mine'. When they are made less, the text does not promise a prize. There is only more room, and the same field.",
+    "relating": "In a family or a team, someone is always giving up time, credit, or comfort for another. The hexagram asks for [[trust|fu]] first, because a transfer without trust is only a taking. It also asks for measure: line one gives quickly and then weighs how much. Line three gives numbers: three walk and are lessened by one, and one walks and finds a friend. The Xici reads a rule of pairs in this. That is a reading of one image of travel. It is not a size for every group.",
+    "practice": "Before the next act of giving, ask the question of the judgment: what to use? Name the smallest form that would still be a real offering. Two bowls, not eight. Then give that, on time, and stop. Afterward, check the fourth line: did the decrease reduce a sickness, or did it only reduce the giver? Adjust the measure the next time."
   },
   "translators": [
     {
       "who": "legge",
       "on": "有孚，元吉",
-      "body": "Legge reads 孚 as 'sincerity' and 元吉 as 'great good fortune', and he adds in brackets a person who 'employs' decrease. His frame is the Song reading: the lower classes give to the ruler, and their sincerity makes the giving right. The strength of this reading is that it takes the 彖 seriously, where 'below' and 'above' are social places. Its cost is that a time becomes a policy, and accord becomes a payment for good conduct."
+      "body": "Legge reads 孚 as 'sincerity' and 元吉 as 'great good fortune', and he adds in brackets a person who 'employs' decrease. His frame is the commentary reading: the lower classes give to the ruler, and their sincerity makes the giving right. The strength of this reading is that it takes the 彖 seriously, where 'below' and 'above' are social places. Its cost is that a time becomes a policy, and accord becomes a payment for good conduct."
     },
     {
       "who": "kunst",
@@ -351,7 +410,7 @@
           "m": "fragrant grain"
         }
       ],
-      "story": "The Shuowen describes a vessel for millet. Its character has bamboo on top, which points to a basket form. The famous surviving 簋 are bronze, round, and often carry long inscriptions. The word names the function, a container of cooked grain set before the ancestors, more than one material.",
+      "story": "The Shuowen describes a square vessel for millet; the surviving bronzes are round. Its character has bamboo on top, which points to a basket form. The famous surviving 簋 are bronze, round, and often carry long inscriptions. The word names the function, a container of cooked grain set before the ancestors, more than one material.",
       "shuowen": "黍稷方器也。从竹从皿从皀。",
       "shuowenEn": "A square vessel for the two millets. From 'bamboo', 'dish', and 'fragrant grain'."
     },
@@ -370,7 +429,9 @@
           "m": "ladle; also the sound"
         }
       ],
-      "story": "A jar and a ladle. The act of filling a cup to the right level gave the word its second meaning, to judge an amount. Modern Chinese keeps both in words such as 斟酌, 'to deliberate', which is made of two words for pouring."
+      "story": "A jar and a ladle. The Shuowen gives the first sense: to fill with wine and pass the cup. The act of filling a cup to the right level is the likely road to the second sense, to judge an amount. Modern Chinese keeps both in words such as 斟酌, 'to deliberate', which is made of two words for pouring.",
+      "shuowen": "盛酒行觴也。从酉勺聲。",
+      "shuowenEn": "To fill with wine and pass the cup. From 'wine jar'; 勺 gives the sound."
     }
   }
 }
