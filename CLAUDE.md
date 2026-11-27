@@ -39,7 +39,10 @@ Run `npm test` and `npm run check` before you say a change is done. Run
 - `app/data/translators.json` translator profiles; `docs/translators.md` is generated from it and the hexagram files.
 - `sources/zhouyi.json` (Wikisource 周易, with Ten Wings), `sources/legge.json`
   (Legge 1882: 1–31 Wikisource, 32–64 OCR, a few lines missing),
-  `sources/shuowen.txt`, Unihan in `sources/raw/`.
+  `sources/shuowen.txt`, Unihan in `sources/raw/`, and `sources/zhengyi/NN.txt`
+  (周易正義: Wang Bi's 注 marked 〔注〕…〔/注〕 and Kong Yingda's [疏], from
+  Wikisource; `python3 scripts/fetch-zhengyi.py`). Check every Wang Bi or Kong
+  Yingda claim against it.
 
 ## Rules
 
