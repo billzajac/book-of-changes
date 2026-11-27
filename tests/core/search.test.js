@@ -1,0 +1,106 @@
+// The search engine (app/js/core/search.js): tokenizer, embeddings, keywords, ranking, and the fetchers.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { tokenize, loadModel, embed, keywords, rank, toInt8, makeSearchData } from '../../app/js/core/search.js';
+
+const root = new URL('../../', import.meta.url);
+const metaText = readFileSync(new URL('app/model/potion-r29k-256-q4.json', root), 'utf8');
+const bin = readFileSync(new URL('app/model/potion-r29k-256-q4.bin', root));
+const binBuf = () => bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.byteLength);
+const model = loadModel(JSON.parse(metaText), binBuf());
+
+test('tokenizer matches the reference WordPiece tokenizer (fixture from HF tokenizers)', () => {
+  const fx = JSON.parse(readFileSync(new URL('tests/core/fixtures/wordpiece.json', root)));
+  for (const { text, tokens } of fx) assert.deepEqual(tokenize(text, model.ids), tokens, text.slice(0, 60));
+});
+
+test('embeddings are normalized and deterministic; unknown-only text gives null', () => {
+  const a = embed(model, 'water wears away stone');
+  const n = Math.sqrt(a.reduce((s, x) => s + x * x, 0));
+  assert.ok(Math.abs(n - 1) < 1e-5);
+  assert.deepEqual(embed(model, 'water wears away stone'), a);
+  assert.equal(embed(model, '🙂🙂'), null);
+});
+
+test('keywords keep content words and single Han characters', () => {
+  assert.deepEqual(keywords('What is the Dao of 無為?'), ['dao', '無', '為']);
+  assert.deepEqual(keywords('Zhuangzi’s cook'), ['zhuangzi', 'cook']);
+});
+
+test('rank: meaning beats wording, and exact names get a bonus', () => {
+  const texts = ['one who knows does not speak; one who speaks does not know', 'the price of grain and the tax on salt', 'cook ding carves the ox with a knife that never dulls'];
+  const dim = model.dim;
+  const vecs = new Int8Array(texts.length * dim);
+  texts.forEach((t, i) => vecs.set(toInt8(embed(model, t)), i * dim));
+  const idx = { vecs, dim, texts, titles: ['silence', 'tax', 'cook ding'] };
+  assert.equal(rank(model, 'talking too much', idx)[0][0], 0);
+  assert.equal(rank(model, 'butcher', idx)[0][0], 2);
+  assert.equal(rank(model, 'tax', idx, { filter: (d) => d !== 1 })[0][0] === 1, false);
+});
+
+// A fetch that serves a fixed set of paths with real Response objects and records every request.
+function fakeFetch(files, { failFirst = [] } = {}) {
+  const asked = [];
+  const failing = new Set(failFirst);
+  const fn = async (path) => {
+    asked.push(path);
+    if (failing.has(path)) { failing.delete(path); return new Response('busy', { status: 503 }); }
+    if (!(path in files)) return new Response('missing', { status: 404 });
+    return new Response(files[path]);
+  };
+  return { fn, asked };
+}
+
+const INDEX = {
+  model: 'potion-r29k-256-q4', dim: 2, count: 2,
+  docs: [{ type: 'page', key: 1, title: 'Café Night', snippet: 'a', units: [1] }, { type: 'note', key: [1, 'x'], title: 'MORNING', snippet: 'b', units: [1] }],
+  text: ['cafe night. a', 'morning. b'],
+};
+const indexFiles = { 'data/search/index.json': JSON.stringify(INDEX), 'data/search/vecs.bin': new Int8Array([1, -2, 3, -4]).buffer };
+
+test('fetchIndex loads the index and the vectors once, with titles folded like the query', async () => {
+  const f = fakeFetch(indexFiles);
+  const data = makeSearchData({ fetchFn: f.fn });
+  const ix = await data.fetchIndex();
+  assert.equal(await data.fetchIndex(), ix);
+  assert.deepEqual(f.asked.sort(), ['data/search/index.json', 'data/search/vecs.bin']);
+  assert.deepEqual(ix.docs, INDEX.docs);
+  assert.equal(ix.dim, 2);
+  assert.deepEqual([...ix.vecs], [1, -2, 3, -4]);
+  assert.ok(ix.vecs instanceof Int8Array);
+  assert.deepEqual(ix.texts, INDEX.text);
+  // keywords('café') is 'cafe': the title bonus must see the same folding.
+  assert.deepEqual(ix.titles, ['cafe night', 'morning']);
+});
+
+test('fetchModel reads the vendored model files and gives the same embeddings', async () => {
+  const f = fakeFetch({ 'model/potion-r29k-256-q4.json': metaText, 'model/potion-r29k-256-q4.bin': binBuf() });
+  const data = makeSearchData({ fetchFn: f.fn });
+  const m = await data.fetchModel();
+  assert.equal(await data.fetchModel(), m);
+  assert.deepEqual(f.asked.sort(), ['model/potion-r29k-256-q4.bin', 'model/potion-r29k-256-q4.json']);
+  assert.deepEqual(embed(m, 'water wears away stone'), embed(model, 'water wears away stone'));
+});
+
+test('the folders and the model name can be set', async () => {
+  const f = fakeFetch({
+    'm/x.json': metaText, 'm/x.bin': binBuf(),
+    'ix/index.json': indexFiles['data/search/index.json'], 'ix/vecs.bin': indexFiles['data/search/vecs.bin'],
+  });
+  const data = makeSearchData({ model: 'x', modelDir: 'm/', indexDir: 'ix/', fetchFn: f.fn });
+  await Promise.all([data.fetchModel(), data.fetchIndex()]);
+  assert.deepEqual(f.asked.sort(), ['ix/index.json', 'ix/vecs.bin', 'm/x.bin', 'm/x.json']);
+});
+
+test('a failed load is tried again on the next call', async () => {
+  const f = fakeFetch({ ...indexFiles, 'model/potion-r29k-256-q4.json': metaText, 'model/potion-r29k-256-q4.bin': binBuf() },
+    { failFirst: ['data/search/vecs.bin', 'model/potion-r29k-256-q4.json'] });
+  const data = makeSearchData({ fetchFn: f.fn });
+  await assert.rejects(data.fetchIndex(), /503/);
+  await assert.rejects(data.fetchModel(), /503/);
+  assert.deepEqual([...(await data.fetchIndex()).vecs], [1, -2, 3, -4]);
+  assert.equal((await data.fetchModel()).dim, model.dim);
+  // One retry each: two rounds of two files per fetcher.
+  assert.equal(f.asked.length, 8);
+});

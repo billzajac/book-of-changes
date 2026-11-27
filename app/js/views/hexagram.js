@@ -7,9 +7,8 @@ import { getHexagram, getText, getTranslators } from '../text/data.js';
 import { bitsOf, trigramsOf, TRIGRAMS, opposite, inverse, nuclear, parseLabel, POSITION } from '../text/hexagram.js';
 import { figure, hexFigure, picto } from '../text/figure.js';
 import { journalStore } from '../text/pack.js';
+import { LENS } from '../text/sections.js';
 import { state } from '../app.js';
-
-const LENS = { ground: 'The ground', flow: 'The flow', inner: 'Inner', relating: 'With others', body: 'The body', practice: 'Practice' };
 
 export async function hexagramView(n, drawId) {
   if (!(n >= 1 && n <= 64)) return h('p', { text: 'There are 64 hexagrams.' });
