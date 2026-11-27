@@ -4,7 +4,7 @@ import { makeSearchData } from '../core/search.js';
 import { searchPage } from '../core/search-view.js';
 import { openNote } from '../core/notes.js';
 import { getHexagram, getTranslators } from '../text/data.js';
-import { LABEL, FILTERS, SUGGEST, INTRO } from '../text/search.js';
+import { LABEL, FILTERS, SUGGEST, INTRO, resultHref } from '../text/search.js';
 import { openTranslator } from './hexagram.js';
 
 const data = makeSearchData();
@@ -29,8 +29,7 @@ function renderResult(d) {
   if (d.type === 'translator') {
     return h('li', { class: 'result' }, h('button', { class: 'r-main', type: 'button', onclick: () => getTranslators().then((tr) => openTranslator(d.key, tr)) }, main));
   }
-  const href = d.type === 'line' ? `#/h/${n}?l=${d.key[1]}` : `#/h/${n}`; // a line opens at its line
-  return h('li', { class: 'result' }, h('a', { class: 'r-main', href }, main));
+  return h('li', { class: 'result' }, h('a', { class: 'r-main', href: resultHref(d) }, main));
 }
 
 export async function searchView(initial = '') {

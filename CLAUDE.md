@@ -96,7 +96,9 @@ Run `npm test` and `npm run check` before you say a change is done. Run
   potion-retrieval-32M, MIT) plus a keyword bonus. A query of Han characters
   only scores on exact matches. `scripts/build-search.mjs` (part of
   `npm run build`) lists every hexagram, line, note, reflection, question,
-  translator reading, and translator profile; `scripts/core/search-index.mjs`
+  translator reading, and translator profile, and the Chinese of each
+  judgment, image, and line (titled 卦辭, 大象, or the line label, never in
+  English, so an English query does not bring them up); `scripts/core/search-index.mjs`
   embeds them into `app/data/search/` with the same code that embeds a query.
   `tests/core/fixtures/wordpiece.json` pins tokenizer parity. The page is
   `core/search-view.js` with this app's words in `text/search.js` and its links

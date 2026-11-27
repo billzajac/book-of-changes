@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { hexagramDocs } from '../scripts/build-search.mjs';
 import { loadModel, rank } from '../app/js/core/search.js';
 import { visibleResults } from '../app/js/core/search-view.js';
-import { SUGGEST } from '../app/js/text/search.js';
+import { SUGGEST, FILTERS, LABEL, resultHref } from '../app/js/text/search.js';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
@@ -15,7 +15,7 @@ const translators = read('app/data/translators.json');
 const docs = hexagramDocs({ hexagrams, text, translators });
 const find = (type, key) => docs.find((d) => d.type === type && JSON.stringify(d.key) === JSON.stringify(key));
 
-test('one doc per hexagram, line, note, lens, question, reading, and profile', () => {
+test('one doc per hexagram, line, note, lens, question, reading, profile, and Chinese judgment, image, and line', () => {
   const sum = (f) => hexagrams.reduce((s, r) => s + f(r), 0);
   const want = {
     hexagram: hexagrams.length,
@@ -25,12 +25,16 @@ test('one doc per hexagram, line, note, lens, question, reading, and profile', (
     question: sum((r) => (r.questions || []).length),
     reading: sum((r) => (r.translators || []).length),
     translator: Object.keys(translators.translators).length, // the profiles, not `ours`
+    'zh-judgment': text.length, // the Chinese, from text.json: the text the page shows
+    'zh-image': text.length,
+    'zh-line': text.reduce((s, t) => s + t.lines.length, 0),
   };
   const got = {};
   for (const d of docs) got[d.type] = (got[d.type] || 0) + 1;
   assert.deepEqual(got, want);
   // These do not grow with new notes: 64 hexagrams, 6 lines each plus 用九 and 用六, 15 profiles.
   assert.deepEqual([got.hexagram, got.line, got.translator], [64, 386, 15]);
+  assert.deepEqual([got['zh-judgment'], got['zh-image'], got['zh-line']], [64, 64, 386]);
   assert.equal(new Set(docs.map((d) => `${d.type} ${JSON.stringify(d.key)}`)).size, docs.length, 'keys are unique per type');
 });
 
@@ -67,6 +71,11 @@ test('titles and keys name the hexagram, the line, the reflection, and the trans
   assert.equal(find('reading', [27, 3]).title, 'Ritsema and Karcher on 顛 and 拂');
   assert.equal(find('translator', 'ritsema').title, 'Rudolf Ritsema and Stephen Karcher, 1994');
   assert.equal(find('translator', 'ours'), undefined);
+  // The Chinese docs: the section names the page gives (卦辭, 大象), and the line label.
+  assert.equal(find('zh-judgment', 1).title, '1 乾 · 卦辭');
+  assert.equal(find('zh-image', 48).title, '48 井 · 大象');
+  assert.equal(find('zh-line', [1, 1]).title, '1 乾 · 初九');
+  assert.equal(find('zh-line', [2, 7]).title, '2 坤 · 用六');
 });
 
 test('bodies hold the renderings and the commentary; snippets come from the plan', () => {
@@ -81,6 +90,24 @@ test('bodies hold the renderings and the commentary; snippets come from the plan
   const legge = find('translator', 'legge');
   assert.equal(legge.snippet, translators.translators.legge.frame);
   for (const part of ['Sacred Books of the East', 'The commentary tradition', 'Cheng Yi and Zhu Xi', 'Red Sea', 'careful and literal', 'Victorian moral vocabulary']) assert.ok(legge.body.includes(part), part);
+  // A Chinese doc is the Chinese text alone, as the page shows it; its snippet comes from it too.
+  assert.equal(find('zh-judgment', 1).body, '元亨。利貞。');
+  assert.equal(find('zh-image', 1).body, '天行健，君子以自強不息。');
+  assert.equal(find('zh-line', [1, 1]).body, '潛龍勿用。');
+  assert.equal(find('zh-line', [48, 1]).body, text[47].lines[0].zh);
+  for (const d of docs.filter((x) => x.type.startsWith('zh-'))) assert.equal(d.snippet, undefined, d.title);
+});
+
+test('a Chinese doc leads where its rendering leads; "The text" filter and a label cover each type', () => {
+  assert.equal(resultHref(find('zh-line', [1, 1])), '#/h/1?l=1');
+  assert.equal(resultHref(find('zh-line', [2, 7])), '#/h/2?l=7');
+  assert.equal(resultHref(find('line', [2, 7])), '#/h/2?l=7');
+  assert.equal(resultHref(find('zh-judgment', 48)), '#/h/48');
+  assert.equal(resultHref(find('zh-image', 48)), '#/h/48');
+  assert.equal(resultHref(find('hexagram', 48)), '#/h/48');
+  const textFilter = FILTERS.find(([k]) => k === 'text')[2];
+  for (const type of new Set(docs.map((d) => d.type))) assert.ok(LABEL[type], type);
+  for (const type of ['hexagram', 'line', 'zh-judgment', 'zh-image', 'zh-line']) assert.ok(textFilter.includes(type), type);
 });
 
 // The built index (npm run build) and the model, as the page loads them.
@@ -110,4 +137,20 @@ test('the dragon lines lead a search for "dragon"', () => {
   const top = shown('dragon').slice(0, 5);
   assert.equal(top.length, 5);
   for (const d of top) assert.ok([1, 2].includes(d.units[0]), d.title);
+});
+
+test('a Han character finds the Chinese lines that hold it', () => {
+  const holds = (ch) => ix.docs.filter((d, i) => d.type === 'zh-line' && ix.text[i].includes(ch)).map((d) => JSON.stringify(d.key));
+  assert.deepEqual(holds('龍'), ['[1,1]', '[1,2]', '[1,5]', '[1,6]', '[1,7]', '[2,6]']); // 潛龍, 見龍, 飛龍, 亢龍, 羣龍, 龍戰
+  assert.deepEqual(shown('龍').filter((d) => d.type === 'zh-line').map((d) => JSON.stringify(d.key)).sort(), holds('龍').sort());
+  const well = shown('井').filter((d) => d.type.startsWith('zh-') && d.units[0] === 48);
+  assert.equal(well.length, 8, well.map((d) => d.title).join(' | ')); // 卦辭, 大象, and the six lines of hexagram 48
+});
+
+test('English words do not bring up the Chinese docs', () => {
+  // The Chinese docs hold no English word: their titles use the page's Chinese section names, because a
+  // short doc titled "The judgment" would sit closest to the query "judgment" in meaning.
+  for (const q of ['judgment', 'image', 'the image', 'dragon', 'well', ...SUGGEST]) {
+    assert.deepEqual(shown(q).filter((d) => d.type.startsWith('zh-')).map((d) => d.title), [], q);
+  }
 });

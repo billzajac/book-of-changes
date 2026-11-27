@@ -1,6 +1,7 @@
 // Build the search index for the Book of Changes: one entry per hexagram, line, note, reflection, question
-// to sit with, translator reading ("How translators split"), and translator profile. The core
-// (scripts/core/search-index.mjs) embeds them and writes app/data/search/.
+// to sit with, translator reading ("How translators split"), and translator profile, and one for the
+// Chinese of each judgment, image, and line. The core (scripts/core/search-index.mjs) embeds them and
+// writes app/data/search/.
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { plain, writeIndex } from './core/search-index.mjs';
@@ -14,19 +15,30 @@ const join = (...parts) => parts.map(plain).filter(Boolean).join(' ');
 /** "James Legge" → "Legge"; "Richard Wilhelm, English by Cary F. Baynes" → "Wilhelm"; "A B and C D" → "B and D". */
 const surname = (name) => name.split(',')[0].split(' and ').map((p) => p.trim().split(/\s+/).pop()).join(' and ');
 
-/** hexagrams: the files in app/data/hexagrams/; text: app/data/text.json; translators: app/data/translators.json. */
+/**
+ * hexagrams: the files in app/data/hexagrams/; text: app/data/text.json; translators: app/data/translators.json.
+ * The Chinese docs come from text.json, the text the page shows, so a hexagram has them before its rendering
+ * is written. Their titles use the page's Chinese section names (卦辭, 大象) and the line label, never an
+ * English word: a short doc titled "The judgment" would sit closest in meaning to the query "judgment".
+ */
 export function hexagramDocs({ hexagrams, text, translators }) {
   const docs = [];
   const add = (type, key, title, body, units, snippet) => docs.push({ type, key, title: plain(title), body: plain(body), units, ...(snippet != null ? { snippet: plain(snippet) } : {}) });
-  for (const r of hexagrams) {
-    const n = r.n;
-    const t = text[n - 1];
+  const rich = new Map(hexagrams.map((r) => [r.n, r]));
+  for (const t of text) {
+    const n = t.n;
+    const r = rich.get(n);
     const units = [n];
-    add('hexagram', n, `${n} ${t.name} · ${r.name.en}`, join(sentence(r.title), r.moment, lines(r.judgment?.rendering), lines(r.image?.rendering)), units);
+    if (r) add('hexagram', n, `${n} ${t.name} · ${r.name.en}`, join(sentence(r.title), r.moment, lines(r.judgment?.rendering), lines(r.image?.rendering)), units);
+    add('zh-judgment', n, `${n} ${t.name} · 卦辭`, t.judgment, units);
+    add('zh-image', n, `${n} ${t.name} · 大象`, t.image, units);
     t.lines.forEach((ln, i) => {
-      const rl = r.lines?.[i];
-      if (rl) add('line', [n, parseLabel(ln.label).pos], `${n} ${t.name} · ${ln.label}`, join(lines(rl.rendering), rl.comment), units);
+      const pos = parseLabel(ln.label).pos;
+      const rl = r?.lines?.[i];
+      if (rl) add('line', [n, pos], `${n} ${t.name} · ${ln.label}`, join(lines(rl.rendering), rl.comment), units);
+      add('zh-line', [n, pos], `${n} ${t.name} · ${ln.label}`, ln.zh, units);
     });
+    if (!r) continue;
     for (const [id, note] of Object.entries(r.notes || {})) add('note', [n, id], note.title, note.body, units);
     for (const k of Object.keys(LENS)) if (r.lenses?.[k]) add('lens', [n, k], `${LENS[k]} · ${n} ${t.name}`, r.lenses[k], units);
     for (const q of r.questions || []) add('question', [n, q.id], q.claim, join(q.claim, ...q.prompts), units, q.prompts[0]);
