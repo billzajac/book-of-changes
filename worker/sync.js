@@ -44,11 +44,16 @@ function sameOrigin(request, env) {
   return request.headers.get('sec-fetch-site') === 'same-origin';
 }
 
-async function limited(binding, request) {
-  if (!binding?.limit) return false;
+/**
+ * The refusal when this client is over a per-IP limit, else null. A missing binding fails closed (503),
+ * so a deploy that loses its limits cannot take sign-ups and syncs without them; only on localhost
+ * (`npm run dev`, RP_ID "localhost") may a request go on without one.
+ */
+async function overLimit(binding, request, env) {
+  if (!binding?.limit) return env.RP_ID === 'localhost' ? null : err(503, 'unavailable');
   const key = request.headers.get('cf-connecting-ip') || 'unknown'; // used for the count only, never stored
   const { success } = await binding.limit({ key });
-  return !success;
+  return success ? null : err(429, 'slow-down');
 }
 
 async function sweep(db, now) {
@@ -288,11 +293,13 @@ export function makeSyncApi({ journal, rpName, accountLabel, cookie: cookieName,
       if (!sameOrigin(request, env)) return err(403, 'origin');
     }
     try {
-      if (pathname.startsWith('/api/auth/') && pathname !== '/api/auth/logout' && await limited(env.AUTH_LIMIT, request)) return err(429, 'slow-down');
+      if (pathname.startsWith('/api/auth/') && pathname !== '/api/auth/logout') {
+        const refused = await overLimit(env.AUTH_LIMIT, request, env);
+        if (refused) return refused;
+      }
       switch (route) {
         case 'POST /api/auth/register/options':
-          if (await limited(env.SIGNUP_LIMIT, request)) return err(429, 'slow-down');
-          return await registerOptions(env, lib, now);
+          return (await overLimit(env.SIGNUP_LIMIT, request, env)) || await registerOptions(env, lib, now);
         case 'POST /api/auth/register/verify': return await registerVerify(request, env, lib, now);
         case 'POST /api/auth/login/options': return await loginOptions(env, lib, now);
         case 'POST /api/auth/login/verify': return await loginVerify(request, env, lib, now);
@@ -306,10 +313,7 @@ export function makeSyncApi({ journal, rpName, accountLabel, cookie: cookieName,
         return json({ ok: true }, 200, { 'set-cookie': clearCookie });
       }
       if (!user) return json({ error: 'signed-out' }, 401, { 'set-cookie': clearCookie });
-      if (route === 'POST /api/journal/sync') {
-        if (await limited(env.SYNC_LIMIT, request)) return err(429, 'slow-down');
-        return withCookie(await sync(request, db, user, now));
-      }
+      if (route === 'POST /api/journal/sync') return (await overLimit(env.SYNC_LIMIT, request, env)) || withCookie(await sync(request, db, user, now));
       return await deleteAccount(db, user);
     } catch {
       return err(500, 'server'); // never echo the body: it may hold journal text

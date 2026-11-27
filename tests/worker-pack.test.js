@@ -5,6 +5,7 @@ import worker, { EVENTS, SYNC } from '../worker/pack.js';
 import { makeWorker } from '../worker/index.js';
 import { journalStore } from '../app/js/text/identity.js';
 import { fakeD1 } from './core/helpers/fake-d1.js';
+import { openLimits } from './core/helpers/limits.js';
 
 const SCHEMA = new URL('../worker/sync-schema.sql', import.meta.url);
 const ORIGIN = 'https://yijing.tensor.group';
@@ -29,7 +30,7 @@ test('the pack sync config is the documented one', () => {
 
 test('the pack journal refuses a unit outside 1–64', async () => {
   const w = makeWorker({ events: EVENTS, journal: journalStore, ...SYNC, lib: stub });
-  const env = { SYNC_DB: fakeD1(SCHEMA), RP_ID: 'yijing.tensor.group', ORIGIN, ASSETS };
+  const env = { SYNC_DB: fakeD1(SCHEMA), RP_ID: 'yijing.tensor.group', ORIGIN, ...openLimits(), ASSETS };
   const post = (path, body, cookie) => w.fetch(new Request(`${ORIGIN}${path}`, {
     method: 'POST', body: JSON.stringify(body), headers: { origin: ORIGIN, ...(cookie ? { cookie: `__Host-changes_s=${cookie}` } : {}) },
   }), env);

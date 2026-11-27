@@ -86,7 +86,8 @@ Run `npm test` and `npm run check` before you say a change is done. Run
   Sync section on the Journal page). Removals sync as tombstones (entries and
   casts). The session cookie is
   `__Host-changes_s`. Never log or echo journal text. Rate-limit namespace ids
-  4201–4203 belong to this app on the Cloudflare account. `npm run dev` is the
+  4201–4203 belong to this app on the Cloudflare account; without a rate-limit
+  binding its routes answer 503 (fail closed), except on localhost. `npm run dev` is the
   only way to test passkeys locally (`.dev.vars`: `RP_ID=localhost`,
   `ORIGIN=http://localhost:8787`).
 - **Search** (`#/search`, the magnifier in the header) runs in the browser:

@@ -8,6 +8,7 @@ import { makeSyncApi } from '../../worker/sync.js';
 import { makeSyncer, syncKeys } from '../../app/js/core/sync.js';
 import { fakeD1 } from './helpers/fake-d1.js';
 import { J } from './helpers/journal.js';
+import { openLimits } from './helpers/limits.js';
 
 const ORIGIN = 'https://app.example';
 const SCHEMA = new URL('../../worker/sync-schema.sql', import.meta.url);
@@ -27,7 +28,7 @@ const lib = {
 };
 
 async function world(seed) {
-  const env = { SYNC_DB: fakeD1(SCHEMA), RP_ID: 'app.example', ORIGIN };
+  const env = { SYNC_DB: fakeD1(SCHEMA), RP_ID: 'app.example', ORIGIN, ...openLimits() };
   let clock = Date.parse('2026-11-25T00:00:00Z');
   const tick = () => new Date(clock += 1000).toISOString();
   const call = (path, init = {}, cookie) => handleApi(new Request(`${ORIGIN}${path}`, {

@@ -52,7 +52,8 @@ generated block of `sw.js`, so cache names start with it. Core tests in
   start with `__Host-`); a D1 database bound as `SYNC_DB` (schema `worker/sync-schema.sql`); the vars
   `RP_ID` and `ORIGIN` (the live host; without them no passkey route runs); three rate limits
   (`AUTH_LIMIT`, `SYNC_LIMIT`, `SIGNUP_LIMIT`) with namespace ids that no other Worker on the Cloudflare
-  account uses; and a `.dev.vars` file (not committed) with `RP_ID=localhost` and
+  account uses (a missing one fails closed: those routes answer 503, except when `RP_ID` is `localhost`);
+  and a `.dev.vars` file (not committed) with `RP_ID=localhost` and
   `ORIGIN=http://localhost:8787` for `npm run dev`.
 - `core/sync.js` + `core/sync-ui.js`: the sync client and its UI. `makeSyncer()` runs one sync at a time
   (a trigger during a run queues one more), merges the answer into the current journal, and never sends

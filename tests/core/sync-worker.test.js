@@ -6,6 +6,7 @@ import { makeSyncApi } from '../../worker/sync.js';
 import { makeWorker } from '../../worker/index.js';
 import { fakeD1 } from './helpers/fake-d1.js';
 import { J } from './helpers/journal.js';
+import { openLimits } from './helpers/limits.js';
 
 const ORIGIN = 'https://app.example';
 const RP_ID = 'app.example';
@@ -35,11 +36,11 @@ function stubLib() {
   };
 }
 
-function setup() {
-  const env = { SYNC_DB: fakeD1(SCHEMA), RP_ID, ORIGIN };
+function setup({ origin: site = ORIGIN, ...over } = {}) {
+  const env = { SYNC_DB: fakeD1(SCHEMA), RP_ID, ORIGIN, ...openLimits(), ...over };
   const lib = stubLib();
   let now = T0;
-  const call = async (method, path, body, { cookie, origin = ORIGIN, headers = {} } = {}) => {
+  const call = async (method, path, body, { cookie, origin = site, headers = {} } = {}) => {
     const h = { ...headers };
     if (origin) h.origin = origin;
     if (cookie) h.cookie = `__Host-test_s=${cookie}`;
@@ -295,6 +296,34 @@ test('sign-up has its own per-IP limit', async () => {
   assert.equal((await call('POST', '/api/auth/login/options', {})).status, 200);
 });
 
+const LIMITS = [['AUTH_LIMIT', '/api/auth/login/options'], ['SIGNUP_LIMIT', '/api/auth/register/options'], ['SYNC_LIMIT', '/api/journal/sync']];
+
+test('a missing rate-limit binding fails closed: 503 before any work', async () => {
+  for (const [name, path] of LIMITS) {
+    const { call, env, lib, signUp } = setup();
+    const { token } = await signUp();
+    const before = lib.calls.regOpts.length + lib.calls.authOpts.length;
+    delete env[name];
+    const r = await call('POST', path, path === '/api/journal/sync' ? { journal: J.empty() } : {}, { cookie: token });
+    assert.deepEqual([r.status, r.body], [503, { error: 'unavailable' }], name);
+    assert.equal(lib.calls.regOpts.length + lib.calls.authOpts.length, before, name);
+  }
+  const { call, env } = setup();
+  delete env.AUTH_LIMIT;
+  assert.equal((await call('GET', '/api/session')).status, 200); // a read has no limit
+  assert.equal((await call('POST', '/api/auth/logout', {})).status, 200); // nor does signing out
+});
+
+test('on localhost (npm run dev) a missing rate-limit binding lets requests through', async () => {
+  const dev = 'http://localhost:8787';
+  const { call, env, signUp } = setup({ RP_ID: 'localhost', ORIGIN: dev, origin: dev });
+  for (const [name] of LIMITS) delete env[name];
+  const { res, token } = await signUp();
+  assert.equal(res.status, 200);
+  assert.equal((await call('POST', '/api/auth/login/options', {})).status, 200);
+  assert.equal((await call('POST', '/api/journal/sync', { journal: J.empty() }, { cookie: token })).status, 200);
+});
+
 test('a sync after the account is gone does not re-create its journal', async () => {
   const { call, signUp, env } = setup();
   const { token, res } = await signUp();
@@ -391,7 +420,7 @@ test('the cookie name must keep the __Host- prefix', () => {
 
 test('with a journal, the core Worker sends the sync paths to the sync API', async () => {
   const w = makeWorker({ events: ['view'], ...CFG, lib: stubLib() });
-  const env = { SYNC_DB: fakeD1(SCHEMA), RP_ID, ORIGIN, ASSETS: { fetch: async () => new Response('asset') } };
+  const env = { SYNC_DB: fakeD1(SCHEMA), RP_ID, ORIGIN, ...openLimits(), ASSETS: { fetch: async () => new Response('asset') } };
   const s = await w.fetch(new Request(`${ORIGIN}/api/session`), env);
   assert.deepEqual([s.status, await s.json()], [200, { account: null }]);
   const o = await w.fetch(new Request(`${ORIGIN}/api/auth/login/options`, { method: 'POST', body: '{}', headers: { origin: ORIGIN } }), env);
