@@ -13,14 +13,17 @@
     "gloss": {
       "0": "fitting",
       "1": "to hold steady; a divining",
+      "3": "not",
       "4": "house, household",
       "5": "to eat",
       "6": "in accord",
+      "8": "fitting",
       "9": "to wade across",
+      "10": "great",
       "11": "river"
     },
     "rendering": [
-      "Fitting to hold steady.",
+      "[[Fitting to hold steady.|li-zhen]]",
       "[[Not eating at home|not-home]]: [[in accord|accord]].",
       "Fitting to [[cross the great river|river]]."
     ]
@@ -30,7 +33,7 @@
     "rendering": [
       "[[Sky inside the mountain|image-sky]]: Great Rearing.",
       "",
-      "The cultivated one, in this way, learns much of what was said before and done before,",
+      "[[The cultivated one|junzi]], in this way, learns much of what was said before and done before,",
       "and so rears [[the power within|de]]."
     ]
   },
@@ -39,6 +42,7 @@
       "label": "初九",
       "zh": "有厲利已。",
       "gloss": {
+        "0": "there is",
         "1": "the edge; danger; a whetstone",
         "2": "fitting",
         "3": "to stop; done"
@@ -54,7 +58,7 @@
       "zh": "輿說輹。",
       "gloss": {
         "0": "cart, the box of a chariot",
-        "1": "here read 脫: to come off, to take off",
+        "1": "here read tuō, writing 脫: to come off, to take off",
         "2": "the lashing that binds the cart box to the axle"
       },
       "rendering": [
@@ -69,12 +73,18 @@
         "0": "fine, well-bred",
         "1": "horse",
         "2": "to chase, to run after",
+        "4": "fitting",
         "5": "hardship",
         "6": "to hold steady",
+        "8": "in accord",
         "10": "daily (other editions: 曰, \"it is said\")",
         "11": "a barrier; to drill, to become practiced",
         "12": "chariot",
-        "13": "guard, defense"
+        "13": "guard, defense",
+        "15": "fitting",
+        "16": "to have; there is",
+        "17": "a place where; somewhere",
+        "18": "to go"
       },
       "rendering": [
         "[[Fine horses give chase|horses]].",
@@ -90,6 +100,7 @@
       "gloss": {
         "0": "young; hornless",
         "1": "ox, bull",
+        "2": "'s, of",
         "3": "a board tied across a young bull's horns; (also) a pen",
         "5": "source",
         "6": "in accord"
@@ -104,8 +115,9 @@
       "label": "六五",
       "zh": "豶豕之牙，吉。",
       "gloss": {
-        "0": "a gelded pig",
+        "0": "gelded, castrated (said of a pig)",
         "1": "pig, boar",
+        "2": "'s, of",
         "3": "tusk, tooth",
         "5": "in accord"
       },
@@ -113,20 +125,21 @@
         "[[The gelded boar's tusks|boar]].",
         "In accord."
       ],
-      "comment": "The fifth line is open and central, in the ruler's place. It answers the firm second line. A boar's tusks are dangerous. The line does not pull them. The animal is gelded, and the tusks stay and do no harm. The change is made at the root of the force, not at its point. The Small Image says 有慶也: \"there is cause to celebrate.\""
+      "comment": "The fifth line is open and central, in the ruler's place. It answers the firm second line. A boar's tusks are dangerous. The line does not pull them. In the usual reading the animal is gelded, and the tusks stay and lose their threat. The change is made at the root of the force, not at its point. The Small Image says 有慶也: \"there is cause to celebrate.\""
     },
     {
       "label": "上九",
       "zh": "何天之衢，亨。",
       "gloss": {
-        "0": "here read 荷: to carry on the shoulder; or \"what!\"",
+        "0": "here read hè, writing 荷: to carry on the shoulder; or hé, \"what!\"",
         "1": "sky",
+        "2": "'s, of",
         "3": "a crossroads, a road open four ways",
         "5": "to flow through"
       },
       "rendering": [
         "[[Shouldering the crossroads of the sky|sky-road]].",
-        "Flowing through."
+        "[[Flowing through.|heng]]"
       ],
       "comment": "The top line is firm, the one firm line of the mountain and the peak of the figure. The holding is finished. What was penned in the lower lines now has every road. The Small Image says 道大行也: \"the way moves greatly.\" The mountain did not block the sky. It kept the sky until this line."
     }
@@ -135,7 +148,7 @@
     "daxu": {
       "kind": "gap",
       "title": "大畜: Great Rearing",
-      "body": "畜 is first a farm word: animals kept and fed. The Shuowen says 田畜也. From it come three senses that English splits: to restrain (the pen), to nourish (the feed), and to store up (the herd grows). All three are in the lines: the stopped cart, the yoked bull, the trained horses. \"Taming\" keeps only the first. \"Accumulation\" keeps only the third. We write \"rearing\" because a reared animal is held, fed, and increased at once. The partner hexagram is 9, 小畜, Small Rearing.",
+      "body": "畜 is first a farm word: animals kept and fed. The Shuowen says 田畜也. From it come three senses that English splits: to restrain (the pen), to nourish (the feed), and to store up (the herd grows). All three are in the lines: the stopped cart, the bull with its horn-board, the trained horses. \"Taming\" keeps only the first. \"Accumulation\" keeps only the third. We write \"rearing\" because a reared animal is held, fed, and increased at once. The partner hexagram is 9, 小畜, Small Holding, where the first sense leads.",
       "src": [
         "Shuowen Jiezi, 田部"
       ]
@@ -171,12 +184,12 @@
     "stop": {
       "kind": "gap",
       "title": "利已: fitting to stop",
-      "body": "已 means \"to stop\" and \"already, done\". The Small Image reads it as stopping. The line gives no reason and no subject. It also has two near-twin characters, 己 \"self\" and 巳, and early scribes did not always keep them apart. Some Bronze Age readings are reported to take the word as 祀, \"to sacrifice\". We follow the received reading. It fits the lower trigram, in which each firm line is [[held back|pos-held]] in a different way."
+      "body": "已 means \"to stop\" and \"already, done\". The Small Image reads it as stopping. The line gives no reason and no subject. It also has two near-twin characters, 己 \"self\" and 巳, and early scribes did not always keep them apart. Some Bronze Age readings are reported to take the word as 祀, \"to sacrifice\". We follow the received reading. It fits the lower trigram, in which the first two firm lines are [[held back|pos-held]], each in its own way."
     },
     "axle": {
       "kind": "variant",
       "title": "輿說輹: the strap comes off",
-      "body": "The line is 輿說輹, and the Small Image quotes it so. 說 here writes 脫, \"to come off\". The Shuowen defines 輹 as 車軸縛也, \"the lashing of a cart's axle\", and quotes the line as 輿脫輹. Some copies write 腹, \"belly\", for 輹; the two share the sound part 复. Hexagram 9 has a similar line with 輻, \"spokes\". There a wheel breaks. Here a strap is undone, which can be done on purpose and can be undone again.",
+      "body": "The line is 輿說輹, and the Small Image quotes it so. 說 here is read tuō and writes 脫, \"to come off\". The Shuowen defines 輹 as 車軸縛也, \"the lashing of a cart's axle\", and quotes the line as 輿脫輹. Some copies write 腹, \"belly\", for 輹; the two share the sound part 复. Hexagram 9 has a similar line with 輻, \"spokes\". There a wheel breaks. Here a strap is undone, which can be done on purpose and can be tied again.",
       "src": [
         "Shuowen Jiezi, 車部"
       ]
@@ -192,7 +205,7 @@
     "daily": {
       "kind": "variant",
       "title": "日 or 曰; and the extra 吉",
-      "body": "The text given here prints 日, \"day\": daily drill. Many editions print 曰, \"to say\", and the two characters differ by a hair. The Han commentator Zheng Xuan is reported to have read 日, and most later readers follow, as Legge does with \"daily\". It also has 吉 after 利艱貞, which some printed editions are reported to lack. We translate the text as it stands. 閑 is a barrier in a gateway; the Shuowen says 闌也. From \"barrier\" comes \"to drill, to become practiced\".",
+      "body": "The line reads 日, \"day\": daily drill. Many editions print 曰, \"to say\", and the two characters differ by a hair. The Han commentator Zheng Xuan is reported to have read 日, and most later readers follow, as Legge does with \"daily\". The line also has 吉 after 利艱貞, which some printed editions are reported to lack; Legge's version has no word for it. We translate the line as it stands. 閑 is a barrier in a gateway; the Shuowen says 闌也. From \"barrier\" comes \"to drill, to become practiced\".",
       "src": [
         "Shuowen Jiezi, 門部"
       ]
@@ -216,7 +229,7 @@
     "sky-road": {
       "kind": "gap",
       "title": "何天之衢",
-      "body": "何 can be the question word \"what\" or can write 荷, \"to carry on the shoulder\". The first gives an outcry: \"What a highway, the sky's!\" The second gives \"bearing the sky's crossroads\", and Legge's \"in command of the firmament\" grows from it. The Shuowen defines 衢 as 四達謂之衢: \"what goes through in four directions is called 衢.\" We write \"shouldering\" and lose the outcry. The Chinese reader hears both: a load taken up, and a shout of surprise that the road is open.",
+      "body": "何 can be the question word \"what\" or, read hè, can write 荷, \"to carry on the shoulder\". The first gives an outcry: \"What a highway, the sky's!\" The second gives \"bearing the sky's crossroads\", and Legge's \"in command of the firmament\" grows from it. The Shuowen defines 衢 as 四達謂之衢: \"what goes through in four directions is called 衢.\" We write \"shouldering\" and lose the outcry. The Chinese reader hears both: a load taken up, and a shout of surprise that the road is open.",
       "src": [
         "Shuowen Jiezi, 行部"
       ]
@@ -229,7 +242,7 @@
     "pos-held": {
       "kind": "position",
       "title": "Three firm lines, three holdings",
-      "body": "The lower trigram is sky: three firm lines that rise. The upper trigram is mountain: two open lines under one firm line. Each firm line below has a partner above. Line 1 is answered by open line 4 and stops. Line 2 is answered by open line 5 and unhitches. Line 3 meets the firm top line, a like and not a partner, and it runs. The open lines do the holding. This reverses the common ranking of firm over open. Here the open lines rear the firm ones."
+      "body": "The lower trigram is sky: three firm lines that rise. The upper trigram is mountain: two open lines under one firm line. Each firm line below faces a line above. Line 1 is answered by open line 4 and stops. Line 2 is answered by open line 5 and unhitches. Line 3 meets the firm top line, a like and not a partner, and it runs. The open lines do the holding. This reverses the common ranking of firm over open. Here the open lines rear the firm ones."
     },
     "pair-wuwang": {
       "kind": "pair",
@@ -245,6 +258,21 @@
       "kind": "practice",
       "title": "The light, early board",
       "body": "Pick one habit that later becomes hard to stop: the phone at night, the second drink, the sharp reply. The fourth line puts the board on while the horns are small. So act at the first small sign, with the lightest thing that works. Leave the phone in another room before the evening begins. The measure is the one the line gives: nothing has to be broken afterward. Try it for one week and see what the restraint stores up."
+    },
+    "li-zhen": {
+      "kind": "gap",
+      "title": "利貞: fitting to hold steady",
+      "body": "利貞 is half of the old four-word formula. 利 is 'fitting': the character has grain and a blade, the harvest cut at the right time. 貞 is 'to hold steady', and in Shang oracle bones it is 'to divine, to test'. So the phrase is also a diviner's note: a favorable divining. Legge writes 'advantageous to be firm and correct'. The Chinese has no 'correct'. Here the phrase opens the judgment. The steadiness that it names suits the mountain trigram: a hold in which strength can grow."
+    },
+    "junzi": {
+      "kind": "gap",
+      "title": "君子: the cultivated one",
+      "body": "君子 is first a ruler's son, a person of the noble class. By the time of the Ten Wings the word names a person of cultivation, and most Great Images speak of that person. Legge's usual term is 'the superior man', which adds rank and gender. We write 'the cultivated one'. The word suits this Image. To cultivate is also a farm word, and here the cultivated one rears a store of earlier words and deeds as a herd is reared."
+    },
+    "heng": {
+      "kind": "gap",
+      "title": "亨: flowing through",
+      "body": "亨 ends the top line, and it is the only 亨 in the hexagram: the judgment has none. In early writing 亨 and 享, 'to offer, to be received', were one word: the offering is accepted, and the matter goes through. Five lines stop, hold, and train. Only at the top does the text say that things flow through. The Small Image says 道大行也: 'the way moves greatly.'"
     }
   },
   "lenses": {
@@ -268,7 +296,7 @@
     {
       "who": "lynn",
       "on": "the line positions",
-      "body": "Wang Bi's reading, which Lynn translates, works through the relations of the lines. Each of the three firm lines below has a line above that checks it, and the hexagram is the time in which the strong are domesticated by what is above them. This shows the structure very clearly: who stops whom, and why line 3 may run. It follows one third-century reader. The herdsman's world of the Western Zhou text is not Wang Bi's concern."
+      "body": "Wang Bi's reading, which Lynn translates, works through the relations of the lines. The first two firm lines below each have an open line above that checks them, the third meets a firm line with the same aim, and the hexagram is the time in which the strong are domesticated by what is above them. This shows the structure very clearly: who stops whom, and why line 3 may run. It follows one third-century reader. The herdsman's world of the Western Zhou text is not Wang Bi's concern."
     },
     {
       "who": "rutt",
@@ -342,7 +370,7 @@
           "m": "gives the sound"
         }
       ],
-      "story": "行 is itself an old picture of a crossroads, and 衢 sets a sound-part inside it. The Shuowen's definition is spatial and exact: a place from which one can go through in all four directions. In the top line this road is in the sky. After five lines of pens, straps, and boards, the last word of the last line names the most open place there is.",
+      "story": "行 is itself an old picture of a crossroads, and 衢 sets a sound-part inside it. The Shuowen's definition is spatial and exact: a place from which one can go through in all four directions. In the top line this road is in the sky. After five lines of pens, straps, and boards, the last image of the last line is the most open place there is.",
       "shuowen": "四達謂之衢。从行瞿聲。",
       "shuowenEn": "What goes through in four directions is called 衢. From 行, with 瞿 as the sound."
     },
@@ -361,7 +389,7 @@
           "m": "gives the sound"
         }
       ],
-      "story": "A rare word that survives mostly because of this line. Gelding makes a boar calmer and fatter, and it was normal farm practice. The line's point depends on a fact any farmer knew: the tusks do not need to be touched. English readers often find the image harsh. In the farmyard of the text it is ordinary skill, the opposite of a fight with the animal.",
+      "story": "A rare word that survives mostly because of this line. Gelding makes a boar calmer and fatter, and it was normal farm practice. In the usual reading the line rests on something a farmer knew: the tusks need not be touched. English readers often find the image harsh. In the farmyard of the text it is ordinary skill, the opposite of a fight with the animal.",
       "shuowen": "羠豕也。从豕賁聲。",
       "shuowenEn": "A castrated pig. From 豕, with 賁 as the sound."
     },

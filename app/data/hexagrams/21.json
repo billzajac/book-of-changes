@@ -17,7 +17,7 @@
       "4": "a lawsuit; a court case; a prison"
     },
     "rendering": [
-      "Flowing through.",
+      "[[Flowing through.|heng]]",
       "[[Fitting to use|use-court]] [[the court of law|court]]."
     ]
   },
@@ -38,6 +38,7 @@
         "1": "a wooden frame; stocks, a collar",
         "2": "to put out; to go under; to wipe out",
         "3": "the toes, the foot",
+        "5": "no, without; there is no",
         "6": "blame that comes back"
       },
       "rendering": [
@@ -55,6 +56,7 @@
         "1": "skin; soft, fat meat",
         "2": "to put out; to go under; to wipe out",
         "3": "the nose",
+        "5": "no, without; there is no",
         "6": "blame that comes back"
       },
       "rendering": [
@@ -69,18 +71,21 @@
       "zh": "噬臘肉，遇毒；小吝，无咎。",
       "gloss": {
         "0": "to bite, to gnaw",
-        "1": "dried meat (other copies write 腊 or 昔); read là, the winter sacrifice",
+        "1": "here read xī (as 腊 or 昔): dried meat; read là, it is the winter sacrifice",
         "2": "meat, flesh",
         "4": "to meet, to come upon",
         "5": "poison; something bitter and harmful",
-        "8": "a narrowing; shame"
+        "7": "small, slight",
+        "8": "a narrowing; shame",
+        "10": "no, without; there is no",
+        "11": "blame that comes back"
       },
       "rendering": [
         "Biting [[dried meat|dried-meat]],",
         "meeting [[poison|poison]].",
         "A small narrowing. No fault."
       ],
-      "comment": "An open line in a firm place, at the top of the thunder trigram. The meat is older and tougher now, and something in it has turned. The one who bites takes harm from the thing bitten. The 小象 says that the place does not match. The text keeps the cost small: a narrowing, and no fault. Old matter has poison in it. To work through it is still the fitting act."
+      "comment": "An open line in a firm place, at the top of the thunder trigram. The meat is older and tougher now, and something in it has turned. The one who bites takes harm from the thing bitten. The 小象 says that the place does not match. The text keeps the cost small: a narrowing, and no fault. In this line the old meat carries poison, and the biting still carries no fault."
     },
     {
       "label": "九四",
@@ -89,10 +94,13 @@
         "0": "to bite, to gnaw",
         "1": "dry, dried",
         "2": "dried meat with the bone in",
+        "4": "to get, to find",
         "5": "metal, bronze",
         "6": "an arrow",
+        "8": "fitting",
         "9": "hard, in hardship",
-        "10": "to hold steady; a divining"
+        "10": "to hold steady; a divining",
+        "12": "in accord"
       },
       "rendering": [
         "Biting [[dried meat on the bone|bone-arrow]],",
@@ -109,9 +117,13 @@
         "0": "to bite, to gnaw",
         "1": "dry, dried",
         "2": "meat, flesh",
+        "4": "to get, to find",
         "5": "yellow",
         "6": "metal, bronze",
-        "9": "at the edge; a whetstone"
+        "8": "holding steady; a divining",
+        "9": "at the edge; a whetstone",
+        "11": "no, without; there is no",
+        "12": "blame that comes back"
       },
       "rendering": [
         "Biting dried meat,",
@@ -175,7 +187,7 @@
     "penalties": {
       "kind": "wings",
       "title": "Clear penalties, ordered laws",
-      "body": "The Great Image: 先王以明罰敕法. 明, 'to make bright', answers the lightning. 敕, 'to put in order, to issue', answers the thunder. 罰 are the lighter penalties, the fines; the word is written with a knife and with speech. The Wings do not praise harshness here. They praise clarity: penalties that are known before the act, and laws that are set in order. A penalty that is clear and early is the stocks of line one. This is the Ten Wings layer, with its early kings. The line texts show the penalties themselves, and the eating."
+      "body": "The Great Image: 先王以明罰敕法. 明, 'to make bright', answers the lightning. 敕, 'to put in order, to issue', answers the thunder. 罰 are the lighter penalties, the fines; the word is written with a net, speech, and a knife. The Wings do not praise harshness here. They praise clarity: penalties that are known before the act, and laws that are set in order. A penalty that is clear and early is the stocks of line one. This is the Ten Wings layer, with its early kings. The line texts show the penalties themselves, and the eating."
     },
     "stocks": {
       "kind": "gap",
@@ -203,7 +215,11 @@
     "dried-meat": {
       "kind": "variant",
       "title": "臘肉: dried meat",
-      "body": "The line reads 噬臘肉. Most editions print 腊, read xī: meat dried whole in the sun or wind, often small game. 臘, read là, is properly the winter sacrifice; the Shuowen ties it to the 'hundred spirits' offered after the solstice. The two are often confused, not least because simplified Chinese writes 臘 as 腊. Some copies have 昔, the oldest writing of the word. The Shuowen defines 昔 as 乾肉也, 'dried meat'. Dried meat keeps long, and it is tough. It can also go bad inside while the outside looks sound. That is the point of the line: old stored matter, and [[poison|poison]] in it. Legge also reads 'dried flesh'."
+      "body": "The line reads 噬臘肉. Most editions print 腊, read xī: meat dried whole in the sun or wind, often small game. 臘, read là, is properly the winter sacrifice; the Shuowen ties it to the 'hundred spirits' offered after the solstice. The two are often confused, not least because simplified Chinese writes 臘 as 腊. Some copies have 昔, the oldest writing of the word. The Shuowen defines 昔 as 乾肉也, 'dried meat'. Dried meat keeps long, and it is tough. It can also go bad inside while the outside looks sound. That is the point of the line: old stored matter, and [[poison|poison]] in it. Legge also reads 'dried flesh'.",
+      "src": [
+        "Shuowen, 肉部",
+        "Shuowen, 日部"
+      ]
     },
     "poison": {
       "kind": "gap",
@@ -268,13 +284,18 @@
     "legge-shihe": {
       "kind": "legge",
       "title": "Legge's court",
-      "body": "Legge reads the whole figure as criminal justice. Line one: 'one with his feet in the stocks and deprived of his toes'. Line four: 'getting the pledges of money and arrows'. Line six: 'wearing the cangue, and deprived of his ears. There will be evil.' He follows the Song commentators, who match the inner lines to judges and the outer lines to offenders. It is a consistent reading, and his notes say where it comes from. It makes the eater vanish from the eating lines. In the Chinese, someone is chewing dried meat and finds an arrow in it. The image is older than its use in law."
+      "body": "Legge reads the whole figure as criminal justice. Line one: 'one with his feet in the stocks and deprived of his toes'. Line four: 'getting the pledges of money and arrows'. Line six: 'wearing the cangue, and deprived of his ears. There will be evil.' He follows the Song commentators, who match the inner lines to judges and the outer lines to offenders. It is a consistent reading, and his notes say where it comes from. It makes the eater vanish from the eating lines. In the Chinese, someone is chewing dried meat and finds an arrow in it. The eating lines can also be read as plain eating. How they first stood to the court is not known."
+    },
+    "heng": {
+      "kind": "gap",
+      "title": "亨: flowing through",
+      "body": "亨 is the whole first sentence. In early writing 亨 and 享, 'to offer, to be received', were one word: the offering goes up, it is accepted, and so the matter goes through. 'Success' makes the word a prize. 'Flowing through' keeps the picture of a passage that is open. In this hexagram the passage is blocked first. The 彖 says 噬嗑而亨: 'bite shut, and so it flows through'. The flow comes by way of the bite, not around it."
     }
   },
   "lenses": {
     "ground": "The name is [[two mouth-words|shihe-name]]: bite, and close. Four lines are about eating meat, from soft belly to meat dried on the bone, and about what is found in it: poison, a bronze arrow, yellow bronze. Two lines, the first and the last, are about [[wood on the body|stocks]]: on the feet, and on the neck. The judgment names [[the court|court]]. Bronze Age readings see omens from a meal and notes on penalties. The court reading joins them through [[a later rule about arrows and metal|arrows-court]]. See also [[the four meats|four-meats]].",
     "flow": "In 觀 (20) things were beheld from a distance. The 序卦 says that what can be beheld can then be joined, and so comes 噬嗑, where joining meets an obstacle. The bite starts in soft flesh and goes too deep. It meets poison, then bone, then the arrow that is the cause. At line five something of worth comes out. Then the jaws can close. What follows is [[賁|pair-bi]], Adorning. After the cut comes the pattern. If no early stop is heard, the movement runs to the top line.",
-    "inner": "Something is between the teeth, and the mouth cannot rest until it is dealt with. The hexagram does not say to spit it out, and it does not say to swallow it whole. It says to bite: stay with the hard thing, layer by layer. The poison in line three is real. Old matter harms the one who takes it up. The arrow in line four is the reward of not stopping. And [[the one who bites and the thing bitten|biter-bitten]] are in one mouth. The hardness that is met is not outside.",
+    "inner": "Something is between the teeth, and the mouth cannot rest until it is dealt with. The hexagram does not say to spit it out, and it does not say to swallow it whole. Its image is the bite: the teeth stay with the hard thing, layer by layer. The poison in line three is real: there the old meat harms the one who bites it. The arrow in line four comes to light where the bite does not stop. And [[the one who bites and the thing bitten|biter-bitten]] are in one mouth. The hardness that is met is not outside.",
     "relating": "Between two people or two teams there is sometimes a thing that talk goes around: a broken promise, a debt, a wrong. The time of this hexagram is the time to take it up in a formal way. The 彖 notes that the fitting judge is the open fifth line, clear and not hard. The [[Great Treatise|small-warning]] adds that a small, early correction is a gift, and that the silence which lets small things pile up is not a kindness. The [[noon market|market]] is the other face of this: exchange in full daylight.",
     "body": "Chew one mouthful of something tough, slowly: dried fruit, jerky, a crust. Notice the first resistance, the working of the jaw, and the point where the teeth meet. Notice the wish to swallow before it is ready. The jaw knows this hexagram. It does not hurry and it does not give up. It applies force, with full attention, until the thing between is gone and the mouth can close and rest."
   },
@@ -352,7 +373,7 @@
           "m": "sound; a lid on a vessel, to cover, to join"
         }
       ],
-      "story": "A mouth and 盍, a covered dish. The first dictionary lists the 'much talk' sense. The Ten Wings read the word in this hexagram through its sound part: 盍 and 合 both mean to close and to come together. Modern Chinese keeps a third use that suits the hexagram well: 嗑瓜子, to crack melon seeds between the teeth.",
+      "story": "A mouth and 盍, a covered dish. The first dictionary lists the 'much talk' sense. The Ten Wings read the word in this hexagram through its sound part: 盍 and 合 both mean to close and to come together. Modern Chinese keeps a third use that suits the hexagram well: 嗑瓜子, to crack melon seeds between the teeth. There the reading is kè, not the hé of this name.",
       "shuowen": "多言也。从口盍聲。讀若甲。",
       "shuowenEn": "Much talk. From mouth; 盍 gives the sound. Read like 甲."
     },

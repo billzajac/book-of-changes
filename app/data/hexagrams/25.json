@@ -15,9 +15,14 @@
       "1": "to flow through; an offering received",
       "3": "fitting; harvest cut in time",
       "4": "to hold steady; a divining",
+      "6": "it, that; where it (is)",
       "7": "not (same word as 非)",
       "8": "straight, true",
-      "10": "a film over the eye; a fault that comes from inside",
+      "9": "there is",
+      "10": "a blight, harm of one's own making; first, a film over the eye",
+      "12": "not",
+      "13": "fitting",
+      "14": "to have; there is",
       "15": "a place, somewhere",
       "16": "to go"
     },
@@ -25,7 +30,7 @@
       "[[Source. Flowing through.|formula]]",
       "Fitting to hold steady.",
       "",
-      "Where it is [[not straight|fei-zheng]], [[the eye films over|sheng]]:",
+      "Where it is [[not straight|fei-zheng]], [[there is blight|sheng]]:",
       "not fitting to have somewhere to go."
     ]
   },
@@ -35,7 +40,7 @@
       "Under the sky, thunder moves:",
       "[[each thing is given its nothing-false|image-thunder]].",
       "",
-      "The early kings, in this way, flourished in step with the seasons",
+      "The early kings, in this way, answered the seasons in full",
       "and raised the ten thousand things."
     ]
   },
@@ -59,40 +64,51 @@
       "label": "六二",
       "zh": "不耕穫，不菑畬，則利有攸往。",
       "gloss": {
+        "0": "not, no",
         "1": "to plough",
         "2": "to reap, the harvest",
+        "4": "not, no",
         "5": "a field in its first year of clearing",
         "6": "a field in its third year, ready",
         "8": "then",
-        "9": "fitting"
+        "9": "fitting",
+        "10": "to have; there is",
+        "11": "a place where; somewhere",
+        "12": "to go"
       },
       "rendering": [
-        "[[No ploughing for the harvest|plough]],",
-        "no [[first-year field for the third-year field|zi-yu]]:",
+        "[[No ploughing, reaping|plough]];",
+        "no [[first-year field, third-year field|zi-yu]]:",
         "then it is fitting to have somewhere to go."
       ],
-      "comment": "The second line is open and central, and it answers the firm fifth line. The picture is farm work: plough and reap, clear a field and wait three years. The line cuts the tie between the work and its payoff. The Chinese does not say that the work stops. The Small Image reads 未富也, \"not yet rich\", or \"not for riches.\""
+      "comment": "The second line is open and central, and it answers the firm fifth line. The picture is farm work: plough and reap, clear a field and work it into its third year. The grammar is open. The 'not' may cover the first verb alone, or both. The commentary tradition reads a cut between the work and its payoff. Bronze Age readings have the work itself stop. The Small Image reads 未富也, \"not yet rich\", or \"not for riches.\""
     },
     {
       "label": "六三",
       "zh": "无妄之災，或繫之牛，行人之得，邑人之災。",
       "gloss": {
+        "0": "without, no; there is no",
+        "1": "falseness, disorder",
+        "2": "'s, of (joins the two phrases)",
         "3": "disaster, often one sent by sky: fire, flood",
         "5": "someone, perhaps",
         "6": "to tether",
+        "7": "it (the ox, named next)",
         "8": "ox",
         "10": "to travel",
         "11": "person",
+        "12": "'s, of",
         "13": "gain",
         "15": "a walled town",
         "16": "person",
+        "17": "'s, of",
         "18": "disaster"
       },
       "rendering": [
         "[[A disaster with nothing false in it|zai]].",
         "Someone [[tethers an ox|ox]].",
         "[[The traveler's gain,|rhyme]]",
-        "the townsman's disaster."
+        "the townspeople's disaster."
       ],
       "comment": "The third line is open in a firm place, at the top of the thunder trigram, where movement is strongest. Here the text tells its one story. An ox is tied up, a passer-by leads it off, and the town carries the loss. Nobody in the town did anything false. The line does not explain the loss and does not hand out blame."
     },
@@ -102,6 +118,7 @@
       "gloss": {
         "0": "possible, may",
         "1": "to hold steady",
+        "3": "without, no; there is no",
         "4": "fault, blame that comes back"
       },
       "rendering": [
@@ -114,9 +131,13 @@
       "label": "九五",
       "zh": "无妄之疾，勿藥有喜。",
       "gloss": {
+        "0": "without, no; there is no",
+        "1": "falseness, disorder",
+        "2": "'s, of (joins the two phrases)",
         "3": "sickness",
         "5": "do not",
         "6": "medicine, to medicate",
+        "7": "there is",
         "8": "joy"
       },
       "rendering": [
@@ -124,7 +145,7 @@
         "[[Do not medicate|no-medicine]]:",
         "there is joy."
       ],
-      "comment": "The fifth line is firm, central, and in its correct place, and the open second line answers it. Even here a sickness comes. The line is one of the few direct instructions in the book: 勿藥. The sickness did not come from an error, so a cure aimed at an error has no target. It passes in its own time."
+      "comment": "The fifth line is firm, central, and in its correct place, and the open second line answers it. Even here a sickness comes. The line is one of the few direct instructions in the book: 勿藥. The Small Image says that medicine for this sickness is not to be tried. The text then gives 有喜, 'there is joy', an old phrase for recovery."
     },
     {
       "label": "上九",
@@ -133,13 +154,15 @@
         "0": "without",
         "1": "falseness",
         "3": "to move, to act",
-        "5": "a film over the eye",
+        "4": "there is",
+        "5": "a blight, harm of one's own making; first, a film over the eye",
+        "7": "without, no; there is no",
         "8": "place",
         "9": "fitting"
       },
       "rendering": [
         "Nothing false.",
-        "[[Moving, the eye films over.|top-line]]",
+        "[[Moving, there is blight.|top-line]]",
         "Nowhere is it fitting."
       ],
       "comment": "The top line opens with the same two characters as the first line and reaches the opposite verdict. The moment is used up. The Small Image says 窮之災也: \"the disaster of the end point.\" Nothing changed in the actor. The time changed. An act that fit at the start does not fit at the limit."
@@ -171,7 +194,7 @@
     "formula": {
       "kind": "gap",
       "title": "元亨利貞",
-      "body": "These four characters stand in the judgments of seven hexagrams. The Ten Wings read them as four qualities. Early usage suggests two phrases: a great offering is received, and a divining is favorable. We write \"Source. Flowing through. Fitting to hold steady.\" 亨 is the offering that goes through. 利 is what fits, like grain cut at the right time. 貞 is steadiness, and in the oldest layer it is the act of divining. Here the formula comes with a condition, which is rare: see [[not straight|fei-zheng]]."
+      "body": "These four characters stand in the judgments of six hexagrams. The Ten Wings read them as four qualities. Early usage suggests two phrases: a great offering is received, and a divining is favorable. We write \"Source. Flowing through. Fitting to hold steady.\" 亨 is the offering that goes through. 利 is what fits, like grain cut at the right time. 貞 is steadiness, and in the oldest layer it is the act of divining. Here the formula comes with a condition, which is rare: see [[not straight|fei-zheng]]."
     },
     "fei-zheng": {
       "kind": "gap",
@@ -180,8 +203,8 @@
     },
     "sheng": {
       "kind": "etymology",
-      "title": "眚: a film on the eye",
-      "body": "The Shuowen defines 眚 as 目病生翳也: \"an eye disease in which a film grows.\" The parts are 目, the eye, and 生, to grow, which also gives the sound. Old commentators set 眚 against 災. 災 comes from outside, like fire from the sky. 眚 grows from inside. The judgment and the top line use 眚. The third line uses [[災|zai]]. So the hexagram names both kinds of trouble and keeps them apart.",
+      "title": "眚: blight, and a film on the eye",
+      "body": "The Shuowen defines 眚 as 目病生翳也: \"an eye disease in which a film grows.\" The parts are 目, the eye, and 生, to grow, which also gives the sound. Old commentators set 眚 against 災. 災 comes from outside, like fire from the sky. 眚 grows from inside. In these lines the word has its wider sense, and we write 'blight'. The judgment and the top line use 眚. The third line uses [[災|zai]]. So the hexagram names both kinds of trouble and keeps them apart.",
       "src": [
         "Shuowen Jiezi, 目部"
       ]
@@ -194,12 +217,12 @@
     "plough": {
       "kind": "gap",
       "title": "不耕穫: three readings",
-      "body": "The three characters are \"not\", \"plough\", \"reap\". The grammar is open. One reading: reaping without having ploughed, an unearned harvest. Legge follows this. A second reading, from the commentary tradition: ploughing without the mind on the reaping. A third, from Bronze Age readings: no ploughing and no reaping, a plain statement about a season when farm work stops. We write \"no ploughing for the harvest\", which leans to the second reading and leaves room for the third. The English cannot hold all three at once."
+      "body": "The three characters are \"not\", \"plough\", \"reap\". The grammar is open. One reading: reaping without having ploughed, an unearned harvest. Legge's words follow this, and his brackets add a motive. A second reading, from the commentary tradition: ploughing without the mind on the reaping. A third, from Bronze Age readings: no ploughing and no reaping, a plain statement about a season when farm work stops. We write \"no ploughing, reaping\", with no word between the two verbs, as in the Chinese. The reader hears all three and must choose."
     },
     "zi-yu": {
       "kind": "etymology",
       "title": "菑 and 畬: the field's years",
-      "body": "Early farming opened new ground in stages. The Shuowen defines 畬 as 三歲治田也, \"a field worked for three years\", and it quotes this line. It defines 菑 as 不耕田也, \"a field not ploughed\", and quotes the line again. Other early glosses call 菑 the first-year field, newly cleared. So the pair names the start and the end of a three-year wait. The line removes the \"for\" between them: the first year is not worked for the sake of the third.",
+      "body": "Early farming opened new ground in stages. The Shuowen defines 畬 as 三歲治田也, \"a field worked for three years\", and it quotes this line. It defines 菑 as 不耕田也, \"a field not ploughed\", and quotes the line again. Other early glosses call 菑 the first-year field, newly cleared. So the pair names new ground and ground in its third year of work. Here 菑 is read zī and 畬 is read yú. The line sets the two side by side under one \"not\", as it does with ploughing and reaping.",
       "src": [
         "Shuowen Jiezi, 艸部 and 田部"
       ]
@@ -217,7 +240,7 @@
     "rhyme": {
       "kind": "wordplay",
       "title": "Four 之, one frame",
-      "body": "The line has four phrases, and each one has 之 in it: 无妄之災, 繫之牛, 行人之得, 邑人之災. The word 災 opens the line and closes it. The last two phrases match word for word, with only two changes: traveler and townsman, gain and disaster. The sound and the grammar do the arguing. The parallel shape says that the gain and the disaster are a matched set. The line reads like a saying that people already knew."
+      "body": "The line has four phrases, and each one has 之 in it: 无妄之災, 繫之牛, 行人之得, 邑人之災. The word 災 ends the first phrase and the last. The last two phrases match word for word, with only two changes: traveler and town, gain and disaster. The sound and the grammar do the arguing. The parallel shape says that the gain and the disaster are a matched set. The line reads like a saying that people already knew."
     },
     "ke-zhen": {
       "kind": "gap",
@@ -245,30 +268,30 @@
     "tuan": {
       "kind": "wings",
       "title": "The Tuan: the sky's charge",
-      "body": "The Tuan describes the figure: 動而健, \"moving and strong\", thunder below and sky above. It then says 大亨以正，天之命也: \"great flowing-through by being straight: this is the sky's charge.\" 命 is a command, a charge, a mandate. Legge and others write \"the will of Heaven\", and a reader then hears a god's decree. In Western Zhou texts 天 does command and judge. In this later wing 天 is closer to the power of the sky's own course. The Tuan ends with a question: when nothing-false sets out against that course, where can it go?"
+      "body": "The Tuan describes the figure: 動而健, \"moving and strong\", thunder below and sky above. It then says 大亨以正，天之命也: \"great flowing-through by being straight: this is the sky's charge.\" 命 is a command, a charge, a mandate. Legge and others write \"the will of Heaven\", and a reader then hears a god's decree. In Western Zhou texts 天 does command and judge. This wing keeps that sense. It ends: 天命不佑，行矣哉, \"the sky's charge gives no help: can it go on?\" To read 天 here as the sky's own course is possible, and it is a reading."
     },
     "image-thunder": {
       "kind": "image",
       "title": "Thunder Under the Sky",
-      "body": "The Great Image belongs to the Ten Wings. Thunder (震) is below and sky (乾) is above. The thunder of early spring wakes the seeds, and each one grows as its own kind. 物與无妄 can read \"to each thing, nothing-false is given\", or \"things join with nothing-false\". Then the early kings act as the season acts. 茂 is lush growth. 對時 is to face the season and match it. The image reads the hexagram as natural timing. It leaves out the disasters of lines 3 and 5."
+      "body": "The Great Image belongs to the Ten Wings. Thunder (震) is below and sky (乾) is above. The thunder of early spring wakes the seeds, and each one grows as its own kind. 物與无妄 can read \"to each thing, nothing-false is given\", or \"things join with nothing-false\". Then the early kings act as the season acts. 茂 is lush growth; here it tells how the kings act: in full. 對時 is to face the season and answer it. The image reads the hexagram as natural timing. It leaves out the disasters of lines 3 and 5."
     },
     "pair-daxu": {
       "kind": "pair",
       "title": "无妄 and 大畜",
-      "body": "Turn this hexagram upside down and it becomes 26, 大畜, Great Rearing. Here thunder moves under the sky, unplanned. There the sky is held inside a mountain: the horse is trained and the young bull is yoked. The Zagua wing sets them side by side: 大畜，時也；无妄，災也. One is timing and one is the unplanned blow. Neither is the better way. Unplanned action needs something stored, and stored power needs release. The opposite figure, with every line changed, is 46, 升, Rising: slow growth by steps."
+      "body": "Turn this hexagram upside down and it becomes 26, 大畜, Great Rearing. Here thunder moves under the sky, unplanned. There the sky is held inside a mountain: the horse is trained and the young bull wears a horn-board. The Zagua wing sets them side by side: 大畜，時也；无妄，災也. One is timing and one is the unplanned blow. Neither is the better way. Unplanned action needs something stored, and stored power needs release. The opposite figure, with every line changed, is 46, 升, Rising: slow growth by steps."
     },
     "legge-sincerity": {
       "kind": "legge",
       "title": "Legge: \"free from insincerity\"",
-      "body": "Legge writes \"free from all insincerity\" each time 无妄 appears, and his heading explains the name as freedom from \"recklessness\" and \"insincerity\". The word comes from the Song Neo-Confucian reading, in which 无妄 is 誠, a moral wholeness of the person. That reading is serious, and it made the hexagram a text on character. It also puts a \"subject\" into every line. The third line then needs a guilty-looking story in brackets to explain why a sincere person suffers. The Chinese line has no such person in it."
+      "body": "Legge writes \"free from all insincerity\" each time 无妄 appears, and his heading explains the name as freedom from \"recklessness\" and \"insincerity\". The word comes from the Song Neo-Confucian reading, in which 无妄 is 誠, a moral wholeness of the person. That reading is serious, and it made the hexagram a text on character. It also puts a \"subject\" into every line. The third line then needs a story in brackets, an accusation and an arrest, to show how a sincere person can suffer. The Chinese line has no such person in it."
     }
   },
   "lenses": {
-    "ground": "The lines hold a farmer's year and a town's bad day. Fields are cleared and wait three years. An ox is tied at the edge of a town and a traveler leads it away. Someone falls sick and gets well without medicine. The word [[妄|wang-char]] means disorder, and [[災|zai]] is the kind of blow that comes from the sky. A Bronze Age reader may have heard the name as \"the unexpected\", as in [[the variant note|variant-wang]]. The diviner's question is simple: when the unplanned comes, what fits?",
+    "ground": "The lines hold a farmer's year and a town's bad day. Fields are cleared and worked into a third year. An ox is tied at the edge of a town and a traveler leads it away. Someone falls sick and gets well without medicine. The word [[妄|wang-char]] means disorder, and [[災|zai]] is the kind of blow that comes from the sky. A Bronze Age reader may have heard the name as \"the unexpected\", as in [[the variant note|variant-wang]]. The diviner's question is simple: when the unplanned comes, what fits?",
     "flow": "The Xugua wing places this figure after 復, Return: 復則不妄矣, \"with return, there is no falseness.\" A single firm line came back at the bottom in 24. Here it has become the mover under the whole sky. Then the moment ages. The first line goes and is in accord. The top line moves and nothing fits. After this comes [[大畜|pair-daxu]]: what moved freely is gathered and trained. So the free act is one phase, between coming back and storing up.",
-    "inner": "An act can come before the story about it. A hand moves to catch a falling cup. No one plans it and no one claims it. That is close to 无妄. The hexagram does not promise that such acts are safe. Line 3 shows loss with [[no error in it|zai]]. Line 5 shows a sickness with no error in it. The practice is not to become pure. It is to notice the moment when a second motive is added to an act, and to see what that addition does to the eye: [[眚|sheng]].",
+    "inner": "An act can come before the story about it. A hand moves to catch a falling cup. No one plans it and no one claims it. That is close to 无妄. The hexagram does not promise that such acts are safe. Line 3 shows loss with [[no error in it|zai]]. Line 5 shows a sickness with no error in it. The practice is not to become pure. It is to notice the moment when a second motive is added to an act, and to see what that addition brings: [[眚|sheng]], the blight that grows from inside.",
     "relating": "In a family or a team, people look for the reason behind every loss. Often there is one. Line 3 keeps a place for the other case. The ox is gone, and the people of the town did nothing false. A group that must always find the guilty party will invent one. The same holds for gain: the traveler did not earn the ox. This hexagram asks a group to tell [[trouble that grew inside|sheng]] from trouble that arrived, and to treat only the first as an error.",
-    "practice": "Take one task today and do it with [[the harvest cut off|plough]]. Wash the dishes, write the email, or walk to the shop, and drop the thought of what it gets. When the mind adds \"so that\", notice it. Do not fight it. Then look at one small trouble from this week. Ask one question about it: did this grow from inside, or did it arrive? If it arrived, try line 5: [[no medicine|no-medicine]] for a day."
+    "practice": "Take one task today and try the commentary reading of line 2: do it with [[the harvest cut off|plough]]. Wash the dishes, write the email, or walk to the shop, and drop the thought of what it gets. When the mind adds \"so that\", notice it. Do not fight it. Then look at one small trouble from this week. Ask one question about it: did this grow from inside, or did it arrive? If it arrived, and it is small and not a matter of health, borrow the shape of line 5: [[add no fix|no-medicine]] for a day."
   },
   "translators": [
     {
@@ -358,7 +381,7 @@
           "m": "to grow; also the sound"
         }
       ],
-      "story": "The character puts \"grow\" over \"eye\". The Shuowen reads it as a disease: a film grows on the eye. Early texts then use 眚 for a fault or a trouble of one's own making, and set it against 災, the blow from outside. In this hexagram the judgment and the top line both end in 眚. When movement goes out of line, the first thing lost is clear sight.",
+      "story": "The character puts \"grow\" over \"eye\". The Shuowen reads it as a disease: a film grows on the eye. Early texts then use 眚 for a fault or a trouble of one's own making, and set it against 災, the blow from outside. In this hexagram the judgment and the top line both name 眚. The eye is the root of the word, not its sense in those lines.",
       "shuowen": "目病生翳也。从目生聲。",
       "shuowenEn": "An eye disease in which a film grows. From 目, with 生 as the sound."
     },

@@ -7,13 +7,14 @@
     "literal": "the great + to pass, to go past the mark, to exceed"
   },
   "title": "The Ridgepole Sags",
-  "moment": "Four firm lines crowd the middle and the two ends are open; the load is past what the beam bears, so something unusual must move, and soon.",
+  "moment": "Four firm lines crowd the middle and the two ends are open; the load is past what the beam bears, and it is a time to have somewhere to go.",
   "judgment": {
     "zh": "棟橈，利有攸往，亨。",
     "gloss": {
       "0": "the ridgepole, the top beam of a house",
       "1": "bent wood; to sag, to bend",
       "3": "fitting",
+      "4": "to have; there is",
       "5": "a place, somewhere",
       "6": "to go",
       "8": "to flow through"
@@ -42,10 +43,11 @@
         "1": "to use",
         "2": "white",
         "3": "cogon grass, a reed-grass",
+        "5": "no, without; there is no",
         "6": "fault"
       },
       "rendering": [
-        "Underneath, [[a mat of white grass|white-grass]].",
+        "A mat laid under, [[using white grass|white-grass]].",
         "No fault."
       ],
       "comment": "The first line is open, at the very bottom, under four firm lines. It is the root end of the beam. The line answers great weight with the softest thing: grass laid on the ground before the vessels are set down. The Small Image says 柔在下也: \"the open is underneath.\" The care is small and it is in the right place."
@@ -60,8 +62,13 @@
         "3": "a new shoot from the root or stump",
         "5": "old",
         "6": "man, husband",
+        "7": "to get, to obtain",
+        "8": "his, its",
         "9": "young woman",
-        "10": "wife"
+        "10": "wife",
+        "12": "no, without; there is no",
+        "13": "not",
+        "14": "fitting"
       },
       "rendering": [
         "[[The withered poplar|poplar]] puts out [[a shoot at the root|shoot]].",
@@ -82,7 +89,7 @@
         "The ridgepole sags.",
         "[[Out of accord|accord]]."
       ],
-      "comment": "The third line is firm in a firm place, at the top of the lower trigram. The judgment's image returns, and here it gets a verdict. This line presses down on the open first line, the end that cannot carry it. See [[the two middle lines|sag-arch]]. The Small Image says 不可以有輔也: \"it cannot be given support.\" More firmness here adds weight."
+      "comment": "The third line is firm in a firm place, at the top of the lower trigram. The judgment's image returns, and here it gets a verdict. The line is rigid, and its partner is the open top line, an end that cannot carry it. See [[the two middle lines|sag-arch]]. The Small Image says 不可以有輔也: \"it cannot be given support.\" More firmness here adds weight."
     },
     {
       "label": "九四",
@@ -91,6 +98,7 @@
         "0": "ridgepole",
         "1": "to rise, to arch up; ample",
         "3": "in accord",
+        "5": "there is",
         "6": "other, something else; (old sense) snake, harm",
         "7": "a narrowing, a tight place"
       },
@@ -111,9 +119,13 @@
         "3": "flowers",
         "5": "old",
         "6": "wife, married woman",
+        "7": "to get, to obtain",
+        "8": "her, its",
         "9": "a young man, unmarried man",
         "10": "husband",
+        "12": "no, without; there is no",
         "13": "fault",
+        "14": "no, without; there is no",
         "15": "praise"
       },
       "rendering": [
@@ -121,7 +133,7 @@
         "The old woman gets her young husband.",
         "No fault, no praise."
       ],
-      "comment": "The fifth line is firm and central, under the open top line. It mirrors line 2. There the tree grew from the root; here it flowers at the tip. A flower is the end of a cycle and uses the tree's last sap. The text gives its most even verdict: 无咎无譽. The Small Image asks 何可久也: \"how can it last?\" The line itself does not blame."
+      "comment": "The fifth line is firm and central, under the open top line. It mirrors line 2. There the tree grew from the root; here it flowers at the tip. A flower does not make a new tree, as a shoot at the root can. The text gives its most even verdict: 无咎无譽. The Small Image asks 何可久也: \"how can it last?\" The line itself does not blame."
     },
     {
       "label": "上六",
@@ -132,10 +144,11 @@
         "2": "to put out, to drown, to close over",
         "3": "the crown of the head",
         "5": "out of accord",
+        "7": "no, without; there is no",
         "8": "fault"
       },
       "rendering": [
-        "[[Wading too far: the water closes over the crown|crown]].",
+        "[[Wading too far: the crown of the head goes under|crown]].",
         "Out of accord.",
         "[[No fault|xiong-wujiu]]."
       ],
@@ -183,7 +196,7 @@
     "poplar": {
       "kind": "image",
       "title": "The Withered Poplar",
-      "body": "楊 is a poplar or a willow, a tree of riverbanks and wet ground. The Shuowen says only 木也, \"a tree\". Such trees are known for growing again from a stump or a cut branch. The hexagram's upper trigram is the marsh, and the tree stands in it. 枯 is dried and withered. So the image has an old tree, too much water, and new growth in the wrong season. Lines 2 and 5 use it twice, and [[the two lines are built as a pair|parallel]].",
+      "body": "楊 is a poplar or a willow, a tree of riverbanks and wet ground. The Shuowen says only 木也, \"a tree\". Such trees are known for growing again from a stump or a cut branch. The hexagram's upper trigram is the marsh, and the tree stands in it. 枯 is dried and withered. So the image has an old tree, much water, and new growth. Lines 2 and 5 use it twice, and [[the two lines are built as a pair|parallel]].",
       "src": [
         "Shuowen Jiezi, 木部"
       ]
@@ -196,7 +209,7 @@
     "two-marriages": {
       "kind": "pair",
       "title": "Two Uneven Marriages",
-      "body": "Line 2: an old man gets a young wife. Line 5: an old woman gets a young husband. The women and men are in the Chinese, and we keep them. The verdicts differ: \"nothing is unfitting\" and \"no fault, no praise\". The Small Image on line 5 adds 亦可醜也, \"it is also something to be ashamed of\". That is the later wing, and it ranks the two. The Zhouyi line does not shame anyone. Its own difference is in the tree: a shoot can become a tree, and a flower ends a season. Each marriage is the other seen from the opposite end of the beam."
+      "body": "Line 2: an old man gets a young wife. Line 5: an old woman gets a young husband. The women and men are in the Chinese, and we keep them. The verdicts differ: \"nothing is unfitting\" and \"no fault, no praise\". The Small Image on line 5 adds 亦可醜也, \"it is also something to be ashamed of\". That is the later wing, and it adds shame. The Zhouyi lines already rank the two by verdict, and they shame no one. Their own difference is in the tree: a shoot can become a tree, and a flower ends a season. Each marriage is the other seen from the opposite end of the beam."
     },
     "sag-arch": {
       "kind": "position",
@@ -211,7 +224,7 @@
     "parallel": {
       "kind": "wordplay",
       "title": "枯楊生稊, 枯楊生華",
-      "body": "Lines 2 and 5 match word for word. Each opens with 枯楊生 and one changed word: 稊, shoot, and 華, flower. Each goes on with 老, \"old\", a spouse, and 得其, \"gets\". Only the sexes change places. Each ends with a double negative: 无不利, 无咎无譽. The two lines are the second from the bottom and the second from the top, so the wording mirrors the shape of the hexagram. The form looks like a pair of folk sayings, set at matching places on purpose."
+      "body": "Lines 2 and 5 match word for word. Each opens with 枯楊生 and one changed word: 稊, shoot, and 華, flower. Each goes on with 老, \"old\", a spouse, and 得其, \"gets\". Only the sexes change places. Each ends with two negatives: one inside the other in 无不利, side by side in 无咎无譽. The two lines are the second from the bottom and the second from the top, so the wording mirrors the shape of the hexagram. The form looks like a pair of folk sayings, set at matching places on purpose."
     },
     "crown": {
       "kind": "gap",
@@ -244,7 +257,7 @@
     "legge-weak": {
       "kind": "legge",
       "title": "Legge: \"a beam that is weak\"",
-      "body": "Legge renders 棟橈 as \"a beam that is weak\", and the top line as wading \"with extraordinary (boldness)\". The first choice follows the Tuan's 弱 and the Song habit of calling open lines weak and firm lines strong. But 橈 means bent, and the beam in the picture is not weak. It is overloaded. His bracket in line 4, about looking for \"other (help but that of line one)\", shows the method: each obscure word is solved by a rule of line positions. The rule explains, and the snake-word 它 goes quiet."
+      "body": "Legge renders 棟橈 as \"a beam that is weak\", and the top line as wading \"with extraordinary (boldness)\". The first choice follows the Tuan's 弱 and the Song habit of calling open lines weak and firm lines strong. But 橈 names the bending. In the Tuan the weakness is at the two ends, 本末, and not in the whole beam. His bracket in line 4, about looking for \"other (help but that of line one)\", shows the method: each obscure word is solved by a rule of line positions. The rule explains, and the snake-word 它 goes quiet."
     },
     "practice-ends": {
       "kind": "practice",
@@ -255,8 +268,8 @@
   "lenses": {
     "ground": "A house, a tree, and a river. [[The ridgepole|ridgepole]] is the highest timber of a Zhou house, and when it bends the roof comes down. A [[poplar|poplar]] by the water is nearly dead and grows again. Two marriages cross the usual ages. Grass is laid under ritual vessels. Someone wades a ford and the water goes over the head. The diviner's world is close: building, marrying, sacrificing, crossing. Each scene has something past its normal measure, which is the plain sense of [[過|daguo]].",
     "flow": "The Xugua wing sets the order: 不養則不可動，故受之以大過. After the feeding of 27 comes movement, and too much of it. Inside the figure the weight builds toward the center and the lines answer in pairs. The bottom lays grass. Line 2 regrows from the root. Line 3 sags, and line 4 arches. Line 5 flowers. The top goes under. Then the figure falls into [[the Pit|pair-yi]], hexagram 29: water over the head becomes water on every side. The excess was a crest, and a crest does not stay.",
-    "inner": "There are times when the usual measure does not apply, and a person knows it. The grief is larger than the day. The task is larger than the strength. The hexagram does not say to restore balance first. It says [[go|go]]. The Great Image gives the inner posture: [[alone and not afraid|alone]], out of step with the age and not sour about it. The top line adds the hard part. The act can be without fault and still go under. Not needing the result to prove the act is the freedom in this figure.",
-    "relating": "In a family or a team, this is the time when the strong middle has outgrown its supports. Four capable people and nobody at the edges. Or one person who carries the roof. Lines 3 and 4 give [[the test|sag-arch]]: does the strength rest on something with give in it? The two marriages show another answer. Uneven pairings, old with young, are how a tired structure gets new growth. The text approves one fully and declines to judge the other. It leaves [[the ranking|two-marriages]] to later readers.",
+    "inner": "There are times when the usual measure does not apply, and a person knows it. The grief is larger than the day. The task is larger than the strength. The hexagram does not say to restore balance first. It says that it is fitting to [[go|go]]. The Great Image gives the inner posture: [[alone and not afraid|alone]], out of step with the age and not sour about it. The top line adds the hard part. The act can be without fault and still go under. Not needing the result to prove the act is the freedom in this figure.",
+    "relating": "In a family or a team, this is the time when the strong middle has outgrown its supports. Four capable people and nobody at the edges. Or one person who carries the roof. Lines 3 and 4 give [[the test|sag-arch]]: does the strength rest on something with give in it? The two marriages show another answer. Uneven pairings, old with young, are how a tired structure gets new growth. The text approves one fully and gives the other neither fault nor praise. The later Small Image adds [[shame|two-marriages]].",
     "body": "Stand and let the spine be the beam. The middle of the body, the chest and belly, is heavy. The two ends are the feet and the crown of the head. Notice whether the middle sags onto the low back, as in line 3. Now soften the soles of the feet, as if they stood on [[a mat of grass|white-grass]], and let the crown rise a little. The middle arches without effort, as in line 4. For a trial outside the body, see [[the two ends|practice-ends]]."
   },
   "translators": [
@@ -273,7 +286,7 @@
     {
       "who": "lynn",
       "on": "lines 2 and 5",
-      "body": "In Wang Bi's reading, which Lynn translates, the two marriage lines turn on what each firm line is next to. The second line is beside the open first line and can draw on it, so the old tree shoots. The fifth is beside the open top line, which is at its end and has nothing to give, so there are only flowers. This explains the two verdicts from the structure alone. It keeps the reading inside the diagram. The village scene behind the sayings is not its subject."
+      "body": "In Wang Bi's reading, which Lynn translates, the two marriage lines turn on the place of each firm line. The second is a firm line in an open place, so it can go past its own nature and help what is weak: the old tree shoots. The fifth is a firm line in a firm place. It holds the honored place and does not sag, but it cannot rescue the danger: there are only flowers. This explains the two verdicts from the structure alone. It keeps the reading inside the diagram. The village scene behind the sayings is not its subject."
     },
     {
       "who": "rutt",
@@ -383,7 +396,7 @@
           "m": "gives the sound"
         }
       ],
-      "story": "Grass on top, and a sound part below. The Shuowen's first sense is the ritual mat. Its second sense is loose grass lying about, the source of the phrase 狼藉, \"in disorder\". The verb \"to rely on\" grows from the mat: what a thing rests on. Line 1 uses the oldest sense. Before the heavy bronzes of the middle lines, there is a layer of grass.",
+      "story": "Grass on top, and a sound part below. The Shuowen's first sense is the ritual mat. Its second sense is loose grass lying about, the source of the phrase 狼藉, \"in disorder\". The verb \"to rely on\" grows from the mat: what a thing rests on. Line 1 uses the oldest sense. Before the heavy middle lines, there is a layer of grass.",
       "shuowen": "祭藉也。一曰艸不編，狼藉。从艸耤聲。",
       "shuowenEn": "A mat for sacrifice. Another sense: grass not woven together, \"strewn about\". From 艸, with 耤 as the sound."
     }

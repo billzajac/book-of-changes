@@ -26,7 +26,7 @@
     "rendering": [
       "[[The mountain rests on the earth|mountain-earth]]: Stripping Away.",
       "[[Those above make thick what is below|thick-below]],",
-      "and the dwelling is at rest."
+      "and settle the dwelling."
     ]
   },
   "lines": [
@@ -54,6 +54,7 @@
       "gloss": {
         "0": "to peel, to strip, to split off",
         "1": "a bed, a sleeping platform",
+        "2": "by, at, with",
         "3": "to divide; here: the frame or joint of the bed",
         "5": "to make nothing of; to wipe out",
         "6": "to hold steady; a divining",
@@ -91,7 +92,7 @@
         "5": "out of accord"
       },
       "rendering": [
-        "Stripping the bed, down to [[the skin|skin]].",
+        "Stripping the bed, at [[the skin|skin]].",
         "Out of accord."
       ],
       "comment": "The first line of the mountain trigram. The bed has been stripped from the legs up, and now the stripping reaches the one who lies on it. The 小象 says 切近災也, 'it cuts close; calamity is near'. The text drops the words about steadiness here. It gives the bare verdict. This is the lowest point of the figure, and it is two lines away from the turn."
@@ -106,11 +107,13 @@
         "4": "the palace, the inner house",
         "5": "person, people",
         "6": "favor, to be favored",
+        "8": "no, without; there is no",
+        "9": "not",
         "10": "fitting"
       },
       "rendering": [
         "[[Fish on a string.|fish]]",
-        "[[Favor, by way of the palace women.|palace]]",
+        "[[With the palace women, favor.|palace]]",
         "Nothing that does not fit."
       ],
       "comment": "The word 'stripping' is gone from this line. The open fifth line is in the ruler's place, next to the one firm line. It does not strip that line. It gathers the open lines below it in a row, like fish on a string, and turns them toward the firm line to receive from it. The same open lines that stripped now come in order. The line where the stripping would be complete is the line where it turns."
@@ -121,11 +124,14 @@
       "gloss": {
         "0": "large, great, full-grown",
         "1": "fruit",
+        "2": "not",
         "3": "to eat",
         "5": "lord",
         "6": "child, son; master",
         "7": "to get, to gain",
         "8": "a cart; the box of a cart, the part that carries",
+        "10": "small",
+        "11": "person, people",
         "12": "to peel, to strip, to split off",
         "13": "a hut, a field shelter"
       },
@@ -150,7 +156,7 @@
     "not-fitting-go": {
       "kind": "gap",
       "title": "不利有攸往",
-      "body": "The whole judgment is five characters: not, fitting, have, somewhere, go. The text given here divides them as 不利。有攸往, with a stop after two words. The phrase is one formula, and it appears as one in other hexagrams, so we render it as one. It does not say that the time is bad. It says that this is not a time for a destination. The 彖 gives the fitting stance: 順而止之，觀象也, 'go along with it and stop; behold the figure'. The trigrams are earth, which goes along, and mountain, which stops. When things are falling away, to push toward a goal adds to the falling."
+      "body": "The whole judgment is five characters: not, fitting, have, somewhere, go. A stop stands after the first two words: 不利。有攸往. The phrase is one formula, and it appears as one in other hexagrams, so we render it as one. It does not say that the time is bad. It says that this is not a time for a destination. The 彖 gives the fitting stance: 順而止之，觀象也, 'go along with it and stop; behold the figure'. The trigrams are earth, which goes along, and mountain, which stops. When things are falling away, to push toward a goal adds to the falling."
     },
     "mountain-earth": {
       "kind": "image",
@@ -160,7 +166,7 @@
     "thick-below": {
       "kind": "wings",
       "title": "Thick below, a dwelling at rest",
-      "body": "The Great Image: 上以厚下，安宅. This is the only Great Image whose subject is 上, 'those above'. The others name the cultivated one, the early kings, or the ruler. 厚 is thick, and to make thick: to be generous to. 下 is what is below: the base, the people. 宅 is the dwelling. So the Wings do not read Stripping as a time to defend the top. They read it from the mountain's side. A height stands when its base is broad. In a time of wearing away, what the top can do is give downward. Then the house is at rest."
+      "body": "The Great Image: 上以厚下，安宅. This is the only Great Image whose subject is 上, 'those above'. The others name the cultivated one, the early kings, the ruler, or the great person. 厚 is thick, and to make thick: to be generous to. 下 is what is below: the base, the people. 宅 is the dwelling. So the Wings do not read Stripping as a time to defend the top. They read it from the mountain's side. A height stands when its base is broad. In a time of wearing away, what the top can do is give downward. That gift is what settles the house: 安 is 'to make secure', and 宅 is its object."
     },
     "bed": {
       "kind": "image",
@@ -170,7 +176,7 @@
     "mie-zhen": {
       "kind": "gap",
       "title": "蔑貞凶",
-      "body": "Three characters that readers cut in several ways. The Shuowen defines 蔑 as tired eyes without light. In common use it is 'to make nothing of, to slight', and it is close in sound and sense to 滅, 'to wipe out'. Reading one: 蔑貞，凶, 'steadiness is wiped out: out of accord'. We follow this, with Wang Bi. Reading two: 蔑，貞凶, 'slighted; the divining: out of accord'. Reading three, from some modern scholars, takes 蔑 as a loan for 夢, 'dream'. Legge writes of 'the destruction of (all) firm correctness'. The text may also say that to hold rigid during a stripping is itself out of accord.",
+      "body": "Three characters that readers cut in several ways. The Shuowen defines 蔑 as tired eyes without light. In common use it is 'to make nothing of, to slight', and it is close in sound and sense to 滅, 'to wipe out'. Reading one: 蔑貞，凶, 'steadiness is wiped out: out of accord'. We follow this, with Wang Bi. Reading two: 蔑，貞凶, 'slighted; the divining: out of accord'. Reading three, from some modern scholars, takes 蔑 as a loan for 夢, 'dream'. Legge writes of 'the destruction of (all) firm correctness'. A fourth way keeps 貞凶 as it stands in other lines, 'to hold steady: out of accord'. Then the holding is what does not fit.",
       "src": [
         "Shuowen, 𥄕部"
       ]
@@ -198,7 +204,7 @@
     "palace": {
       "kind": "gap",
       "title": "以宮人寵",
-      "body": "宮人 are the people of the palace, and in practice the women of the ruler's inner house. 寵 is favor, the love of a superior. 以 is 'by', 'with', or 'as'. So: 'by the palace women, favor'; or 'favored in the way that palace women are'; or 'leading the palace women to be favored'. In the reading by positions, line five is the queen who brings the other women in order to the lord, the one firm line. The women are in the text and we keep them. The line does not rank them low. It is the one line of the figure where nothing fails to fit, and it is spoken of them."
+      "body": "宮人 are the people of the palace, and in practice the women of the ruler's inner house. 寵 is favor, the love of a superior. 以 is 'by', 'with', or 'as'. So: 'with the palace women, favor'; or 'favored in the way that palace women are'; or 'leading the palace women to be favored'. In the reading by positions, line five is the queen who brings the other women in order to the lord, the one firm line. The women are in the text and we keep them. The line does not rank them low. It is the one line of the figure where nothing fails to fit, and it is spoken of them."
     },
     "fruit": {
       "kind": "image",
@@ -211,7 +217,7 @@
     "cart-missing": {
       "kind": "variant",
       "title": "君子得輿: a cart from below",
-      "body": "The line reads 碩果不食，君子得輿，小人剝廬. The 小象 quotes the middle words: 君子得輿，民所載也, 'the cultivated one gets a cart: carried by the people'. 輿 is the box of a cart, the part that carries. Some copies read 德車 for 得輿: 'the cultivated one's power is a cart'. 德 and 得 were close in sound and often stand for each other. The image is of being borne up from below. Earth is the lower trigram, and the 說卦 calls earth a great cart: 坤為地…為大輿."
+      "body": "The line reads 碩果不食，君子得輿，小人剝廬. The 小象 quotes the middle words: 君子得輿，民所載也, 'the cultivated one gets a cart: carried by the people'. 輿 is the box of a cart, the part that carries. Some copies are reported to read 德車 for 得輿. 德 and 得 were close in sound and often stand for each other, and 車 is also a cart. So the sense 'gets a cart' can stay. The image is of being borne up from below. Earth is the lower trigram, and the 說卦 calls earth a great cart: 坤為地…為大輿."
     },
     "hut": {
       "kind": "etymology",
@@ -252,8 +258,8 @@
     },
     "pair-guai": {
       "kind": "pair",
-      "title": "Stripping Away and Parting",
-      "body": "Change every line of 剝 and it is 夬 (43), Parting: five firm lines below and one open line at the top. The two are mirror images. In 剝 the open lines have risen and one firm line is about to go. In 夬 the firm lines have risen and one open line is about to go. A reader who cheers in 夬 and mourns in 剝 has taken a side. The book does not take one. Each figure shows a last line at the top, and in each the thing that leaves comes back at the bottom: after 夬 comes 姤 (44), as after 剝 comes 復."
+      "title": "Stripping Away and Cutting Through",
+      "body": "Change every line of 剝 and it is 夬 (43), Cutting Through: five firm lines below and one open line at the top. The two are mirror images. In 剝 the open lines have risen and one firm line is about to go. In 夬 the firm lines have risen and one open line is about to go. A reader who cheers in 夬 and mourns in 剝 follows the 彖, which says here 小人長也, 'the small people are growing'. That layer does prefer the firm. The two figures are also one cycle. Each figure shows a last line at the top, and in each the thing that leaves comes back at the bottom: after 夬 comes 姤 (44), as after 剝 comes 復."
     },
     "legge-bo": {
       "kind": "legge",

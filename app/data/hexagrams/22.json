@@ -19,7 +19,7 @@
       "6": "to go"
     },
     "rendering": [
-      "Flowing through.",
+      "[[Flowing through.|heng]]",
       "[[In small things, fitting to have somewhere to go.|small-fitting]]"
     ]
   },
@@ -41,6 +41,7 @@
         "2": "the toes, the foot",
         "4": "to leave, to set aside",
         "5": "a cart, a chariot",
+        "6": "and, and then",
         "7": "on foot"
       },
       "rendering": [
@@ -69,6 +70,7 @@
         "0": "to adorn; ornament",
         "1": "-like; in such a manner",
         "2": "to wet, to soak; moist, glossy",
+        "3": "-like; in such a manner (suffix)",
         "5": "long, lasting",
         "6": "to hold steady; a divining",
         "7": "in accord"
@@ -84,17 +86,20 @@
       "zh": "賁如皤如，白馬翰如，匪寇婚媾。",
       "gloss": {
         "0": "to adorn; ornament",
+        "1": "-like; in such a manner (suffix)",
         "2": "white, of hair in old age",
+        "3": "-like; in such a manner (suffix)",
         "5": "white, plain",
         "6": "horse",
         "7": "a long feather; to fly high",
+        "8": "-like; in such a manner (suffix)",
         "10": "not",
         "11": "raiders, robbers",
         "12": "marriage",
         "13": "to join in marriage"
       },
       "rendering": [
-        "Adorned, [[all in white|white]].",
+        "[[Adorned|ru-rhyme]], [[all in white|white]].",
         "A white horse, [[as if on wings|winged-horse]].",
         "[[Not raiders: a wedding party.|raiders]]"
       ],
@@ -113,10 +118,11 @@
         "7": "small, slight (doubled)",
         "8": "small, slight (doubled)",
         "10": "a narrowing; shame",
-        "12": "end"
+        "12": "end",
+        "13": "in accord"
       },
       "rendering": [
-        "Adorning [[the hill garden|hill-garden]].",
+        "Adorning in [[the hill garden|hill-garden]].",
         "[[The bundle of silk is thin, thin.|thin-silk]]",
         "A narrowing.",
         "In the end, in accord."
@@ -189,7 +195,7 @@
     "ru-rhyme": {
       "kind": "wordplay",
       "title": "The 如 lines",
-      "body": "Lines three and four are built on 如, a suffix that makes a word into a manner: 賁如, 'adorned-like'; 濡如, 'wet-like'; 皤如, 'white-like'; 翰如, 'wing-like'. Four phrases of two beats, each ending on the same syllable. It is a chant, and it has the sound of hooves in it. Hexagram 3 has the same form for another group on horseback: 屯如邅如，乘馬班如, and that line also ends with 匪寇婚媾. The two passages may come from one stock of wedding verse. English cannot repeat one ending so many times, so we keep the short beats."
+      "body": "Lines three and four are built on 如, a suffix that makes a word into a manner: 賁如, 'adorned-like'; 濡如, 'wet-like'; 皤如, 'white-like'; 翰如, 'wing-like'. Four phrases of two beats, each ending on the same syllable. It is a chant, and it has the sound of hooves in it. Hexagram 3 has the same form for another group on horseback: 屯如邅如，乘馬班如, and that line also has 匪寇婚媾. The two passages may come from one stock of wedding verse. English cannot repeat one ending so many times, so we keep the short beats."
     },
     "long-steady": {
       "kind": "gap",
@@ -222,7 +228,10 @@
     "thin-silk": {
       "kind": "gap",
       "title": "束帛戔戔",
-      "body": "束帛 is a bundle of silk: rolls tied together, the standard gift in Zhou rites of visit and betrothal. 戔戔 is a doubled word, and doubled words in the Zhouyi describe a look or a sound. Most commentators take it as 'small, scanty'. A minority take it as 'piled up, plentiful'. The Shuowen's entry for single 戔 gives yet another sense, 'to harm'. The next word, 吝, a narrowing, fits a small gift better, so we write 'thin, thin'. Legge agrees: 'small and slight'. The line then says 終吉. A thin gift is in accord at the end. The text values the plain thing without calling the rich thing bad."
+      "body": "束帛 is a bundle of silk: rolls tied together, the standard gift in Zhou rites of visit and betrothal. 戔戔 is a doubled word, and doubled words in the Zhouyi describe a look or a sound. Most commentators take it as 'small, scanty'. A minority take it as 'piled up, plentiful'. The Shuowen's entry for single 戔 gives yet another sense, 'to harm'. The next word, 吝, a narrowing, fits a small gift better, so we write 'thin, thin'. Legge agrees: 'small and slight'. The line then says 終吉. A thin gift is in accord at the end. The text values the plain thing without calling the rich thing bad.",
+      "src": [
+        "Shuowen, 戈部"
+      ]
     },
     "white-bi": {
       "kind": "pair",
@@ -262,7 +271,7 @@
     "pair-shihe": {
       "kind": "pair",
       "title": "Adorning and Biting Shut",
-      "body": "賁 is 噬嗑 (21) turned upside down. The same two trigrams are in both hexagrams in other places: fire is above thunder there, and here it is below the mountain. In 21 the jaws meet through a hard thing, and the court is used. Here things meet by form: a gift, a visit, a wedding. The 序卦 says that things cannot be joined crudely and left so, and that is why Adorning comes next. The 雜卦 pairs them as eating and as no color. Cutting and gracing are two ways to join. Each one does what the other cannot.",
+      "body": "賁 is 噬嗑 (21) turned upside down. Fire is in both hexagrams: there it is above thunder, and here it is below the mountain. The turn makes thunder into mountain. In 21 the jaws meet through a hard thing, and the court is used. Here things meet by form: a gift, a visit, a wedding. The 序卦 says that things cannot be joined crudely and left so, and that is why Adorning comes next. The 雜卦 pairs them as eating and as no color. Cutting and gracing are two ways to join. Each one does what the other cannot.",
       "src": [
         "序卦傳",
         "雜卦傳"
@@ -271,7 +280,12 @@
     "legge-bi": {
       "kind": "legge",
       "title": "Legge's brackets in line four",
-      "body": "Legge's fourth line is one of his longest: 'As if (mounted on) a white horse, and furnished with wings, (he seeks union with the subject of the first line), while (the intervening third pursues), not as a robber, but intent on a matrimonial alliance.' The Chinese is fourteen characters. The brackets hold the whole Song reading by positions: line four wants line one, and line three stands between. It is honest work, for he marks each thing that he adds. But a reader of his English alone meets a small plot about three persons, and loses the white flash across the field."
+      "body": "Legge's fourth line is one of his longest: 'As if (mounted on) a white horse, and furnished with wings, (he seeks union with the subject of the first line), while (the intervening third pursues), not as a robber, but intent on a matrimonial alliance.' The Chinese is twelve characters. The brackets hold the whole Song reading by positions: line four wants line one, and line three stands between. It is honest work, for he marks each thing that he adds. But a reader of his English alone meets a small plot about three persons, and loses the white flash across the field."
+    },
+    "heng": {
+      "kind": "gap",
+      "title": "亨: flowing through",
+      "body": "亨 stands alone as the first sentence. In early writing 亨 and 享, 'to offer, to be received', were one word: the offering is made, it is accepted, and the matter goes through. The word suits this hexagram. An offering needs form: the right vessel, the right cloth, the right order. The 彖 gives its own reason: 柔來而文剛，故亨, 'the open comes and patterns the firm, and so it flows through'. In that reading, pattern is what lets the matter pass."
     }
   },
   "lenses": {
@@ -285,7 +299,7 @@
     {
       "who": "legge",
       "on": "賁如皤如，白馬翰如",
-      "body": "Legge fills the fourth line with three persons taken from the positions: the fourth line, the first line that it seeks, and the third line between them. His brackets carry the Song reading entire, and his note explains the plot. This shows how the commentators made each line speak about its neighbors. It hides the verse. In the Chinese, four short phrases end on one syllable, a white horse comes fast, and a fear is put right in four words. Legge's 'matrimonial alliance' is exact for 婚媾 and heavy for a line that moves at a gallop."
+      "body": "Legge fills the fourth line with three persons taken from the positions: the fourth line, the first line that it seeks, and the third line between them. His brackets carry the Song reading entire, and his note explains the plot. This shows how the commentators made each line speak about its neighbors. It hides the verse. In the Chinese, three short phrases end on one syllable, a white horse comes fast, and a fear is put right in four words. Legge's 'matrimonial alliance' is exact for 婚媾 and heavy for a line that moves at a gallop."
     },
     {
       "who": "wilhelm",

@@ -14,21 +14,31 @@
       "0": "an offering received; going through",
       "2": "to go out",
       "3": "to come in",
+      "4": "no, without; there is no",
       "5": "illness; harm; haste",
       "7": "companions; a double string of cowries",
       "8": "to come",
+      "9": "no, without; there is no",
+      "10": "blame that comes back",
       "12": "to turn back",
       "13": "to return; again",
+      "14": "its, their",
       "15": "road, way",
       "17": "seven",
-      "18": "sun, day"
+      "18": "sun, day",
+      "19": "to come",
+      "20": "to return; the return",
+      "22": "fitting",
+      "23": "to have; there is",
+      "24": "a place where; somewhere",
+      "25": "to go"
     },
     "rendering": [
-      "Flowing through.",
+      "[[Flowing through.|heng]]",
       "[[Going out, coming in: no harm.|out-in]]",
       "[[Companions come|companions]]: no fault.",
-      "[[Turning and returning along the way.|turning-way]]",
-      "[[On the seventh day, return comes.|seven-days]]",
+      "[[Turning and returning along its way.|turning-way]]",
+      "[[In seven days, return comes.|seven-days]]",
       "Fitting to have somewhere to go."
     ]
   },
@@ -49,6 +59,7 @@
         "0": "not",
         "1": "far",
         "2": "to return; again",
+        "4": "no, without; there is no",
         "5": "(disputed) great; to reach; only",
         "6": "regret",
         "8": "head, source; great",
@@ -73,7 +84,7 @@
         "[[Return at rest.|xiu]]",
         "In accord."
       ],
-      "comment": "An open line in the center of the thunder trigram, in its correct place, directly above the firm line. It has no force of its own to turn with. It rests on the line below, and the return happens in it. The 小象 says 以下仁也, 'by bending down to the humane one'. The returning here is easy, and the ease is not a fault. To be near what has returned is enough."
+      "comment": "An open line in the center of the thunder trigram, in its correct place, directly above the firm line. In the reading by positions it does not lead the turn. It rests on the line below, and the return happens in it. The 小象 says 以下仁也, 'by bending down to the humane one'. The returning here is easy, and the ease is not a fault. To be near what has returned is enough."
     },
     {
       "label": "六三",
@@ -82,6 +93,7 @@
         "0": "repeated, again and again; the brink; a frown",
         "1": "to return; again",
         "3": "at the edge; a whetstone",
+        "4": "no, without; there is no",
         "5": "blame that comes back"
       },
       "rendering": [
@@ -126,18 +138,32 @@
         "0": "to lose the way; confused",
         "1": "to return; again",
         "3": "out of accord",
-        "6": "calamity from outside; fire from the sky",
-        "7": "a film on the eye; a fault of one's own",
+        "5": "there is",
+        "6": "calamity; fire from the sky",
+        "7": "a blight, harm of one's own making; first, a film on the eye",
+        "9": "to use; used for",
+        "10": "to set moving, to march",
         "11": "an army",
+        "13": "the end; in the end",
+        "14": "there is",
+        "15": "great",
         "16": "defeat",
+        "18": "here: reaching to, together with",
+        "19": "its, that",
         "20": "the state",
         "21": "the ruler",
+        "23": "out of accord",
+        "25": "to reach, to arrive at",
+        "26": "at, to",
+        "27": "ten",
+        "28": "year",
+        "30": "not",
         "31": "to be able; to overcome",
         "32": "to march on campaign"
       },
       "rendering": [
         "[[Lost in returning|lost]]: out of accord.",
-        "[[Calamity from outside, and a film on the eye.|zai-sheng]]",
+        "[[There is calamity and blight.|zai-sheng]]",
         "[[Used to set armies marching|army-ten]]:",
         "in the end, a great defeat,",
         "reaching the ruler of the state. Out of accord.",
@@ -160,7 +186,10 @@
     "out-in": {
       "kind": "gap",
       "title": "出入无疾",
-      "body": "出入 is 'going out and coming in'. It can be the daily traffic of a house or a city gate. In the figure it is the firm line, which went out at the top of 剝 and comes in at the bottom here. 疾 has three senses. The Shuowen gives 'illness'. It also means 'harm, to hate' and 'haste'. So the phrase is 'out and in without sickness', 'with no one harming', or 'without hurry'. Legge takes the second: 'finds no one to distress him'. We write 'no harm'. The third sense suits the Great Image, where everything rests, and a reader may hear it under the first."
+      "body": "出入 is 'going out and coming in'. It can be the daily traffic of a house or a city gate. In the figure it is the firm line, which went out at the top of 剝 and comes in at the bottom here. 疾 has three senses. The Shuowen gives 'illness'. It also means 'harm, to hate' and 'haste'. So the phrase is 'out and in without sickness', 'with no one harming', or 'without hurry'. Legge takes the second: 'finds no one to distress him'. We write 'no harm'. The third sense suits the Great Image, where everything rests, and a reader may hear it under the first.",
+      "src": [
+        "Shuowen, 疒部"
+      ]
     },
     "companions": {
       "kind": "gap",
@@ -242,7 +271,7 @@
     "zai-sheng": {
       "kind": "gap",
       "title": "災 and 眚",
-      "body": "The line says 有災眚, 'there is 災 and 眚'. The two words are often paired, and old glosses divide them. 災 is harm that comes from outside; the Shuowen says under an older form of the word that fire from the sky is called 災. 眚 is the Shuowen's 目病生翳也, 'a disease of the eye that grows a film'. From the clouded eye it comes to mean a fault that one makes oneself. English 'calamities and errors', as in Legge, loses the eye. We keep it. The line is about not seeing the turn. The harm from outside and the film within are named together, as one condition.",
+      "body": "The line says 有災眚, 'there is 災 and 眚'. The two words are often paired, and old glosses divide them. 災 is harm that comes from outside; the Shuowen says under an older form of the word that fire from the sky is called 災. 眚 is the Shuowen's 目病生翳也, 'a disease of the eye that grows a film'. From the clouded eye it comes to mean a fault that one makes oneself. Legge writes 'calamities and errors'. We write 'blight' for 眚: harm that grows from within, as the film grows on the eye. The eye is the root of the word, not its sense in this line. The root still suits a line about a turn that was not seen.",
       "src": [
         "Shuowen, 目部",
         "Shuowen, 火部"
@@ -264,7 +293,7 @@
     "six-returns": {
       "kind": "wordplay",
       "title": "Six kinds of return",
-      "body": "Every line has the hexagram's name in it, with one word before it: 不遠復, 休復, 頻復, 獨復, 敦復, 迷復. Not far; at rest; again and again; alone; thick; lost. This is the Zhouyi's list method, and hexagram 19 does the same with 臨. The list goes from near to far. Lines one and two are close to the source. Line three wavers. Line four turns alone in the middle. Line five returns from its own center. The top line has lost the way. Only the last is out of accord. The book counts five ways of returning as sound, and they are not alike."
+      "body": "Every line has the hexagram's name in it, with one word before it: 不遠復, 休復, 頻復, 獨復, 敦復, 迷復. Not far; at rest; again and again; alone; thick; lost. This is the Zhouyi's list method, and hexagram 19 does the same with 臨. The list goes from near to far. Lines one and two are close to the source. Line three wavers. Line four turns alone in the middle. Line five returns from its own center. The top line has lost the way. Only the last is out of accord. The third is at the edge, and the fourth has no verdict word. The six ways of returning are not alike."
     },
     "pair-bo": {
       "kind": "pair",
@@ -282,12 +311,17 @@
     "legge-fu": {
       "kind": "legge",
       "title": "Legge's return 'from error'",
-      "body": "Legge's first line: 'its subject returning (from an error) of no great extent, which would not proceed to anything requiring repentance'. His top line: 'all astray on the subject of returning. There will be evil.' The bracketed '(from an error)' comes from the 繫辭 passage on Yan Hui and from the Song masters, who read 復 as the recovery of one's good nature. That reading is old, and it shaped Chinese moral thought. It turns a movement of the year into a matter of conscience, and 悔 into 'repentance'. In the judgment he supplies a 'subject' and 'friends'. The Chinese has only 'out, in' and 'companions come'."
+      "body": "Legge's first line: 'its subject returning (from an error) of no great extent, which would not proceed to anything requiring repentance'. His top line: 'all astray on the subject of returning. There will be evil.' The bracketed '(from an error)' comes from the 繫辭 passage on Yan Hui and from the Song masters, who read 復 as the recovery of one's good nature. That reading is old, and it shaped Chinese moral thought. It turns a movement of the year into a matter of conscience, and 悔 into 'repentance'. In the judgment he supplies a 'subject', and a 'him' for the friends to come to. The Chinese has only 'out, in' and 'companions come'."
+    },
+    "heng": {
+      "kind": "gap",
+      "title": "亨: flowing through",
+      "body": "亨 is the first word of the judgment. In early writing 亨 and 享, 'to offer, to be received', were one word: the offering is made, it is accepted, and the matter goes through. The 彖 joins the word to the name, 復亨, and gives the reason in two characters: 剛反, 'the firm turns back'. So the flow in this hexagram is not a push forward. It is the opening that comes when one line is back in its place, and it is still small."
     }
   },
   "lenses": {
     "ground": "The word is [[a road word|fu-name]]: to go and come back. The judgment reads as a traveler's or a trader's oracle: out and in without harm, [[companions, or strings of cowries|companions]], arriving, back along the road, and [[seven days|seven-days]]. The lines list [[six kinds of returning|six-returns]]. The last line turns to war: an army sent out, a defeat, a ruler, [[ten years|army-ten]]. The Great Image adds a rite of the calendar: on the solstice the passes are shut and no one travels. The plain scene is a journey home.",
-    "flow": "In [[剝|pair-bo]] the layers came away and one fruit was left. Between the two, in the scheme of months, is 坤, with no firm line. Then one firm line is at the bottom. This is midwinter. The light is at its least, and it has turned. Nothing is done with it yet. The gates are shut. Next comes 臨 (19) with two firm lines, then 泰 with three. After 復 in the book's order comes 无妄 (25), Without Falsehood. What has returned moves by its own nature.",
+    "flow": "In [[剝|pair-bo]] the layers came away and one fruit was left. Between the two, in the scheme of months, is 坤, with no firm line. Then one firm line is at the bottom. This is midwinter. The light is at its least, and it has turned. Nothing is done with it yet. The gates are shut. Next comes 臨 (19) with two firm lines, then 泰 with three. After 復 in the book's order comes 无妄 (25), Nothing False. What has returned moves by its own nature.",
     "inner": "Attention leaves, and it comes back. The first line says that it need not have gone far. The moment of noticing is the return, and nothing has to be added to it. Line three leaves and returns many times, and each return carries no fault. Line five returns with no one to help and no one to see. The 彖 asks whether [[the heart of sky and earth|heart]] is seen here. The one who returns and the place returned to are not two things. The turning is the way itself: [[反復其道|turning-way]].",
     "relating": "After a break, a quarrel, or an absence, the first move back is small, and it is easily crushed by too much welcome or too many demands. The Great Image says: [[shut the gates|solstice]], and let it rest. Line two shows how others return: by leaning on the one who already has. Line four turns back alone inside a group that does not. The top line is the group or the leader that missed the turn and reaches for force. Compare [[姤|pair-gou]], where the small arrival is the open line.",
     "body": "Breathe out fully and wait. Do not pull the next breath in. At the bottom of the out-breath there is a pause, and then the in-breath begins by itself, small, low in the belly. That beginning is the first line: thunder inside the earth. Do this three times. Notice the wish to help the breath along. The early kings shut the passes on this day. For these three breaths, nothing goes out and nothing is brought in.",
@@ -297,7 +331,7 @@
     {
       "who": "legge",
       "on": "不遠復",
-      "body": "Legge's first line has 'its subject returning (from an error) of no great extent'. The error is in brackets, and it is the key to his whole reading: 復 is the return of a person to the right path. He takes this from the Great Treatise and from Cheng Yi and Zhu Xi, for whom the returning firm line is the good in human nature coming back. The reading gave the hexagram great weight in Chinese ethics. It narrows a word that the judgment uses for roads, days, and the sky's own movement."
+      "body": "Legge's first line has 'its subject returning (from an error) of no great extent'. The error is in brackets, and it is the key to his whole reading: 復 is the return of a person to the right path. He takes this from the Great Treatise and from Cheng Yi and Zhu Xi, for whom the returning firm line is the good in human nature coming back. The reading gave the hexagram great weight in Chinese ethics. It narrows a word that the judgment uses for roads and days, and the 彖 for the sky's movement."
     },
     {
       "who": "lynn",
@@ -307,7 +341,7 @@
     {
       "who": "kunst",
       "on": "朋來 and 七日",
-      "body": "Bronze Age readings, such as those of Kunst and Rutt, keep the judgment on the road. 朋 may be strings of cowries, so that wealth comes in. 七日 is a plain term of days, as in other lines where something lost comes back in seven. The lines are a list of omens about journeys home, and the top line is advice against a campaign. This gives back the traveler and the diviner. It has little use for the solstice and the month scheme, which are Han, or for the seed and the heart, which are the Wings."
+      "body": "Bronze Age readings, such as those of Kunst and Rutt, keep the judgment on the road. 朋 may be strings of cowries, so that wealth comes in. 七日 is a plain term of days, as in other lines where something lost comes back in seven. The lines are a list of omens about journeys home, and the top line is advice against a campaign. This gives back the traveler and the diviner. It has little use for the month scheme, which is Han, or for the solstice rite and the heart of sky and earth, which are the Wings."
     },
     {
       "who": "hinton",
@@ -419,7 +453,7 @@
           "m": "the eye"
         }
       ],
-      "story": "An eye with 'to grow' above it: something has grown over the eye. From the clouded eye the word passes to the harm that comes of not seeing. Commentators set it against 災, harm from outside. The Zhouyi uses 眚 in a handful of lines, for example in the judgment of the next hexagram, 25: 其匪正有眚, 'what is not true has a film on the eye'.",
+      "story": "An eye with 'to grow' above it: something has grown over the eye. From the clouded eye the word passes to the harm that comes of not seeing. Commentators set it against 災, harm from outside. The Zhouyi uses 眚 in a handful of lines, for example in the judgment of the next hexagram, 25: 其匪正有眚, 'where it is not straight, there is blight'.",
       "shuowen": "目病生翳也。从目生聲。",
       "shuowenEn": "A disease of the eye in which a film grows. From eye; 生 gives the sound."
     }
