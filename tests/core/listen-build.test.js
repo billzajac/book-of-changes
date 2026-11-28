@@ -488,3 +488,47 @@ test('--en --all records only the units with English', async () => {
     assert.deepEqual(Object.keys(JSON.parse(readFileSync(join(t.app, 'data/listen.json'), 'utf8')).en), ['2']);
   } finally { t.done(); }
 });
+
+/** Every file under dir with its bytes, so a test can show that nothing changed. */
+function snapshot(dir) {
+  const out = {};
+  const walk = (d) => { for (const f of readdirSync(d, { withFileTypes: true })) { const p = join(d, f.name); if (f.isDirectory()) walk(p); else out[p] = readFileSync(p, 'base64'); } };
+  walk(dir);
+  return out;
+}
+
+// ---- A new take must pass the checker's timing rules before it replaces anything ----
+
+test('a Chinese take whose marks do not increase is not written, and the good recording stays', async () => {
+  const t = recordingApp();
+  try {
+    await capture(() => runListen(['node', 'x', '2'], t.cfg));
+    const before = snapshot(t.app);
+    t.cfg.segmentsOf = (n) => (n === 2 ? ['長可，', '初六'] : ['道。']); // the text changed: a new take is due
+    t.cfg.deps.post = async (url, body) => {
+      const marks = [...body.input.ssml.matchAll(/<mark name="(\d+)"\/>/g)].map((m) => m[1]);
+      return { audioContent: wav(48000).toString('base64'), timepoints: marks.map((markName, j) => ({ markName, timeSeconds: [0.05, 0.05, 1.2, 1.5][j] })) };
+    };
+    const { result, out } = await capture(() => runListen(['node', 'x', '2'], t.cfg));
+    assert.equal(result, 1);
+    assert.match(out.join('\n'), /scroll 2: t does not increase at mark 1\..*nothing written/s);
+    assert.deepEqual(snapshot(t.app), before, 'the old MP3 and its entry stay');
+  } finally { t.done(); }
+});
+
+test('an English take with two words closer than the checker allows is not written', async () => {
+  const t = englishApp();
+  try {
+    // Five words heard within 4 ms, then the sixth 0.1 s later: spread evenly, they start 20 ms apart (the check wants 30).
+    t.cfg.deps.post = async (url) => {
+      if (url.includes('texttospeech')) return { audioContent: wav(72000).toString('base64') };
+      const said = [['the', 0.2], ['dow', 0.201], ['that', 0.202], ['can', 0.203], ['be', 0.204], ['told', 0.3]];
+      return { results: [{ alternatives: [{ words: said.map(([word, s]) => ({ word, startOffset: `${s}s`, endOffset: `${s + 0.05}s` })) }] }] };
+    };
+    const { result, out } = await capture(() => runListen(['node', 'x', '--en', '2'], t.cfg));
+    assert.equal(result, 1);
+    assert.match(out.join('\n'), /scroll 2 English: words 0 and 1 start 0\.02 s apart \(under 0\.03 s\).*nothing written/s);
+    assert.equal(existsSync(join(t.app, 'data/listen.json')), false);
+    assert.ok(!existsSync(join(t.app, 'audio/listen')) || readdirSync(join(t.app, 'audio/listen')).length === 0);
+  } finally { t.done(); }
+});

@@ -10,7 +10,29 @@ import { resolveReading, buildSsml, sourceHash, validateReadings, validateGlobal
 import { enSource, enSourceHash, hasLines } from './listen-en.mjs';
 
 /** English word starts closer than this (s) are an error. */
-const MIN_EN_GAP = 0.03;
+export const MIN_EN_GAP = 0.03;
+
+/**
+ * The timing rules of one entry ({ n, t, end }), as error strings: t has n times and count is n, t starts at 0
+ * or later and increases, end is after the last time, and (minGap) no two times are closer than minGap s.
+ * listen-build runs them on a new take before it writes anything, so it never writes what this check refuses.
+ */
+export function timingErrors(label, e, count, unit, { minGap = 0 } = {}) {
+  const errs = [];
+  if (e.t.length !== e.n) errs.push(`${label}: t has ${e.t.length} times, but n is ${e.n}.`);
+  else if (e.n !== count) errs.push(`${label}: n is ${e.n} and t has ${e.t.length} times, but the text has ${count} ${unit}.`);
+  if (e.t.length && !(e.t[0] >= 0)) errs.push(`${label}: the first time (${e.t[0]}) is before 0.`);
+  for (let i = 1; i < e.t.length; i++) {
+    if (!(e.t[i] > e.t[i - 1])) { errs.push(`${label}: t does not increase at mark ${i}.`); break; }
+  }
+  if (e.t.length && !(e.end > e.t[e.t.length - 1])) errs.push(`${label}: end (${e.end}) is not after the last mark (${e.t[e.t.length - 1]}).`);
+  // listen-build spreads close starts (spreadTimes): two words must not light at once.
+  for (let i = 1; minGap && i < e.t.length; i++) {
+    const d = e.t[i] - e.t[i - 1];
+    if (d < minGap) { errs.push(`${label}: words ${i - 1} and ${i} start ${Number(d.toFixed(3))} s apart (under ${minGap} s).`); break; }
+  }
+  return errs;
+}
 
 /** The 8 hex digits in a recording's name (<stem>.<h8>.mp3), or null. */
 const nameHash = (file) => /\.([0-9a-f]{8})\.mp3$/.exec(file)?.[1] ?? null;
@@ -46,15 +68,9 @@ export function checkListen({ manifest, units = [], segmentsOf, pauseAfter, sect
       if (hasLines(sectionsOf?.(n)) && !manifest.en?.[n]) errs.push(`${Who(n)} has no English recording. Run \`npm run audio -- --en ${n}\`.`);
     }
   }
-  // n and t match the unit's count of characters or words, t starts at 0 or later and increases, end is after the last mark.
-  const checkEntry = (label, n, e, count, unit) => {
-    if (e.t.length !== e.n) errs.push(`${label}: t has ${e.t.length} times, but n is ${e.n}.`);
-    else if (e.n !== count) errs.push(`${label}: n is ${e.n} and t has ${e.t.length} times, but the text has ${count} ${unit}.`);
-    if (e.t.length && !(e.t[0] >= 0)) errs.push(`${label}: the first time (${e.t[0]}) is before 0.`);
-    for (let i = 1; i < e.t.length; i++) {
-      if (!(e.t[i] > e.t[i - 1])) { errs.push(`${label}: t does not increase at mark ${i}.`); break; }
-    }
-    if (e.t.length && !(e.end > e.t[e.t.length - 1])) errs.push(`${label}: end (${e.end}) is not after the last mark (${e.t[e.t.length - 1]}).`);
+  // The timing rules (timingErrors), then the files.
+  const checkEntry = (label, n, e, count, unit, minGap) => {
+    errs.push(...timingErrors(label, e, count, unit, { minGap }));
     checkFiles(n, e);
   };
   // seq: the hash of what was recorded, which the page compares with its own cells before it lights them.
@@ -89,12 +105,7 @@ export function checkListen({ manifest, units = [], segmentsOf, pauseAfter, sect
     if (e.src !== enSourceHash(source)) {
       errs.push(`${label} changed after the recording. Run \`npm run audio -- --en ${n}\`, or \`npm run audio -- --en --drop ${n}\`.`);
     } else checkSeq(label, e, source.words, 'words', `--en ${n}`);
-    checkEntry(label, n, e, source.count, 'words');
-    // listen-build spreads close starts (spreadTimes): two words must not light at once.
-    for (let i = 1; i < e.t.length; i++) {
-      const d = e.t[i] - e.t[i - 1];
-      if (d < MIN_EN_GAP) { errs.push(`${label}: words ${i - 1} and ${i} start ${Number(d.toFixed(3))} s apart (under ${MIN_EN_GAP} s).`); break; }
-    }
+    checkEntry(label, n, e, source.count, 'words', MIN_EN_GAP);
   }
   for (const f of mp3s) if (!named.has(f)) errs.push(`${outDir}/${f} is not named by any entry in ${manifestName}.`);
   return errs;

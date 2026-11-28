@@ -12,6 +12,7 @@ import { passageChars, seqHash } from '../../app/js/core/markup.js';
 import { SETTINGS, resolveReading, needsDecision, buildSsml, sourceHash, validateReadings, validateGlobalReadings, forcedReadings } from './listen-ssml.mjs';
 import { SETTINGS_EN, enSource, enSourceHash, hasLines, romanizedCandidates } from './listen-en.mjs';
 import { alignWords, recognize } from './align.mjs';
+import { timingErrors, MIN_EN_GAP } from './listen-check.mjs';
 
 const ENDPOINT = 'https://texttospeech.googleapis.com/v1beta1/text:synthesize';
 const ENDPOINT_EN = 'https://texttospeech.googleapis.com/v1/text:synthesize';
@@ -203,6 +204,7 @@ function zhLanguage(cfg, ctx, noForce = false) {
     validate: (n) => (noForce ? [] : [...ctx.globalErrs, ...validateReadings(n, cfg.segmentsOf(n), ctx.readings, ctx.lex, { who: cfg.who(n) })]),
     /** The places of unit n that need a reading decision and have none. */
     undecided: (n) => passageChars(cfg.segmentsOf(n)).filter((c) => needsDecision(c.ch, ctx.lex, ctx.readings) && resolveReading(n, c, ctx.readings) == null).length,
+    minGap: 0, // the check has no gap rule for marks: the voice times each character itself
     measure: (parts) => ({
       chars: parts.reduce((s, p) => s + billable(p.ssml), 0),
       seconds: parts.reduce((s, p) => s + p.count * ZH_SECONDS_PER_CHAR + pauseSeconds(p.ssml), 0),
@@ -304,6 +306,7 @@ export function enLanguage(cfg, ipa = readJson(cfg.ipa)) {
       if (!hasLines(sections)) return [`${cfg.who(n)}: no English rendering`];
       return romanizedCandidates([sections.flatMap((s) => s ?? [])], ipa).map((w) => `${cfg.who(n)}: "${w}" looks romanized; add it to ${table}`);
     },
+    minGap: MIN_EN_GAP,
     /** Google bills the markup and each custom pronunciation's phrase and IPA. */
     measure: (built) => ({
       chars: [...built.markup].length + built.pronunciations.reduce((s, p) => s + [...p.phrase].length + [...p.pronunciation].length, 0),
@@ -403,6 +406,9 @@ async function record(n, lang, { cfg, paths, api, out, stored }) {
   }
 
   const { t, end, rate, pcm } = await lang.speak(built, lang, who, api);
+  // The rules of check-audio, before anything is written: a take it would refuse never replaces a good one.
+  const bad = timingErrors(who, { n: t.length, t, end }, lang.seq(n, built).length, lang.unit, { minGap: lang.minGap });
+  if (bad.length) throw new Error(`${bad.join('\n')}\n${who}: nothing written; the recording before it stays`);
 
   if (out) { encodeMp3(api.ffmpeg, pcm, rate, out); console.log(`${who}: wrote ${out} (${end} s)`); return null; }
   mkdirSync(paths.out, { recursive: true });
