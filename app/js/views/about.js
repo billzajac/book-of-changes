@@ -2,6 +2,7 @@
 import { h } from '../core/ui.js';
 import { getTranslators } from '../text/data.js';
 import { openTranslator } from './hexagram.js';
+import { castingWalkthrough } from './how.js';
 
 const ext = (text, href) => h('a', { href, text, target: '_blank', rel: 'noopener noreferrer' });
 
@@ -19,6 +20,8 @@ export async function aboutView(sectionId) {
   const root = h('article', { class: 'about' },
     h('h1', { text: 'About this translation' }),
     h('p', { class: 'lede', text: 'The Book of Changes is a book of moments. Each hexagram names a time, a configuration of forces already turning into the next. This rendering tries to keep it that way.' }),
+    h('section', {}, ...castingWalkthrough('h2'),
+      h('p', {}, h('a', { href: '#/how', text: 'Read the full casting instructions and odds' }))),
     h('section', {}, h('h2', { text: 'The frame we leave out' }),
       h('p', { text: 'Most English versions were made inside a frame that is not in the Chinese: a moral contest of good and evil, a soul that stands apart from the world and is judged, a fate that is fixed, a God who rewards. Legge was a Victorian missionary and a careful scholar. Wilhelm wove the book into Song-dynasty moral philosophy, and Jung read it as a mirror of the psyche. Each frame sees something real. Each also adds words that the Chinese does not have.' }),
       h('p', { text: 'Here, the person and the situation are one field. The lines often have no subject, so we add none. Firm and open lines are not ranked. The words for “in accord” and “out of accord” say whether an act moves with the time. Where English forces a choice, a note says so.' })),

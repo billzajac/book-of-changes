@@ -21,11 +21,17 @@ function oddsChart() {
   return svg;
 }
 
-export function howView() {
-  return h('article', { class: 'how' },
-    h('h1', { text: 'How a cast works' }),
+export function castingWalkthrough(headingTag) {
+  return [
+    h(headingTag, { text: 'How a cast works' }),
     h('p', { class: 'intro', text: 'Follow a worked example with yarrow stalks or three coins. These practice casts stay out of your journal.' }),
     howDemo(),
+  ];
+}
+
+export function howView() {
+  return h('article', { class: 'how' },
+    ...castingWalkthrough('h1'),
     h('section', {}, h('h2', { text: 'Fifty stalks, one set aside' }),
       h('p', {}, 'The method comes from the Great Commentary (繫辭上, ch. 9): ', h('span', { lang: 'zh-Hant', text: '大衍之數五十，其用四十有九' }), ', “the great expansion numbers fifty; forty-nine are used.” One stalk is laid aside before the cast and never counted. The app shows it at the edge of the field.'),
       h('ol', {},

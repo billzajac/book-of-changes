@@ -23,22 +23,22 @@ export function walkthroughPlayback({ render, connected, schedule = setTimeout, 
     timer = null;
   }
 
-  function queue() {
+  function queue(delay) {
     const turn = ++version;
     timer = schedule(() => {
       if (turn !== version) return;
       timer = null;
       if (!connected()) return;
       index++;
-      if (!last()) queue();
+      if (!last()) queue(2500);
       show();
-    }, 2500);
+    }, delay);
   }
 
   return {
     play() {
       if (timer !== null || last()) return;
-      queue();
+      queue(1000);
       show();
     },
     pause() { stop(); show(); },
