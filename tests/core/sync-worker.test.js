@@ -20,8 +20,9 @@ const handleApi = makeSyncApi(CFG);
 function stubLib() {
   const calls = { regOpts: [], authOpts: [], regVerify: [], authVerify: [] };
   let n = 0;
-  return {
+  const stub = {
     calls,
+    nextCounter: 0, // the signature counter the next login reports (many passkeys always send 0)
     generateRegistrationOptions: async (o) => { calls.regOpts.push(o); return { challenge: `reg-${++n}`, rp: { id: o.rpID } }; },
     generateAuthenticationOptions: async (o) => { calls.authOpts.push(o); return { challenge: `auth-${++n}` }; },
     verifyRegistrationResponse: async (o) => {
@@ -32,9 +33,10 @@ function stubLib() {
     verifyAuthenticationResponse: async (o) => {
       calls.authVerify.push(o);
       if (!o.response?.ok || o.response.challenge !== o.expectedChallenge) throw new Error('bad');
-      return { verified: true, authenticationInfo: { newCounter: 0 } };
+      return { verified: true, authenticationInfo: { newCounter: stub.nextCounter } };
     },
   };
+  return stub;
 }
 
 function setup({ origin: site = ORIGIN, ...over } = {}) {
@@ -54,7 +56,7 @@ function setup({ origin: site = ORIGIN, ...over } = {}) {
   const signUp = async (credId = 'cred-1') => {
     const o = await call('POST', '/api/auth/register/options', {});
     const v = await call('POST', '/api/auth/register/verify', { challengeId: o.body.challengeId, response: { id: credId, ok: true, challenge: o.body.options.challenge } });
-    return { res: v, token: tokenOf(v) };
+    return { res: v, token: tokenOf(v), id: v.body?.account?.id };
   };
   return { env, lib, call, signUp, tokenOf, setNow: (t) => { now = t; } };
 }
@@ -421,4 +423,29 @@ test('with a journal, the core Worker sends the sync paths to the sync API', asy
   assert.deepEqual([nope.status, nope.headers.get('cache-control')], [404, 'no-store']);
   assert.equal((await w.fetch(new Request(`${ORIGIN}/api/e`), env)).status, 405);
   assert.equal(await (await w.fetch(new Request(`${ORIGIN}/h/1`), env)).text(), 'asset');
+});
+
+test('a login whose counter does not move past the stored one starts no session; counter-0 passkeys still sign in', async () => {
+  const { call, signUp, lib, env, tokenOf } = setup();
+  const { id } = await signUp('cred-c');
+  // The stub does not check counters, as if each login had read the stored counter before the other wrote it.
+  const login = async (counter) => {
+    lib.nextCounter = counter;
+    const o = await call('POST', '/api/auth/login/options', {});
+    return call('POST', '/api/auth/login/verify', { challengeId: o.body.challengeId, response: { id: 'cred-c', ok: true, challenge: o.body.options.challenge, response: { userHandle: id } } });
+  };
+  const sessions = () => env.SYNC_DB.raw.prepare('SELECT COUNT(*) AS n FROM sessions').get().n;
+  const stored = () => env.SYNC_DB.raw.prepare('SELECT counter FROM credentials').get().counter;
+  for (let i = 0; i < 2; i++) assert.equal((await login(0)).status, 200, 'a passkey that always sends 0');
+  assert.equal((await login(7)).status, 200);
+  assert.equal(stored(), 7);
+  const before = sessions();
+  for (const c of [6, 7, 0]) {
+    const r = await login(c);
+    assert.deepEqual([r.status, r.body, tokenOf(r)], [400, { error: 'verify' }, undefined], `counter ${c} after 7`);
+  }
+  assert.equal(sessions(), before, 'no session for a counter that did not advance');
+  assert.equal(stored(), 7);
+  assert.equal((await login(8)).status, 200);
+  assert.equal(stored(), 8);
 });

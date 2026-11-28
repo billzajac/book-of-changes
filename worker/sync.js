@@ -215,7 +215,13 @@ export function makeSyncApi({ journal, rpName, accountLabel, cookie: cookieName,
       if (!r.verified) return err(400, 'verify');
       newCounter = r.authenticationInfo.newCounter;
     } catch { return err(400, 'verify'); }
-    await db.prepare('UPDATE credentials SET counter = ? WHERE id = ? AND counter <= ?').bind(newCounter || 0, cred.id, newCounter || 0).run();
+    // A counter must move up. Two logins can check against the same stored counter; only the one that still
+    // raises it here gets a session. A passkey that always sends 0 (many do) has nothing to raise.
+    const next = newCounter || 0;
+    if (next > 0 || cred.counter > 0) {
+      const res = await db.prepare('UPDATE credentials SET counter = ? WHERE id = ? AND counter < ?').bind(next, cred.id, next).run();
+      if (res.meta?.changes !== 1) return err(400, 'verify');
+    }
     const session = await startSession(db, cred.user_id, now);
     return json({ account: { id: cred.user_id, label: cred.label } }, 200, { 'set-cookie': session });
   }
