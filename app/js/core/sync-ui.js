@@ -114,7 +114,10 @@ export function makeSyncUi({ syncer }) {
 
     if (!r) {
       if (!available()) {
-        return fill(box, h('p', { class: 'muted small', text: 'Passkeys are not available in this browser, so sync is off here. Export keeps a full copy.' }), moreBox(...more));
+        return fill(box,
+          h('h2', { text: 'Sync' }),
+          h('p', { class: 'muted small', text: 'Passkeys are not available in this browser, so sync is off here. Export keeps a full copy.' }),
+          moreBox(...more));
       }
       const { row, msg, note } = passkeyFlow(box, render);
       return fill(box,
@@ -133,32 +136,37 @@ export function makeSyncUi({ syncer }) {
       toast(clearLocal ? 'Signed out. The journal is on the server, not in this browser.' : 'Signed out. The journal stays in this browser.');
       render();
     };
-    const signOutAsk = () => fill(area, h('div', { class: 'confirm', role: 'alertdialog', 'aria-label': 'Sign out' },
-      h('span', { text: 'Sign out of sync on this browser. Keep the journal here too?' }),
-      h('button', { class: 'btn', type: 'button', text: 'Keep it here', onclick: () => out(false) }),
-      h('button', { class: 'btn danger', type: 'button', text: 'Remove it from this browser', onclick: () => out(true) }),
-      h('span', { class: 'muted small', text: 'Removing also deletes unsaved drafts here.' }),
-      h('button', { class: 'btn quiet', type: 'button', text: 'Cancel', onclick: () => fill(area) })));
-    const deleteAsk = () => fill(area, h('div', { class: 'confirm', role: 'alertdialog', 'aria-label': 'Delete synced copy' },
-      h('span', { text: 'Delete the synced copy from the server? This browser keeps its journal. Your other devices stop syncing.' }),
-      h('button', { class: 'btn danger', type: 'button', text: 'Delete synced copy', onclick: async () => {
-        try {
-          await syncer.deleteAccount();
-          track('sync-delete');
-          toast(`Deleted. You can also remove the passkey “${r.label}” from your passwords app.`, { ms: 8000 });
-          render();
-        } catch (e) { toast(e.message, { warn: true }); render(); }
-      } }),
-      h('button', { class: 'btn quiet', type: 'button', text: 'Cancel', onclick: () => fill(area) })));
+    // A confirm box in `area`: focus goes to its first button, and Cancel gives it back to the button that opened it.
+    const ask = (opener, label, text, buttons, after = []) => {
+      const cancel = h('button', { class: 'btn quiet', type: 'button', text: 'Cancel', onclick: () => { fill(area); opener.focus(); } });
+      fill(area, h('div', { class: 'confirm', role: 'alertdialog', 'aria-label': label }, h('span', { text }), ...buttons, ...after, cancel));
+      buttons[0].focus();
+    };
+    const signOutBtn = h('button', { class: 'btn', type: 'button', text: 'Sign out', onclick: () => ask(signOutBtn, 'Sign out',
+      'Sign out of sync on this browser. Keep the journal here too?', [
+        h('button', { class: 'btn', type: 'button', text: 'Keep it here', onclick: () => out(false) }),
+        h('button', { class: 'btn danger', type: 'button', text: 'Remove it from this browser', onclick: () => out(true) }),
+      ], [h('span', { class: 'muted small', text: 'Removing also deletes unsaved drafts here.' })]) });
+    const deleteBtn = h('button', { class: 'btn quiet', type: 'button', text: 'Delete synced copy', onclick: () => ask(deleteBtn, 'Delete synced copy',
+      'Delete the synced copy from the server? This browser keeps its journal. Your other devices stop syncing.', [
+        h('button', { class: 'btn danger', type: 'button', text: 'Delete synced copy', onclick: async () => {
+          try {
+            await syncer.deleteAccount();
+            track('sync-delete');
+            toast(`Deleted. You can also remove the passkey “${r.label}” from your passwords app.`, { ms: 8000 });
+            render();
+          } catch (e) { toast(e.message, { warn: true }); render(); }
+        } }),
+      ]) });
     return fill(box,
       h('h2', { text: 'Sync' }),
       status,
-      h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', text: 'Sign out', onclick: signOutAsk })),
+      h('div', { class: 'row' }, signOutBtn),
       area,
       moreBox(
         h('button', { class: 'btn', type: 'button', text: 'Sync now', onclick: async () => { await syncer.syncNow(); refresh(); } }),
         ...more,
-        h('button', { class: 'btn quiet', type: 'button', text: 'Delete synced copy', onclick: deleteAsk })));
+        deleteBtn));
   }
 
   /**
@@ -180,7 +188,7 @@ export function makeSyncUi({ syncer }) {
 }
 
 /**
- * The journal that "Use only this account's journal" kept aside on this device, or null.
+ * The journal that "Use only this account's journal" kept aside on this device, or null (also when it is empty).
  * restore() merges it into the current journal and saves (state.persist()); only then is the copy removed.
  * @param {{ journal: object, state: { journal: object, persist(): boolean }, storage?: Storage }} o
  * @returns {{ entries: number, draws: number, restore(): boolean } | null}
@@ -189,6 +197,7 @@ export function keptJournal({ journal, state, storage = globalThis.localStorage 
   let snap;
   try { snap = journal.validate(JSON.parse(storage.getItem(journal.SNAPSHOT_KEY) || 'null')); } catch { return null; }
   if (!snap.ok) return null;
+  if (!snap.journal.entries.length && !snap.journal.draws.length) return null; // an empty journal: nothing to restore
   return {
     entries: snap.journal.entries.length,
     draws: snap.journal.draws.length,
