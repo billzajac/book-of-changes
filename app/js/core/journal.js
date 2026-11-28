@@ -111,6 +111,18 @@ export function makeJournal({ app, isUnit, sanitizeDraw = null }) {
     return e;
   }
 
+  /**
+   * Undo a remove() of a draw. A draw has no edit time to beat its tombstone, so it comes back under a new id
+   * (the old id stays removed everywhere) at its old place in time.
+   */
+  function putBackDraw(j, draw, now = new Date().toISOString()) {
+    const { id, at, ...detail } = draw;
+    const d = recordDraw(j, detail, now);
+    d.at = at;
+    j.draws.sort(byTime('at'));
+    return d;
+  }
+
   /** A draw record; `detail` is whatever the text pack's draw produced (lines, values, method…). */
   function recordDraw(j, { unit, ...detail }, now = new Date().toISOString()) {
     const d = { id: uuid(), at: now, unit, ...detail };
@@ -172,7 +184,7 @@ export function makeJournal({ app, isUnit, sanitizeDraw = null }) {
   const loadDraft = (n, storage = ls()) => { try { return storage.getItem(DRAFT(n)) || ''; } catch { return ''; } };
 
   return {
-    KEY, SNAPSHOT_KEY, empty, validate, load, save, addEntry, updateEntry, remove, putBack, recordDraw, merge,
+    KEY, SNAPSHOT_KEY, empty, validate, load, save, addEntry, updateEntry, remove, putBack, putBackDraw, recordDraw, merge,
     syncCore, sameCore, snapshot, wipeLocal, toExport, exportFilename, saveDraft, loadDraft,
   };
 }

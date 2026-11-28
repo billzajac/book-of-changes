@@ -38,3 +38,20 @@ test('merge is order-independent', () => {
   J.addEntry(b, { unit: 6, text: 'b' }, '2026-11-27T10:00:01.000Z');
   assert.deepEqual(J.merge(a, b).entries.map((x) => x.text), J.merge(b, a).entries.map((x) => x.text));
 });
+
+test('a removed draw comes back on undo under a new id, and a copy with the tombstone does not remove it again', () => {
+  const a = J.empty();
+  J.recordDraw(a, { unit: 2, method: 'coins' }, '2026-11-27T09:00:00.000Z');
+  const d = J.recordDraw(a, { unit: 14, values: [9, 7, 9, 7, 8, 7], method: 'yarrow' }, '2026-11-27T10:00:00.000Z');
+  J.recordDraw(a, { unit: 3, method: 'coins' }, '2026-11-27T11:00:00.000Z');
+  const copy = { ...d };
+  J.remove(a, d.id, '2026-11-27T12:00:00.000Z');
+  const server = JSON.parse(JSON.stringify(a)); // holds the tombstone
+  const back = J.putBackDraw(a, copy);
+  assert.notEqual(back.id, d.id);
+  assert.deepEqual(a.draws.map((x) => x.unit), [2, 14, 3]); // at its old place
+  assert.deepEqual(back.values, d.values);
+  const m = J.merge(a, server);
+  assert.deepEqual(m.draws.map((x) => x.id), a.draws.map((x) => x.id));
+  assert.ok(!m.draws.some((x) => x.id === d.id));
+});

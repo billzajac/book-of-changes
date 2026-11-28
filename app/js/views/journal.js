@@ -44,7 +44,8 @@ export async function journalView() {
       j.draws.length ? h('div', { class: 'casts' }, h('h2', { text: 'Casts' }), h('ul', {}, [...j.draws].reverse().map((d) => h('li', {},
         h('a', { href: `#/h/${d.unit}?d=${d.id}` }, d.values ? castFigure(d.values, { size: 22 }) : hexFigure(d.unit, { size: 22 }),
           h('span', { lang: 'zh-Hant', text: `${d.unit} ${text[d.unit - 1].name}${d.relating ? ` → ${d.relating} ${text[d.relating - 1].name}` : ''}` }),
-          h('span', { class: 'muted small', text: fmtDate(d.at) })))))) : null);
+          h('span', { class: 'muted small', text: fmtDate(d.at) })),
+        h('button', { class: 'link-btn small', type: 'button', text: 'Remove', 'aria-label': `Remove the cast of ${fmtDate(d.at)}`, onclick: () => removeDraw(d.id, render) }))))) : null);
   };
   render();
   syncUi.onSyncNews(root, render, { onlyWhenChanged: true }); // a status-only sync must not close an open confirm box
@@ -72,6 +73,19 @@ function removeEntry(id, render) {
   // Undo: put the entry back stamped after its tombstone, so it also wins on a device whose clock is behind.
   toast('Entry removed.', { action: 'Undo', onAction: () => {
     journalStore.putBack(state.journal, copy);
+    state.persist(); render();
+  }, ms: 6000 });
+}
+
+function removeDraw(id, render) {
+  const draw = state.journal.draws.find((d) => d.id === id);
+  if (!draw) return;
+  const copy = { ...draw };
+  journalStore.remove(state.journal, id);
+  state.persist(); render();
+  // Undo: the old id keeps its tombstone, so the cast comes back under a new id (putBackDraw).
+  toast('Cast removed.', { action: 'Undo', onAction: () => {
+    journalStore.putBackDraw(state.journal, copy);
     state.persist(); render();
   }, ms: 6000 });
 }

@@ -71,6 +71,9 @@ h3 { font-size: 1.1rem; margin: 1.2rem 0 .4rem; }
 .recent h2 { font-size: 1.1rem; }
 .recent ul, .casts ul { list-style: none; padding: 0; margin: 0; }
 .recent li a, .casts li a { display: grid; grid-template-columns: auto 1fr auto; gap: .8rem; align-items: center; padding: .55rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
+.casts li { display: flex; align-items: center; gap: .6rem; border-bottom: 1px solid var(--rule); }
+.casts li a { flex: 1; min-width: 0; border-bottom: 0; }
+.casts li .link-btn { min-height: var(--tap); }
 
 .stage { display: grid; gap: .8rem; }
 .stage-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; align-items: center; }
