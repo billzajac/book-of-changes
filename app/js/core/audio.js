@@ -23,8 +23,13 @@ export function candidates(py) {
   return out;
 }
 
+// The names of the recordings (audio/index.json), loaded once. A failed load is forgotten, so a later say()
+// tries again (for example, back online); until then every reading uses the device voice.
 let indexP = null;
-const index = () => (indexP ||= fetch('audio/index.json').then((r) => r.json()).then((l) => new Set(l)).catch(() => new Set()));
+const index = () => (indexP ||= fetch('audio/index.json')
+  .then((r) => { if (!r.ok) throw new Error(`audio/index.json: ${r.status}`); return r.json(); })
+  .then((l) => new Set(l))
+  .catch(() => { indexP = null; return new Set(); }));
 
 let current = null;
 let generation = 0;

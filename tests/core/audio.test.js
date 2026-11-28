@@ -21,11 +21,13 @@ test('the sound event has its fixed in-page name', () => {
 
 // One sound at a time. A fresh module instance per test, because the index is cached per module.
 let n = 0;
+// audio/index.json as the site serves it.
+const list = (names) => new Response(JSON.stringify(names), { headers: { 'content-type': 'application/json' } });
 async function harness(fetchImpl, { playFails = false } = {}) {
   const saved = ['fetch', 'Audio', 'dispatchEvent', 'addEventListener', 'speechSynthesis', 'SpeechSynthesisUtterance']
     .map((k) => [k, Object.getOwnPropertyDescriptor(globalThis, k)]);
   const counts = { play: 0, pause: 0, sound: 0, speak: 0 };
-  globalThis.fetch = fetchImpl || (async () => ({ json: async () => ['dao4'] }));
+  globalThis.fetch = fetchImpl || (async () => list(['dao4']));
   globalThis.Audio = class {
     play() { counts.play++; return playFails ? Promise.reject(new Error('NotAllowedError')) : Promise.resolve(); }
     pause() { counts.pause++; }
@@ -65,7 +67,7 @@ test('stopSay pauses the current sound', async () => {
 test('stopSay while the index is loading cancels that say', async () => {
   let release;
   const pending = new Promise((r) => { release = r; });
-  const { mod, counts, restore } = await harness(() => pending.then(() => ({ json: async () => ['dao4'] })));
+  const { mod, counts, restore } = await harness(() => pending.then(() => list(['dao4'])));
   try {
     const p = mod.say('dào', '道');
     mod.stopSay();
@@ -85,10 +87,30 @@ test('a failed play falls back to speech and announces app:sound only once', asy
 });
 
 test('a reading with no recording uses the device voice', async () => {
-  const { mod, counts, restore } = await harness(async () => ({ json: async () => ['dao4'] }));
+  const { mod, counts, restore } = await harness(async () => list(['dao4']));
   try {
     assert.equal(await mod.say('lǜ', '律'), true);
     assert.deepEqual([counts.play, counts.speak, counts.sound], [0, 1, 1]);
+  } finally { restore(); }
+});
+
+test('a failed load of the recording list is tried again on the next say', async () => {
+  let loads = 0;
+  const { mod, counts, restore } = await harness(async () => {
+    loads++;
+    if (loads === 1) throw new TypeError('Failed to fetch'); // offline
+    if (loads === 2) return new Response('[]', { status: 503 }); // an error answer, even one that reads as a list
+    return list(['dao4']);
+  });
+  try {
+    assert.equal(await mod.say('dào', '道'), true);
+    assert.deepEqual([counts.play, counts.speak], [0, 1], 'offline: the device voice');
+    assert.equal(await mod.say('dào', '道'), true);
+    assert.deepEqual([counts.play, counts.speak], [0, 2], 'a server error: the device voice again');
+    assert.equal(await mod.say('dào', '道'), true);
+    assert.deepEqual([counts.play, counts.speak], [1, 2], 'the list loads: the recording plays');
+    await mod.say('dào', '道');
+    assert.equal(loads, 3, 'a list that loaded is kept');
   } finally { restore(); }
 });
 
