@@ -101,7 +101,10 @@ Run `npm test` and `npm run check` before you say a change is done. Run
   `app/js/core/search.js` (BERT WordPiece + mean of 4-bit static token vectors
   from `app/model/`, copied byte for byte from the Tao app: Model2Vec
   potion-retrieval-32M, MIT) plus a keyword bonus. A query of Han characters
-  only scores on exact matches. A query equal to a document's whole title or
+  only scores on exact matches. A result with no query word in it (meaning
+  only) shows only when the query has a word the model knows whole
+  (`knowsAWord`; a made-up word splits into pieces) and scores 0.2
+  (`MEANING_FLOOR` in `core/search-view.js`) or more. A query equal to a document's whole title or
   one of its `names` (a hexagram's Chinese or English name; a translator's
   name or surname) ranks that document first. `scripts/build-search.mjs` (part of
   `npm run build`) lists every hexagram, line, note, reflection, question,
