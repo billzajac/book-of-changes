@@ -153,11 +153,14 @@ async function pruneListen() {
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     // All or nothing: a failed install keeps the old worker and its complete cache; the browser retries later.
+    // A release that changes only a lazy version keeps the shell's name, so CACHE can be the cache the running
+    // worker serves: delete it on failure only when this install made it (addAll changes nothing when it fails).
+    const existed = await caches.has(CACHE);
     const cache = await caches.open(CACHE);
     try {
       await cache.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })));
     } catch (e) {
-      await caches.delete(CACHE);
+      if (!existed) await caches.delete(CACHE);
       const clients = await self.clients.matchAll({ includeUncontrolled: true });
       for (const c of clients) c.postMessage('incomplete');
       throw e;
