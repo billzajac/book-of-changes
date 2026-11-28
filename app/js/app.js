@@ -79,7 +79,9 @@ addEventListener('storage', (e) => { if (e.key === journalStore.KEY) state.journ
 
 const safeDecode = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
 
-startRouter([
+// The routes: [pattern, view, nav key]. Analytics sends the route of a matching fragment (never its query),
+// and "unknown" for any other fragment, so no path part takes free text.
+const ROUTES = [
   [/^#?\/?$/, () => castView(), 'cast'],
   // ?d= a cast from the journal; ?l= a line to scroll to (a search result).
   [/^#\/h\/(\d{1,2})(?:\?(?:d=([\w-]+)|l=([1-7])))?$/, (m) => hexagramView(Number(m[1]), m[2], m[3] ? Number(m[3]) : null), null],
@@ -89,9 +91,10 @@ startRouter([
   [/^#\/journal$/, () => journalView(), 'journal'],
   [/^#\/about(?:\?s=([\w-]+))?$/, (m) => aboutView(m[1]), 'about'],
   [/^#\/how$/, () => howView(), 'about'],
-]);
-trackView(location.hash);
-addEventListener('hashchange', () => trackView(location.hash));
+];
+startRouter(ROUTES);
+trackView(location.hash, ROUTES);
+addEventListener('hashchange', () => trackView(location.hash, ROUTES));
 
 if (passkeysAvailable() || syncer.record()) {
   syncer.check();

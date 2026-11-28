@@ -65,9 +65,18 @@ function send(ev, detail) {
   try { cfg.transport(body); } catch { /* never break the app for analytics */ }
 }
 
-/** Call on every route change with location.hash; a view is sent only when the route changes. */
-export function trackView(hash) {
-  const next = routeOf(hash);
+/** The path sent for a fragment that matches none of the pack's routes: its text may be anything. */
+export const UNKNOWN_ROUTE = 'unknown';
+
+/**
+ * Call on every route change with location.hash and the router's routes ([pattern, …] entries or patterns).
+ * The path is the route without its query, or UNKNOWN_ROUTE when no route matches. A route pattern must not
+ * take free text into the path part (the query is always dropped). A view is sent only when the path changes.
+ */
+export function trackView(hash, routes = []) {
+  const h = String(hash || '#/'); // as the router reads it
+  const known = routes.some((r) => (r instanceof RegExp ? r : r[0]).test(h));
+  const next = known ? routeOf(h) : UNKNOWN_ROUTE;
   if (next === path) return;
   prev = path;
   path = next;

@@ -3,6 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { configureTrack, isOff, routeOf, trackView, track } from '../../app/js/core/track.js';
 
+// Routes in the router's shape ([pattern, view, nav]); trackView reads the patterns only.
+const ROUTES = [[/^#?\/?$/], [/^#\/h\/(\d{1,2})(?:\?(?:d=([\w-]+)|l=([1-7])))?$/], [/^#\/search(?:\?q=([^&]*))?$/], [/^#\/journal$/]];
 const mem = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), keys: () => [...m.keys()] }; };
 function setup(env = { protocol: 'https:' }) {
   const sent = [];
@@ -19,7 +21,7 @@ test('nothing is sent before configureTrack', async () => {
   globalThis.location = { protocol: 'https:' }; // as on the live site, so only the missing configuration can stop it
   try {
     track('cast', 'a 14');
-    trackView('#/h/1');
+    trackView('#/h/1', ROUTES);
     await new Promise((r) => setTimeout(r, 0));
   } finally { globalThis.fetch = realFetch; delete globalThis.location; }
   assert.deepEqual(calls, []);
@@ -44,9 +46,9 @@ test('isOff: GPC, DNT, or a page that is not https', () => {
 
 test('a view is sent once per route, with the route before it', () => {
   const t = setup();
-  trackView('#/h/1');
-  trackView('#/h/1?d=x');
-  trackView('#/journal');
+  trackView('#/h/1', ROUTES);
+  trackView('#/h/1?d=x', ROUTES);
+  trackView('#/journal', ROUTES);
   const b = t.bodies();
   assert.equal(b.length, 2);
   assert.deepEqual(b.map((e) => [e.ev, e.path, e.prev]), [['view', '/h/1', null], ['view', '/journal', '/h/1']]);
@@ -56,14 +58,14 @@ test('a view is sent once per route, with the route before it', () => {
 
 test('a search route reaches analytics without its query', () => {
   const t = setup();
-  trackView('#/search?q=grief%20and%20loss');
+  trackView('#/search?q=grief%20and%20loss', ROUTES);
   assert.equal(t.bodies()[0].path, '/search');
   assert.ok(!t.sent[0].includes('grief'));
 });
 
 test('the body has the seven fields only, and detail is cut to 64', () => {
   const t = setup({ protocol: 'https:', standalone: true });
-  trackView('#/');
+  trackView('#/', ROUTES);
   track('cast', 'x'.repeat(100));
   track('journal-save', 14);
   track('journal-export');
@@ -96,15 +98,32 @@ test('a storage or transport that throws never breaks the page', () => {
   track('cast', 'a 1');
   assert.deepEqual([JSON.parse(sent[0]).vid, JSON.parse(sent[0]).sid], [null, null]);
   configureTrack({ app: 'test', env: { protocol: 'https:' }, transport: () => { throw new Error('offline'); }, local: mem(), session: mem() });
-  assert.doesNotThrow(() => { trackView('#/journal'); track('cast', 'a 1'); });
+  assert.doesNotThrow(() => { trackView('#/journal', ROUTES); track('cast', 'a 1'); });
 });
 
 test('nothing is sent when the browser asks not to be tracked', () => {
   for (const env of [{ dnt: '1', protocol: 'https:' }, { gpc: true, protocol: 'https:' }, { protocol: 'http:' }]) {
     const t = setup(env);
-    trackView('#/h/2');
+    trackView('#/h/2', ROUTES);
     track('cast', 'a 2');
     assert.deepEqual(t.sent, [], JSON.stringify(env));
     assert.deepEqual([t.local.keys(), t.session.keys()], [[], []], 'no id is stored either');
   }
+});
+
+test('a fragment that matches no route reaches analytics as "unknown", never as its text', () => {
+  const t = setup();
+  trackView('#/h/1', ROUTES);
+  trackView('#/search/private-words', ROUTES); // a malformed deep link: the router shows its not-found page
+  trackView('#/journal', ROUTES);
+  assert.deepEqual(t.bodies().map((e) => [e.path, e.prev]), [['/h/1', null], ['unknown', '/h/1'], ['/journal', 'unknown']]);
+  assert.ok(!t.sent.join('').includes('private'));
+  trackView('', ROUTES); // no fragment: the start page, as the router reads it
+  assert.equal(t.bodies().at(-1).path, '/');
+});
+
+test('without the pack\'s routes every view is "unknown"', () => {
+  const t = setup();
+  trackView('#/h/1');
+  assert.deepEqual(t.bodies().map((e) => e.path), ['unknown']);
 });
