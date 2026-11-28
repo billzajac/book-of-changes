@@ -5,7 +5,7 @@
 @font-face { font-family: "Brush TC"; src: url("../fonts/wenkaitc.woff2") format("woff2"); font-display: swap; }
 
 :root {
-  --paper: #eef0ec; --paper-2: #e2e6df; --ink: #17202b; --ink-2: #3c4856; --ink-3: #66707b; --rule: #c3cac2;
+  --paper: #eef0ec; --paper-2: #e2e6df; --ink: #17202b; --ink-2: #3c4856; --ink-3: #5b6570; --rule: #c3cac2;
   --seal: #b13c2b; --seal-ink: #fff7f1; --wash: rgba(177, 60, 43, .08);
   --indigo: #2d4a7a; --jade: #3f7a63; --bronze: #8b6a36; --bronze-2: #b48b4a;
   --shadow: 0 -8px 40px rgba(23, 32, 43, .2);
