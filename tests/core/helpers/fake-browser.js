@@ -1,6 +1,7 @@
 // A small stand-in for the browser, so a page built with core/ui.js runs in Node: a document of elements and
-// text nodes (attributes, listeners, focus), location.hash, history.replaceState, and timers that run only
-// when the test calls tick(ms). No layout, no CSS, no selectors. restore() puts the real globals back.
+// text nodes (attributes, classList, listeners, focus, replaceWith), location.hash, history.replaceState, and
+// timers that run only when the test calls tick(ms). No layout and no CSS; querySelector takes simple selectors
+// only (tag, .class, [attr], [attr="v"], comma lists). restore() puts the real globals back.
 
 class FakeNode {
   constructor() { this.parentNode = null; this.childNodes = []; }
@@ -30,6 +31,33 @@ class FakeNode {
     kids.splice(kids.indexOf(this), 1);
     this.parentNode = null;
   }
+  /** As in the DOM: a node with no parent does nothing. */
+  replaceWith(...nodes) {
+    const parent = this.parentNode;
+    if (!parent) return;
+    const list = nodes.map((n) => (typeof n === 'string' ? new FakeText(n) : n));
+    for (const n of list) n.remove();
+    parent.childNodes.splice(parent.childNodes.indexOf(this), 1, ...list);
+    for (const n of list) n.parentNode = parent;
+    this.parentNode = null;
+  }
+}
+
+/** True when el matches one of the simple selectors in a comma list: tag, .class, [attr], [attr="v"]. */
+function matches(el, selector) {
+  return selector.split(',').some((part) => {
+    const m = /^\s*([a-z][\w-]*)?((?:\.[\w-]+)*)((?:\[[\w-]+(?:="[^"]*")?\])*)\s*$/i.exec(part);
+    if (!m) throw new Error(`fake-browser: selector not supported: ${part}`);
+    const [, tag, classes, attrs] = m;
+    if (tag && el.tagName !== tag.toUpperCase()) return false;
+    const have = (el.getAttribute('class') || '').split(/\s+/);
+    if (classes.split('.').filter(Boolean).some((c) => !have.includes(c))) return false;
+    for (const [, k, v] of attrs.matchAll(/\[([\w-]+)(?:="([^"]*)")?\]/g)) {
+      const a = el.getAttribute(k);
+      if (a === null || (v !== undefined && a !== v)) return false;
+    }
+    return true;
+  });
 }
 
 class FakeText extends FakeNode {
@@ -50,6 +78,16 @@ class FakeElement extends FakeNode {
   setAttribute(k, v) { this.attributes.set(k, String(v)); }
   getAttribute(k) { return this.attributes.get(k) ?? null; }
   removeAttribute(k) { this.attributes.delete(k); }
+  get classList() {
+    const list = () => (this.getAttribute('class') || '').split(/\s+/).filter(Boolean);
+    return {
+      add: (...c) => this.setAttribute('class', [...new Set([...list(), ...c])].join(' ')),
+      remove: (...c) => this.setAttribute('class', list().filter((x) => !c.includes(x)).join(' ')),
+      contains: (c) => list().includes(c),
+    };
+  }
+  querySelectorAll(selector) { return elements(this).slice(1).filter((e) => matches(e, selector)); }
+  querySelector(selector) { return this.querySelectorAll(selector)[0] ?? null; }
   addEventListener(type, fn) { this.listeners.set(type, [...(this.listeners.get(type) ?? []), fn]); }
   removeEventListener(type, fn) { this.listeners.set(type, (this.listeners.get(type) ?? []).filter((f) => f !== fn)); }
   /** ev: a plain object with a type (and key, for a key event); preventDefault() is added. */
@@ -72,6 +110,7 @@ class FakeDocument extends FakeNode {
     this.append(this.body);
   }
   createElement(tag) { return new FakeElement(tag); }
+  getElementById(id) { return elements(this).find((e) => e.getAttribute('id') === id) ?? null; }
   createElementNS(ns, tag) { return new FakeElement(tag); }
   createTextNode(s) { return new FakeText(String(s)); }
 }

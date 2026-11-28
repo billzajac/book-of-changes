@@ -44,6 +44,7 @@ export const syncer = makeSyncer({
     state.journal = replace ? j : journalStore.merge(j, journalStore.load());
     const r = journalStore.save(state.journal);
     if (!r.ok) toast(`Could not save: ${r.error}. Export your journal now.`, { warn: true, ms: 8000 });
+    return r.ok; // false: "Delete synced copy" must not go on
   },
   snapshot: (j) => journalStore.snapshot(j),
   wipe: () => journalStore.wipeLocal(), // "Remove it from this browser" also removes the kept copy and unsent drafts

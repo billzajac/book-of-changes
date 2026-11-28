@@ -18,7 +18,10 @@ const reply = (status, body) => ({ ok: status >= 200 && status < 300, status, js
 /** A fake server that merges like the real one; `hold` lets a test hold a response. */
 function harness({ signedIn = true } = {}) {
   const storage = memStorage();
-  if (signedIn) storage.setItem(REC, JSON.stringify({ account: 'u1', label: 'L', at: null }));
+  if (signedIn) { // as adopt() leaves a signed-in browser
+    storage.setItem(REC, JSON.stringify({ account: 'u1', label: 'L', at: null }));
+    storage.setItem(LAST, 'u1');
+  }
   let server = J.empty();
   let journal = J.empty();
   const sent = [];
@@ -351,4 +354,119 @@ test('restore keeps the copy when the save fails; nothing kept means no restore'
   const broken = memStorage();
   broken.setItem('test.journal.snapshot', '{not json');
   assert.equal(keptJournal({ journal: J, state, storage: broken }), null);
+});
+
+// ---- "Delete synced copy": only after a final sync that worked, and only the account the page showed ----
+
+const FAILED_SYNCS = [
+  ['429 slow-down', () => reply(429, { error: 'slow-down' })],
+  ['409 busy', () => reply(409, { error: 'busy' })],
+  ['413 too-large', () => reply(413, { error: 'too-large' })],
+  ['offline', () => { throw new TypeError('Failed to fetch'); }],
+];
+for (const [what, answer] of FAILED_SYNCS) {
+  test(`delete stops when its final sync fails (${what}) and sends no DELETE`, async () => {
+    const h = harness();
+    const paths = [];
+    h.fetch = async (p) => { paths.push(p); return p === '/api/journal/sync' ? answer() : reply(200, { ok: true }); };
+    await assert.rejects(h.s.deleteAccount({ account: 'u1' }), /^Error: Could not sync first, so nothing was deleted\. Try again online, or Export first\.$/);
+    assert.deepEqual(paths, ['/api/journal/sync']);
+    assert.equal(JSON.parse(h.storage.getItem(REC)).account, 'u1', 'still signed in');
+  });
+}
+
+test('delete stops when this browser cannot save what the final sync brought down', async () => {
+  const h = harness();
+  const other = J.empty();
+  J.addEntry(other, { unit: 2, text: 'only on the server' }, T(2));
+  h.server = other;
+  const paths = [];
+  const s = makeSyncer({
+    app: 'test', journal: J, storage: h.storage, now: () => 1000,
+    fetch: async (p, i) => { paths.push(p); return h.fetch(p, i); },
+    getJournal: () => h.journal, setJournal: () => false, // storage full
+  });
+  await assert.rejects(s.deleteAccount({ account: 'u1' }), /Could not sync first, so nothing was deleted/);
+  assert.deepEqual(paths, ['/api/journal/sync']);
+});
+
+test('a network error on delete says the copy could not be deleted, not "Failed to fetch"', async () => {
+  const h = harness();
+  const inner = h.fetch;
+  h.fetch = async (p, i) => { if (p === '/api/account') throw new TypeError('Failed to fetch'); return inner(p, i); };
+  await assert.rejects(h.s.deleteAccount({ account: 'u1' }), (e) => /could not delete/.test(e.message) && !/Failed to fetch/.test(e.message));
+  assert.ok(h.storage.getItem(REC), 'still signed in');
+});
+
+test('delete names the account it deletes, and deletes nothing for an account this browser has left', async () => {
+  const h = harness();
+  const calls = [];
+  const inner = h.fetch;
+  h.fetch = async (p, i) => { calls.push([p, i.method, i.body === undefined ? undefined : JSON.parse(i.body)]); return inner(p, i); };
+  await h.s.deleteAccount({ account: 'u1' });
+  assert.deepEqual(calls.find(([p]) => p === '/api/account'), ['/api/account', 'DELETE', { account: 'u1' }]);
+
+  const g = harness();
+  g.storage.setItem(REC, JSON.stringify({ account: 'u2', label: 'B', at: null })); // another tab signed in to B
+  const seen = [];
+  g.fetch = async (p) => { seen.push(p); return reply(200, { ok: true }); };
+  await assert.rejects(g.s.deleteAccount({ account: 'u1' }), /changed in another tab, so nothing was deleted/);
+  assert.deepEqual(seen, [], 'no sync and no DELETE');
+  assert.equal(JSON.parse(g.storage.getItem(REC)).account, 'u2');
+});
+
+test('a 409 from the server on delete (its session is another account) deletes nothing and keeps the record', async () => {
+  const h = harness();
+  const inner = h.fetch;
+  h.fetch = async (p, i) => (p === '/api/account' ? reply(409, { error: 'account-changed' }) : inner(p, i));
+  await assert.rejects(h.s.deleteAccount({ account: 'u1' }), /changed in another tab, so nothing was deleted/);
+  assert.ok(h.storage.getItem(REC));
+});
+
+test('after "Delete synced copy", signing in to another account asks first and uploads nothing before the choice', async () => {
+  const h = harness();
+  J.addEntry(h.journal, { unit: 1, text: 'written while synced to A' }, T(1));
+  await h.s.deleteAccount({ account: 'u1' });
+  assert.deepEqual([h.storage.getItem(REC), h.journal.entries.length], [null, 1], 'signed out; the journal stays here');
+  const before = h.sent.length;
+  let uploadsBeforeChoice = null;
+  await h.s.adopt({ id: 'u2', label: 'B' }, { onSwitch: async () => { uploadsBeforeChoice = h.sent.length - before; return 'cancel'; } });
+  assert.equal(uploadsBeforeChoice, 0, 'the reader is asked, before any upload');
+  assert.equal(h.sent.length, before, 'Cancel: nothing went up to B');
+});
+
+// ---- Each sync belongs to the account it was sent for ----
+
+test('a sync answer for an account this browser has left is dropped; the next sync sends only the new account\'s journal', async () => {
+  const h = harness();
+  J.addEntry(h.journal, { unit: 1, text: 'A only' }, T(1));
+  let release;
+  h.hold(new Promise((r) => { release = r; }));
+  const run = h.s.syncNow();
+  await Promise.resolve();
+  // Meanwhile another tab signs out of A, into B, and keeps B's journal apart ("Use only this account's journal").
+  h.storage.setItem(REC, JSON.stringify({ account: 'u2', label: 'B', at: null }));
+  h.journal = J.empty();
+  h.hold(null);
+  release();
+  assert.equal(await run, false);
+  assert.equal(h.journal.entries.length, 0, 'nothing of A was merged into B');
+  assert.deepEqual(JSON.parse(h.storage.getItem(REC)), { account: 'u2', label: 'B', at: null }, 'B is not marked as synced by A\'s answer');
+  await h.s.syncNow();
+  assert.deepEqual(h.sent.map((b) => b.account), ['u1', 'u2'], 'each request names its account');
+  assert.equal(h.sent[1].journal.entries.length, 0, 'nothing of A goes up to B');
+});
+
+test('a 401 for an account this browser has left does not sign the new account out', async () => {
+  const h = harness();
+  let release;
+  const gate = new Promise((r) => { release = r; });
+  h.fetch = async () => { await gate; return reply(401, { error: 'signed-out' }); };
+  const run = h.s.syncNow();
+  await Promise.resolve();
+  h.storage.setItem(REC, JSON.stringify({ account: 'u2', label: 'B', at: null })); // another tab signed in to B
+  release();
+  await run;
+  assert.equal(JSON.parse(h.storage.getItem(REC)).account, 'u2');
+  assert.ok(!h.events.some((e) => e.signedOut), 'no "signed out" news');
 });

@@ -103,14 +103,21 @@ export function makeSyncUi({ syncer }) {
     const moreBox = (...items) => h('details', { class: 'more', open: moreOpen || null },
       h('summary', { text: 'More' }), h('div', { class: 'row' }, ...items.filter(Boolean)));
     const r = syncer.record();
-    const refresh = () => { box.replaceWith(syncSection(render, { more, moreOpen: !!box.querySelector('details.more')?.open })); };
+    const shown = r?.account ?? null; // the account this section shows: its confirm boxes act on it only
+    // Only while on the page: built off the page, the new section would take `more` out of the live one.
+    const refresh = () => { if (box.isConnected) box.replaceWith(syncSection(render, { more, moreOpen: !!box.querySelector('details.more')?.open })); };
+    const stop = () => { removeEventListener(SYNC_EVENT, onNews); removeEventListener('storage', onStorage); };
     const onNews = () => {
-      if (!box.isConnected) { removeEventListener(SYNC_EVENT, onNews); return; }
-      if (box.querySelector('.confirm')) return;
-      removeEventListener(SYNC_EVENT, onNews);
+      if (!box.isConnected) { stop(); return; }
+      // An open confirm waits for the reader, unless the account changed (here or in another tab): then its
+      // words and its action are about an account this browser has left.
+      if (box.querySelector('.confirm') && (syncer.record()?.account ?? null) === shown) return;
+      stop();
       refresh();
     };
+    const onStorage = (e) => { if (e.key === syncer.keys.REC) onNews(); }; // another tab signed in or out
     addEventListener(SYNC_EVENT, onNews);
+    addEventListener('storage', onStorage);
 
     if (!r) {
       if (!available()) {
@@ -151,7 +158,7 @@ export function makeSyncUi({ syncer }) {
       'Delete the synced copy from the server? This browser keeps its journal. Your other devices stop syncing.', [
         h('button', { class: 'btn danger', type: 'button', text: 'Delete synced copy', onclick: async () => {
           try {
-            await syncer.deleteAccount();
+            await syncer.deleteAccount({ account: shown });
             track('sync-delete');
             toast(`Deleted. You can also remove the passkey “${r.label}” from your passwords app.`, { ms: 8000 });
             render();

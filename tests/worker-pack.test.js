@@ -39,13 +39,14 @@ test('the pack journal refuses a unit outside 1–64', async () => {
   const v = await post('/api/auth/register/verify', { challengeId: o.challengeId, response: { id: 'cred' } });
   assert.equal(v.status, 200);
   const token = v.headers.get('set-cookie').match(/__Host-changes_s=([^;]*)/)[1];
+  const account = (await v.json()).account.id; // a sync names the account it is for
   const withUnit = (unit) => {
     const j = journalStore.empty();
     journalStore.addEntry(j, { unit, text: 'x' }, '2026-11-27T10:00:00.000Z');
     return j;
   };
-  assert.equal((await post('/api/journal/sync', { journal: withUnit(64) }, token)).status, 200);
-  const r = await post('/api/journal/sync', { journal: withUnit(65) }, token);
+  assert.equal((await post('/api/journal/sync', { account, journal: withUnit(64) }, token)).status, 200);
+  const r = await post('/api/journal/sync', { account, journal: withUnit(65) }, token);
   assert.equal(r.status, 400);
   assert.deepEqual(await r.json(), { error: 'invalid' });
 });

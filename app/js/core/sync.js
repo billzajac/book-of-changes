@@ -1,6 +1,8 @@
 // Optional journal sync with a passkey. Off until the reader turns it on. (Core.)
 // The server merges; this module sends the journal, merges the answer into the
 // current journal (so a save made during the request is kept), and runs again.
+// Each request names the account it is for: the Worker refuses it under another account's session, and
+// the answer is used only while this browser is still signed in to that account (tabs share one sign-in).
 
 /** Sent on window after sync news. detail: { changed, status, signedOut, expired }. */
 export const SYNC_EVENT = 'app:sync';
@@ -9,10 +11,14 @@ const KEEPALIVE_MAX = 60000; // browsers cap keepalive bodies at 64 KB
 /** The storage keys of sync, under the app's prefix. */
 export const syncKeys = (app) => ({
   REC: `${app}.sync`,                   // { account, label, at, error } while signed in
-  LAST: `${app}.sync.last`,             // the account this browser last synced with (kept after sign-out)
+  LAST: `${app}.sync.last`,             // the account whose journal this browser holds (kept after sign-out and delete)
   DISMISSED: `${app}.sync.dismissed`,   // "Not now" on the sync card
   PENDING_LOGOUT: `${app}.sync.logout`, // a sign-out the server has not confirmed yet
 });
+
+const ENDED = 'Your sync session ended, so nothing was deleted. Sign in again, then delete.';
+const SWITCHED = 'The sync account changed in another tab, so nothing was deleted.';
+const NOT_DELETED = 'The server could not delete the synced copy. Try again later.';
 
 const get = (storage, k) => { try { return storage.getItem(k); } catch { return null; } };
 const put = (storage, k, v) => { try { if (v == null) storage.removeItem(k); else storage.setItem(k, v); } catch {} };
@@ -25,7 +31,8 @@ const bytes = (s) => new TextEncoder().encode(s).length;
  * @param {string} o.app  the storage prefix
  * @param {object} o.journal  the pack's journal store (makeJournal): merge, syncCore, sameCore, empty, snapshot, wipeLocal
  * @param {typeof fetch} o.fetch
- * @param {() => object} o.getJournal  @param {(j: object, o?: {replace?: boolean}) => void} o.setJournal
+ * @param {() => object} o.getJournal
+ * @param {(j: object, o?: {replace?: boolean}) => (boolean | void)} o.setJournal  saves j; returns false when it could not
  * @param {(j: object) => boolean} [o.snapshot]  keep a copy before "Use only this account's journal" replaces it here
  * @param {() => void} [o.wipe]  "Remove it from this browser": remove local extras (the kept copy, drafts)
  * @param {Storage} o.storage  @param {() => number} [o.now]  @param {(detail: object) => void} [o.onChange]
@@ -39,6 +46,7 @@ export function makeSyncer({
   const { REC, LAST, PENDING_LOGOUT } = keys;
   const record = () => { try { return JSON.parse(get(storage, REC) || 'null'); } catch { return null; } };
   const setRecord = (r) => put(storage, REC, r ? JSON.stringify(r) : null);
+  const accountNow = () => record()?.account ?? null;
   let running = null;
   let again = null;
 
@@ -60,29 +68,36 @@ export function makeSyncer({
     } catch { /* retried by check() */ }
   }
 
-  /** One request. True when the server copy now holds everything this device had. */
+  /**
+   * One request, for the account signed in when it starts. True when the server copy now holds everything this
+   * device had, and this device saved what the answer brought.
+   */
   async function once({ keepalive = false } = {}) {
     const r = record();
     if (!r) return false;
-    const body = JSON.stringify({ journal: journal.syncCore(getJournal()) });
+    const { account } = r;
+    const body = JSON.stringify({ account, journal: journal.syncCore(getJournal()) });
     const sent = JSON.parse(body).journal; // a copy: saves during the request must not change it
     let res;
     try {
       res = await api('POST', '/api/journal/sync', body, { keepalive: keepalive && bytes(body) < KEEPALIVE_MAX });
     } catch { return false; } // offline: the next trigger retries
-    if (res.status === 401) { setRecord(null); onChange({ signedOut: true, expired: true }); return false; }
-    if (res.status === 413) { setRecord({ ...r, error: 'too-large' }); onChange({ status: true }); return false; }
-    if (!res.ok) return false;
+    // Another tab may have signed out, or in to another account, while this request was out: then its answer
+    // (even a 401) is not news about the account signed in now.
+    const still = () => accountNow() === account;
+    if (res.status === 401) { if (still()) { setRecord(null); onChange({ signedOut: true, expired: true }); } return false; }
+    if (res.status === 413) { if (still()) { setRecord({ ...record(), error: 'too-large' }); onChange({ status: true }); } return false; }
+    if (!res.ok) return false; // 409 busy or account-changed, 429, 5xx: nothing merged; the next trigger retries
     let remote;
     try { ({ journal: remote } = await res.json()); } catch { return false; }
-    if (!record()) return false; // signed out (here or in another tab) while waiting: drop the answer
+    if (!still()) return false; // drop the answer: it is another account's journal now
     const cur = getJournal(); // read after the wait: keeps anything saved meanwhile
     const merged = journal.merge(cur, remote);
     const changed = !journal.sameCore(merged, cur);
-    if (changed) setJournal(merged);
-    if (record()) setRecord({ ...record(), at: now(), error: null });
+    const saved = !changed || setJournal(merged) !== false; // false: storage full, so the answer lives in memory only
+    setRecord({ ...record(), at: now(), error: null });
     onChange({ changed, status: true });
-    return journal.sameCore(journal.merge(remote, sent), remote);
+    return saved && journal.sameCore(journal.merge(remote, sent), remote);
   }
 
   /** One sync at a time; a call during a run queues exactly one more run. Resolves true when the last run reached the server. */
@@ -172,16 +187,26 @@ export function makeSyncer({
     onChange({ signedOut: true, changed: clearLocal });
   }
 
-  async function deleteAccount() {
-    await syncNow(); // bring entries from other devices here first: the server copy is about to go
-    const res = await api('DELETE', '/api/account');
-    if (res.status === 401) {
-      setRecord(null);
-      onChange({ signedOut: true });
-      throw new Error('Your sync session ended, so nothing was deleted. Sign in again, then delete.');
+  /**
+   * "Delete synced copy" of `account`, the account the page showed. A final sync brings entries from other
+   * devices here first; when it fails (offline, 409, 413, 429, or this browser cannot save), nothing is
+   * deleted. The server deletes only when its session is that account. LAST stays: the journal here was
+   * that account's, so a later sign-in to another account asks first (merge or keep apart).
+   */
+  async function deleteAccount({ account = accountNow() } = {}) {
+    if (!account || accountNow() !== account) throw new Error(SWITCHED);
+    if (!(await syncNow())) {
+      if (accountNow() !== account) throw new Error(record() ? SWITCHED : ENDED);
+      throw new Error('Could not sync first, so nothing was deleted. Try again online, or Export first.');
     }
-    if (!res.ok) throw new Error('The server could not delete the synced copy. Try again later.');
-    put(storage, LAST, null); // that account is gone: a new passkey later is not "another account"
+    let res;
+    try { res = await api('DELETE', '/api/account', { account }); } catch { throw new Error(NOT_DELETED); } // offline: not "Failed to fetch"
+    if (res.status === 401) {
+      if (accountNow() === account) { setRecord(null); onChange({ signedOut: true }); }
+      throw new Error(ENDED);
+    }
+    if (res.status === 409) throw new Error(SWITCHED);
+    if (!res.ok) throw new Error(NOT_DELETED);
     setRecord(null);
     onChange({ signedOut: true });
   }

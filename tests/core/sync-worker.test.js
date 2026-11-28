@@ -58,7 +58,9 @@ function setup({ origin: site = ORIGIN, ...over } = {}) {
     const v = await call('POST', '/api/auth/register/verify', { challengeId: o.body.challengeId, response: { id: credId, ok: true, challenge: o.body.options.challenge } });
     return { res: v, token: tokenOf(v), id: v.body?.account?.id };
   };
-  return { env, lib, call, signUp, tokenOf, setNow: (t) => { now = t; } };
+  /** A sync as the client sends it: the journal and the account it was sent for. */
+  const sync = (journal, { token, id }, account = id) => call('POST', '/api/journal/sync', { account, journal }, { cookie: token });
+  return { env, lib, call, signUp, sync, tokenOf, setNow: (t) => { now = t; } };
 }
 
 test('non-sync paths return null; unknown /api path is 404', async () => {
@@ -157,48 +159,48 @@ test('login: unknown passkey is 404; mismatched userHandle is refused; good logi
 });
 
 test('sync needs a session; expired session is 401', async () => {
-  const { call, signUp, setNow } = setup();
+  const { call, signUp, sync, setNow } = setup();
   assert.equal((await call('POST', '/api/journal/sync', { journal: J.empty() })).status, 401);
-  const { token } = await signUp();
+  const who = await signUp();
   setNow(T0 + 401 * DAY);
-  assert.equal((await call('POST', '/api/journal/sync', { journal: J.empty() }, { cookie: token })).status, 401);
+  assert.equal((await sync(J.empty(), who)).status, 401);
 });
 
 test('sync merges two devices, strips lastExportAt, and a repeat sync keeps rev', async () => {
-  const { call, signUp, env } = setup();
-  const { token } = await signUp();
+  const { signUp, sync, env } = setup();
+  const who = await signUp();
   const phone = J.empty();
   J.addEntry(phone, { unit: 1, text: 'phone' }, '2026-11-25T10:00:00.000Z');
   phone.lastExportAt = '2026-11-20T00:00:00.000Z';
   const desk = J.empty();
   J.addEntry(desk, { unit: 2, text: 'desk' }, '2026-11-25T11:00:00.000Z');
-  const r1 = await call('POST', '/api/journal/sync', { journal: phone }, { cookie: token });
+  const r1 = await sync(phone, who);
   assert.equal(r1.body.rev, 1);
   assert.equal('lastExportAt' in r1.body.journal, false);
-  const r2 = await call('POST', '/api/journal/sync', { journal: desk }, { cookie: token });
+  const r2 = await sync(desk, who);
   assert.equal(r2.body.rev, 2);
   assert.deepEqual(r2.body.journal.entries.map((e) => e.text), ['phone', 'desk']);
   assert.ok(!env.SYNC_DB.raw.prepare('SELECT data FROM journals').get().data.includes('lastExportAt'));
-  const r3 = await call('POST', '/api/journal/sync', { journal: r2.body.journal }, { cookie: token });
+  const r3 = await sync(r2.body.journal, who);
   assert.equal(r3.body.rev, 2);
 });
 
 test('a removed draw stays removed on the server', async () => {
-  const { call, signUp } = setup();
-  const { token } = await signUp();
+  const { signUp, sync } = setup();
+  const who = await signUp();
   const a = J.empty();
   const d = J.recordDraw(a, { unit: 5 }, '2026-11-25T10:00:00.000Z');
-  await call('POST', '/api/journal/sync', { journal: a }, { cookie: token });
+  await sync(a, who);
   const b = structuredClone(a);
   J.remove(a, d.id, '2026-11-25T10:05:00.000Z');
-  await call('POST', '/api/journal/sync', { journal: a }, { cookie: token });
-  const r = await call('POST', '/api/journal/sync', { journal: b }, { cookie: token });
+  await sync(a, who);
+  const r = await sync(b, who);
   assert.equal(r.body.journal.draws.length, 0);
 });
 
 test('a stale rev is re-read and merged, not overwritten', async () => {
-  const { call, signUp, env } = setup();
-  const { token } = await signUp();
+  const { signUp, sync, env } = setup();
+  const who = await signUp();
   // Another device writes between our read and our update: simulate by bumping rev and data once.
   const db = env.SYNC_DB;
   const realPrepare = db.prepare;
@@ -214,27 +216,27 @@ test('a stale rev is re-read and merged, not overwritten', async () => {
   };
   const mine = J.empty();
   J.addEntry(mine, { unit: 1, text: 'mine' }, '2026-11-25T10:00:00.000Z');
-  const r = await call('POST', '/api/journal/sync', { journal: mine }, { cookie: token });
+  const r = await sync(mine, who);
   assert.equal(r.status, 200);
   assert.deepEqual(r.body.journal.entries.map((e) => e.text).sort(), ['mine', 'other device']);
   assert.equal(r.body.rev, 2);
 });
 
 test('sync refuses a body over 512 KB and an invalid journal', async () => {
-  const { call, signUp } = setup();
-  const { token } = await signUp();
+  const { call, signUp, sync } = setup();
+  const who = await signUp();
   const big = J.empty();
   J.addEntry(big, { unit: 1, text: 'x'.repeat(530 * 1024) }, '2026-11-25T10:00:00.000Z');
-  assert.equal((await call('POST', '/api/journal/sync', { journal: big }, { cookie: token })).status, 413);
-  assert.equal((await call('POST', '/api/journal/sync', { journal: { version: 2 } }, { cookie: token })).status, 400);
-  assert.equal((await call('POST', '/api/journal/sync', 'not json', { cookie: token })).status, 400);
+  assert.equal((await sync(big, who)).status, 413);
+  assert.equal((await sync({ version: 2 }, who)).status, 400);
+  assert.equal((await call('POST', '/api/journal/sync', 'not json', { cookie: who.token })).status, 400);
 });
 
 test('a journal of another app is refused', async () => {
-  const { call, signUp, env } = setup();
-  const { token } = await signUp();
+  const { signUp, sync, env } = setup();
+  const who = await signUp();
   const theirs = { ...J.empty(), app: 'other' };
-  const r = await call('POST', '/api/journal/sync', { journal: theirs }, { cookie: token });
+  const r = await sync(theirs, who);
   assert.equal(r.status, 400);
   assert.deepEqual(r.body, { error: 'invalid' });
   assert.equal(env.SYNC_DB.raw.prepare('SELECT rev FROM journals').get().rev, 0);
@@ -267,29 +269,29 @@ test('rate limit binding refuses with 429 when over, counted per client IP', asy
 });
 
 test('sync has its own per-IP limit', async () => {
-  const { call, signUp, env } = setup();
-  const { token } = await signUp();
+  const { signUp, sync, env } = setup();
+  const who = await signUp();
   env.SYNC_LIMIT = { limit: async () => ({ success: false }) };
-  const r = await call('POST', '/api/journal/sync', { journal: J.empty() }, { cookie: token });
+  const r = await sync(J.empty(), who);
   assert.equal(r.status, 429);
   assert.equal(r.body.error, 'slow-down');
 });
 
 test('logout ends the session; delete account removes every row', async () => {
-  const { call, signUp, env } = setup();
+  const { call, signUp, sync, env } = setup();
   const s1 = await signUp('c1');
   const out = await call('POST', '/api/auth/logout', {}, { cookie: s1.token });
   assert.ok(out.headers.get('set-cookie').includes('Max-Age=0'));
   assert.equal((await call('GET', '/api/session', undefined, { cookie: s1.token })).body.account, null);
   const s2 = await signUp('c2');
-  assert.equal((await call('DELETE', '/api/account', undefined, { cookie: s2.token })).status, 200);
+  assert.equal((await call('DELETE', '/api/account', { account: s2.id }, { cookie: s2.token })).status, 200);
   const id = s2.res.body.account.id;
   const count = (sql) => env.SYNC_DB.raw.prepare(sql).get(id).n;
   assert.equal(count('SELECT COUNT(*) AS n FROM journals WHERE user_id = ?'), 0);
   assert.equal(count('SELECT COUNT(*) AS n FROM sessions WHERE user_id = ?'), 0);
   assert.equal(count('SELECT COUNT(*) AS n FROM credentials WHERE user_id = ?'), 0);
   assert.equal(count('SELECT COUNT(*) AS n FROM users WHERE id = ?'), 0);
-  assert.equal((await call('POST', '/api/journal/sync', { journal: J.empty() }, { cookie: s2.token })).status, 401);
+  assert.equal((await sync(J.empty(), s2)).status, 401);
 });
 
 test('sign-up has its own per-IP limit', async () => {
@@ -304,10 +306,10 @@ const LIMITS = [['AUTH_LIMIT', '/api/auth/login/options'], ['SIGNUP_LIMIT', '/ap
 test('a missing rate-limit binding fails closed: 503 before any work', async () => {
   for (const [name, path] of LIMITS) {
     const { call, env, lib, signUp } = setup();
-    const { token } = await signUp();
+    const { token, id } = await signUp();
     const before = lib.calls.regOpts.length + lib.calls.authOpts.length;
     delete env[name];
-    const r = await call('POST', path, path === '/api/journal/sync' ? { journal: J.empty() } : {}, { cookie: token });
+    const r = await call('POST', path, path === '/api/journal/sync' ? { account: id, journal: J.empty() } : {}, { cookie: token });
     assert.deepEqual([r.status, r.body], [503, { error: 'unavailable' }], name);
     assert.equal(lib.calls.regOpts.length + lib.calls.authOpts.length, before, name);
   }
@@ -319,20 +321,21 @@ test('a missing rate-limit binding fails closed: 503 before any work', async () 
 
 test('on localhost (npm run dev) a missing rate-limit binding lets requests through', async () => {
   const dev = 'http://localhost:8787';
-  const { call, env, signUp } = setup({ RP_ID: 'localhost', ORIGIN: dev, origin: dev });
+  const { call, env, signUp, sync } = setup({ RP_ID: 'localhost', ORIGIN: dev, origin: dev });
   for (const [name] of LIMITS) delete env[name];
-  const { res, token } = await signUp();
-  assert.equal(res.status, 200);
+  const who = await signUp();
+  assert.equal(who.res.status, 200);
   assert.equal((await call('POST', '/api/auth/login/options', {})).status, 200);
-  assert.equal((await call('POST', '/api/journal/sync', { journal: J.empty() }, { cookie: token })).status, 200);
+  assert.equal((await sync(J.empty(), who)).status, 200);
 });
 
 test('a sync after the account is gone does not re-create its journal', async () => {
-  const { call, signUp, env } = setup();
-  const { token, res } = await signUp();
+  const { signUp, sync, env } = setup();
+  const who = await signUp();
+  const { res } = who;
   env.SYNC_DB.raw.prepare('DELETE FROM journals').run();
   env.SYNC_DB.raw.prepare('DELETE FROM users').run();
-  const r = await call('POST', '/api/journal/sync', { journal: J.empty() }, { cookie: token });
+  const r = await sync(J.empty(), who);
   assert.equal(r.status, 401);
   assert.equal(env.SYNC_DB.raw.prepare('SELECT COUNT(*) AS n FROM journals WHERE user_id = ?').get(res.body.account.id).n, 0);
 });
@@ -348,8 +351,8 @@ test('the sign-up cap is checked again at verify', async () => {
 
 test('an oversized body is refused from content-length before it is read', async () => {
   const { env, signUp } = setup();
-  const { token } = await signUp();
-  const req = new Request(`${ORIGIN}/api/journal/sync`, { method: 'POST', headers: { origin: ORIGIN, cookie: `__Host-test_s=${token}`, 'content-length': String(600 * 1024) }, body: JSON.stringify({ journal: J.empty() }) });
+  const { token, id } = await signUp();
+  const req = new Request(`${ORIGIN}/api/journal/sync`, { method: 'POST', headers: { origin: ORIGIN, cookie: `__Host-test_s=${token}`, 'content-length': String(600 * 1024) }, body: JSON.stringify({ account: id, journal: J.empty() }) });
   const res = await handleApi(req, env, { lib: stubLib(), now: T0 });
   assert.equal(res.status, 413);
 });
@@ -368,10 +371,10 @@ test('a body with no content-length is read only up to the cap', async () => {
 
 test('a body with no content-length under the cap syncs, with a character split across chunks', async () => {
   const { env, signUp } = setup();
-  const { token } = await signUp();
+  const { token, id } = await signUp();
   const j = J.empty();
   J.addEntry(j, { unit: 1, text: '潛龍 under water' }, '2026-11-25T10:00:00.000Z');
-  const bytes = new TextEncoder().encode(JSON.stringify({ journal: j }));
+  const bytes = new TextEncoder().encode(JSON.stringify({ account: id, journal: j }));
   const cut = bytes.indexOf(0xE9) + 1; // after the first of 龍's three bytes (E9 BE 8D)
   assert.ok(cut > 0);
   const { body } = chunked([bytes.slice(0, cut), bytes.slice(cut)]);
@@ -382,13 +385,13 @@ test('a body with no content-length under the cap syncs, with a character split 
 });
 
 test('a server error answers 500 and never echoes the journal', async () => {
-  const { call, signUp, env } = setup();
-  const { token } = await signUp();
+  const { signUp, sync, env } = setup();
+  const who = await signUp();
   const realPrepare = env.SYNC_DB.prepare;
   env.SYNC_DB.prepare = (sql) => { if (sql.startsWith('UPDATE journals')) throw new Error('write failed: private words'); return realPrepare(sql); };
   const j = J.empty();
   J.addEntry(j, { unit: 1, text: 'private words' }, '2026-11-25T10:00:00.000Z');
-  const r = await call('POST', '/api/journal/sync', { journal: j }, { cookie: token });
+  const r = await sync(j, who);
   assert.equal(r.status, 500);
   assert.deepEqual(r.body, { error: 'server' });
 });
@@ -423,6 +426,38 @@ test('with a journal, the core Worker sends the sync paths to the sync API', asy
   assert.deepEqual([nope.status, nope.headers.get('cache-control')], [404, 'no-store']);
   assert.equal((await w.fetch(new Request(`${ORIGIN}/api/e`), env)).status, 405);
   assert.equal(await (await w.fetch(new Request(`${ORIGIN}/h/1`), env)).text(), 'asset');
+});
+
+test('a sync names its account: a session of another account takes nothing, and no account is no sync', async () => {
+  const { call, signUp, sync, env } = setup();
+  const a = await signUp('cred-a');
+  const b = await signUp('cred-b');
+  const mine = J.empty();
+  J.addEntry(mine, { unit: 1, text: 'A only' }, '2026-11-25T10:00:00.000Z');
+  // Another tab signed in to B, so this tab's request for A goes out with B's cookie.
+  const r = await sync(mine, b, a.id);
+  assert.deepEqual([r.status, r.body], [409, { error: 'account-changed' }]);
+  const stored = (id) => env.SYNC_DB.raw.prepare('SELECT data, rev FROM journals WHERE user_id = ?').get(id);
+  assert.equal(stored(b.id).rev, 0, "B's journal is untouched");
+  assert.ok(!stored(b.id).data.includes('A only'));
+  assert.equal((await call('POST', '/api/journal/sync', { journal: mine }, { cookie: a.token })).status, 409, 'no account named');
+  assert.equal((await sync(mine, a)).status, 200);
+  assert.ok(stored(a.id).data.includes('A only'));
+});
+
+test('delete needs the account it deletes: a session of another account deletes nothing', async () => {
+  const { call, signUp, env } = setup();
+  const a = await signUp('cred-a');
+  const b = await signUp('cred-b');
+  const rows = (id) => env.SYNC_DB.raw.prepare('SELECT COUNT(*) AS n FROM users WHERE id = ?').get(id).n
+    + env.SYNC_DB.raw.prepare('SELECT COUNT(*) AS n FROM journals WHERE user_id = ?').get(id).n;
+  for (const body of [{ account: a.id }, {}, undefined]) {
+    const r = await call('DELETE', '/api/account', body, { cookie: b.token }); // the confirm showed A; the cookie is B's now
+    assert.deepEqual([r.status, r.body], [409, { error: 'account-changed' }], JSON.stringify(body));
+  }
+  assert.deepEqual([rows(a.id), rows(b.id)], [2, 2], 'both accounts are whole');
+  assert.equal((await call('DELETE', '/api/account', { account: b.id }, { cookie: b.token })).status, 200);
+  assert.deepEqual([rows(a.id), rows(b.id)], [2, 0]);
 });
 
 test('a login whose counter does not move past the stored one starts no session; counter-0 passkeys still sign in', async () => {

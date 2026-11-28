@@ -229,7 +229,11 @@ export function makeSyncApi({ journal, rpName, accountLabel, cookie: cookieName,
   async function sync(request, db, user, now) {
     const { body, tooLarge } = await readJson(request);
     if (tooLarge) return err(413, 'too-large');
-    const r = journal.validate(body?.journal);
+    if (!body || typeof body !== 'object') return err(400, 'invalid');
+    // The client names the account it sent this journal for. When another tab signed in to another account,
+    // the cookie is that account's: its journal must not take this one.
+    if (body.account !== user.id) return err(409, 'account-changed');
+    const r = journal.validate(body.journal);
     if (!r.ok) return err(400, 'invalid');
     const incoming = r.journal;
     // Only for a live account: a sync racing an account delete must not re-create the row.
@@ -251,7 +255,10 @@ export function makeSyncApi({ journal, rpName, accountLabel, cookie: cookieName,
     return err(409, 'busy');
   }
 
-  async function deleteAccount(db, user) {
+  async function deleteAccount(request, db, user) {
+    // The client names the account the reader confirmed; a session switched since (in another tab) is not deleted.
+    const { body } = await readJson(request);
+    if (body?.account !== user.id) return err(409, 'account-changed');
     await db.batch([
       db.prepare('DELETE FROM journals WHERE user_id = ?').bind(user.id),
       db.prepare('DELETE FROM sessions WHERE user_id = ?').bind(user.id),
@@ -295,7 +302,7 @@ export function makeSyncApi({ journal, rpName, accountLabel, cookie: cookieName,
       }
       if (!user) return json({ error: 'signed-out' }, 401, { 'set-cookie': clearCookie });
       if (route === 'POST /api/journal/sync') return (await overLimit(env.SYNC_LIMIT, request, env)) || withCookie(await sync(request, db, user, now));
-      return await deleteAccount(db, user);
+      return await deleteAccount(request, db, user);
     } catch {
       return err(500, 'server'); // never echo the body: it may hold journal text
     }
