@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { listenSegments, listenSections, zhPauseAfter } from '../app/js/text/sections.js';
-import { buildSsml, validateGlobalReadings } from '../scripts/core/listen-ssml.mjs';
+import { buildSsml, validateGlobalReadings, validateReadings } from '../scripts/core/listen-ssml.mjs';
 import { romanizedCandidates } from '../scripts/core/listen-en.mjs';
 import cfg, { glossOf } from '../scripts/listen-config.mjs';
 
@@ -44,10 +44,10 @@ test('a recording pauses after every segment, also after a line that ends in 。
   assert.ok(ssml.includes('息。<break time="700ms"/><mark name="14"/>初<mark name="15"/>九<break time="250ms"/><mark name="16"/>潛'), 'a label is followed by its own short pause');
   assert.ok(ssml.includes('用。<break time="700ms"/><mark name="20"/>九'), 'a line ending in 。 is followed by the long pause');
 });
-test('the seeded readings pass the global check', () => {
+test('the readings pass the global check; each extra reading says why', () => {
   assert.deepEqual(validateGlobalReadings(readings, lex), []);
   assert.deepEqual(readings.engine, ['一', '不']);
-  assert.deepEqual(readings.extra, {});
+  for (const [ch, e] of Object.entries(readings.extra)) assert.ok(e.why?.length > 20, `extra ${ch} needs a why`);
 });
 test('glossOf reads the judgment and line glosses; labels and the image have none', () => {
   const h1 = read('app/data/hexagrams/01.json');
@@ -88,4 +88,8 @@ test('the lexicon has the required readings', () => {
   // a hundred li (里, 51), the geng day (庚, 57), the Gui lands (鬼方, 63 and 64). No tones: an English voice reads them.
   const want = { di: 'diː', yi: 'jiː', jia: 'dʒjɑː', kang: 'kɑːŋ', ji: 'dʒiː', qi: 'tʃiː', li: 'liː', geng: 'ɡʌŋ', gui: 'ɡweɪ' };
   for (const [w, ph] of Object.entries(want)) assert.equal(ipa[w], ph, w);
+});
+test('every character that needs a reading has a decision', () => {
+  const errs = text.flatMap((t) => validateReadings(t.n, listenSegments(t), readings, lex, { who: `hexagram ${t.n}` }));
+  assert.deepEqual(errs, []);
 });
