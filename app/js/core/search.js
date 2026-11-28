@@ -17,7 +17,7 @@ const isControl = (ch) => (ch === '\t' || ch === '\n' || ch === '\r') ? false : 
 const isSpace = (ch) => /\s/u.test(ch);
 // Lower case, no accents: the folding of the query keywords, the keyword text, and the titles.
 const foldCase = (s) => String(s).toLowerCase().normalize('NFD').replace(/\p{Mn}/gu, '');
-// The words of a text, folded and joined by one space: "  LEGGE? " and "Legge" read the same.
+// The words of a text, folded and joined by one space: "  SMITH? " and "Smith" read the same.
 const wordsOf = (s) => (foldCase(s).match(/[\p{L}\p{N}]+/gu) || []).join(' ');
 
 /** BertNormalizer (clean text, space around CJK, lowercase, strip accents) + BertPreTokenizer. */
@@ -125,9 +125,10 @@ const hanOnly = (q) => { const c = String(q).match(/[\p{L}\p{N}]/gu) || []; retu
  * A query of Han characters only scores on exact matches: the model knows few Han characters, and the
  * vector of one character puts a text full of it far above a text about it.
  * A doc that the whole query names goes first: names[d] (from loadIndex) holds its title and the short
- * names the pack gave it ("Legge" for "James Legge, 1882"). A word in many titles cannot do this: 64
- * readings are titled "Legge on …". The doc's score rises to the best other score at most, so the share of
- * the top score that the page keeps does not move, and every other doc keeps its score.
+ * names the pack gave it ("Smith" for "Jane Smith, 1901"). A word in many titles cannot do this: when many
+ * titles read "Smith on …", a bonus for the word lifts them all. The doc's score rises to the best other
+ * score at most, so the share of the top score that the page keeps does not move, and every other doc keeps
+ * its score.
  */
 export function rank(model, query, { vecs, dim, texts, titles, names }, { limit = 40, filter } = {}) {
   const qv = model && !hanOnly(query) ? embed(model, query) : null;
