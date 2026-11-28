@@ -41,11 +41,7 @@ export async function journalView() {
           h('p', { class: 'entry-text', text: e.text }),
           h('p', { class: 'row' }, h('span', { class: 'muted small', text: fmtDate(e.createdAt) }),
             h('button', { class: 'link-btn small', type: 'button', text: 'Remove', onclick: () => removeEntry(e.id, render) })))))),
-      j.draws.length ? h('div', { class: 'casts' }, h('h2', { text: 'Casts' }), h('ul', {}, [...j.draws].reverse().map((d) => h('li', {},
-        h('a', { href: `#/h/${d.unit}?d=${d.id}` }, d.values ? castFigure(d.values, { size: 22 }) : hexFigure(d.unit, { size: 22 }),
-          h('span', { lang: 'zh-Hant', text: `${d.unit} ${text[d.unit - 1].name}${d.relating ? ` → ${d.relating} ${text[d.relating - 1].name}` : ''}` }),
-          h('span', { class: 'muted small', text: fmtDate(d.at) })),
-        h('button', { class: 'link-btn small', type: 'button', text: 'Remove', 'aria-label': `Remove the cast of ${fmtDate(d.at)}`, onclick: () => removeDraw(d.id, render) }))))) : null);
+      j.draws.length ? h('div', { class: 'casts' }, h('h2', { text: 'Casts' }), h('ul', {}, [...j.draws].reverse().map((d) => castItem(d, text, render)))) : null);
   };
   render();
   syncUi.onSyncNews(root, render, { onlyWhenChanged: true }); // a status-only sync must not close an open confirm box
@@ -77,17 +73,28 @@ function removeEntry(id, render) {
   }, ms: 6000 });
 }
 
-function removeDraw(id, render) {
-  const draw = state.journal.draws.find((d) => d.id === id);
-  if (!draw) return;
-  const copy = { ...draw };
-  journalStore.remove(state.journal, id);
-  state.persist(); render();
-  // Undo: the old id keeps its tombstone, so the cast comes back under a new id (putBackDraw).
-  toast('Cast removed.', { action: 'Undo', onAction: () => {
-    journalStore.putBackDraw(state.journal, copy);
-    state.persist(); render();
-  }, ms: 6000 });
+/** One cast, with Remove: a confirm box first, as in the Tao app (a removed cast cannot come back). */
+function castItem(d, text, render) {
+  const li = h('li', {});
+  const label = `${d.unit} ${text[d.unit - 1].name}${d.relating ? ` → ${d.relating} ${text[d.relating - 1].name}` : ''}`;
+  const view = () => fill(li,
+    h('a', { href: `#/h/${d.unit}?d=${d.id}` }, d.values ? castFigure(d.values, { size: 22 }) : hexFigure(d.unit, { size: 22 }),
+      h('span', { lang: 'zh-Hant', text: label }),
+      h('span', { class: 'muted small', text: fmtDate(d.at) })),
+    h('button', { class: 'link-btn small', type: 'button', text: 'Remove', 'aria-label': `Remove the cast of ${fmtDate(d.at)} from the history`, onclick: ask }));
+  const ask = () => {
+    const keep = h('button', { class: 'btn quiet small', type: 'button', text: 'Keep', onclick: () => { view(); li.querySelector('.link-btn')?.focus(); } });
+    fill(li, h('div', { class: 'confirm', role: 'alertdialog', 'aria-label': 'Remove a cast' },
+      h('span', { text: 'Remove this cast from the history?' }),
+      h('button', { class: 'btn primary small', type: 'button', text: 'Remove', onclick: () => {
+        journalStore.remove(state.journal, d.id);
+        state.persist(); render();
+      } }),
+      keep));
+    keep.focus();
+  };
+  view();
+  return li;
 }
 
 async function importFile(file, render) {

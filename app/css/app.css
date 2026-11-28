@@ -74,6 +74,7 @@ h3 { font-size: 1.1rem; margin: 1.2rem 0 .4rem; }
 .casts li { display: flex; align-items: center; gap: .6rem; border-bottom: 1px solid var(--rule); }
 .casts li a { flex: 1; min-width: 0; border-bottom: 0; }
 .casts li .link-btn { min-height: var(--tap); }
+.casts li .confirm { flex: 1; margin: .4rem 0; }
 
 .stage { display: grid; gap: .8rem; }
 .stage-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; align-items: center; }
