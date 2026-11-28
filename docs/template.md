@@ -100,7 +100,9 @@ generated block of `sw.js`, so cache names start with it. Core tests in
   `sw-range.js` lets `sw.js` answer a `Range` request for cached audio with a 206 (seeking and replay
   offline) and drop recordings that `data/listen.json` no longer names. The pack supplies:
   `configureListen({ app, languages })`; the cells of each row in the order of the recording, checked with
-  `sameSequence()` before a row is shown; and `data/listen.json` with its files in `app/audio/listen/`.
+  `recordingFits(rec, expected, actual)` before a row is shown (no row when the page and its text differ;
+  a row that lights nothing when the recording's `seq`, the `seqHash()` of what it reads, differs from the
+  page's cells); and `data/listen.json` with its files in `app/audio/listen/`.
 
 - `scripts/core/listen-build.mjs` + `listen-ssml.mjs` + `listen-en.mjs` + `align.mjs` + `listen-check.mjs` +
   `readings-audit.mjs`: the Listen recordings. They are made once with Google Cloud and committed, so a build

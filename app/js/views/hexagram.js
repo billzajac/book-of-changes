@@ -3,7 +3,7 @@ import { h, fill, fmtDate, keepAboveKeyboard, toast } from '../core/ui.js';
 import { rich, hanify } from '../core/notes.js';
 import { openSheet } from '../core/sheet.js';
 import { track } from '../core/track.js';
-import { listenRow, followPage, sameSequence } from '../core/listen.js';
+import { listenRow, followPage, recordingFits } from '../core/listen.js';
 import { planLine, wrapWords, wordCell } from '../core/words.js';
 import { getHexagram, getText, getTranslators, getListen } from '../text/data.js';
 import { bitsOf, trigramsOf, TRIGRAMS, opposite, inverse, nuclear, parseLabel, POSITION } from '../text/hexagram.js';
@@ -126,17 +126,20 @@ function renderBlock(lines, ctx, sec) {
 const blocksBy = (root, attr) => [...root.querySelectorAll(`[${attr}]`)].sort((a, b) => Number(a.getAttribute(attr)) - Number(b.getAttribute(attr)));
 
 /**
- * The Listen rows of hexagram n (Chinese first), for the recordings in listen (data/listen.json). A row shows
- * only when the page holds what was recorded: the same characters or words in the same order, as many as the
- * recording times. Otherwise it logs the disagreement and shows no row, so a text edited after its recording
- * never lights the wrong cell. English words are wrapped in span.w only when they agree.
+ * The Listen rows of hexagram n (Chinese first), for the recordings in listen (data/listen.json), as
+ * recordingFits() decides. The page's characters or words must equal the text's, and their count the number
+ * of recorded times; if not, it logs the disagreement and shows no row. The recording's seq (the hash of the
+ * characters or words it reads, written when it was recorded) must also equal the hash of the page's cells:
+ * the counts alone pass a same-length edit. If seq differs, the row plays but lights nothing, so a text edited
+ * after its recording never lights the wrong cell. English words are wrapped in span.w only when lit.
  */
 function listenRows(n, t, r, root, listen) {
   const rows = [];
-  const agrees = (lang, rec, expected, actual) => {
-    if (sameSequence(expected, actual) && rec.n === actual.length && rec.t?.length === actual.length) return true;
-    console.error(`hexagram ${n}: page and recording disagree (${lang}: ${actual.length} on the page, ${expected.length} in the text, ${rec.n} recorded)`);
-    return false;
+  const fits = (lang, rec, expected, actual) => {
+    const v = recordingFits(rec, expected, actual);
+    if (!v) console.error(`hexagram ${n}: page and recording disagree (${lang}: ${actual.length} on the page, ${expected.length} in the text, ${rec.n} recorded)`);
+    if (v === 'unlit') console.error(`hexagram ${n}: the ${lang} recording reads another text (seq differs); it plays without lighting`);
+    return v;
   };
   const row = (kind, rec, cells, lineEls, lineOf) => {
     let el = null;
@@ -144,23 +147,28 @@ function listenRows(n, t, r, root, listen) {
     el = listenRow({ kind, n, file: rec.file, times: rec.t, end: rec.end, cells, onIndex: f.follow, onPress: f.press });
     if (el) rows.push(el);
   };
+  // Play only: no cells and no times, so nothing lights and the page does not follow.
+  const unlitRow = (kind, rec) => row(kind, { ...rec, t: [] }, [], [], []);
 
   const zh = listen?.zh?.[n];
   if (zh) {
     const segs = blocksBy(root, 'data-zh-seg');
     const cells = [], lineOf = [];
     segs.forEach((b, li) => { for (const c of b.querySelectorAll('.han, .lc')) { cells.push(c); lineOf.push(li); } });
-    if (agrees('Chinese', zh, expectedChars(t), cells.map((c) => c.textContent))) row('zh', zh, cells, segs, lineOf);
+    const v = fits('Chinese', zh, expectedChars(t), cells.map((c) => c.textContent));
+    if (v === 'lit') row('zh', zh, cells, segs, lineOf);
+    else if (v === 'unlit') unlitRow('zh', zh);
   }
   const en = r ? listen?.en?.[n] : null;
   if (en) {
     const lineEls = blocksBy(root, 'data-en-sec').flatMap((b) => [...b.querySelectorAll('.rl')]);
     const plans = lineEls.map(planLine);
-    if (agrees('English', en, expectedWords(r), plans.flatMap((p) => p.words))) {
+    const v = fits('English', en, expectedWords(r), plans.flatMap((p) => p.words));
+    if (v === 'lit') {
       const cells = [], lineOf = [];
       lineEls.forEach((el, li) => { for (const c of wrapWords(el, cells.length, plans[li]).cells) { cells.push(wordCell(c)); lineOf.push(li); } });
       row('en', en, cells, lineEls, lineOf);
-    }
+    } else if (v === 'unlit') unlitRow('en', en);
   }
   return rows;
 }

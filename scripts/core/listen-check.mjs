@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { basename, join } from 'node:path';
-import { passageChars } from '../../app/js/core/markup.js';
+import { passageChars, seqHash } from '../../app/js/core/markup.js';
 import { resolveReading, buildSsml, sourceHash, validateReadings, validateGlobalReadings } from './listen-ssml.mjs';
 import { enSource, enSourceHash, hasLines } from './listen-en.mjs';
 
@@ -57,6 +57,10 @@ export function checkListen({ manifest, units = [], segmentsOf, pauseAfter, sect
     if (e.t.length && !(e.end > e.t[e.t.length - 1])) errs.push(`${label}: end (${e.end}) is not after the last mark (${e.t[e.t.length - 1]}).`);
     checkFiles(n, e);
   };
+  // seq: the hash of what was recorded, which the page compares with its own cells before it lights them.
+  const checkSeq = (label, e, list, unit, arg) => {
+    if (e.seq !== seqHash(list)) errs.push(`${label}: seq is missing or does not match the recorded ${unit}. Run \`npm run audio -- ${arg}\` (an up-to-date recording gets only its seq; no API call).`);
+  };
   for (const [key, e] of Object.entries(manifest.zh ?? {})) {
     const n = Number(key);
     if (!units.includes(n)) { errs.push(`${Who(n)} is in ${manifestName} but is not a unit. Run \`npm run audio -- --drop ${n}\`.`); continue; }
@@ -71,6 +75,7 @@ export function checkListen({ manifest, units = [], segmentsOf, pauseAfter, sect
         errs.push(`${Who(n)}: ${err.message}`);
       }
       if (src != null && e.src !== src) errs.push(`${Who(n)} text or readings changed after the recording. Run \`npm run audio -- ${n}\`, or \`npm run audio -- --drop ${n}\`.`);
+      else if (src != null) checkSeq(Who(n), e, passageChars(segments).map((c) => c.ch), 'characters', n);
     }
     checkEntry(Who(n), n, e, passageChars(segments).length, 'characters');
   }
@@ -83,7 +88,7 @@ export function checkListen({ manifest, units = [], segmentsOf, pauseAfter, sect
     const source = enSource(sections, ipa);
     if (e.src !== enSourceHash(source)) {
       errs.push(`${label} changed after the recording. Run \`npm run audio -- --en ${n}\`, or \`npm run audio -- --en --drop ${n}\`.`);
-    }
+    } else checkSeq(label, e, source.words, 'words', `--en ${n}`);
     checkEntry(label, n, e, source.count, 'words');
     // listen-build spreads close starts (spreadTimes): two words must not light at once.
     for (let i = 1; i < e.t.length; i++) {

@@ -148,7 +148,12 @@ Run `npm test` and `npm run check` before you say a change is done. Run
   English Listen row after the lines. A row shows only when the page's
   characters or words equal what was recorded (`expectedChars`,
   `expectedWords` in `text/sections.js`); if not, the console says
-  `hexagram N: page and recording disagree`. `node scripts/check-audio.mjs` fails when a
+  `hexagram N: page and recording disagree`. Each entry's `seq` (the hash
+  of the characters or words it reads, `seqHash` in `core/markup.js`) must
+  also equal the hash of the page's cells; if not, the row plays but lights
+  nothing. `node scripts/check-audio.mjs` fails when a
   text or a reading changed after its recording: record it again
-  (`npm run audio -- N`) or drop it (`npm run audio -- --drop N`).
+  (`npm run audio -- N`) or drop it (`npm run audio -- --drop N`). It also fails
+  on a missing `seq`: `npm run audio -- N` on an up-to-date recording writes
+  only the `seq`, with no API call.
 - **Template.** The list of future texts is in `docs/TODO.md` (Meditations is next).

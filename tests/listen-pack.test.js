@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import { listenSegments, listenSections, zhPauseAfter, expectedChars, expectedWords } from '../app/js/text/sections.js';
 import { buildSsml, validateGlobalReadings, validateReadings } from '../scripts/core/listen-ssml.mjs';
 import { romanizedCandidates, enSource } from '../scripts/core/listen-en.mjs';
+import { seqHash } from '../app/js/core/markup.js';
 import cfg, { glossOf } from '../scripts/listen-config.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -111,8 +112,9 @@ test('expectedWords counts the words the English source counts', () => {
 });
 test('the page reads what was recorded', () => {
   const listen = read('app/data/listen.json');
-  for (const [n, e] of Object.entries(listen.zh)) assert.equal(e.n, expectedChars(text[Number(n) - 1]).length, `zh ${n}`);
-  for (const [n, e] of Object.entries(listen.en)) assert.equal(e.n, expectedWords(hexes[Number(n) - 1]).length, `en ${n}`);
+  // The page lights cells only when the hash of its own characters or words equals seq.
+  for (const [n, e] of Object.entries(listen.zh)) assert.deepEqual([e.n, e.seq], [expectedChars(text[Number(n) - 1]).length, seqHash(expectedChars(text[Number(n) - 1]))], `zh ${n}`);
+  for (const [n, e] of Object.entries(listen.en)) assert.deepEqual([e.n, e.seq], [expectedWords(hexes[Number(n) - 1]).length, seqHash(expectedWords(hexes[Number(n) - 1]))], `en ${n}`);
   for (const n of ['1', '2']) assert.ok(listen.zh[n] && listen.en[n], `hexagram ${n} is recorded in both languages`);
 });
 test('getListen reads data/listen.json, and gives null when it cannot', async () => {

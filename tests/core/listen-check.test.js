@@ -9,6 +9,7 @@ import { SETTINGS, buildSsml, resolveReading, sourceHash } from '../../scripts/c
 import { checkListen, listenCheckMain } from '../../scripts/core/listen-check.mjs';
 import { enSource, enSourceHash } from '../../scripts/core/listen-en.mjs';
 import { capture, listenApp } from './helpers/listen.js';
+import { seqHash } from '../../app/js/core/markup.js';
 
 const CL_READ = { engine: ['一'], at: {}, chars: {}, extra: {} };
 const CL_SEGS = { 1: ['道可道，非常道。'] };
@@ -16,7 +17,7 @@ const pauseAfter = (s) => (s === 0 ? 700 : 250);
 function clGood() {
   const parts = buildSsml(CL_SEGS[1], (c) => resolveReading(1, c, CL_READ), { pauseAfter });
   const m = { v: 1, voice: SETTINGS.voice, rate: SETTINGS.rate, en: {},
-    zh: { 1: { file: 'audio/listen/01.zh.aaaaaaaa.mp3', src: sourceHash(parts), n: 6, end: 5, t: [0.1, 0.5, 1, 1.5, 2, 3] } } }; // 道可道非常道: 6 characters
+    zh: { 1: { file: 'audio/listen/01.zh.aaaaaaaa.mp3', src: sourceHash(parts), seq: seqHash([...'道可道非常道']), n: 6, end: 5, t: [0.1, 0.5, 1, 1.5, 2, 3] } } }; // 道可道非常道: 6 characters
   return { manifest: m, units: [1], segmentsOf: (n) => CL_SEGS[n], pauseAfter, readings: CL_READ, lex: {}, exists: () => true, mp3s: ['01.zh.aaaaaaaa.mp3'],
     hashOf: (rel) => rel.match(/\.([0-9a-f]{8})\.mp3$/)[1] + '0'.repeat(56), who: (n) => `scroll ${n}` };
 }
@@ -36,6 +37,13 @@ test('a changed pause is stale too', () => {
 test('a changed reading is also stale', () => {
   const e = clRun((a) => { a.readings = { ...CL_READ, chars: { 道: 'dao4' } }; a.lex = { 道: { py: ['dào'] } }; });
   assert.equal(e.length, 1); assert.match(e[0], /^Scroll 1 text or readings changed/);
+});
+test('a recording needs seq, the hash of what it reads, so the page can check it', () => {
+  assert.deepEqual(clRun((a) => { delete a.manifest.zh[1].seq; }),
+    ['Scroll 1: seq is missing or does not match the recorded characters. Run `npm run audio -- 1` (an up-to-date recording gets only its seq; no API call).']);
+  assert.equal(clRun((a) => { a.manifest.zh[1].seq = seqHash([...'道可道非常名']); }).length, 1);
+  // A changed text reports only that it changed.
+  assert.equal(clRun((a) => { a.segmentsOf = () => ['道可道，非常名。']; }).length, 1);
 });
 test('t length must equal n', () => {
   const e = clRun((a) => { a.manifest.zh[1].n = 8; });
@@ -135,7 +143,7 @@ test('listenCheckMain: a good recording passes, with or without --all', async ()
     const file = `audio/listen/1.zh.${sha('mp3 bytes').slice(0, 8)}.mp3`;
     writeFileSync(join(t.app, file), 'mp3 bytes');
     const src = sourceHash(buildSsml(['道。'], () => null, { pauseAfter: t.cfg.pauseAfter }));
-    writeFileSync(join(t.app, 'data/listen.json'), JSON.stringify({ v: 1, voice: SETTINGS.voice, rate: SETTINGS.rate, zh: { 1: { file, src, n: 1, end: 1, t: [0.1] } }, en: {} }));
+    writeFileSync(join(t.app, 'data/listen.json'), JSON.stringify({ v: 1, voice: SETTINGS.voice, rate: SETTINGS.rate, zh: { 1: { file, src, seq: seqHash(['道']), n: 1, end: 1, t: [0.1] } }, en: {} }));
     for (const argv of [['node', 'x'], ['node', 'x', '--all']]) {
       const { result, out } = await capture(() => listenCheckMain(argv, t.cfg));
       assert.equal(result, 0, out.join('\n'));
@@ -153,7 +161,8 @@ const EN_IPA = { dao: 'daʊ' };
 const EN_SECTIONS = { 1: [['The [[Dao|dao]] that can be told'], ['is not the constant Dao.']] };
 function enGood() {
   const a = clGood();
-  a.manifest.en = { 1: { file: 'audio/listen/01.en.cccccccc.mp3', src: enSourceHash(enSource(EN_SECTIONS[1], EN_IPA)), n: 11, end: 9, t: Array.from({ length: 11 }, (_, i) => 0.1 + i * 0.5) } };
+  a.manifest.en = { 1: { file: 'audio/listen/01.en.cccccccc.mp3', src: enSourceHash(enSource(EN_SECTIONS[1], EN_IPA)),
+    seq: seqHash('The Dao that can be told is not the constant Dao'.split(' ')), n: 11, end: 9, t: Array.from({ length: 11 }, (_, i) => 0.1 + i * 0.5) } };
   a.mp3s.push('01.en.cccccccc.mp3');
   a.sectionsOf = (n) => EN_SECTIONS[n] ?? null;
   a.ipa = EN_IPA;
@@ -169,6 +178,10 @@ test('changed English gives the exact message', () => {
     ['Scroll 1 English changed after the recording. Run `npm run audio -- --en 1`, or `npm run audio -- --en --drop 1`.']);
   assert.equal(enRun((a) => { a.ipa = { dao: 'daʊ', the: 'ðə' }; }).length, 1, 'a changed IPA table is stale too');
   assert.equal(enRun((a) => { a.sectionsOf = () => [['The [[Dao|dao]] that can be told', 'is not the constant Dao.']]; }).length, 1, 'a changed section break is stale too');
+});
+test('an English recording needs seq too', () => {
+  assert.deepEqual(enRun((a) => { a.manifest.en[1].seq = seqHash(['The']); }),
+    ['Scroll 1 English: seq is missing or does not match the recorded words. Run `npm run audio -- --en 1` (an up-to-date recording gets only its seq; no API call).']);
 });
 test('with requireAll every unit with English needs an English recording', () => {
   const missing = (a) => { delete a.manifest.en[1]; a.mp3s.pop(); };
@@ -225,7 +238,8 @@ test('listenCheckMain: an English recording is checked against the IPA file', as
     const zhSrc = sourceHash(buildSsml(['道。'], () => null, { pauseAfter: t.cfg.pauseAfter }));
     const enSrc = enSourceHash(enSource(sections, { dao: 'daʊ' }));
     writeFileSync(join(t.app, 'data/listen.json'), JSON.stringify({ v: 1, voice: SETTINGS.voice, rate: SETTINGS.rate,
-      zh: { 1: { file: zhFile, src: zhSrc, n: 1, end: 1, t: [0.1] } }, en: { 1: { file: enFile, src: enSrc, n: 3, end: 2, t: [0.1, 0.5, 0.9] } } }));
+      zh: { 1: { file: zhFile, src: zhSrc, seq: seqHash(['道']), n: 1, end: 1, t: [0.1] } },
+      en: { 1: { file: enFile, src: enSrc, seq: seqHash(['The', 'Dao', 'way']), n: 3, end: 2, t: [0.1, 0.5, 0.9] } } }));
     const { result, out } = await capture(() => listenCheckMain(['node', 'x', '--all'], t.cfg));
     assert.equal(result, 0, out.join('\n'));
     assert.deepEqual(out, ['audio check: ok']);

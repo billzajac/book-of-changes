@@ -7,6 +7,7 @@ import { h, fill } from './ui.js';
 import { stopSay, SOUND_EVENT } from './audio.js';
 import { sheetOpen } from './sheet.js';
 import { track } from './track.js';
+import { seqHash } from './markup.js';
 
 /** Sent on window when a row starts (detail: the row's id), so every other row pauses. */
 export const LISTEN_EVENT = 'app:listen';
@@ -332,6 +333,17 @@ export function listenRow({ kind = 'zh', n, file, times, end, cells, onIndex, on
 }
 
 /** True when a and b hold the same strings in the same order (the page's cells against what was recorded). */
+/**
+ * How a row may use a recording rec ({ n, t, seq }) on a page whose cells read `actual`, where `expected` is
+ * what the text says the page shows. null: no row (the page and its text differ, or the counts differ from
+ * the recording). 'unlit': play, light nothing (the same count, but seq, the hash of what was recorded, is
+ * missing or differs: the recording is of another text, and its times would light the wrong cells). 'lit'.
+ */
+export function recordingFits(rec, expected, actual) {
+  if (!sameSequence(expected, actual) || rec.n !== actual.length || rec.t?.length !== actual.length) return null;
+  return rec.seq === seqHash(actual) ? 'lit' : 'unlit';
+}
+
 export function sameSequence(a, b) {
   return a.length === b.length && a.every((x, i) => x === b[i]);
 }

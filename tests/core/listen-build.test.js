@@ -11,6 +11,7 @@ import { sourceHash } from '../../scripts/core/listen-ssml.mjs';
 import { SETTINGS_EN, enSourceHash, enSource } from '../../scripts/core/listen-en.mjs';
 import { sttEndpoint } from '../../scripts/core/align.mjs';
 import { wav, capture, listenApp } from './helpers/listen.js';
+import { passageChars, seqHash } from '../../app/js/core/markup.js';
 
 const sha8 = (s) => createHash('sha256').update(s).digest('hex').slice(0, 8);
 
@@ -207,9 +208,29 @@ test('a recording writes one mono 48 kbps MP3 named by its hash, padded to the l
     const args = t.calls.ffmpeg[0];
     for (const [flag, value] of [['-ac', '1'], ['-ar', '24000'], ['-codec:a', 'libmp3lame'], ['-b:a', '48k']]) assert.equal(args[args.indexOf(flag) + 1], value, flag);
     const m = JSON.parse(readFileSync(join(t.app, 'data/listen.json'), 'utf8'));
-    assert.deepEqual(m.zh['2'], { file: `audio/listen/${name}`, src: sourceHash([{ ssml: UNIT2_SSML }]), n: 4, end: 2, t: [0.05, 0.4, 1.2, 1.5] });
+    const seq = seqHash(passageChars(t.cfg.segmentsOf(2)).map((c) => c.ch)); // what was recorded, for the page to compare
+    assert.deepEqual(m.zh['2'], { file: `audio/listen/${name}`, src: sourceHash([{ ssml: UNIT2_SSML }]), seq, n: 4, end: 2, t: [0.05, 0.4, 1.2, 1.5] });
     assert.deepEqual(m.en, {});
     assert.ok(out.includes(`scroll 2: ${name}, 4 marks, 2 s`), out.join('\n'));
+  } finally { t.done(); }
+});
+test('an up-to-date recording with no seq, or a wrong one, gets its seq and nothing else, with no API call', async () => {
+  const t = recordingApp();
+  try {
+    await capture(() => runListen(['node', 'x', '2'], t.cfg));
+    const path = join(t.app, 'data/listen.json');
+    const before = JSON.parse(readFileSync(path, 'utf8'));
+    const files = readdirSync(join(t.app, 'audio/listen'));
+    for (const seq of [undefined, '00000000']) {
+      const m = JSON.parse(readFileSync(path, 'utf8'));
+      m.zh['2'].seq = seq;
+      writeFileSync(path, JSON.stringify(m));
+      const { out } = await capture(() => runListen(['node', 'x', '2'], t.cfg));
+      assert.deepEqual(out, ['scroll 2: up to date; seq written']);
+      assert.deepEqual(JSON.parse(readFileSync(path, 'utf8')), before);
+    }
+    assert.equal(t.calls.post.length, 1, 'only the first recording called the API');
+    assert.deepEqual(readdirSync(join(t.app, 'audio/listen')), files);
   } finally { t.done(); }
 });
 test('the number in a file name has as many digits as the largest unit', async () => {
@@ -448,7 +469,8 @@ test('an English recording writes NN.en.<h8>.mp3 and its word times, and keeps t
     const name = `02.en.${sha8('mp3 of 144000 bytes')}.mp3`;
     assert.deepEqual(readdirSync(join(t.app, 'audio/listen')), [name]);
     const m = JSON.parse(readFileSync(join(t.app, 'data/listen.json'), 'utf8'));
-    assert.deepEqual(m.en['2'], { file: `audio/listen/${name}`, src: enSourceHash(enSource(EN2, { dao: 'daʊ' })), n: 6, end: 3, t: [0.134, 0.434, 0.834, 1.534, 1.834, 2.034] });
+    const seq = seqHash(['The', 'Dao', 'that', 'can', 'be', 'told']);
+    assert.deepEqual(m.en['2'], { file: `audio/listen/${name}`, src: enSourceHash(enSource(EN2, { dao: 'daʊ' })), seq, n: 6, end: 3, t: [0.134, 0.434, 0.834, 1.534, 1.834, 2.034] });
     assert.deepEqual(m.zh['2'], zh);
     const again = await capture(() => runListen(['node', 'x', '--en', '2'], t.cfg));
     assert.deepEqual(again.out, ['scroll 2 English: up to date']);

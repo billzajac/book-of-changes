@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { basename, dirname, join } from 'node:path';
-import { passageChars } from '../../app/js/core/markup.js';
+import { passageChars, seqHash } from '../../app/js/core/markup.js';
 import { SETTINGS, resolveReading, needsDecision, buildSsml, sourceHash, validateReadings, validateGlobalReadings, forcedReadings } from './listen-ssml.mjs';
 import { SETTINGS_EN, enSource, enSourceHash, hasLines, romanizedCandidates } from './listen-en.mjs';
 import { alignWords, recognize } from './align.mjs';
@@ -198,6 +198,8 @@ function zhLanguage(cfg, ctx, noForce = false) {
     has: () => true,
     build: (n) => buildSsml(cfg.segmentsOf(n), noForce ? () => null : (c) => resolveReading(n, c, ctx.readings), { pauseAfter: cfg.pauseAfter }),
     hash: (parts) => sourceHash(parts) + (noForce ? ':plain' : ''),
+    /** What the recording reads, in order (the page's cells): its hash is the entry's seq. */
+    seq: (n) => passageChars(cfg.segmentsOf(n)).map((c) => c.ch),
     validate: (n) => (noForce ? [] : [...ctx.globalErrs, ...validateReadings(n, cfg.segmentsOf(n), ctx.readings, ctx.lex, { who: cfg.who(n) })]),
     /** The places of unit n that need a reading decision and have none. */
     undecided: (n) => passageChars(cfg.segmentsOf(n)).filter((c) => needsDecision(c.ch, ctx.lex, ctx.readings) && resolveReading(n, c, ctx.readings) == null).length,
@@ -296,6 +298,7 @@ export function enLanguage(cfg, ipa = readJson(cfg.ipa)) {
     has: (n) => hasLines(cfg.sectionsOf(n)),
     build: (n) => enSource(cfg.sectionsOf(n), ipa),
     hash: enSourceHash,
+    seq: (n, built) => built.words,
     validate: (n) => {
       const sections = cfg.sectionsOf(n);
       if (!hasLines(sections)) return [`${cfg.who(n)}: no English rendering`];
@@ -390,7 +393,14 @@ async function record(n, lang, { cfg, paths, api, out, stored }) {
   if (errs.length) throw new Error(`${who}:\n  ${errs.join('\n  ')}`);
   const built = buildOf(lang, n);
   const src = lang.hash(built);
-  if (!out && isUpToDate(stored, src, (rel) => existsSync(join(paths.app, rel)))) { console.log(`${who}: up to date`); return null; }
+  const seq = seqHash(lang.seq(n, built));
+  if (!out && isUpToDate(stored, src, (rel) => existsSync(join(paths.app, rel)))) {
+    if (stored.seq === seq) { console.log(`${who}: up to date`); return null; }
+    // An entry from before seq existed (or a wrong one): the source is unchanged, so its seq is that of today's text. No API call.
+    console.log(`${who}: up to date; seq written`);
+    const { file, src: s, seq: _old, ...rest } = stored;
+    return { file, src: s, seq, ...rest };
+  }
 
   const { t, end, rate, pcm } = await lang.speak(built, lang, who, api);
 
@@ -398,7 +408,7 @@ async function record(n, lang, { cfg, paths, api, out, stored }) {
   mkdirSync(paths.out, { recursive: true });
   const name = writeMp3(paths.out, stemOf(cfg, n, lang.key), pcm, rate, (p, r, o) => encodeMp3(api.ffmpeg, p, r, o));
   console.log(`${who}: ${name}, ${t.length} ${lang.unit}, ${end} s`);
-  return { file: `${cfg.outDir}/${name}`, src, n: t.length, end, t };
+  return { file: `${cfg.outDir}/${name}`, src, seq, n: t.length, end, t };
 }
 
 /** --list N: every forced reading of unit N, for review before recording. No API call. */

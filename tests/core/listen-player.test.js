@@ -6,8 +6,9 @@ import assert from 'node:assert/strict';
 // listen.js keeps all DOM access inside functions, so it imports cleanly in Node.
 const {
   configureListen, LISTEN_EVENT, indexAt, createPlayer, gestureLive, rowView, pageFollowDelta, pageFollowStep, lineOnScreen,
-  sameSequence, followPage,
+  sameSequence, followPage, recordingFits,
 } = await import('../../app/js/core/listen.js');
+const { seqHash } = await import('../../app/js/core/markup.js');
 const { wordCell } = await import('../../app/js/core/words.js');
 
 configureListen({ app: 'test' });
@@ -123,6 +124,17 @@ test('classes follow indexNow, and onIndex fires on change only', () => {
   t.at(3); t.step();
   assert.deepEqual(classes(t.cells), ['done', 'done', 'done']);
   assert.deepEqual(t.log.index, [0, 2], 'onIndex is never called past the last cell');
+});
+
+test('an unlit row (no cells: the recording reads another text) plays and never calls onIndex', () => {
+  const t = setup({ cells: [] });
+  t.player.toggle();
+  t.media.fire('playing');
+  assert.equal(t.player.state, 'playing');
+  for (const i of [-1, 0, 5]) { t.at(i); t.step(); } // the end gives cells.length = 0
+  assert.deepEqual(t.log.index, []);
+  t.media.fire('ended');
+  assert.equal(t.player.state, 'idle');
 });
 
 test('an open sheet pauses, and later frames do not resume', () => {
@@ -560,6 +572,28 @@ test('configureListen names the languages of the rows', () => {
     assert.equal(rowView('error', 'grc').error, 'Greek audio did not load. Check the connection and try again.');
   } finally { configureListen({ app: 'test' }); }
   assert.equal(rowView('idle', 'en').text, '▶︎ Listen in English'); // the default names come back
+});
+
+test('seqHash: 8 hex digits, the same for the same list, different for any change', () => {
+  const a = seqHash(['潛', '龍', '勿', '用']);
+  assert.match(a, /^[0-9a-f]{8}$/);
+  assert.equal(seqHash(['潛', '龍', '勿', '用']), a);
+  for (const b of [['潛', '龍', '用', '勿'], ['潛', '龍', '勿'], ['見', '龍', '勿', '用'], []]) assert.notEqual(seqHash(b), a, b.join(''));
+  assert.notEqual(seqHash(['ab', 'c']), seqHash(['a', 'bc']), 'the items stay apart');
+  assert.notEqual(seqHash(['Dragon']), seqHash(['dragon']), 'case counts');
+});
+
+test('recordingFits: light when the page holds what was recorded; play unlit when only the hash differs', () => {
+  const page = ['a', 'b', 'c'];
+  const rec = { n: 3, t: [0, 1, 2], seq: seqHash(page) };
+  assert.equal(recordingFits(rec, page, page), 'lit');
+  // The same count, other characters: the recording is of another text. Play it, light nothing.
+  assert.equal(recordingFits({ ...rec, seq: seqHash(['a', 'b', 'x']) }, page, page), 'unlit');
+  assert.equal(recordingFits({ ...rec, seq: undefined }, page, page), 'unlit', 'a recording with no hash cannot be checked');
+  // The page differs from its text, or the counts differ: no row (as before).
+  assert.equal(recordingFits(rec, ['a', 'b', 'x'], page), null);
+  assert.equal(recordingFits({ ...rec, n: 2, t: [0, 1] }, page, page), null);
+  assert.equal(recordingFits({ ...rec, t: [0, 1] }, page, page), null);
 });
 
 test('sameSequence: equal lists only', () => {
