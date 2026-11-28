@@ -3,16 +3,23 @@
 // The pack passes its words (intro, suggest, filters), how one result looks (renderResult), and the data
 // (makeSearchData() from search.js).
 import { h, fill } from './ui.js';
-import { rank } from './search.js';
+import { rank, knowsAWord } from './search.js';
 import { track as coreTrack } from './track.js';
 
+/** The lowest score of a result that no query word is in (meaning only). */
+export const MEANING_FLOOR = 0.2;
+
 /**
- * The results worth showing: within 60 % of the top score and over a floor of 0.12. The cutoff is relative
- * because scores vary a lot by query (a query in Han characters scores only on exact matches).
+ * The results worth showing, from rank()'s [doc, score, exact]: within 60 % of the top score and over a floor
+ * of 0.12. The cutoff is relative because scores vary a lot by query (a query in Han characters scores only on
+ * exact matches). A meaning-only result (exact false) shows only when meaning is true (the query has a word the
+ * model knows: knowsAWord) and its score is MEANING_FLOOR or more; without this, a made-up word such as
+ * "zzqxv" showed 40 weak results and never "Nothing close". The 60 % counts only the results that may show.
  */
-export function visibleResults(ranked) {
-  const top = ranked[0]?.[1] || 0;
-  return ranked.filter(([, s]) => s > 0.01 && s >= Math.max(0.12, top * 0.6));
+export function visibleResults(ranked, { meaning = true } = {}) {
+  const may = ranked.filter(([, s, exact = true]) => s > 0.01 && (exact || (meaning && s >= MEANING_FLOOR)));
+  const top = may[0]?.[1] || 0;
+  return may.filter(([, s]) => s >= Math.max(0.12, top * 0.6));
 }
 
 /**
@@ -54,10 +61,11 @@ export function searchPage({ initial = '', intro, suggest = [], filters, renderR
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => track('search', filter), 1500); // that a search happened, and the filter; never the words
     const types = filters.find(([k]) => k === filter)[2];
-    const shown = visibleResults(rank(model, q, index, { limit: 40, filter: types ? (d) => types.includes(index.docs[d].type) : null }));
+    const ranked = rank(model, q, index, { limit: 40, filter: types ? (d) => types.includes(index.docs[d].type) : null });
+    const shown = visibleResults(ranked, { meaning: knowsAWord(model, q) });
     fill(results, ...shown.map(([d]) => renderResult(index.docs[d])));
     if (!shown.length) results.append(h('li', { class: 'muted', text: 'Nothing close. Try other words, or fewer.' }));
-    if (model) status.textContent = shown.length ? `${shown.length} result${shown.length === 1 ? '' : 's'}` : '';
+    if (model) status.textContent = shown.length ? `${shown.length} result${shown.length === 1 ? '' : 's'}` : 'No close matches.';
   };
   const drawPills = () => fill(pills, ...filters.map(([k, label]) => h('button', {
     type: 'button', class: 'pill', 'aria-pressed': String(filter === k), text: label, onclick: () => { filter = k; drawPills(); run(); },

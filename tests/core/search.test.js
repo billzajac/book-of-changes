@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { tokenize, loadModel, embed, keywords, rank, toInt8, makeSearchData, loadIndex } from '../../app/js/core/search.js';
+import { tokenize, loadModel, embed, keywords, rank, toInt8, makeSearchData, loadIndex, knowsAWord } from '../../app/js/core/search.js';
 
 const root = new URL('../../', import.meta.url);
 const metaText = readFileSync(new URL('app/model/potion-r29k-256-q4.json', root), 'utf8');
@@ -93,6 +93,25 @@ test('rank: a doc that the whole query names goes first; the other scores do not
   const words = { vecs: new Int8Array(0), dim: 0, texts: ['nothing here', 'legge wrote this', 'legge on 元亨'], titles: ['zero', 'one', 'legge on 元亨'],
     names: [['zero', 'legge'], ['one', 'legge'], ['legge on 元亨']] };
   assert.deepEqual(rank(null, 'Legge', words).map(([d, s]) => [d, Math.round(s * 100) / 100]), [[1, 0.18], [0, 0.18], [2, 0.18]]);
+});
+
+test('rank marks each result exact (a query word in it, or its name) or meaning only', () => {
+  const texts = ['the well in the town', 'water and stone', 'a deep spring'];
+  const dim = model.dim;
+  const vecs = new Int8Array(texts.length * dim);
+  texts.forEach((t, i) => vecs.set(toInt8(embed(model, t)), i * dim));
+  const idx = loadIndex({ dim, count: 3, docs: [{ title: 'The well' }, { title: 'Stone' }, { title: 'Spring', names: ['Source'] }], text: texts }, vecs.buffer);
+  const exact = (q) => Object.fromEntries(rank(model, q, idx).map(([d, , e]) => [d, e]));
+  assert.deepEqual(exact('well'), { 0: true, 1: false, 2: false });
+  assert.deepEqual(exact('source'), { 0: false, 1: false, 2: true }); // a name, not in the text
+  assert.deepEqual(exact('zzqxv'), { 0: false, 1: false, 2: false });
+});
+
+test('knowsAWord: a word of the query (not a stop word) is one whole token of the model', () => {
+  // Made-up words split into word pieces (zzqxv: z ##z ##q ##x ##v; asdf: as ##df): their vector is noise.
+  for (const q of ['zzqxv', 'asdf qwer', 'xyz', 'qqq', 'lorem ipsum', 'blorp', 'the', 'what is it', '', '井', '🙂']) assert.equal(knowsAWord(model, q), false, q);
+  for (const q of ['loneliness', 'my mother died', 'a new job', 'dragon', 'well 井', 'Feeling stuck?']) assert.equal(knowsAWord(model, q), true, q);
+  assert.equal(knowsAWord(null, 'dragon'), false); // no model yet
 });
 
 test('loadIndex: the index as rank() reads it, with titles and names folded', () => {

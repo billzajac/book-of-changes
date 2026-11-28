@@ -116,6 +116,17 @@ export function keywords(q) {
   return [...new Set(words.filter((w) => /\p{Script=Han}/u.test(w) || (w.length >= 3 && !STOP.has(w))))];
 }
 
+/**
+ * True when a word of the query (not a stop word, 2+ letters) is one whole token of the model. A made-up
+ * word splits into word pieces ("zzqxv" is z ##z ##q ##x ##v, "asdf" is as ##df), and the mean of those
+ * pieces lands near random texts with a meaning score as high as a real query's (0.31 for "asdf qwer",
+ * 0.26 for "loneliness"), so the page keeps meaning-only results only for a query with a known word.
+ */
+export function knowsAWord(model, query) {
+  if (!model) return false;
+  return preTokenize(query).some((w) => w.length >= 2 && /\p{L}/u.test(w) && !STOP.has(w) && model.ids.has(w));
+}
+
 /** True when every letter and digit of q is a Han character. */
 const hanOnly = (q) => { const c = String(q).match(/[\p{L}\p{N}]/gu) || []; return c.length > 0 && c.every((ch) => /\p{Script=Han}/u.test(ch)); };
 
@@ -128,7 +139,7 @@ const hanOnly = (q) => { const c = String(q).match(/[\p{L}\p{N}]/gu) || []; retu
  * names the pack gave it ("Smith" for "Jane Smith, 1901"). A word in many titles cannot do this: when many
  * titles read "Smith on …", a bonus for the word lifts them all. The doc's score rises to the best other
  * score at most, so the share of the top score that the page keeps does not move, and every other doc keeps
- * its score.
+ * its score. Each result is [doc, score, exact]: exact when a query word is in the doc or the query names it.
  */
 export function rank(model, query, { vecs, dim, texts, titles, names }, { limit = 40, filter } = {}) {
   const qv = model && !hanOnly(query) ? embed(model, query) : null;
@@ -138,7 +149,7 @@ export function rank(model, query, { vecs, dim, texts, titles, names }, { limit 
   const out = [];
   for (let d = 0; d < n; d++) {
     if (filter && !filter(d)) continue;
-    let s = 0;
+    let s = 0, exact = false;
     if (qv) {
       const off = d * dim;
       for (let i = 0; i < dim; i++) s += qv[i] * vecs[off + i];
@@ -151,14 +162,16 @@ export function rank(model, query, { vecs, dim, texts, titles, names }, { limit 
         if (titles[d].includes(t)) inTitle++;
       }
       s += 0.12 * (hit / terms.length) + 0.06 * (inTitle / terms.length);
+      exact = hit > 0;
     }
-    out.push([d, s, whole !== '' && names[d].includes(whole), s]);
+    const named = whole !== '' && names[d].includes(whole);
+    out.push([d, s, named, s, exact || named]);
   }
   let best = -Infinity;
   for (const r of out) if (!r[2] && r[1] > best) best = r[1];
   for (const r of out) if (r[2]) r[1] = Math.max(r[1], best);
   out.sort((a, b) => (b[2] - a[2]) || (b[1] - a[1]) || (b[3] - a[3])); // named first; then score; then own score
-  return out.slice(0, limit).map(([d, s]) => [d, s]);
+  return out.slice(0, limit).map(([d, s, , , exact]) => [d, s, exact]);
 }
 
 /**

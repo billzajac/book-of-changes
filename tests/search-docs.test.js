@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { hexagramDocs } from '../scripts/build-search.mjs';
-import { loadModel, loadIndex, rank } from '../app/js/core/search.js';
+import { loadModel, loadIndex, rank, knowsAWord } from '../app/js/core/search.js';
 import { visibleResults } from '../app/js/core/search-view.js';
 import { SUGGEST, FILTERS, LABEL, resultHref } from '../app/js/text/search.js';
 
@@ -126,7 +126,7 @@ const model = loadModel(meta, bin.buffer.slice(bin.byteOffset, bin.byteOffset + 
 const ix = read('app/data/search/index.json');
 const vb = readFileSync(new URL('app/data/search/vecs.bin', root));
 const index = loadIndex(ix, vb.buffer.slice(vb.byteOffset, vb.byteOffset + vb.byteLength)); // as the page loads it
-const shown = (q) => visibleResults(rank(model, q, index, { limit: 40 })).map(([d]) => ix.docs[d]);
+const shown = (q) => visibleResults(rank(model, q, index, { limit: 40 }), { meaning: knowsAWord(model, q) }).map(([d]) => ix.docs[d]); // as the page does
 
 test('every suggestion finds at least one result', () => {
   assert.ok(SUGGEST.length >= 6 && SUGGEST.length <= 8, `${SUGGEST.length} suggestions`);
@@ -169,4 +169,17 @@ test('a name finds its doc first: each hexagram name, in Chinese and English, an
   for (const id of Object.keys(translators.translators)) for (const q of find('translator', id).names) assert.deepEqual(firstOf(q), ['translator', id], q);
   // "Legge" puts the profile over 64 "Legge on …" readings and 56 notes with Legge in the title.
   assert.ok(shown('Legge').length >= 30, 'the readings and notes are still shown');
+});
+
+test('made-up words find nothing, so the page says "Nothing close"; real queries keep their results', () => {
+  for (const q of ['zzqxv', 'asdf qwer', 'xyz', 'qqq', 'lorem ipsum', 'blorp']) assert.deepEqual(shown(q).map((d) => d.title), [], q);
+  // Searches by idea with no word of the query in any text still find the nearest ideas.
+  assert.equal(shown('loneliness')[0]?.title, '睽孤: Diverging, Alone');
+  assert.ok(shown('my mother died').some((d) => d.title === 'The King\'s Mother'));
+  for (const [q, n] of [['dragon', 10], ['well', 15], ['the cultivated one', 15], ['Legge', 30], ['龍', 9], ['井', 30], ['yellow skirt', 8], ['crossing the great river', 10]]) {
+    assert.ok(shown(q).length >= n, `${q}: ${shown(q).length} results, want ${n}+`);
+  }
+  assert.equal(shown('yellow skirt')[0].title, '黃裳: The Yellow Lower Garment');
+  assert.ok(shown('crossing the great river').slice(0, 2).every((d) => /crossing the great river/i.test(d.title)));
+  assert.equal(shown('the cultivated one')[0].title, '君子: the cultivated one');
 });
