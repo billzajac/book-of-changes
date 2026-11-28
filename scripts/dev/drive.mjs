@@ -1,15 +1,19 @@
 // Dev only: drive headless Chrome over CDP at phone size. Usage:
-//   node scripts/dev/drive.mjs <url> <outdir> '<json steps>'
+//   node scripts/dev/drive.mjs <url> <outdir> '<json steps>' [width]
+// width: CSS pixels, default 390 (an iPhone); 320 checks the narrowest phones.
 // steps: [{"eval":"js"}, {"wait":ms}, {"shot":"name"}]
 import { spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
 
-const [url, out, stepsJson] = process.argv.slice(2);
+const [url, out, stepsJson, widthArg] = process.argv.slice(2);
+const W = Number(widthArg) || 390;
 const steps = JSON.parse(stepsJson || '[]');
 mkdirSync(out, { recursive: true });
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const port = 9300 + Math.floor(Math.random() * 500);
-const proc = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${port}`, '--disable-gpu', '--hide-scrollbars', `--user-data-dir=/tmp/boc-chrome-${port}`, 'about:blank'], { stdio: 'ignore' });
+// Listen checks press play from a script: no user gesture is needed, and nothing is heard.
+const proc = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${port}`, '--disable-gpu', '--hide-scrollbars', '--autoplay-policy=no-user-gesture-required', '--mute-audio',
+  `--user-data-dir=/tmp/boc-chrome-${port}`, 'about:blank'], { stdio: 'ignore' });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let ws;
 for (let i = 0; i < 50; i++) {
@@ -26,7 +30,7 @@ ws.addEventListener('message', (m) => {
 });
 const send = (method, params = {}) => new Promise((r) => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
 await send('Runtime.enable');
-await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+await send('Emulation.setDeviceMetricsOverride', { width: W, height: 844, deviceScaleFactor: 2, mobile: true });
 await send('Emulation.setTouchEmulationEnabled', { enabled: true });
 await send('Page.enable');
 await send('Page.navigate', { url });
@@ -37,13 +41,13 @@ for (const s of steps) {
   if (s.shot) {
     const full = s.full !== false;
     let clip;
-    if (full) { const m = await send('Page.getLayoutMetrics'); const h = Math.min(6000, Math.ceil(m.result.cssContentSize.height)); clip = { x: 0, y: 0, width: 390, height: h, scale: 1 }; }
+    if (full) { const m = await send('Page.getLayoutMetrics'); const h = Math.min(6000, Math.ceil(m.result.cssContentSize.height)); clip = { x: 0, y: 0, width: W, height: h, scale: 1 }; }
     const r = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: full, ...(clip ? { clip } : {}) });
     writeFileSync(`${out}/${s.shot}.png`, Buffer.from(r.result.data, 'base64'));
     console.log('shot', s.shot);
   }
 }
 const ov = await send('Runtime.evaluate', { expression: 'document.documentElement.scrollWidth', returnByValue: true });
-console.log('scrollWidth', ov.result.result.value, '(viewport 390)');
+console.log('scrollWidth', ov.result.result.value, `(viewport ${W})`);
 if (logs.length) console.log(logs.join('\n'));
 ws.close(); proc.kill();

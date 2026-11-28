@@ -1,5 +1,6 @@
 import { h, s, fill } from '../core/ui.js';
 import { exampleLine, exampleCast } from '../text/cast-examples.js';
+import { coinFace } from '../text/coin.js';
 import { castFigure, hexFigure } from '../text/figure.js';
 
 const LINE = {
@@ -115,15 +116,14 @@ function yarrowSteps(line) {
 
 function coinField(values) {
   return h('div', { class: 'demo-coins' }, values.map((v) => h('figure', {},
-    s('svg', { class: v === 2 ? 'coin tails' : 'coin', viewBox: '-42 -42 84 84', 'aria-hidden': 'true' },
-      s('circle', { r: 38 }), s('rect', { class: 'hole', x: -9, y: -9, width: 18, height: 18 })),
+    s('svg', { viewBox: '-42 -42 84 84', 'aria-hidden': 'true' }, coinFace(v)),
     v === null ? null : h('figcaption', { text: v === 3 ? 'Face · 3' : 'Back · 2' }))));
 }
 
 function coinSteps(line) {
   const sum = `${line.coins.join(' + ')} = ${line.value}`;
   return [
-    { caption: 'Toss three coins together for one line. A face counts three and a back counts two.',
+    { caption: 'Toss three coins together. Four characters mark the face, worth 3. A crescent marks the back, worth 2.',
       draw: () => coinField([null, null, null]) },
     { caption: `The coins land ${line.coins.map((v) => v === 3 ? 'face (3)' : 'back (2)').join(', ')}.`,
       draw: () => coinField(line.coins) },

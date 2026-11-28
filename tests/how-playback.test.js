@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { walkthroughPlayback } from '../app/js/views/how-demo.js';
+import { howDemo, walkthroughPlayback } from '../app/js/views/how-demo.js';
+import { fakeBrowser } from './core/helpers/fake-browser.js';
 
 // Retain even cancelled callbacks so a late delivery can be exercised explicitly.
 function practice() {
@@ -65,4 +66,27 @@ test('leaving the route while playing causes no further renders or ticks', () =>
   ticks[0]();
   assert.equal(history.length, lastRender);
   assert.equal(ticks.length, 1);
+});
+
+test('a mixed practice toss pairs each value with its visible coin marking', (t) => {
+  const browser = fakeBrowser({ hash: '#/how' });
+  t.after(browser.restore);
+  const view = howDemo();
+  browser.document.body.append(view);
+  const button = (label) => view.querySelectorAll('button').find((el) => el.textContent === label);
+  button('Three coins').click();
+  button('7').click();
+  assert.equal(view.querySelector('.coin-legend, .coin-crescent'), null);
+  button('Play').onclick();
+  browser.tick(2500);
+  const coins = view.querySelector('.demo-coins').querySelectorAll('figure');
+  assert.deepEqual(coins.map((coin) => ({
+    legend: coin.querySelector('.coin-legend')?.textContent ?? '',
+    crescent: !!coin.querySelector('path.coin-crescent'),
+    label: coin.querySelector('figcaption').textContent,
+  })), [
+    { legend: '開元通寶', crescent: false, label: 'Face · 3' },
+    { legend: '', crescent: true, label: 'Back · 2' },
+    { legend: '', crescent: true, label: 'Back · 2' },
+  ]);
 });

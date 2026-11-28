@@ -3,6 +3,8 @@ import { h } from '../core/ui.js';
 import { getTranslators } from '../text/data.js';
 import { openTranslator } from './hexagram.js';
 
+const ext = (text, href) => h('a', { href, text, target: '_blank', rel: 'noopener noreferrer' });
+
 const TERMS = [
   ['吉', 'in accord', 'good fortune', 'Whether an act moves with the time. Not luck, not reward.'],
   ['凶', 'out of accord', 'misfortune, evil', 'The act goes against the grain of the moment. Not sin, not punishment.'],
@@ -43,7 +45,19 @@ export async function aboutView(sectionId) {
         h('li', { text: 'Character data: Unicode Unihan; the Shuowen Jiezi (c. 100 CE).' }),
         h('li', {}, h('i', { text: 'Fuxi, the maker of men' }), ' by Guo Xu, 1503, Shanghai Museum. ',
           h('a', { href: 'https://commons.wikimedia.org/wiki/File:Guo_Xu_album_dated_1503_(1).jpg', text: 'Public-domain reproduction on Wikimedia Commons' }), '.'),
+        h('li', {}, 'The coin drawings take their design from the Tang dynasty’s Kaiyuan Tongbao. The face bears four characters around a square hole. Some reverses have a crescent. See François Louis, ',
+          ext('“Chinese Coins”', 'https://www.iseas.edu.sg/wp-content/uploads/2016/05/11_louis3_224to227.pdf'), '.'),
+        h('li', { text: 'Search: a trimmed copy of the Model2Vec potion-retrieval-32M static embedding model by MinishLab (MIT License), distilled from BAAI’s bge-base-en-v1.5 (MIT License). It runs entirely in your browser; nothing you type is sent anywhere.' }),
+        h('li', {}, 'Pronunciation: Mandarin syllable recordings by Chen Wang, from the ', ext('audio-cmn', 'https://github.com/hugolpz/audio-cmn'),
+          ' collection (', ext('CC BY-SA', 'https://creativecommons.org/licenses/by-sa/4.0/'), '), played from this site; readings with no recording use your device’s own Chinese voice.'),
+        h('li', { text: 'Listen: the recordings were made once with Google Cloud Text-to-Speech (a Mandarin WaveNet voice and an English Chirp 3 HD voice). The times of the English words come from Google Speech-to-Text. The recordings play from this site; listening sends nothing to Google.' }),
         h('li', { text: 'The English renderings, notes, and commentary are new (2026).' }))),
+    h('section', {}, h('h2', { text: 'Your journal lives in this browser' }),
+      h('p', { text: 'Entries are stored on this device, in this browser. Unless you turn on sync, nothing is sent anywhere. Browsers can delete site data: Brave Shields with “forget me when I close this site,” clearing site data, Safari’s 7-day rule for sites you do not visit, or removing a home-screen app. Export from the Journal page now and then, and after anything you would hate to lose. Import merges files, so old and new backups can be combined.' })),
+    h('section', {}, h('h2', { text: 'Sync with a passkey (optional)' }),
+      h('p', { text: 'On the Journal page you can turn on sync with a passkey: no email, no password. Then your phone and computer share one journal, including the cast history. When sync is on, your journal is stored on our server so your other devices can get it. It is not end-to-end encrypted. “Delete synced copy” removes it; database backups expire within 30 days. Export still works and keeps a copy that does not depend on the server.' })),
+    h('section', {}, h('h2', { text: 'What this site counts' }),
+      h('p', { text: 'To learn which parts of the site people use, the site counts page visits and a few actions (a cast, a search, a Listen play, sync turned on), with a random ID kept in your browser and the route you came from. It does not record your journal, the words you search for, your IP address, or anything that names you. If your browser sends “Do Not Track” or Global Privacy Control, nothing is counted.' })),
   );
   if (sectionId) queueMicrotask(() => root.querySelector(`#${CSS.escape(sectionId)}`)?.scrollIntoView());
   return root;

@@ -16,9 +16,17 @@ npm test             # node --test tests/*.test.js
 npm run check        # content check (all files present) + core check
 node scripts/check-content.mjs NN   # one hexagram file
 node scripts/skeleton.mjs NN        # start a hexagram file (Chinese copied by script) and print its sources
-npm run build        # text.json, lexicon.json, index.json, docs/translators.md, precache
+npm run build        # text.json, lexicon.json, index.json, docs/translators.md, search index, precache
+npm run dev          # wrangler dev on http://localhost:8787 with local D1 (Worker, analytics, passkey sync; vars in .dev.vars)
+scripts/analytics.sh 7 [--local]   # usage report from D1 (last 7 days)
 npm run sources      # refetch and reparse sources (rarely)
 scripts/subset-fonts.sh             # after content changes (needs fonttools)
+python3 -I scripts/core/vendor-audio.py   # syllable recordings for new lexicon readings (downloads from GitHub)
+npm run audio -- --estimate --all   # Listen: what recording all 64 costs (no API call); see the Listen rule
+npm run audio -- N                  # Listen: record hexagram N with Google Cloud (gcloud configuration tao)
+npm run audio -- --en N             # Listen: record the English of hexagram N (add --estimate for the cost)
+node scripts/check-audio.mjs [--all]   # check the recordings (part of npm run check); --all: every hexagram needs one
+node scripts/list-readings.mjs [--all] # the places that need a reading decision (TSV, with the gloss of each place)
 node scripts/dev/drive.mjs <url> <outdir> '<steps json>'   # headless Chrome at 390 px
 ```
 
@@ -28,12 +36,16 @@ Run `npm test` and `npm run check` before you say a change is done. Run
 ## Layout
 
 - `app/js/core/` is text-agnostic (router, `h()`, sheet, notes, journal,
-  theme). `scripts/check-core.mjs` enforces it. Do not import pack code there.
+  theme, analytics client, sync client and UI, search engine and page,
+  pronunciation, Listen player). `scripts/check-core.mjs` enforces it. Do not
+  import pack code there.
 - `app/js/text/` is the I Ching pack: `hexagram.js` (trigrams, King Wen table,
   relations, `readCast`), `cast.js` (yarrow and coins), `figure.js` (SVG
-  figures, trigram pictograms, Shao Yong circle), `data.js`, `pack.js`.
+  figures, trigram pictograms, Shao Yong circle), `data.js`, `identity.js`
+  (`PACK` and `journalStore`, no DOM: the Worker imports it too), `sections.js`
+  (the reflection lenses; what Listen reads, its pauses, and the cells it lights), `search.js` (the search page's words), `pack.js`.
 - `app/js/views/` one module per page: cast, hexagram, browse, trigrams,
-  journal, about, how.
+  journal, about, how, search.
 - `app/data/hexagrams/NN.json` one file per hexagram (shape in
   `docs/creation-brief.md`). `text.json`, `lexicon.json`, `index.json` are generated.
 - `app/data/translators.json` translator profiles; `docs/translators.md` is generated from it and the hexagram files.
@@ -59,5 +71,100 @@ Run `npm test` and `npm run check` before you say a change is done. Run
   `innerHTML`, no external fonts or CDNs.
 - **DOM.** Build with `h()`; replace children with `fill()`. Native
   `append()`/`replaceChildren()` print `null`.
-- **Journal** export format stays backward compatible; new fields optional.
+- **Journal** data lives in the reader's browser, and on the server only when
+  the reader turns on sync. The export format stays backward compatible:
+  `validate()` accepts old files, and new fields are optional.
+- **Analytics.** `worker/pack.js` is the Wrangler entry. It calls `makeWorker()`
+  from the core `worker/index.js`, which serves `./app` and answers
+  `POST /api/e`. Events go to D1 `yijing-analytics` (binding `ANALYTICS_DB`,
+  schema `worker/analytics-schema.sql`). The client is `app/js/core/track.js`:
+  route views plus a few named actions. It never sends typed text, journal
+  content, IPs, or UA strings, and it is off under DNT/GPC and on any page
+  that is not https. The Worker also stores nothing (204) for a request with
+  `DNT: 1` or `Sec-GPC: 1`, an `Origin` other than `ORIGIN`, or one over
+  `EVENTS_LIMIT` (60 a minute per IP; without that binding it stores:
+  analytics fails open). Report: `scripts/analytics.sh [days] [--local]`. A new
+  event name goes into `EVENTS` in `worker/pack.js`; `tests/events.test.js`
+  checks the pages against it.
+- **Sync** (optional, passkey): `worker/sync.js` (core) serves `/api/auth/*`,
+  `/api/session`, `/api/journal/sync`, `/api/account` from D1 `yijing-sync`
+  (binding `SYNC_DB`, schema `worker/sync-schema.sql`). The server merges with
+  the same `merge()` as the browser: `worker/pack.js` passes `journalStore`
+  from `app/js/text/identity.js`. `lastExportAt` never leaves the device.
+  Client: `app/js/core/sync.js` (single-flight sync after each save, on tab
+  focus/hide, and online) and `app/js/core/sync-ui.js` (card after a cast,
+  Sync section on the Journal page). Removals sync as tombstones (entries and
+  casts). The session cookie is
+  `__Host-changes_s`. Never log or echo journal text. Rate-limit namespace ids
+  4201–4204 belong to this app on the Cloudflare account (4204 is
+  `EVENTS_LIMIT`, analytics); without a sync rate-limit binding the sync
+  routes answer 503 (fail closed), except on localhost. `npm run dev` is the
+  only way to test passkeys locally (`.dev.vars`: `RP_ID=localhost`,
+  `ORIGIN=http://localhost:8787`).
+- **Search** (`#/search`, the magnifier in the header) runs in the browser:
+  `app/js/core/search.js` (BERT WordPiece + mean of 4-bit static token vectors
+  from `app/model/`, copied byte for byte from the Tao app: Model2Vec
+  potion-retrieval-32M, MIT) plus a keyword bonus. A query of Han characters
+  only scores on exact matches. A result with no query word in it (meaning
+  only) shows only when the query has a word the model knows whole
+  (`knowsAWord`; a made-up word splits into pieces) and scores 0.2
+  (`MEANING_FLOOR` in `core/search-view.js`) or more. A query equal to a document's whole title or
+  one of its `names` (a hexagram's Chinese or English name; a translator's
+  name or surname) ranks that document first. `scripts/build-search.mjs` (part of
+  `npm run build`) lists every hexagram, line, note, reflection, question,
+  translator reading, and translator profile, and the Chinese of each
+  judgment, image, and line (titled 卦辭, 大象, or the line label, never in
+  English, so an English query does not bring them up); `scripts/core/search-index.mjs`
+  embeds them into `app/data/search/` with the same code that embeds a query.
+  `tests/core/fixtures/wordpiece.json` pins tokenizer parity. `index.json`
+  names the hash of its `vecs.bin` (`vecsHash`): the page refuses a pair from
+  two builds, drops both from the cache, and fetches them once more. The page is
+  `core/search-view.js` with this app's words in `text/search.js` and its links
+  in `views/search.js`; a line result opens `#/h/N?l=P` at that line. Model and
+  index are cached on first use by `sw.js`, never precached. Rebuild the index
+  after content changes. A search query never reaches analytics: the route
+  drops `?q=`, and the `search` event carries only the filter.
+- **Pronunciation**: `app/audio/<syllable>.mp3` (audio-cmn by Chen Wang, CC BY-SA;
+  `app/audio/LICENSE.txt`) for the readings in the lexicon. `python3 -I
+  scripts/core/vendor-audio.py` adds new ones and rewrites `app/audio/index.json`;
+  run it after the lexicon grows. `app/js/core/audio.js` maps pinyin to a file
+  (the same rule as the script), falls back to the device's Chinese voice, and
+  sends `app:sound` before a sound starts. The character sheet shows one button
+  per reading (`charHead` in `text/pack.js`). `sw.js` caches the syllables on
+  first use; they are never precached.
+- **Listen** (recordings): made once with Google Cloud and committed, so a build
+  or a deploy needs no Google access. Always use the gcloud configuration `tao`
+  (project `tao-of-power`, the same as the Tao app), never the default one.
+  `scripts/listen-config.mjs` sets both, and every request sends
+  `x-goog-user-project: tao-of-power`; the core scripts refuse to run without
+  them. Chinese voice: `cmn-CN-Wavenet-B`, rate 0.8, a `<mark>` before each
+  character. It reads the judgment, the image, then each line's label and text
+  (`listenSegments` in `text/sections.js`), with 700 ms after each section and
+  line and 250 ms after a label. English voice: `en-US-Chirp3-HD-Callirrhoe`,
+  rate 1.0, markup input; it reads the renderings of the judgment, the image,
+  and each line (`listenSections`), with `[pause long]` between them, and
+  Speech-to-Text (`chirp_2`, us-central1) times the words. A romanized name in a
+  rendering (Di Yi, Kang, geng) needs an IPA entry in
+  `scripts/audio-en-lexicon.json`; `tests/listen-pack.test.js` lists any that is
+  missing. A character with more than one reading needs a
+  decision in `scripts/audio-readings.json` (`chars` for every place, an `at`
+  entry `"N:seg:k": { ch, py, ctx }` for a place that differs, `extra` for a
+  reading the lexicon lacks, with `why`; `engine` is 一 and 不). `node
+  scripts/list-readings.mjs` lists the open places; a recording is refused
+  while one is open. Run `npm run audio -- --estimate --all` before a large run;
+  stop and ask Billy when it is over US$10. A recording or `--drop` run holds
+  `.listen.lock` (repo root, git-ignored): one run at a time; a bad command
+  line exits 2 before any file or API is touched. Recordings: `app/audio/listen/`,
+  times in `app/data/listen.json`. The hexagram page shows a Chinese and an
+  English Listen row after the lines. A row shows only when the page's
+  characters or words equal what was recorded (`expectedChars`,
+  `expectedWords` in `text/sections.js`); if not, the console says
+  `hexagram N: page and recording disagree`. Each entry's `seq` (the hash
+  of the characters or words it reads, `seqHash` in `core/markup.js`) must
+  also equal the hash of the page's cells; if not, the row plays but lights
+  nothing. `node scripts/check-audio.mjs` fails when a
+  text or a reading changed after its recording: record it again
+  (`npm run audio -- N`) or drop it (`npm run audio -- --drop N`). It also fails
+  on a missing `seq`: `npm run audio -- N` on an up-to-date recording writes
+  only the `seq`, with no API call.
 - **Template.** The list of future texts is in `docs/TODO.md` (Meditations is next).

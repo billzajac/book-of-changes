@@ -2,11 +2,13 @@
 import { h, s, fill, fmtDate, reducedMotion } from '../core/ui.js';
 import { openSheet } from '../core/sheet.js';
 import { castHexagram } from '../text/cast.js';
+import { coinFace } from '../text/coin.js';
 import { readCast, bitsOf, trigramsOf, TRIGRAMS } from '../text/hexagram.js';
 import { figure, castFigure, hexFigure, picto } from '../text/figure.js';
 import { getText, getIndex } from '../text/data.js';
 import { journalStore } from '../text/pack.js';
-import { state } from '../app.js';
+import { track } from '../core/track.js';
+import { state, syncUi } from '../app.js';
 
 const METHOD_KEY = 'changes.method';
 const VALUE_WORD = { 6: 'old open (six): moving', 7: 'young firm (seven)', 8: 'young open (eight)', 9: 'old firm (nine): moving' };
@@ -35,6 +37,7 @@ export async function castView() {
   }, m === 'yarrow' ? 'Yarrow stalks' : 'Three coins')));
   drawTabs();
 
+  const recent = h('div', { class: 'recent-box' }, recentList(text, idx));
   fill(root,
     h('header', { class: 'home-head' },
       h('h1', {}, 'Book of Changes ', h('span', { class: 'zh', lang: 'zh-Hant', text: '易經' })),
@@ -45,8 +48,10 @@ export async function castView() {
     tabs,
     h('div', { class: 'row actions' }, h('button', { class: 'btn primary', type: 'button', text: 'Cast', onclick: () => run(root, method, text) })),
     h('p', { class: 'small how-link' }, h('a', { href: '#/how', class: 'muted', text: 'How does a cast work?' })),
-    recentList(text, idx),
+    recent,
   );
+  // A sync can bring casts from another device: refresh the list in place.
+  syncUi.onSyncNews(root, () => fill(recent, recentList(text, idx)), { onlyWhenChanged: true });
   return root;
 }
 
@@ -119,6 +124,7 @@ async function run(root, method, text) {
   const r = readCast(values);
   const d = journalStore.recordDraw(state.journal, { unit: r.primary, values, method, relating: r.relating, moving: r.moving });
   state.persist();
+  track('cast', `${method} ${r.primary}`);
   skipBtn.remove();
   await reveal(stage, field, build, status, r, values, text, d, wait);
 }
@@ -172,28 +178,28 @@ async function animateYarrow(stalks, line, i, status, wait) {
 
 function makeCoins(svg) {
   return [0, 1, 2].map((k) => {
-    const g = s('g', { class: 'coin' });
-    g.append(s('circle', { r: 38 }), s('rect', { class: 'hole', x: -9, y: -9, width: 18, height: 18 }), s('text', { class: 'face', y: 52 + 14, 'text-anchor': 'middle', text: '' }));
-    svg.append(s('g', { transform: `translate(${80 + k * 100} 95)` }, g));
-    return g;
+    const body = s('g', { class: 'coin' });
+    const label = s('text', { class: 'face', y: 65, 'text-anchor': 'middle' });
+    svg.append(s('g', { transform: `translate(${80 + k * 100} 95)` }, body, label));
+    return { body, label };
   });
 }
 
 async function animateCoins(coins, line, i, status, wait) {
   status.textContent = `Line ${i + 1}: three coins in the air.`;
-  coins.forEach((g) => {
-    g.querySelector('.face').textContent = '';
-    g.classList.remove('heads', 'tails');
-    g.classList.add('spin');
+  coins.forEach(({ body, label }) => {
+    label.textContent = '';
+    fill(body, coinFace(null));
+    body.classList.add('spin');
   });
   await wait(650);
   line.coins.forEach((v, k) => {
-    const g = coins[k];
-    g.classList.remove('spin');
-    g.classList.add(v === 3 ? 'heads' : 'tails');
-    g.querySelector('.face').textContent = v === 3 ? 'face · 3' : 'back · 2';
+    const { body, label } = coins[k];
+    body.classList.remove('spin');
+    fill(body, coinFace(v));
+    label.textContent = v === 3 ? 'face · 3' : 'back · 2';
   });
-  status.textContent = `${line.coins.join(' + ')} = ${line.value}.`;
+  status.textContent = `${line.coins.map((v) => v === 3 ? 'face 3' : 'back 2').join(' + ')} = ${line.value}.`;
   await wait(500);
 }
 
@@ -222,4 +228,6 @@ async function reveal(stage, field, build, status, r, values, text, d, wait) {
   stage.append(h('div', { class: 'row actions' },
     h('a', { class: 'btn primary', href: `#/h/${r.primary}?d=${d.id}`, text: `Read ${name(r.primary)}` }),
     h('button', { class: 'btn quiet', type: 'button', text: 'Cast again', onclick: () => { location.hash = '#/'; dispatchEvent(new HashChangeEvent('hashchange')); } })));
+  const offer = syncUi.syncCard(); // the sync card, until the reader turns sync on or says "Not now"
+  if (offer) stage.append(offer);
 }

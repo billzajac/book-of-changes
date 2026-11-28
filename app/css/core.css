@@ -1,4 +1,4 @@
-/* Core styles: the shell, the bottom sheet, toasts, marks, characters. Colors come only from the tokens
+/* Core styles: the shell, the bottom sheet, toasts, marks, characters, sync. Colors come only from the tokens
    that the text pack's app.css defines (--paper, --paper-2, --ink, --ink-2, --ink-3, --rule, --seal, --seal-ink, --wash, --shadow). */
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -37,6 +37,9 @@ button { font: inherit; color: inherit; }
 .brand { text-decoration: none; display: inline-grid; min-width: var(--tap); min-height: var(--tap); place-items: center; }
 .seal { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; background: var(--seal); color: var(--seal-ink); font: 600 1.3rem/1 var(--brush); border-radius: 4px; }
 .theme-btn { appearance: none; border: 0; background: none; color: var(--ink-2); min-width: var(--tap); min-height: var(--tap); border-radius: 50%; cursor: pointer; }
+.search-btn { display: inline-grid; place-items: center; min-width: var(--tap); min-height: var(--tap); color: var(--ink-2); border-radius: 50%; }
+.search-btn[aria-current="page"] { color: var(--seal); }
+.theme-btn svg, .search-btn svg { display: block; margin: 0 auto; } /* on the bar's center line, side by side */
 main { max-width: var(--measure); margin: 0 auto; padding: 1.25rem 1.1rem 3rem; }
 .site-foot { text-align: center; font-size: .85rem; color: var(--ink-3); padding: 1rem 1rem calc(1.5rem + env(safe-area-inset-bottom)); }
 
@@ -47,6 +50,15 @@ main { max-width: var(--measure); margin: 0 auto; padding: 1.25rem 1.1rem 3rem; 
 .btn.small { min-height: 36px; font-size: .92rem; padding: 0 .9rem; }
 .btn:active { transform: translateY(1px); }
 .link-btn { appearance: none; border: 0; background: none; color: var(--ink-3); text-decoration: underline; cursor: pointer; padding: .3rem; min-height: 36px; }
+/* Toggle and suggestion buttons. (A text pack may use .chip for its own labels.) */
+.pill {
+  appearance: none; display: inline-flex; align-items: center; min-height: var(--tap); padding: .45rem .95rem;
+  border: 1px solid var(--rule); border-radius: 999px; background: none; color: var(--ink-2); font: inherit; font-size: .9rem;
+  cursor: pointer; text-decoration: none; transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.pill[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.pill:active { background: var(--ink-2); color: var(--paper); border-color: var(--ink-2); }
+.filters { display: flex; flex-wrap: wrap; gap: .55rem; margin: .8rem 0 .4rem; }
 
 /* Marks and characters */
 .mark {
@@ -116,6 +128,76 @@ button.crumb { text-decoration: underline dotted var(--ink-3); text-underline-of
 #update { position: fixed; top: calc(.6rem + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 31; background: var(--ink); color: var(--paper); padding: .5rem .6rem .5rem 1rem; border-radius: 999px; font-size: .95rem; }
 #update button { background: var(--seal); color: var(--seal-ink); border: 0; border-radius: 999px; padding: .3rem .8rem; margin-left: .4rem; cursor: pointer; }
 .pending { padding: 1rem; background: var(--paper-2); border-radius: 6px; color: var(--ink-2); font-size: 1rem; }
+
+/* Sync: the card after a draw, the Sync section, in-page confirm boxes, warnings */
+.btn.danger { background: var(--seal); border-color: var(--seal); color: var(--seal-ink); }
+.sync-warn { font-size: .95rem; padding: .8rem 1rem; border-left: 3px solid var(--seal); background: var(--paper-2); color: var(--ink); margin: 1rem 0; }
+.confirm { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: .6rem; background: var(--paper-2); border-radius: 6px; margin-top: .5rem; }
+.sync-card { margin: 1.5rem 0; padding: 1rem; border: 1px solid var(--rule); border-left: 3px solid var(--seal); border-radius: 6px; background: var(--wash); }
+.sync-card .sync-lead { margin: 0 0 .25rem; font-weight: 600; }
+.sync-card .row, .sync-box .row { margin-top: .6rem; }
+.sync-box { margin: 1rem 0 1.5rem; }
+.sync-box h2 { margin-bottom: .3rem; }
+.sync-box details.more { margin-top: .9rem; }
+.sync-box details.more > summary { cursor: pointer; color: var(--ink-2); min-height: var(--tap); display: flex; align-items: center; gap: .4rem; list-style: none; }
+.sync-box details.more > summary::-webkit-details-marker { display: none; }
+.sync-box details.more > summary::before { content: '▸'; display: inline-block; transition: transform .15s; }
+.sync-box details.more[open] > summary::before { transform: rotate(90deg); }
+.sync-box details.more .row { margin-top: .3rem; }
+
+/* Search: the box, the suggestions, the results */
+.search-box input { width: 100%; box-sizing: border-box; font: inherit; font-size: 1.1rem; padding: .7rem .9rem; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); color: var(--ink); }
+.search-box input:focus { outline: 2px solid var(--seal); outline-offset: 1px; }
+.search-status { min-height: 1.2em; }
+.suggest .pill { margin: .3rem .3rem 0 0; }
+.results { list-style: none; padding: 0; margin: .5rem 0 2rem; }
+.result { border-bottom: 1px solid var(--rule); padding: .55rem 0; }
+.r-main { display: block; width: 100%; appearance: none; border: 0; background: none; padding: .2rem 0; text-align: left; font: inherit; color: inherit; cursor: pointer; text-decoration: none; min-height: var(--tap); }
+.r-main .kind { display: block; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--seal); }
+.r-title { display: block; font-size: 1.05rem; color: var(--ink); }
+.r-snip { display: block; font-size: .92rem; color: var(--ink-2); margin-top: .15rem; }
+.r-links { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .5rem; }
+.r-links a { display: inline-flex; align-items: center; min-height: var(--tap); padding: .25rem .85rem; font-size: .82rem; color: var(--ink-2); border: 1px solid var(--rule); border-radius: 999px; text-decoration: none; }
+
+/* Pronunciation: one play button per Mandarin reading, under the big character on its sheet */
+.say-row { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin: .3rem 0 .4rem; }
+.say-btn { appearance: none; display: inline-flex; align-items: center; gap: .1rem; min-height: var(--tap); padding: .3rem .95rem; border: 1px solid var(--seal); border-radius: 999px; background: none; color: var(--seal); font: inherit; font-size: .95rem; cursor: pointer; }
+.say-btn .say-icon { font-size: .75em; }
+.say-btn.playing { background: var(--wash); }
+
+/* Listen: the play row and the lit cell. While a row plays or is paused, it sticks to the screen bottom,
+   so Pause stays in reach. A read cell dims by colour, not opacity (opacity would dim the focus ring too):
+   67 % ink on paper is 5.2:1 (light) and 7.2:1 (dark). A read glossed character keeps the seal colour. */
+.listen-row { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; margin: .75rem 0 0; }
+.listen-row .filters { margin: 0; align-items: center; }
+.listen-row .listen-btn { min-width: 11.5em; } /* fits "Listen in Chinese", so Pause and Resume do not move the speed buttons */
+/* Sticky at the very bottom, its padding over the home indicator, so no page text shows under it on an iPhone.
+   One line at 390 px: while active the button reads only Pause or Resume, so it needs less width. */
+.listen-row.active {
+  position: sticky; bottom: 0; background: var(--paper); z-index: 4; border-top: 1px solid var(--rule);
+  padding-top: .4rem; padding-bottom: calc(.4rem + env(safe-area-inset-bottom, 0px));
+}
+.listen-row.active .listen-btn { min-width: 7em; }
+.listen-row .listen-speed { color: var(--ink-2); margin-inline-end: .15rem; }
+.listen-row .listen-error { flex-basis: 100%; margin: 0; color: var(--ink-2); }
+/* Empty: out of the flow but still in the accessibility tree, so the status change is announced. */
+.listen-row .listen-error:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.han.now, .lc.now, .w.now { background: var(--seal); color: var(--seal-ink); border-radius: 3px; }
+.han.done, .lc.done, .w.done { color: color-mix(in srgb, var(--ink) 67%, var(--paper)); }
+.han.glossed.done { color: var(--seal); }
+
+/* Narrow phones: keep the top bar (brand, four links, search, theme) inside the screen. */
+@media (max-width: 26rem) {
+  .bar { gap: .3rem; padding-left: .6rem; padding-right: .5rem; }
+  .bar nav { gap: 0; }
+  .bar nav a { padding-left: .34rem; padding-right: .34rem; font-size: .92rem; letter-spacing: .02em; }
+  .search-btn, .theme-btn { min-width: 38px; }
+}
+/* 320–352 px phones: the rule above needs 340 px, so the bar shrinks once more (at 320 px it fits with 5 px to spare). */
+@media (max-width: 22rem) {
+  .bar { gap: .15rem; padding-left: .4rem; padding-right: .3rem; }
+  .bar nav a { padding-left: .2rem; padding-right: .2rem; font-size: .86rem; letter-spacing: 0; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }

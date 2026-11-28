@@ -1,0 +1,22 @@
+// The text pack's identity, with no DOM: the browser and the Worker (worker/pack.js) import the same
+// object, so the sync server runs the same validate() and merge() as the pages.
+import { makeJournal } from '../core/journal.js';
+
+export const PACK = {
+  app: 'changes',
+  title: 'Book of Changes',
+  zh: '易經',
+  units: 64,
+  unitName: 'hexagram',
+};
+
+export const isUnit = (n) => Number.isInteger(n) && n >= 1 && n <= PACK.units;
+/** A draw from an imported file: keep only fields of the right shape, so no page can break on it. */
+export function sanitizeDraw(d) {
+  if (!(Array.isArray(d.values) && d.values.length === 6 && d.values.every((v) => [6, 7, 8, 9].includes(v)))) delete d.values;
+  if (d.relating != null && !isUnit(d.relating)) delete d.relating;
+  if (!(Array.isArray(d.moving) && d.moving.every((p) => Number.isInteger(p) && p >= 1 && p <= 6))) delete d.moving;
+  if (!['yarrow', 'coins'].includes(d.method)) delete d.method;
+  return d;
+}
+export const journalStore = makeJournal({ app: PACK.app, isUnit, sanitizeDraw });

@@ -9,22 +9,143 @@ This app is the second text built on the engine of the Tao Te Ching app
 
 | Part | Where | Changes per text? |
 |---|---|---|
-| **Core** | `app/js/core/`, `app/css/core.css`, `app/sw.js`, `scripts/build-precache.mjs`, `scripts/check-core.mjs`, `worker/` | No. Copy it as it is. |
-| **Text pack** | `app/js/text/`, `app/js/views/`, `app/js/app.js`, `app/css/app.css`, `app/data/`, `sources/`, `scripts/` (other), `docs/translation-style.md`, `docs/creation-brief.md` | Yes. |
+| **Core** | `app/js/core/`, `app/css/core.css`, `app/sw.js`, `scripts/build-precache.mjs`, `scripts/check-core.mjs`, `scripts/core/`, `worker/index.js`, `worker/sync.js`, `worker/analytics.js`, `worker/body.js`, `worker/*.sql`, `tests/core/` | No. Copy it as it is. |
+| **Text pack** | `app/js/text/`, `app/js/views/`, `app/js/app.js`, `app/css/app.css`, `app/data/`, `sources/`, `scripts/` (other), `worker/pack.js`, `wrangler.jsonc`, `tests/` (other), `docs/translation-style.md`, `docs/creation-brief.md` | Yes. |
 
-`node scripts/check-core.mjs` fails if a core file imports from the pack or
-names this text. Keep it that way: when a core file needs to know something
-about the text, pass it in (see `configureNotes()` and `makeJournal()`).
+`node scripts/check-core.mjs` scans every core file in the table, and every
+file under `app/js/`. It fails when a core file imports a file that is not
+core, names a text or a name left over from the Tao app, or quotes the app id
+from `<html data-app>`. It also fails when a file under `app/js/` uses
+`innerHTML`. Keep it that way: when a core file needs to know something about
+the text, pass it in (see `configureNotes()` and `makeJournal()`). The core
+reads the app id at run time: `build-precache.mjs` writes it into the
+generated block of `sw.js`, so cache names start with it. Core tests in
+`tests/core/` use a test app (`app: 'test'`), so they travel with the core.
 
 ## What the core gives you
 
 - `core/ui.js`: `h()` (text only through `textContent`), `fill()` (skips null), toasts, the update banner, `keepAboveKeyboard()`.
 - `core/router.js`: `startRouter(routes)` and `registerServiceWorker()`.
 - `core/sheet.js`: the bottom sheet with a back stack, breadcrumbs, browser-history steps, pull-down and swipe-back. Pass a `key`; opening a key that is already open does not nest (the sheet blinks and says so), and a key deeper in the trail jumps back to it.
-- `core/markup.js` + `core/notes.js`: `[[visible text|noteId]]` marks, tappable Han characters with occurrence glosses, note and character sheets. Configure with `configureNotes({ kindLabel, getLexicon, charLinks })`.
-- `core/journal.js`: `makeJournal({ app, isUnit })`: entries, draws, tombstones, a merge that every device agrees on, export and import.
+- `core/markup.js` + `core/notes.js`: `[[visible text|noteId]]` marks, tappable Han characters with occurrence glosses, note and character sheets. Configure with `configureNotes({ kindLabel, getLexicon, charLinks, charHead })`; `charHead(c, entry)` returns a node for the character sheet, right under the big character (this app: the pronunciation buttons), or null.
+- `core/journal.js`: `makeJournal({ app, isUnit })`: entries, draws, tombstones, a merge that every device agrees on, export and import, `putBack()` (the Undo of `remove()`, stamped after the tombstone), and the parts sync uses (`syncCore`, `sameCore`, `snapshot`, `wipeLocal`).
 - `core/theme.js`: light / dark / follows-the-phone, keyed by `<html data-app>`.
 - `sw.js` + `build-precache.mjs`: offline copy and the update flow.
+- `worker/index.js`: `makeWorker(cfg)`, the core Worker. It answers `POST /api/e`, the sync routes when the
+  pack gives a `journal`, a JSON 404 for other `/api/` paths, and serves the static files. The pack's
+  `worker/pack.js` is the Wrangler `main`.
+- `core/track.js` + `worker/analytics.js`: anonymous usage counts. The client sends the route (never its
+  query) and a few named actions, with a random visitor id and session id. It never sends typed text, and
+  it is off under Do Not Track, Global Privacy Control, and on a page that is not https. The Worker stores
+  only the names in the pack's event list, clips every field, and keeps no IP and no user-agent string. It
+  stores nothing (204) for a request with `DNT: 1` or `Sec-GPC: 1`, an `Origin` other than `ORIGIN`, or one
+  over the per-IP limit `EVENTS_LIMIT` (without that binding it stores: analytics fails open). The pack
+  supplies: `configureTrack({ app })` (`text/pack.js`); `trackView(location.hash, routes)` on every route
+  change, with the router's own routes (`app.js`): a fragment that matches none is sent as `unknown`, so a
+  route pattern must not take free text into its path part; `track('<name>', detail)` in its views;
+  `EVENTS` in `worker/pack.js`; a D1 database bound as `ANALYTICS_DB` (schema
+  `worker/analytics-schema.sql`); the `EVENTS_LIMIT` rate limit; and `scripts/analytics.sh`, which sources
+  `scripts/core/analytics-lib.sh`.
+- `worker/sync.js`: the optional passkey journal sync server (`makeSyncApi()`). Routes: `/api/auth/*`,
+  `/api/session`, `/api/journal/sync`, `/api/account`. The server merges with the pack's own journal store,
+  so it runs the same `validate()` and `merge()` as the pages, and a journal of another app is refused.
+  The session cookie is `__Host-` (HttpOnly, Secure, SameSite=Strict) and only a hash of its token is
+  stored; a write needs the site's Origin; every answer is `no-store`; no answer echoes a request body.
+  A sync and a delete name the account they are for, and the Worker refuses another account's session
+  (409 `account-changed`): tabs share one sign-in. A login gets a session only when a moving passkey
+  counter goes up.
+  The pack supplies: `text/identity.js` (`PACK`, `isUnit`, `sanitizeDraw`, `journalStore`, with no DOM, so
+  the Worker can import it); `SYNC` in `worker/pack.js` (`rpName`, `accountLabel`, and `cookie`, which must
+  start with `__Host-`); a D1 database bound as `SYNC_DB` (schema `worker/sync-schema.sql`); the vars
+  `RP_ID` and `ORIGIN` (the live host; without them no passkey route runs); three rate limits
+  (`AUTH_LIMIT`, `SYNC_LIMIT`, `SIGNUP_LIMIT`) with namespace ids that no other Worker on the Cloudflare
+  account uses (a missing one fails closed: those routes answer 503, except when `RP_ID` is `localhost`);
+  and a `.dev.vars` file (not committed) with `RP_ID=localhost` and
+  `ORIGIN=http://localhost:8787` for `npm run dev`.
+- `core/sync.js` + `core/sync-ui.js`: the sync client and its UI. `makeSyncer()` runs one sync at a time
+  (a trigger during a run queues one more), merges the answer into the current journal, and never sends
+  `lastExportAt`. An answer is used only while the account it was sent for is still signed in.
+  `deleteAccount({ account })` deletes the account the page showed, and only after a final sync that
+  worked; the browser keeps that account as the owner of its journal, so a later sign-in to another
+  account asks first. `signOut({ clearLocal: true })` removes the journal only when the server holds all
+  that this browser holds, then marks the wipe so other tabs hear of it. `makeSyncUi({ syncer })` gives
+  `syncCard()` (offered after a draw until the reader turns sync on or says "Not now"),
+  `syncSection(render, { more })` (status, Sign out, and a "More" box for the page's own controls; an open
+  confirm closes when the account changes, also in another tab), and `onSyncNews(root, render)`.
+  `keptJournal()` restores the journal that "Use only this account's journal" kept aside. The pack
+  supplies, in `app.js`: `makeSyncer({ app, journal, fetch, storage, getJournal, setJournal, snapshot,
+  wipe, onChange })`, where `setJournal` returns false when it could not save and `onChange` dispatches
+  `SYNC_EVENT`; a rebuild of the page (fire `hashchange`) after a wipe, through `onChange` (`wiped`) here
+  and `syncer.onWipedElsewhere(fn)` for the other tabs, which also clears their drafts; `syncer.syncNow()`
+  after each good save (in `persist()`); and `syncer.check()` at start, with `visibilitychange` (keepalive
+  when hidden) and `online` triggers. In its views: `syncCard()` after a draw, `syncSection()` and a
+  restore box (in its own words) on the Journal page, and `onSyncNews()` on every page that lists the
+  journal.
+- `core/search.js` + `core/search-view.js` + `scripts/core/search-index.mjs`: search by idea and by word,
+  all on the reader's device. The engine is a WordPiece tokenizer, Model2Vec static token vectors, and a
+  keyword bonus; a query of Han characters only scores on exact matches. The build embeds the documents
+  with the same code that embeds a query. `makeSearchData()` loads the model and the index on first use
+  (`sw.js` caches them; they are never precached) and tries again after a failed load. `index.json` names
+  the hash of its `vecs.bin` (`vecsHash`); a pair from two builds is dropped from the cache and fetched
+  once more before the page says it could not load. `searchPage()` is
+  the page: the box, filter pills, suggestions, and results. The `search` event carries the filter key,
+  never the words, and the route drops `?q=`; it counts a search the reader made, once. The pack supplies: the model files in `app/model/` (copy
+  them byte for byte; do not re-vendor); its documents (`scripts/build-search.mjs`: one
+  `{ type, key, title, body, units, snippet?, names? }` per document, written by `writeIndex()` in `npm run build`;
+  `names` are the short names a reader may type alone, such as a surname or a unit's name: a query equal to
+  one of them, or to the whole title, ranks that document first);
+  `text/search.js` (`LABEL`, `FILTERS`, `SUGGEST`, `INTRO`, with no DOM, so a test proves every
+  suggestion finds a result); a view that passes `renderResult(doc)` (where each result leads); the
+  `#/search` route; and the header button (`a.search-btn`).
+
+- `core/audio.js` + `scripts/core/vendor-audio.py`: Mandarin pronunciation, for texts in Han characters.
+  `sayButton(py, char)` plays a recorded syllable (audio-cmn by Chen Wang, CC BY-SA) and falls back to the
+  device's own Chinese voice. Before a sound starts, `say()` sends `SOUND_EVENT` (`app:sound`) on `window`,
+  so another player can stop; it counts `say` with the character and the reading. The syllables live in
+  `app/audio/` with `index.json` and `LICENSE.txt`; `sw.js` caches them on first use and never precaches
+  them. The pack supplies: `py` readings in its lexicon; `python3 -I scripts/core/vendor-audio.py [app]`
+  after the lexicon grows (it downloads only the syllables the lexicon uses); `charHead` in
+  `configureNotes()` to put the buttons on the character sheet; and the credit on its About page. A text
+  in another script does not use it.
+
+- `core/listen.js` + `core/words.js` + `core/sw-range.js`: the Listen player. `listenRow({ kind, n, file, times,
+  end, cells, onIndex, onPress })` is a play button and three speed buttons (`button.pill`). It lights each
+  cell (`.now`, then `.done`) as it is spoken, pauses when a sheet opens or another sound starts (`app:sound`;
+  `app:listen` lets one row play at a time), holds a screen wake lock while it plays, and sticks to the
+  screen bottom while it is active. `followPage({ lineEls, lineOf, row })` keeps the spoken line on the
+  screen until the reader scrolls away. `words.js` wraps the words of a line in spans (one cell per word).
+  `sw-range.js` lets `sw.js` answer a `Range` request for cached audio with a 206 (seeking and replay
+  offline) and drop recordings that `data/listen.json` no longer names. The pack supplies:
+  `configureListen({ app, languages })`; the cells of each row in the order of the recording, checked with
+  `recordingFits(rec, expected, actual)` before a row is shown (no row when the page and its text differ;
+  a row that lights nothing when the recording's `seq`, the `seqHash()` of what it reads, differs from the
+  page's cells); and `data/listen.json` with its files in `app/audio/listen/`.
+
+- `scripts/core/listen-build.mjs` + `listen-ssml.mjs` + `listen-en.mjs` + `align.mjs` + `listen-check.mjs` +
+  `readings-audit.mjs`: the Listen recordings. They are made once with Google Cloud and committed, so a build
+  or a deploy needs no Google access. Chinese: the WaveNet voice `cmn-CN-Wavenet-B` (rate 0.8) reads SSML with
+  a `<mark>` before each character, so the voice gives the time of each character. A character with more than
+  one reading is read as the readings file decides (`<phoneme>`), and a recording is refused while a place has
+  no decision. English: the Chirp 3 HD voice `en-US-Chirp3-HD-Callirrhoe` reads markup with no marks, so
+  Speech-to-Text (`chirp_2`, us-central1) hears the words, and `alignWords()` puts each of our words on the
+  word it heard. A romanized word needs an IPA entry (a custom pronunciation). Each unit gets one MP3 per
+  language in `app/audio/listen/` (mono, 48 kbps, named `NN.zh.<h8>.mp3` by its own hash; `NN` has the digits
+  of the largest unit) and its times in `data/listen.json`. `runListen(argv, cfg)` records (`--estimate`
+  prints the cost at list price and calls no API; `--list N` shows the forced readings; `--drop N` removes a
+  recording). It checks the whole command line before it reads, writes, or sends anything (an unknown
+  argument or a mix of modes exits 2), holds `.listen.lock` beside the app folder while it records or
+  drops (one run at a time), and writes no take that the check below would refuse. `listenCheckMain(argv, cfg)` checks each recording against its text and readings (in
+  `npm run check`; with `--all`, every unit needs one). `readingsMain(argv, cfg)` lists the places that need
+  a reading decision, with the gloss of each place, and seeds a readings file from another text's file.
+  The pack supplies `scripts/listen-config.mjs`: `units`, `who(n)` (the unit's name in messages),
+  `segmentsOf(n)` (its Chinese in reading order), `pauseAfter(seg)` (ms), `sectionsOf(n)` (its English: a list
+  of sections, each a list of rendering lines; a section ends with `[pause long]`), the paths of the readings
+  file, the English lexicon, the lexicon, and the manifest, and `gcloud: { configuration, project }`. There is
+  no default configuration: the scripts throw without one, and every request sends `x-goog-user-project`. The
+  pack also supplies `glossOf(n, seg, k)`, three small scripts (`build-audio.mjs` as `npm run audio`,
+  `check-audio.mjs`, `list-readings.mjs`), its readings file (`scripts/audio-readings.json`: `chars`, `at`,
+  `extra`, `engine`), and its English lexicon (`scripts/audio-en-lexicon.json`: word → IPA, for the romanized
+  words of its renderings).
 
 ## What a text pack must provide
 
@@ -72,7 +193,5 @@ about the text, pass it in (see `configureNotes()` and `makeJournal()`).
 
 ## Still in the Tao app only (port when needed)
 
-Passkey sync (`worker/sync.js`), anonymous analytics, the in-browser search
-model, Listen (audio), art galleries, stroke-order brushwork, the margin
-notes. Each is text-agnostic in principle; move it into `core/` when the
-second text needs it.
+Art galleries, stroke-order brushwork, and the margin notes. Each is text-agnostic in principle; move it into
+`core/` when the second text needs it.

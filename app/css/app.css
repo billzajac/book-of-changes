@@ -5,7 +5,7 @@
 @font-face { font-family: "Brush TC"; src: url("../fonts/wenkaitc.woff2") format("woff2"); font-display: swap; }
 
 :root {
-  --paper: #eef0ec; --paper-2: #e2e6df; --ink: #17202b; --ink-2: #3c4856; --ink-3: #66707b; --rule: #c3cac2;
+  --paper: #eef0ec; --paper-2: #e2e6df; --ink: #17202b; --ink-2: #3c4856; --ink-3: #5b6570; --rule: #c3cac2;
   --seal: #b13c2b; --seal-ink: #fff7f1; --wash: rgba(177, 60, 43, .08);
   --indigo: #2d4a7a; --jade: #3f7a63; --bronze: #8b6a36; --bronze-2: #b48b4a;
   --shadow: 0 -8px 40px rgba(23, 32, 43, .2);
@@ -37,11 +37,6 @@ h3 { font-size: 1.1rem; margin: 1.2rem 0 .4rem; }
 .zh { font-family: var(--brush); font-weight: 400; color: var(--ink-2); }
 .eyebrow { font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: var(--seal); margin: 0; }
 .chip { display: inline-block; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--indigo); border: 1px solid color-mix(in srgb, var(--indigo) 40%, transparent); border-radius: 999px; padding: .05rem .55rem; vertical-align: middle; }
-
-@media (max-width: 22rem) {
-  [data-app="changes"] .bar { gap: .25rem; padding-inline: .5rem; }
-  [data-app="changes"] .bar nav a { padding-inline: .3rem; min-width: var(--tap); justify-content: center; }
-}
 
 /* Figures */
 .fig { display: block; overflow: visible; }
@@ -89,11 +84,16 @@ h3 { font-size: 1.1rem; margin: 1.2rem 0 .4rem; }
 .stalk.aside { stroke: var(--seal); opacity: .85; }
 .stalk.gone { opacity: 0; }
 .stalk-note { font: italic 11px var(--serif); fill: var(--ink-3); }
-.coin circle { fill: var(--bronze-2); stroke: var(--bronze); stroke-width: 3; }
-.coin .hole { fill: var(--paper-2); stroke: var(--bronze); stroke-width: 2; }
-.coin .face { font: 12px var(--serif); fill: var(--ink-2); }
+.coin-face { --metal: #b49a64; --raised: #dec285; --recess: #615139; --engraving: #33291b; --patina: #577561; }
+.coin-surface { fill: var(--metal); stroke: var(--recess); stroke-width: 2.4; }
+.coin-rim { fill: none; stroke: var(--recess); stroke-width: 1.6; }
+.coin-glint { fill: none; stroke: var(--raised); stroke-width: 1.6; stroke-linecap: round; }
+.coin-patina { fill: var(--patina); opacity: .46; }
+.coin-hole { fill: var(--paper-2); stroke: var(--recess); stroke-width: 3; }
+.coin-legend { font: 600 19px var(--brush); fill: var(--engraving); }
+.coin-crescent { fill: var(--engraving); }
+.coins .face { font: 14px var(--serif); fill: var(--ink-2); }
 .coin.spin { animation: coin-spin .65s linear; transform-box: fill-box; transform-origin: center; }
-.coin.tails circle { fill: color-mix(in srgb, var(--bronze-2) 60%, var(--paper-2)); }
 @keyframes coin-spin { 0% { transform: scaleX(1) translateY(0); } 25% { transform: scaleX(.1) translateY(-20px); } 50% { transform: scaleX(1) translateY(-30px); } 75% { transform: scaleX(.1) translateY(-16px); } 100% { transform: scaleX(1) translateY(0); } }
 .stage-side { display: grid; gap: .6rem; justify-items: center; }
 .tally { list-style: none; padding: 0; margin: 0; font-size: .88rem; color: var(--ink-2); display: grid; gap: .15rem; }
@@ -138,7 +138,7 @@ h3 { font-size: 1.1rem; margin: 1.2rem 0 .4rem; }
 .legge { margin: .5rem 0; font-size: .97rem; color: var(--ink-2); }
 .legge summary { cursor: pointer; color: var(--ink-3); font-size: .88rem; letter-spacing: .06em; min-height: 36px; display: flex; align-items: center; }
 .legge-missing { margin: .3rem 0; }
-.line { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--rule); }
+.line { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--rule); scroll-margin-top: 4.5rem; }
 .line.moving { background: linear-gradient(90deg, var(--wash), transparent 70%); border-left: 3px solid var(--seal); padding-left: .7rem; margin-left: -.7rem; }
 .line-fig { padding-top: .35rem; }
 .line h3 { margin: 0 0 .2rem; font-size: 1rem; display: flex; flex-wrap: wrap; gap: .4rem; align-items: baseline; }
@@ -243,4 +243,3 @@ h3 { font-size: 1.1rem; margin: 1.2rem 0 .4rem; }
   .how-demo .demo-field > * { animation: demo-arrive .28s ease-out; }
   @keyframes demo-arrive { from { opacity: .45; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 }
-.backup { margin-top: 2.5rem; }

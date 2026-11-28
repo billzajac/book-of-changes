@@ -1,10 +1,11 @@
 // Marked text → tappable phrases and characters; note and character sheets. (Core.)
-// The text pack configures note-kind labels, the lexicon loader, and character links.
+// The text pack configures note-kind labels, the lexicon loader, character links, and charHead(c, entry):
+// a node shown right under the big character (this app: a play button per Mandarin reading), or null.
 import { h } from './ui.js';
 import { parseMarked, isHan } from './markup.js';
 import { openSheet } from './sheet.js';
 
-let CFG = { kindLabel: {}, getLexicon: async () => ({}), charLinks: () => [], extraCharRows: null };
+let CFG = { kindLabel: {}, getLexicon: async () => ({}), charLinks: () => [], extraCharRows: null, charHead: null };
 export function configureNotes(cfg) { CFG = { ...CFG, ...cfg }; }
 
 /** Punctuation that must not start a line: glue it to the phrase before it. */
@@ -79,6 +80,8 @@ export async function openChar(c, occurrence, ctx = {}) {
     build: () => {
       const box = h('div', {});
       box.append(h('div', { class: 'big-han', lang: 'zh-Hant', 'aria-hidden': 'true', text: c }));
+      const head = CFG.charHead?.(c, e);
+      if (head) box.append(head);
       const dl = h('dl', {});
       const row = (label, node) => { if (node) dl.append(h('dt', { text: label }), h('dd', {}, node)); };
       if (occurrence) row('Here', rich(occurrence, ctx));
