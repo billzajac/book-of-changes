@@ -19,6 +19,30 @@ export const TRIGRAMS = {
 };
 export const TRIGRAM_ORDER = ['乾', '兌', '離', '震', '巽', '坎', '艮', '坤']; // Fuxi order
 
+// 說卦 ch. 10, quoted from sources/tenwings/說卦.txt, with a new English rendering.
+export const FAMILY_CLAUSES = {
+  parents: { zh: '乾，天也，故稱乎父；坤，地也，故稱乎母', en: '乾 is sky, so it is called father. 坤 is earth, so it is called mother.' },
+  震: { zh: '震一索而得男，故謂之長男', en: '震: the first seeking gains a son, so it is called the eldest son.' },
+  巽: { zh: '巽一索而得女，故謂之長女', en: '巽: the first seeking gains a daughter, so it is called the eldest daughter.' },
+  坎: { zh: '坎再索而得男，故謂之中男', en: '坎: the second seeking gains a son, so it is called the middle son.' },
+  離: { zh: '離再索而得女，故謂之中女', en: '離: the second seeking gains a daughter, so it is called the middle daughter.' },
+  艮: { zh: '艮三索而得男，故謂之少男', en: '艮: the third seeking gains a son, so it is called the youngest son.' },
+  兌: { zh: '兌三索而得女，故謂之少女', en: '兌: the third seeking gains a daughter, so it is called the youngest daughter.' },
+};
+
+/**
+ * The one line that makes a child trigram (說卦 ch. 10). A son has one firm line among open lines;
+ * a daughter has one open line among firm lines. Returns { parent, pos }: the parent whose kind
+ * that one line is (乾 firm, 坤 open), and its place, 1 bottom to 3 top. Null for 乾 and 坤.
+ */
+export function familyLine(name) {
+  const bits = TRIGRAM_LINES[name];
+  const firm = bits.filter(Boolean).length;
+  if (firm === 3 || firm === 0) return null;
+  const odd = firm === 1 ? 1 : 0;
+  return { parent: odd ? '乾' : '坤', pos: bits.indexOf(odd) + 1 };
+}
+
 // King Wen number from [lower][upper] trigram (rows lower, columns upper; TRIGRAM_ORDER).
 const KW = [
   [1, 43, 14, 34, 9, 5, 26, 11],

@@ -77,3 +77,22 @@ test('castHexagram gives six values', () => {
   assert.equal(c.values.length, 6);
   assert.ok(readCast(c.values).primary >= 1);
 });
+
+test('family line: a child differs from its parent kind in one place, and the place gives the order', async () => {
+  const { familyLine, TRIGRAMS } = await import('../app/js/text/hexagram.js');
+  assert.equal(familyLine('乾'), null);
+  assert.equal(familyLine('坤'), null);
+  const want = { 震: ['乾', 1], 坎: ['乾', 2], 艮: ['乾', 3], 巽: ['坤', 1], 離: ['坤', 2], 兌: ['坤', 3] };
+  const order = ['eldest', 'middle', 'youngest'];
+  for (const [name, [parent, pos]] of Object.entries(want)) {
+    assert.deepEqual(familyLine(name), { parent, pos }, name);
+    // The role word in TRIGRAMS agrees: the place gives the order, the parent kind gives son or daughter.
+    assert.equal(TRIGRAMS[name].family, `${order[pos - 1]} ${parent === '乾' ? 'son' : 'daughter'}`, name);
+  }
+});
+
+test('family clauses are quoted exactly from the 說卦', async () => {
+  const { FAMILY_CLAUSES } = await import('../app/js/text/hexagram.js');
+  const src = readFileSync(new URL('../sources/tenwings/說卦.txt', import.meta.url), 'utf8');
+  for (const [k, c] of Object.entries(FAMILY_CLAUSES)) assert.ok(src.includes(c.zh), k);
+});

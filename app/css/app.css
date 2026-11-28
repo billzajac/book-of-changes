@@ -182,14 +182,35 @@ h3 { font-size: 1.1rem; margin: 1.2rem 0 .4rem; }
 .tri-cards li { border: 1px solid var(--rule); border-radius: 8px; padding: .8rem; }
 .tri-cards p { margin: .25rem 0; font-size: .95rem; }
 .tri-top { display: flex; gap: .8rem; align-items: center; }
-.tri-zh { font-family: var(--brush); font-size: 1.5rem; font-weight: 400; }
-.baguas { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.4rem; margin-top: 1.4rem; }
-.bagua { width: 100%; max-width: 18rem; display: block; margin: 0 auto; }
+.tri-zh { font-family: var(--brush); font-size: 2rem; font-weight: 400; vertical-align: -.1em; }
+.baguas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.4rem; margin-top: 1rem; }
+.bagua { width: 100%; max-width: 24rem; display: block; margin: 0 auto; }
 .bagua .oct { fill: var(--paper-2); stroke: var(--rule); }
 .bagua rect { fill: var(--ink); }
-.bagua-label { font: 15px var(--han); fill: var(--ink-2); }
-.bagua-dir { font: italic 11px var(--serif); fill: var(--ink-3); }
+.bagua-label { font: 22px var(--brush); fill: var(--ink); }
+.bagua-en { font: 12.5px var(--serif); fill: var(--ink); }
+.bagua-dir { font: 15px var(--serif); letter-spacing: .04em; fill: var(--ink-2); }
+.bagua-fig { margin: 0; }
 .bagua-fig figcaption { font-size: .95rem; color: var(--ink-2); }
+.choices.bagua-modes { justify-content: center; gap: 6px; margin-top: 1.4rem; }
+.choices.bagua-modes button { padding-inline: .65rem; }
+
+/* Household (說卦 ch. 10) */
+.household { border: 1px solid var(--rule); border-radius: 8px; padding: .9rem .7rem; margin: .8rem 0; display: grid; gap: .8rem; }
+.hh-parents { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.hh-parent, .hh-kid { display: grid; justify-items: center; align-content: start; gap: .3rem; padding: .6rem .3rem; border: 1px solid var(--rule); border-radius: 8px; text-align: center; color: var(--ink); }
+.hh-parent.src { border: 2px solid var(--seal); padding: calc(.6rem - 1px) calc(.3rem - 1px); }
+.hh-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.hh-row-label { grid-column: 1 / -1; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.hh-kid { appearance: none; background: transparent; font: inherit; min-height: var(--tap); cursor: pointer; }
+.hh-kid[aria-pressed="true"] { border: 2px solid var(--seal); padding: calc(.6rem - 1px) calc(.3rem - 1px); background: var(--wash); }
+.hh-zh { font-family: var(--brush); font-size: 1.7rem; line-height: 1.1; }
+.hh-role { font-size: .88rem; line-height: 1.2; color: var(--ink-2); }
+.hh-tag { font-size: .8rem; color: var(--seal); }
+.household .fig { margin: .2rem 0; }
+.household .ring { fill: none; stroke: var(--seal); stroke-width: 1.5; }
+.hh-caption p { margin: .3rem 0; }
+.hh-quote { font-family: var(--han); font-size: 1.15rem; }
 
 /* About and how */
 .terms { border-collapse: collapse; font-size: .95rem; width: 100%; }
@@ -207,10 +228,10 @@ h3 { font-size: 1.1rem; margin: 1.2rem 0 .4rem; }
 .odds-label, .odds-val { font: 12px var(--serif); fill: var(--ink-2); }
 .bar-yarrow { fill: var(--bronze); } .bar-coins { fill: var(--indigo); }
 .how-demo { margin: 1.25rem 0 2rem; }
-.how-demo .demo-choices, .how-demo .demo-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.how-demo .demo-choices, .how-demo .demo-controls, .choices { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .how-demo .demo-choices { margin-bottom: .5rem; }
-.how-demo .demo-choices button { appearance: none; min-width: var(--tap); min-height: var(--tap); padding: .15rem .9rem; border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--ink-2); cursor: pointer; font-size: 1rem; }
-.how-demo .demo-choices button[aria-pressed="true"] { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.how-demo .demo-choices button, .choices button { appearance: none; min-width: var(--tap); min-height: var(--tap); padding: .15rem .9rem; border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--ink-2); cursor: pointer; font-size: 1rem; }
+.how-demo .demo-choices button[aria-pressed="true"], .choices button[aria-pressed="true"] { color: var(--paper); background: var(--ink); border-color: var(--ink); }
 .how-demo .demo-label, .how-demo small { color: var(--ink-2); font-size: .9rem; }
 .how-demo .demo-controls { border-top: 1px solid var(--rule); padding-top: .8rem; margin: .8rem 0; }
 .how-demo .demo-controls .btn { padding-inline: .9rem; }

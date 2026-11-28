@@ -78,12 +78,21 @@ class FakeElement extends FakeNode {
   setAttribute(k, v) { this.attributes.set(k, String(v)); }
   getAttribute(k) { return this.attributes.get(k) ?? null; }
   removeAttribute(k) { this.attributes.delete(k); }
+  /** data-* attributes by their camelCase name, as in the DOM. */
+  get dataset() {
+    const attr = (k) => `data-${String(k).replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`;
+    return new Proxy({}, {
+      get: (_, k) => this.getAttribute(attr(k)) ?? undefined,
+      set: (_, k, v) => { this.setAttribute(attr(k), v); return true; },
+    });
+  }
   get classList() {
     const list = () => (this.getAttribute('class') || '').split(/\s+/).filter(Boolean);
     return {
       add: (...c) => this.setAttribute('class', [...new Set([...list(), ...c])].join(' ')),
       remove: (...c) => this.setAttribute('class', list().filter((x) => !c.includes(x)).join(' ')),
       contains: (c) => list().includes(c),
+      toggle: (c, on = !list().includes(c)) => { if (on) this.classList.add(c); else this.classList.remove(c); return on; },
     };
   }
   querySelectorAll(selector) { return elements(this).slice(1).filter((e) => matches(e, selector)); }
