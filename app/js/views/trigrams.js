@@ -106,16 +106,29 @@ function markLine(svg, pos) {
   svg.append(s('rect', { class: 'ring', x: -4, y: y - 4, width: w + 8, height: lh + 8, rx: 3 }));
 }
 
+// The children that carry each parent's line (familyLine), eldest to youngest.
+const CHILDREN = { 乾: { kind: 'sons', names: ['震', '坎', '艮'] }, 坤: { kind: 'daughters', names: ['巽', '離', '兌'] } };
+
 function household(sub) {
   const parents = {};
   for (const name of ['乾', '坤']) {
     const fig = figure(TRIGRAM_LINES[name], { size: 56 });
     const tag = h('span', { class: 'hh-tag', hidden: true });
-    parents[name] = { fig, tag, el: h('div', { class: 'hh-parent' }, fig, h('span', { class: 'hh-zh', lang: 'zh-Hant', text: name }), h('span', { class: 'hh-role', text: TRIGRAMS[name].family }), tag) };
+    const hint = h('span', { class: 'hh-hint', text: `tap: its ${CHILDREN[name].kind}` });
+    parents[name] = { fig, tag, el: h('button', { type: 'button', class: 'hh-parent', onclick: () => step(name) },
+      fig, h('span', { class: 'hh-zh', lang: 'zh-Hant', text: name }), h('span', { class: 'hh-role', text: TRIGRAMS[name].family }), tag, hint) };
   }
   const caption = h('div', { class: 'hh-caption', 'aria-live': 'polite' });
   const kids = {};
+  let current = null;
+  // A parent tap selects the next child that carries its line: eldest first, then middle, then youngest.
+  const step = (parent) => {
+    const list = CHILDREN[parent].names;
+    const i = list.indexOf(current);
+    pick(list[(i + 1) % list.length]);
+  };
   const pick = (name) => {
+    current = name;
     const { parent, pos } = familyLine(name);
     for (const [n, k] of Object.entries(kids)) { const on = n === name; k.btn.setAttribute('aria-pressed', String(on)); markLine(k.fig, on ? pos : null); }
     for (const [n, p] of Object.entries(parents)) {
@@ -143,14 +156,14 @@ function household(sub) {
     }));
   const box = h('div', { class: 'household' },
     h('div', { class: 'hh-parents' }, parents.乾.el, parents.坤.el),
-    row('Sons', ['震', '坎', '艮']),
-    row('Daughters', ['巽', '離', '兌']),
+    row('Sons', CHILDREN.乾.names),
+    row('Daughters', CHILDREN.坤.names),
     caption);
   pick('震');
   return [
     h(sub, { text: 'How the household is built' }),
     h('p', { class: 'hh-quote', lang: 'zh-Hant', text: FAMILY_CLAUSES.parents.zh }),
-    h('p', { text: `${FAMILY_CLAUSES.parents.en} The six children follow in the same chapter (說卦 ch. 10). Tap a child to see the one line that names it.` }),
+    h('p', { text: `${FAMILY_CLAUSES.parents.en} The six children follow in the same chapter (說卦 ch. 10). Tap a child to see the one line that names it. Tap the father or the mother to step through the three children that carry its line.` }),
     box,
     h('p', { text: 'A son has the open lines of 坤 with one firm line; a daughter has the firm lines of 乾 with one open line. In the figures, the first seeking matches the bottom place, the second the middle, the third the top. So the role comes from which line differs and where it sits. It is a rule of structure: “eldest son” names a place in the figure, not a temperament.' }),
   ];

@@ -208,7 +208,8 @@ h3 { font-size: 1.1rem; margin: 1.2rem 0 .4rem; }
 .hh-parent.src { border: 2px solid var(--seal); padding: calc(.6rem - 1px) calc(.3rem - 1px); }
 .hh-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
 .hh-row-label { grid-column: 1 / -1; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
-.hh-kid { appearance: none; background: transparent; font: inherit; min-height: var(--tap); cursor: pointer; }
+.hh-parent, .hh-kid { appearance: none; background: transparent; font: inherit; min-height: var(--tap); cursor: pointer; }
+.hh-hint { font-size: .75rem; color: var(--ink-2); }
 .hh-kid[aria-pressed="true"] { border: 2px solid var(--seal); padding: calc(.6rem - 1px) calc(.3rem - 1px); background: var(--wash); }
 .hh-zh { font-family: var(--brush); font-size: 1.7rem; line-height: 1.1; }
 .hh-role { font-size: .88rem; line-height: 1.2; color: var(--ink-2); }
