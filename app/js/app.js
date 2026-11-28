@@ -50,10 +50,23 @@ export const syncer = makeSyncer({
   wipe: () => journalStore.wipeLocal(), // "Remove it from this browser" also removes the kept copy and unsent drafts
   onChange: (detail) => {
     if (detail.expired) toast('Signed out of sync. Sign in again on the Journal page.', { warn: true, ms: 6000 });
+    if (detail.wiped) afterWipe();
     dispatchEvent(new CustomEvent(SYNC_EVENT, { detail }));
   },
 });
 export const syncUi = makeSyncUi({ syncer });
+
+/**
+ * "Remove it from this browser", in this tab or another: build the page again from the emptied journal, so no
+ * entry or unsaved draft stays on screen and no open text box saves one back. A draft that a box saved after
+ * the wipe goes too. The hashchange event rebuilds the page through the router and stops a playing Listen row.
+ */
+function afterWipe() {
+  journalStore.wipeLocal();
+  state.journal = journalStore.load();
+  dispatchEvent(new HashChangeEvent('hashchange'));
+}
+syncer.onWipedElsewhere(afterWipe);
 
 let asked = false;
 function askPersistentStorage() {

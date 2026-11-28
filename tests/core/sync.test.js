@@ -5,7 +5,7 @@ import { makeSyncer, syncKeys } from '../../app/js/core/sync.js';
 import { keptJournal } from '../../app/js/core/sync-ui.js';
 import { J } from './helpers/journal.js';
 
-const { REC, LAST, PENDING_LOGOUT } = syncKeys('test');
+const { REC, LAST, PENDING_LOGOUT, WIPED } = syncKeys('test');
 
 function memStorage() {
   const m = new Map();
@@ -58,7 +58,7 @@ function harness({ signedIn = true } = {}) {
 }
 
 test('sync keys are kept under the app prefix', () => {
-  assert.deepEqual(syncKeys('test'), { REC: 'test.sync', LAST: 'test.sync.last', DISMISSED: 'test.sync.dismissed', PENDING_LOGOUT: 'test.sync.logout' });
+  assert.deepEqual(syncKeys('test'), { REC: 'test.sync', LAST: 'test.sync.last', DISMISSED: 'test.sync.dismissed', PENDING_LOGOUT: 'test.sync.logout', WIPED: 'test.sync.wiped' });
   assert.deepEqual(harness().s.keys, syncKeys('test'));
 });
 
@@ -469,4 +469,61 @@ test('a 401 for an account this browser has left does not sign the new account o
   await run;
   assert.equal(JSON.parse(h.storage.getItem(REC)).account, 'u2');
   assert.ok(!h.events.some((e) => e.signedOut), 'no "signed out" news');
+});
+
+// ---- "Remove it from this browser" reaches the other tabs, and removes only what the server holds ----
+
+test('"Remove it from this browser" marks the wipe for other tabs, with a new mark each time', async () => {
+  const h = harness();
+  J.addEntry(h.journal, { unit: 1, text: 'a' }, T(1));
+  await h.s.signOut({ clearLocal: true });
+  const first = h.storage.getItem(WIPED);
+  assert.ok(first, 'marked');
+  assert.ok(h.events.some((e) => e.wiped && e.signedOut), 'this tab hears of it too');
+  h.storage.setItem(REC, JSON.stringify({ account: 'u1', label: 'L', at: null })); // signed in again
+  await h.s.signOut({ clearLocal: true });
+  assert.notEqual(h.storage.getItem(WIPED), first, 'a new mark, so other tabs get a storage event again');
+  h.storage.setItem(REC, JSON.stringify({ account: 'u1', label: 'L', at: null }));
+  const mark = h.storage.getItem(WIPED);
+  await h.s.signOut();
+  assert.equal(h.storage.getItem(WIPED), mark, 'a plain sign-out keeps the journal and marks nothing');
+});
+
+test('onWipedElsewhere runs when another tab marks a wipe, and for nothing else', () => {
+  const h = harness();
+  const tab = new EventTarget();
+  let runs = 0;
+  h.s.onWipedElsewhere(() => { runs++; }, tab);
+  const storageEvent = (key, newValue) => Object.assign(new Event('storage'), { key, newValue });
+  tab.dispatchEvent(storageEvent('test.journal.v1', '{}'));
+  tab.dispatchEvent(storageEvent(REC, null));
+  assert.equal(runs, 0);
+  tab.dispatchEvent(storageEvent(WIPED, '1000.x'));
+  assert.equal(runs, 1);
+});
+
+test('"Remove it from this browser" removes nothing when another tab saved what the server does not hold', async () => {
+  const h = harness();
+  J.addEntry(h.journal, { unit: 1, text: 'synced' }, T(1));
+  J.save(h.journal, h.storage);
+  let wiped = false;
+  const inner = h.fetch;
+  const s = makeSyncer({
+    app: 'test', journal: J, storage: h.storage, now: () => 1000,
+    fetch: async (p, i) => {
+      const res = await inner(p, i);
+      if (p === '/api/journal/sync') { // the server answered; then another tab saves a new entry
+        const there = J.load(h.storage);
+        J.addEntry(there, { unit: 2, text: 'saved in another tab' }, T(3));
+        J.save(there, h.storage);
+      }
+      return res;
+    },
+    getJournal: () => h.journal, setJournal: (j) => { h.journal = j; }, wipe: () => { wiped = true; },
+  });
+  await assert.rejects(s.signOut({ clearLocal: true }), /another tab/);
+  assert.deepEqual(J.load(h.storage).entries.map((e) => e.text), ['synced', 'saved in another tab'], 'both entries stay in this browser');
+  assert.equal(wiped, false);
+  assert.equal(h.storage.getItem(WIPED), null);
+  assert.equal(JSON.parse(h.storage.getItem(REC)).account, 'u1', 'still signed in: the reader can try again');
 });
