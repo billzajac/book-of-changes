@@ -116,7 +116,9 @@ Run `npm test` and `npm run check` before you say a change is done. Run
   judgment, image, and line (titled 卦辭, 大象, or the line label, never in
   English, so an English query does not bring them up); `scripts/core/search-index.mjs`
   embeds them into `app/data/search/` with the same code that embeds a query.
-  `tests/core/fixtures/wordpiece.json` pins tokenizer parity. The page is
+  `tests/core/fixtures/wordpiece.json` pins tokenizer parity. `index.json`
+  names the hash of its `vecs.bin` (`vecsHash`): the page refuses a pair from
+  two builds, drops both from the cache, and fetches them once more. The page is
   `core/search-view.js` with this app's words in `text/search.js` and its links
   in `views/search.js`; a line result opens `#/h/N?l=P` at that line. Model and
   index are cached on first use by `sw.js`, never precached. Rebuild the index
@@ -150,7 +152,9 @@ Run `npm test` and `npm run check` before you say a change is done. Run
   reading the lexicon lacks, with `why`; `engine` is 一 and 不). `node
   scripts/list-readings.mjs` lists the open places; a recording is refused
   while one is open. Run `npm run audio -- --estimate --all` before a large run;
-  stop and ask Billy when it is over US$10. Recordings: `app/audio/listen/`,
+  stop and ask Billy when it is over US$10. A recording or `--drop` run holds
+  `.listen.lock` (repo root, git-ignored): one run at a time; a bad command
+  line exits 2 before any file or API is touched. Recordings: `app/audio/listen/`,
   times in `app/data/listen.json`. The hexagram page shows a Chinese and an
   English Listen row after the lines. A row shows only when the page's
   characters or words equal what was recorded (`expectedChars`,
