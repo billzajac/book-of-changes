@@ -58,7 +58,7 @@ h3 { font-size: 1.1rem; margin: 1.2rem 0 .4rem; }
 .home-art img, .sheet-art img { display: block; width: 100%; height: auto; border-radius: 6px; }
 .home-art figcaption, .sheet-art figcaption { margin-top: .4rem; font-size: .9rem; line-height: 1.4; color: var(--ink-2); }
 .sheet-art { margin: 0; }
-.lede { text-align: center; font-style: italic; color: var(--ink-2); margin: 1.4rem 0; }
+.lede { text-align: center; color: var(--indigo); margin: 1.4rem 0; }
 .cast > .lede { margin: .75rem 0; }
 .cast > .seg { gap: 8px; margin-bottom: 0; }
 .cast > .seg button { min-height: var(--tap); }

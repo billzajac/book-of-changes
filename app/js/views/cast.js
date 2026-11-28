@@ -42,7 +42,7 @@ export async function castView() {
     h('header', { class: 'home-head' },
       h('h1', {}, 'Book of Changes ', h('span', { class: 'zh', lang: 'zh-Hant', text: '易經' })),
       h('p', { class: 'intro' }, 'Cast a hexagram and read how its moving lines change it. ',
-        h('a', { href: '#/about', text: 'About this translation' }))),
+        h('a', { href: '#/about', text: 'About the book' }))),
     homeArt(),
     h('p', { class: 'lede', text: 'Settle. Hold a question, or only the day.' }),
     tabs,
