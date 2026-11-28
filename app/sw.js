@@ -3,7 +3,7 @@
 importScripts('js/core/sw-range.js'); // swRange: Range (206) answers for cached audio, and the recordings to keep
 // <precache>
 const APP = 'changes';
-const VERSION = '2cf14517b457';
+const VERSION = 'ad2f1c683104';
 const MODEL_VERSION = 'a31ada72';
 const SEARCH_VERSION = '3aaf9d89';
 const AUDIO_VERSION = '58ae80ee';
@@ -92,6 +92,7 @@ const FILES = [
  "icons/icon-maskable-512.png",
  "js/app.js",
  "js/core/audio.js",
+ "js/core/drafts.js",
  "js/core/journal.js",
  "js/core/listen.js",
  "js/core/markup.js",
@@ -195,7 +196,8 @@ self.addEventListener('fetch', (event) => {
       const c = await caches.open(lazy[1]);
       // Audio is stored whole and sliced here: a media element sends Range and needs a 206, offline too.
       if (swRange.isRangedAudio(url.pathname)) return swRange.audioFetch(req, c, fetch);
-      const got = await c.match(req);
+      // cache 'reload' (the search pair after a mismatch): the page wants the server's copy, not this one.
+      const got = req.cache === 'reload' ? null : await c.match(req);
       if (got) return got;
       const res = await fetch(req);
       if (res.ok) event.waitUntil(c.put(req, res.clone()).catch(() => {})); // keep the worker alive until it is stored

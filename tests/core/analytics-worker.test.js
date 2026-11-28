@@ -188,3 +188,25 @@ test('a request with neither Origin nor Sec-Fetch-Site: same-origin is dropped (
   assert.equal(ok.status, 204);
   assert.equal(rows(e).length, 1);
 });
+
+// ---- F12: only route-shaped paths are stored ----
+
+test('path and prev are stored only in route shape; any other text is stored as unknown', async () => {
+  const e = env();
+  const kept = ['/', '/h/12', '/h/64', '/search', '/journal', '/trigrams', 'unknown'];
+  const raw = ['/search?q=my secret words', '#/journal', '/h/123', '/H/1', '/h/1/2', 'free text', '/a b', ''];
+  await worker.fetch(post([...kept, ...raw].map((p) => ({ ev: 'view', path: p, prev: p }))), e);
+  const r = rows(e);
+  assert.deepEqual(r.map((x) => x.path), [...kept, ...raw.map(() => 'unknown')]);
+  assert.deepEqual(r.map((x) => x.prev), r.map((x) => x.path), 'prev gets the same rule');
+  const none = env();
+  await worker.fetch(post({ ev: 'view' }), none);
+  assert.deepEqual([rows(none)[0].path, rows(none)[0].prev], [null, null], 'no path stays no path');
+});
+
+test('a pack may pass its own route shape', async () => {
+  const w = makeWorker({ events: ['view'], route: /^\/(?:book\/\d{1,2}\/\d{1,3})?$/ });
+  const e = env();
+  await w.fetch(post([{ ev: 'view', path: '/book/2/17' }, { ev: 'view', path: '/h/1' }]), e);
+  assert.deepEqual(rows(e).map((x) => x.path), ['/book/2/17', 'unknown']);
+});

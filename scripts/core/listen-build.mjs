@@ -5,8 +5,8 @@
 // Every Google request uses the pack's gcloud configuration and names the project it bills; there is no default.
 // The whole command line is checked before anything is read, written, or sent; a recording or a drop holds the
 // lock file .listen.lock beside the app folder, so two runs never write the manifest at once.
-import { readFileSync, writeFileSync, renameSync, readdirSync, unlinkSync, existsSync, mkdirSync } from 'node:fs';
-import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync, renameSync, readdirSync, unlinkSync, existsSync, mkdirSync, statSync, linkSync } from 'node:fs';
+import { createHash, randomBytes } from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { basename, dirname, join } from 'node:path';
@@ -484,28 +484,55 @@ const alive = (pid) => {
   try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } // EPERM: it runs, as another user
 };
 
+const FRESH_MS = 5000; // a lock file this new may belong to a run that has not written its pid yet
+
 /**
  * One recording or drop at a time: a lock file next to the app folder (outside it, so it is never deployed),
- * holding the pid. A lock whose process is gone is taken over. Returns a release function, or null while
- * another run holds it.
+ * holding the pid and a random token of this run. A lock whose process is gone is taken over. Returns a
+ * release function, or null while another run holds it. A lock file under 5 s old counts as held, also when
+ * it is empty: its run may be between create and write.
+ * Takeover of a stale lock: a run renames it to a name of its own, reads it again, and goes on only when it
+ * still holds the dead pid it read; then it creates the new lock with 'wx'. This is not fully safe when runs
+ * race. The rename acts on the path, not on the file that was read. So a slow run can move aside the new lock
+ * of a faster run, and while it gives that lock back, a third run can create its own: two runs then hold a
+ * lock. The window is narrow. This is a local tool, and one run at a time is expected; the lock only stops
+ * the common mistake of a second run. release() removes the lock only while it still holds this run's pid
+ * and token.
  */
-function takeLock(file) {
+export function takeLock(file) {
+  const mine = `${process.pid}\n${randomBytes(8).toString('hex')}\n`;
+  const create = () => {
+    writeFileSync(file, mine, { flag: 'wx' });
+    return () => {
+      let now = null;
+      try { now = readFileSync(file, 'utf8'); } catch { return; } // gone already
+      if (now === mine) { try { unlinkSync(file); } catch { /* gone already */ } }
+    };
+  };
   for (let tries = 0; tries < 3; tries++) {
-    try {
-      writeFileSync(file, `${process.pid}\n`, { flag: 'wx' });
-      return () => { try { unlinkSync(file); } catch { /* gone already */ } };
-    } catch (e) {
-      if (e.code !== 'EEXIST') throw e;
+    try { return create(); } catch (e) { if (e.code !== 'EEXIST') throw e; }
+    let text, age;
+    try { text = readFileSync(file, 'utf8'); age = Date.now() - statSync(file).mtimeMs; } catch { continue; } // released meanwhile: try again
+    if (age < FRESH_MS) return null; // new, perhaps still empty: its run is starting
+    const pid = Number(text.split('\n')[0].trim());
+    if (text.trim() && alive(pid)) return null;
+    // Stale: move it aside under a name of our own, then check that it is still the stale lock we read.
+    const aside = `${file}.stale.${process.pid}.${randomBytes(4).toString('hex')}`;
+    try { renameSync(file, aside); } catch { continue; } // another run moved it first: try again
+    let moved = null;
+    try { moved = readFileSync(aside, 'utf8'); } catch { /* the name is ours: it cannot go */ }
+    if (moved !== text) {
+      // We moved a lock that another run made after our read. Give it back (link fails when a lock is there).
+      try { linkSync(aside, file); } catch { /* a newer lock is in place */ }
+      try { unlinkSync(aside); } catch { /* ignore */ }
+      return null;
     }
-    let pid = null;
-    try { pid = Number(readFileSync(file, 'utf8').trim()); } catch { continue; } // released meanwhile: try again
-    if (alive(pid)) return null;
-    try { unlinkSync(file); } catch { /* another run took it over first */ }
+    try { unlinkSync(aside); } catch { /* ignore */ }
   }
   return null;
 }
 const lockOf = (paths) => join(dirname(paths.app), '.listen.lock');
-const heldBy = (file) => { try { return readFileSync(file, 'utf8').trim(); } catch { return '?'; } };
+const heldBy = (file) => { try { return readFileSync(file, 'utf8').split('\n')[0].trim() || '?'; } catch { return '?'; } };
 
 /**
  * The recording command. argv: [--en] [N... | --all] | [--en] --estimate [N... | --all] | [--en] --drop N |
@@ -520,7 +547,7 @@ export async function runListen(argv, cfg) {
   const cmd = parseArgs(argv.slice(2));
   if (cmd.error) return usage(cmd.error);
   if (cmd.mode === 'list') return cfg.units.includes(cmd.n) ? listForced(cfg, cmd.n) : notUnits([cmd.n], cfg);
-  const nums = cmd.mode === 'out' ? [cmd.n] : (cmd.nums ?? []);
+  const nums = cmd.mode === 'out' || cmd.mode === 'drop' ? [cmd.n] : (cmd.nums ?? []); // every number, before any work
   const bad = nums.filter((n) => !cfg.units.includes(n));
   if (bad.length) return notUnits(bad, cfg);
   const key = cmd.en ? 'en' : 'zh';

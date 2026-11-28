@@ -94,7 +94,11 @@ Run `npm test` and `npm run check` before you say a change is done. Run
   Client: `app/js/core/sync.js` (single-flight sync after each save, on tab
   focus/hide, and online) and `app/js/core/sync-ui.js` (card after a cast,
   Sync section on the Journal page). Removals sync as tombstones (entries and
-  casts). The session cookie is
+  casts). "Delete synced copy" sends `{ account, rev }` and deletes only while
+  the server copy still has that rev; "Remove it from this browser" and the
+  delete run one at a time across tabs (Web Lock). After a wipe, open draft
+  editors are discarded (`core/drafts.js`); a draft writer goes through
+  `draftWriter()`. The session cookie is
   `__Host-changes_s`. Never log or echo journal text. Rate-limit namespace ids
   4201–4204 belong to this app on the Cloudflare account (4204 is
   `EVENTS_LIMIT`, analytics); without a sync rate-limit binding the sync

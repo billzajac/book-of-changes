@@ -2,11 +2,11 @@
 // in for Google and ffmpeg, and they throw unless a test stubs them, so no test calls an API.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync, rmSync, utimesSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { joinTimes, parseWav, isUpToDate, withPrev, removeOld, writeMp3, PRICES, estimate, runListen, enLanguage, enTimes, enCheckTimes, spreadTimes } from '../../scripts/core/listen-build.mjs';
+import { joinTimes, parseWav, isUpToDate, withPrev, removeOld, writeMp3, PRICES, estimate, runListen, enLanguage, enTimes, enCheckTimes, spreadTimes, takeLock } from '../../scripts/core/listen-build.mjs';
 import { sourceHash } from '../../scripts/core/listen-ssml.mjs';
 import { SETTINGS_EN, enSourceHash, enSource } from '../../scripts/core/listen-en.mjs';
 import { sttEndpoint } from '../../scripts/core/align.mjs';
@@ -559,6 +559,8 @@ test('a recording run refuses while another run holds the lock; a lock left by a
     assert.equal((await capture(() => runListen(['node', 'x', '--estimate', '2'], t.cfg))).result, 0, 'an estimate writes nothing: no lock needed');
 
     writeFileSync(lock, '2147483646\n'); // no such process
+    const old = (Date.now() - 60000) / 1000;
+    utimesSync(lock, old, old); // a lock under 5 s old counts as held: its run may still be starting
     const { result, out } = await capture(() => runListen(['node', 'x', '2'], t.cfg));
     assert.equal(result, 0, out.join('\n'));
     assert.equal(existsSync(lock), false, 'the run removed its lock');
@@ -619,5 +621,70 @@ test('an English take with two words closer than the checker allows is not writt
     assert.match(out.join('\n'), /scroll 2 English: words 0 and 1 start 0\.02 s apart \(under 0\.03 s\).*nothing written/s);
     assert.equal(existsSync(join(t.app, 'data/listen.json')), false);
     assert.ok(!existsSync(join(t.app, 'audio/listen')) || readdirSync(join(t.app, 'audio/listen')).length === 0);
+  } finally { t.done(); }
+});
+
+// ---- F16: an ownership-safe lock; F17: unit numbers checked before any work ----
+
+test('takeLock: a second take is refused while the pid lives; a stale lock is taken over', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'listen-lock-'));
+  const lock = join(dir, '.listen.lock');
+  try {
+    const release = takeLock(lock);
+    const [pid, token] = readFileSync(lock, 'utf8').split('\n');
+    assert.deepEqual([pid, /^[0-9a-f]{16}$/.test(token)], [String(process.pid), true], 'the pid, then this run\'s token');
+    assert.equal(takeLock(lock), null, 'this process still lives: refused');
+    release();
+    assert.equal(existsSync(lock), false);
+    writeFileSync(lock, '2147483646\n'); // no such process
+    const old = (Date.now() - 60000) / 1000;
+    utimesSync(lock, old, old);
+    const again = takeLock(lock);
+    assert.equal(typeof again, 'function', 'a stale lock is taken over');
+    assert.equal(readFileSync(lock, 'utf8').split('\n')[0], String(process.pid));
+    again();
+    assert.deepEqual(readdirSync(dir), [], 'no renamed stale file is left behind');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('takeLock: a lock file under 5 s old (empty or not) counts as held; an old empty one is taken over', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'listen-lock-'));
+  const lock = join(dir, '.listen.lock');
+  try {
+    writeFileSync(lock, '2147483646\n'); // a dead pid, but written just now
+    assert.equal(takeLock(lock), null, 'new: held');
+    writeFileSync(lock, ''); // a run between create and write
+    assert.equal(takeLock(lock), null, 'empty and new: held');
+    const old = (Date.now() - 60000) / 1000;
+    utimesSync(lock, old, old);
+    const mine = takeLock(lock);
+    assert.equal(typeof mine, 'function', 'old and empty: no run holds it');
+    mine();
+    assert.deepEqual(readdirSync(dir), []);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('takeLock: release removes the lock only while it still holds this run\'s token', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'listen-lock-'));
+  const lock = join(dir, '.listen.lock');
+  try {
+    const release = takeLock(lock);
+    writeFileSync(lock, '12345\nother-run\n'); // another run took it over meanwhile
+    release();
+    assert.equal(readFileSync(lock, 'utf8'), '12345\nother-run\n', 'the other run keeps its lock');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('--drop with a number that is not a unit is refused before the lock or the manifest is touched', async () => {
+  const t = listenApp();
+  const lock = join(t.dir, '.listen.lock');
+  try {
+    writeFileSync(lock, `${process.pid}\n`); // held by a live run: a refusal must come first, with exit 2
+    for (const args of [['--drop', '9'], ['--en', '--drop', '0']]) {
+      const { result, out } = await capture(() => runListen(['node', 'x', ...args], t.cfg));
+      assert.equal(result, 2, args.join(' '));
+      assert.match(out.join('\n'), /not a unit: (9|0)/);
+    }
+    assert.equal(readFileSync(lock, 'utf8'), `${process.pid}\n`, 'the lock is untouched');
   } finally { t.done(); }
 });

@@ -1,8 +1,8 @@
 // The search page (app/js/core/search-view.js): which results show, and what reaches analytics.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { visibleResults, searchPage, MEANING_FLOOR } from '../../app/js/core/search-view.js';
-import { loadIndex, makeSearchData, loadModel, embed, toInt8, bytesHash } from '../../app/js/core/search.js';
+import { visibleResults, searchResults, searchPage, MEANING_FLOOR } from '../../app/js/core/search-view.js';
+import { loadIndex, makeSearchData, loadModel, embed, toInt8, bytesHash, rank } from '../../app/js/core/search.js';
 import { readFileSync } from 'node:fs';
 import { h } from '../../app/js/core/ui.js';
 import { fakeBrowser, elements } from './helpers/fake-browser.js';
@@ -199,4 +199,38 @@ test('a page opened with a query (Back to the results) is not counted again', as
     b.tick(3000);
     assert.deepEqual(calls, []);
   } finally { b.restore(); }
+});
+
+test('searchResults filters before it caps: an exact match behind 40 hidden meaning-only docs still shows', () => {
+  const bin = readFileSync(new URL('../../app/model/potion-r29k-256-q4.bin', import.meta.url));
+  const model = loadModel(JSON.parse(readFileSync(new URL('../../app/model/potion-r29k-256-q4.json', import.meta.url), 'utf8')),
+    bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.byteLength));
+  // 45 docs whose vector is the made-up word's own (meaning only: never shown for it), and one doc that holds it.
+  const texts = [...Array.from({ length: 45 }, () => 'static'), 'a note on zzqxv'];
+  const vecs = new Int8Array(texts.length * model.dim);
+  for (let i = 0; i < 45; i++) vecs.set(toInt8(embed(model, 'zzqxv')), i * model.dim); // doc 45: a zero vector
+  const title = (i) => (i < 45 ? `doc ${i}` : 'zzqxv note'); // doc 45 scores 0.12 + 0.06 on its words alone: rank 46
+  const index = loadIndex({ dim: model.dim, count: texts.length, text: texts, docs: texts.map((t, i) => ({ type: 'note', key: i, title: title(i), units: [1] })), vecsHash: bytesHash(vecs.buffer) }, vecs.buffer);
+  assert.equal(rank(model, 'zzqxv', index, { limit: Infinity }).findIndex(([d]) => d === 45), 45, 'the exact doc ranks 46th');
+  assert.deepEqual(visibleResults(rank(model, 'zzqxv', index, { limit: 40 }), { meaning: false }), [], 'capped first, it was cut');
+  assert.deepEqual(searchResults(model, 'zzqxv', index).map(([d]) => d), [45]);
+  // The cap still holds: 45 exact matches show 40.
+  const all = loadIndex({ dim: model.dim, count: 45, text: texts.slice(0, 45).map(() => 'well'), docs: texts.slice(0, 45).map((t, i) => ({ type: 'note', key: i, title: `doc ${i}`, units: [1] })), vecsHash: bytesHash(vecs.buffer.slice(0, 45 * model.dim)) }, vecs.buffer.slice(0, 45 * model.dim));
+  assert.equal(searchResults(model, 'well', all).length, 40);
+  assert.equal(searchResults(model, 'well', all, { limit: 5 }).length, 5);
+});
+
+test('clearing the box cancels a pending count at once, before the debounced search runs', async () => {
+  const t = await countingPage();
+  try {
+    await t.loadModel(TINY);
+    t.search('grief');
+    t.b.tick(1400);
+    t.input.value = '';
+    t.input.dispatchEvent({ type: 'input' }); // the debounced search would run at 1560 ms, after the count at 1500 ms
+    t.b.tick(100);
+    assert.deepEqual(t.calls, [], 'the cleared search is not counted');
+    t.b.tick(3000);
+    assert.deepEqual(t.calls, []);
+  } finally { t.b.restore(); }
 });

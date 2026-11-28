@@ -9,6 +9,12 @@ export const MAX_BODY = 4000; // bytes
 export const MAX_EVENTS = 20;
 
 const INSERT = 'INSERT INTO events (ts, vid, sid, ev, path, prev, detail, country, device, standalone) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
+// The default shape of a path that the router sends ('/', '/journal', '/h/12'): one lowercase word and an
+// optional number of one or two digits. The client sends 'unknown' for any other fragment; an old or a
+// changed client might send the raw fragment, which can hold typed words, so the Worker checks it too.
+export const ROUTE_PATH = /^\/(?:[a-z]+(?:\/\d{1,2})?)?$/;
+/** A path as stored: null when there is none, the path when it has route shape, else 'unknown'. */
+const routePath = (v, shape) => (typeof v !== 'string' ? null : (v === 'unknown' || shape.test(v) ? v : 'unknown'));
 const clip = (v, n) => (typeof v === 'string' || typeof v === 'number' ? String(v).slice(0, n) : null);
 
 /** @returns {'phone' | 'tablet' | 'desktop'} */
@@ -23,9 +29,9 @@ const dropped = () => new Response(null, { status: 204 });
 /**
  * @param {Request} request  one event object, or a list of them
  * @param {{ANALYTICS_DB?: object, ORIGIN?: string, EVENTS_LIMIT?: object}} env
- * @param {{events: Set<string>}} o  the event names this app sends
+ * @param {{events: Set<string>, route?: RegExp}} o  the event names this app sends; the shape of its route paths
  */
-export async function recordEvents(request, env, { events }) {
+export async function recordEvents(request, env, { events, route = ROUTE_PATH }) {
   const db = env.ANALYTICS_DB;
   if (!db) return dropped();
   // The client sends nothing under DNT or GPC; a browser or tool may set only the header, so check it here too.
@@ -48,7 +54,7 @@ export async function recordEvents(request, env, { events }) {
   const dev = device(request.headers.get('user-agent') || '');
   const country = clip(request.cf?.country, 2);
   const rows = list.slice(0, MAX_EVENTS).filter((e) => e && events.has(e.ev)).map((e) => db.prepare(INSERT)
-    .bind(ts, clip(e.vid, 40), clip(e.sid, 40), e.ev, clip(e.path, 80), clip(e.prev, 80), clip(e.detail, 64), country, dev, e.standalone ? 1 : 0));
+    .bind(ts, clip(e.vid, 40), clip(e.sid, 40), e.ev, clip(routePath(e.path, route), 80), clip(routePath(e.prev, route), 80), clip(e.detail, 64), country, dev, e.standalone ? 1 : 0));
   if (rows.length) await db.batch(rows);
   return new Response(null, { status: 204 });
 }

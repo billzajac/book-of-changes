@@ -23,7 +23,7 @@ function windowEvents() {
  * The Sync section of a browser signed in to account u1, in the fake document. `over` replaces syncer methods;
  * makeMore() builds the page's own controls. setRecord() changes what record() returns (as another tab would).
  */
-function signedInSection(over = {}, { makeMore = () => [] } = {}) {
+function signedInSection(over = {}, { makeMore = () => [], render = () => {}, ui = {} } = {}) {
   const b = fakeBrowser({ hash: '#/journal' });
   const more = makeMore();
   const w = windowEvents();
@@ -34,7 +34,7 @@ function signedInSection(over = {}, { makeMore = () => [] } = {}) {
     signOut: async () => {}, deleteAccount: async () => {}, syncNow: async () => true,
     ...over,
   };
-  const box = makeSyncUi({ syncer }).syncSection(() => {}, { more });
+  const box = makeSyncUi({ syncer, ...ui }).syncSection(render, { more });
   b.document.body.append(h('div', { id: 'toast', hidden: true }), box); // toast(): the page's message line
   const live = () => elements(b.document.body).find((e) => e.getAttribute('class') === 'sync-box'); // the section on the page now
   const button = (text) => elements(live()).find((e) => e.tagName === 'BUTTON' && e.textContent === text);
@@ -47,8 +47,9 @@ function signedInSection(over = {}, { makeMore = () => [] } = {}) {
 }
 const settle = () => new Promise((r) => setImmediate(r));
 
-for (const [opener, first] of [['Sign out', 'Keep it here'], ['Delete synced copy', 'Delete synced copy']]) {
-  test(`"${opener}" opens a confirm box with focus on its first button; Cancel closes it and returns focus`, () => {
+// The delete confirm cannot be undone: focus starts on Cancel, so a stray Enter deletes nothing.
+for (const [opener, first, focused] of [['Sign out', 'Keep it here', 'Keep it here'], ['Delete synced copy', 'Delete synced copy', 'Cancel']]) {
+  test(`"${opener}" opens a confirm box with focus on ${focused}; Cancel closes it and returns focus`, () => {
     const t = signedInSection();
     try {
       const open = t.button(opener);
@@ -58,7 +59,7 @@ for (const [opener, first] of [['Sign out', 'Keep it here'], ['Delete synced cop
       assert.ok(dialog, 'the confirm box is open');
       const buttons = elements(dialog).filter((e) => e.tagName === 'BUTTON');
       assert.equal(buttons[0].textContent, first);
-      assert.equal(t.b.document.activeElement, buttons[0], 'focus moves into the box');
+      assert.equal(t.b.document.activeElement, buttons.find((e) => e.textContent === focused), 'focus moves into the box');
       buttons.find((e) => e.textContent === 'Cancel').click();
       assert.equal(t.dialog(), undefined, 'Cancel closes the box');
       assert.equal(t.b.document.activeElement, open, 'focus goes back to the button that opened it');
@@ -135,4 +136,148 @@ test('an empty kept journal is nothing to restore', () => {
   J.recordDraw(one, { unit: 2 }, '2026-11-25T10:00:00.000Z');
   J.snapshot(one, storage);
   assert.deepEqual(Object.entries(keptJournal({ journal: J, state, storage })).filter(([, v]) => typeof v === 'number'), [['entries', 0], ['draws', 1]]);
+});
+
+// ---- F4, F6, F8, F9 ----
+
+test('sign-out names the account the section shows, and its buttons stay disabled while it runs', async () => {
+  const calls = [];
+  let release;
+  const t = signedInSection({ signOut: (o) => { calls.push(o); return new Promise((r) => { release = r; }); } });
+  try {
+    t.button('Sign out').click();
+    const remove = elements(t.dialog()).find((e) => e.tagName === 'BUTTON' && e.textContent === 'Remove it from this browser');
+    remove.click();
+    assert.deepEqual(calls, [{ clearLocal: true, account: 'u1' }]);
+    const buttons = elements(t.dialog()).filter((e) => e.tagName === 'BUTTON');
+    assert.ok(buttons.every((b) => b.disabled), 'every confirm button is disabled while the sign-out runs');
+    remove.click();
+    assert.equal(calls.length, 1, 'a second tap starts nothing');
+    release();
+    await settle();
+  } finally { t.restore(); }
+});
+
+test('the delete confirm buttons stay disabled while the delete runs', async () => {
+  let runs = 0;
+  let release;
+  const t = signedInSection({ deleteAccount: () => { runs++; return new Promise((r) => { release = r; }); } });
+  try {
+    t.button('Delete synced copy').click();
+    const del = elements(t.dialog()).find((e) => e.tagName === 'BUTTON' && e.textContent === 'Delete synced copy');
+    del.click();
+    assert.ok(elements(t.dialog()).filter((e) => e.tagName === 'BUTTON').every((b) => b.disabled));
+    del.click();
+    assert.equal(runs, 1);
+    release();
+    await settle();
+  } finally { t.restore(); }
+});
+
+test('the Remove confirm names a kept journal with its counts; none kept, no line', () => {
+  const storage = memStorage();
+  const kept = J.empty();
+  J.addEntry(kept, { unit: 1, text: 'set aside' }, '2026-11-25T10:00:00.000Z');
+  J.recordDraw(kept, { unit: 2 }, '2026-11-25T10:00:01.000Z');
+  J.recordDraw(kept, { unit: 3 }, '2026-11-25T10:00:02.000Z');
+  J.snapshot(kept, storage);
+  const t = signedInSection({}, { ui: { journal: J, storage, drawWords: ['cast', 'casts'] } });
+  try {
+    t.button('Sign out').click();
+    // Export does not include the kept journal: the line must not say that Export keeps it.
+    assert.ok(t.dialog().textContent.includes('(1 entry, 2 casts). To keep it, restore it into this journal first, then Export.'), t.dialog().textContent);
+  } finally { t.restore(); }
+  const u = signedInSection({}, { ui: { journal: J, storage: memStorage() } });
+  try {
+    u.button('Sign out').click();
+    assert.ok(!u.dialog().textContent.includes('restore it'), 'nothing kept: no line');
+  } finally { u.restore(); }
+});
+
+test('a sign-in state change in another tab re-renders the whole page', () => {
+  let renders = 0;
+  const t = signedInSection({}, { render: () => { renders++; } });
+  try {
+    t.w.fire('storage', { key: 'x.sync' }); // the same account: only the section may change
+    assert.equal(renders, 0);
+    t.setRecord(null); // another tab signed out
+    t.w.fire('storage', { key: 'x.sync' });
+    assert.equal(renders, 1, 'Export, the note, and the section all depend on the sign-in');
+  } finally { t.restore(); }
+});
+
+// ---- Y6, Y10, Y11 ----
+
+test('while a sign-out runs, the openers are disabled and open no new confirm', async () => {
+  let release;
+  const t = signedInSection({ signOut: () => new Promise((r) => { release = r; }) });
+  try {
+    t.button('Sign out').click();
+    elements(t.dialog()).find((e) => e.tagName === 'BUTTON' && e.textContent === 'Remove it from this browser').click();
+    const before = t.dialog();
+    for (const name of ['Sign out', 'Delete synced copy']) {
+      const opener = elements(t.live()).find((e) => e.tagName === 'BUTTON' && e.textContent === name && !elements(before).includes(e));
+      assert.ok(opener.disabled, `${name} is disabled while the sign-out runs`);
+      opener.click(); // the fake document fires a click even on a disabled button
+      assert.equal(t.dialog(), before, `${name} opens no fresh confirm`);
+    }
+    release();
+    await settle();
+  } finally { t.restore(); }
+});
+
+test('after a sign-out or a delete, the page is not rendered again when the section has left the page', async () => {
+  for (const op of ['signOut', 'deleteAccount']) {
+    let renders = 0;
+    let release;
+    const t = signedInSection({ [op]: () => new Promise((r) => { release = r; }) }, { render: () => { renders++; } });
+    try {
+      if (op === 'signOut') {
+        t.button('Sign out').click();
+        elements(t.dialog()).find((e) => e.tagName === 'BUTTON' && e.textContent === 'Keep it here').click();
+      } else {
+        t.button('Delete synced copy').click();
+        elements(t.dialog()).find((e) => e.tagName === 'BUTTON' && e.textContent === 'Delete synced copy').click();
+      }
+      t.box.remove(); // the reader went to another page
+      release();
+      await settle();
+      assert.equal(renders, 0, `${op}: no render of a page that is gone`);
+    } finally { t.restore(); }
+  }
+});
+
+test('the sync card and the Sync section read and write the storage they were given, not localStorage', () => {
+  const b = fakeBrowser({ hash: '#/journal' });
+  const saved = [globalThis.addEventListener, globalThis.removeEventListener, globalThis.window, globalThis.localStorage];
+  const nav = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  globalThis.addEventListener = () => {};
+  globalThis.removeEventListener = () => {};
+  globalThis.window = { PublicKeyCredential: function PublicKeyCredential() {}, isSecureContext: true }; // passkeys available
+  Object.defineProperty(globalThis, 'navigator', { value: { credentials: { create() {}, get() {} } }, configurable: true, writable: true });
+  // A global localStorage that says the opposite of the injected one.
+  const global = memStorage();
+  global.setItem('x.dismissed', '1');
+  global.setItem('x.last', 'u0');
+  Object.defineProperty(globalThis, 'localStorage', { value: global, configurable: true, writable: true });
+  try {
+    const syncer = { keys: { DISMISSED: 'x.dismissed', LAST: 'x.last', REC: 'x.sync' }, record: () => null };
+    const storage = memStorage();
+    const ui = makeSyncUi({ syncer, storage });
+    const card = ui.syncCard();
+    assert.ok(card, 'not dismissed in the given storage');
+    const button = (root, text) => elements(root).find((e) => e.tagName === 'BUTTON' && e.textContent === text);
+    assert.ok(button(card, 'Turn on sync'), 'never synced in the given storage');
+    button(card, 'Not now').click();
+    assert.equal(storage.getItem('x.dismissed'), '1', '"Not now" is saved in the given storage');
+    assert.equal(ui.syncCard(), null);
+    storage.setItem('x.last', 'u1');
+    assert.ok(button(ui.syncSection(() => {}), 'Sign in with passkey'), 'synced before, in the given storage');
+  } finally {
+    b.restore();
+    [globalThis.addEventListener, globalThis.removeEventListener, globalThis.window] = saved;
+    if (saved[3] === undefined) delete globalThis.localStorage; else Object.defineProperty(globalThis, 'localStorage', { value: saved[3], configurable: true, writable: true });
+    if (nav) Object.defineProperty(globalThis, 'navigator', nav);
+    if (saved[2] === undefined) delete globalThis.window;
+  }
 });

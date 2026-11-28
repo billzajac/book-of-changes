@@ -20,6 +20,13 @@ export const syncKeys = (app) => ({
 const ENDED = 'Your sync session ended, so nothing was deleted. Sign in again, then delete.';
 const SWITCHED = 'The sync account changed in another tab, so nothing was deleted.';
 const NOT_DELETED = 'The server could not delete the synced copy. Try again later.';
+const NEWER = 'Something new reached the synced copy, so nothing was deleted. Try again.';
+const NOT_SAVED = 'This browser could not save the synced copy, so nothing was deleted. Free some storage, or Export first.';
+const NOT_REMOVED = 'This browser could not remove the journal. Nothing changed.';
+const ENDED_OUT = 'Your sync session ended in another tab, so nothing changed.';
+const SWITCHED_OUT = 'The sync account changed in another tab, so nothing changed.';
+const NOT_ASIDE = 'This browser could not set the old journal aside, so nothing changed.';
+const TOO_LARGE_OUT = 'The journal is too large to sync, so it stays in this browser. Export keeps a full copy.';
 
 const get = (storage, k) => { try { return storage.getItem(k); } catch { return null; } };
 const put = (storage, k, v) => { try { if (v == null) storage.removeItem(k); else storage.setItem(k, v); } catch {} };
@@ -37,11 +44,12 @@ const bytes = (s) => new TextEncoder().encode(s).length;
  * @param {(j: object) => boolean} [o.snapshot]  keep a copy before "Use only this account's journal" replaces it here
  * @param {() => void} [o.wipe]  "Remove it from this browser": remove local extras (the kept copy, drafts)
  * @param {Storage} o.storage  @param {() => number} [o.now]  @param {(detail: object) => void} [o.onChange]
+ * @param {LockManager | null} [o.locks]  navigator.locks: one sign-out or delete at a time across this browser's tabs
  */
 export function makeSyncer({
   app, journal, fetch, getJournal, setJournal,
   snapshot = (j) => journal.snapshot(j), wipe = () => journal.wipeLocal(),
-  storage, now = () => Date.now(), onChange = () => {},
+  storage, now = () => Date.now(), onChange = () => {}, locks = null,
 }) {
   const keys = syncKeys(app);
   const { REC, LAST, PENDING_LOGOUT, WIPED } = keys;
@@ -50,7 +58,17 @@ export function makeSyncer({
   const accountNow = () => record()?.account ?? null;
   let running = null;
   let again = null;
-  let confirmed = null; // { account, journal }: the server's copy in the last answer; the server holds all of it
+  let confirmed = null; // { account, journal, rev }: the server's copy in the last answer; the server holds all of it
+  let lastStatus = null; // the HTTP status of the last sync request (0: no answer)
+  let answered = false; // the last sync request brought an answer for its account (`confirmed` is that answer)
+  const LOCK = `${app}-sync-account`;
+  // Runs fn while no other tab of this browser runs a sign-out or a delete. Without locks (old browsers,
+  // tests), fn runs at once.
+  const exclusive = (fn) => (locks?.request ? locks.request(LOCK, fn) : fn());
+  // After an await: true when this browser is still signed in to `account`, or to none.
+  const stillOrNone = (account) => { const a = accountNow(); return a === null || a === account; };
+  /** True when journal `a` holds everything in `b` (b adds nothing to a). */
+  const covers = (a, b) => journal.sameCore(journal.merge(a, b), journal.merge(a, journal.empty()));
 
   async function api(method, path, body, extra = {}) {
     return fetch(path, {
@@ -80,20 +98,29 @@ export function makeSyncer({
     const { account } = r;
     const body = JSON.stringify({ account, journal: journal.syncCore(getJournal()) });
     const sent = JSON.parse(body).journal; // a copy: saves during the request must not change it
+    // A wipe in another tab while the request is out ("Remove it from this browser"): the answer would bring
+    // the journal back, even when the reader signed in again to the same account meanwhile. Drop it.
+    const wiped0 = get(storage, WIPED);
+    const wiped = () => get(storage, WIPED) !== wiped0;
     let res;
+    lastStatus = 0;
+    answered = false;
     try {
       res = await api('POST', '/api/journal/sync', body, { keepalive: keepalive && bytes(body) < KEEPALIVE_MAX });
     } catch { return false; } // offline: the next trigger retries
+    lastStatus = res.status;
+    if (wiped()) return false;
     // Another tab may have signed out, or in to another account, while this request was out: then its answer
     // (even a 401) is not news about the account signed in now.
     const still = () => accountNow() === account;
     if (res.status === 401) { if (still()) { setRecord(null); onChange({ signedOut: true, expired: true }); } return false; }
     if (res.status === 413) { if (still()) { setRecord({ ...record(), error: 'too-large' }); onChange({ status: true }); } return false; }
     if (!res.ok) return false; // 409 busy or account-changed, 429, 5xx: nothing merged; the next trigger retries
-    let remote;
-    try { ({ journal: remote } = await res.json()); } catch { return false; }
-    if (!still()) return false; // drop the answer: it is another account's journal now
-    confirmed = { account, journal: remote };
+    let remote, rev;
+    try { ({ journal: remote, rev } = await res.json()); } catch { return false; }
+    if (!still() || wiped()) return false; // drop the answer: it is another account's journal now, or wiped
+    confirmed = { account, journal: remote, rev };
+    answered = true;
     const cur = getJournal(); // read after the wait: keeps anything saved meanwhile
     const merged = journal.merge(cur, remote);
     const changed = !journal.sameCore(merged, cur);
@@ -139,7 +166,12 @@ export function makeSyncer({
       if (choice === 'cancel') { await logout(); return false; }
       if (choice === 'replace') {
         if (!snapshot(j)) { await logout(); throw new Error('Could not keep a copy of this browser’s journal (storage full). Export it first.'); }
-        setJournal({ ...journal.empty(), lastExportAt: j.lastExportAt ?? null }, { replace: true });
+        // The old journal must leave this browser before the new account is recorded: otherwise the sync
+        // below uploads it to the new account.
+        if (setJournal({ ...journal.empty(), lastExportAt: j.lastExportAt ?? null }, { replace: true }) === false) {
+          await logout();
+          throw new Error(NOT_ASIDE);
+        }
       }
     }
     put(storage, PENDING_LOGOUT, null);
@@ -158,11 +190,16 @@ export function makeSyncer({
       if (record()) { setRecord(null); onChange({ signedOut: true }); }
       return;
     }
+    // A wipe or a sign-out in another tab while the request is out: the answer is old news. Do not adopt or
+    // resume from it (an adopt would bring the journal back, or upload it).
+    const wiped0 = get(storage, WIPED);
+    const stale = () => get(storage, WIPED) !== wiped0 || !!get(storage, PENDING_LOGOUT);
     let res;
     try { res = await api('GET', '/api/session'); } catch { return; }
-    if (!res.ok) return;
+    if (!res.ok || stale()) return;
     let account = null;
     try { ({ account } = await res.json()); } catch { return; }
+    if (stale()) return;
     const r = record();
     if (!account) { if (r) { setRecord(null); onChange({ signedOut: true, expired: true }); } return; }
     if (!r || r.account !== account.id) {
@@ -184,49 +221,108 @@ export function makeSyncer({
   }
 
   /**
-   * Sign out. With `clearLocal` ("Remove it from this browser"), the journal leaves this browser only after the
-   * server confirms it holds everything this browser holds, also what another tab saved since; otherwise this
-   * throws and nothing changes. Then WIPED gets a new value, so other tabs rebuild their pages
-   * (onWipedElsewhere), and onChange gets `wiped`, so this tab does too.
+   * Sign out of `account`, the account the page showed. With `clearLocal` ("Remove it from this browser"), the
+   * journal leaves this browser only after the server confirms it holds everything this browser holds, also
+   * what another tab saved since; otherwise this throws and nothing changes. Then WIPED gets a new value, so
+   * other tabs rebuild their pages (onWipedElsewhere), and onChange gets `wiped`, so this tab does too.
+   * Runs under the account lock, so a delete in another tab cannot run at the same time. Every check is made
+   * again inside the lock. The lock does not cover ordinary saves in another tab (persist): a save in the
+   * moment between the last check and the wipe is an accepted race.
    */
-  async function signOut({ clearLocal = false } = {}) {
-    if (clearLocal) {
-      if (!(await syncNow())) {
-        throw new Error('Could not reach the server, so the journal stays in this browser. Try again online, or Export first.');
+  function signOut({ clearLocal = false, account = accountNow() } = {}) {
+    return exclusive(async () => {
+      // Another tab may have signed out, or in to another account, before the lock was ours.
+      if (accountNow() !== account) throw new Error(account && !record() ? ENDED_OUT : SWITCHED_OUT);
+      if (clearLocal) {
+        if (!(await syncNow())) {
+          if (accountNow() !== account) throw new Error(record() ? SWITCHED_OUT : ENDED_OUT);
+          if (lastStatus === 413) throw new Error(TOO_LARGE_OUT);
+          throw new Error('Could not reach the server, so the journal stays in this browser. Try again online, or Export first.');
+        }
+        if (accountNow() !== account) throw new Error(record() ? SWITCHED_OUT : ENDED_OUT);
+        if (!heldOnServer()) throw new Error('Something new was saved in another tab, so the journal stays in this browser. Try again.');
+        // Save the empty journal first: when storage refuses it, nothing has changed yet.
+        if (setJournal(journal.empty(), { replace: true }) === false) throw new Error(NOT_REMOVED);
+        setRecord(null); // no tab starts a sync from here on
+        wipe(); // only this tab removes the extras; the other tabs only rebuild their pages
+        put(storage, WIPED, `${now()}.${Math.random().toString(36).slice(2)}`);
+        // Before the logout wait: this tab's open editors stop now, so none saves a draft back meanwhile.
+        onChange({ signedOut: true, changed: true, wiped: true });
+        await logout();
+        return;
       }
-      if (!heldOnServer()) throw new Error('Something new was saved in another tab, so the journal stays in this browser. Try again.');
-      setRecord(null); // first: no tab starts a sync from here on
-      setJournal(journal.empty(), { replace: true });
-      wipe();
-      put(storage, WIPED, `${now()}.${Math.random().toString(36).slice(2)}`);
-    }
-    await logout();
-    setRecord(null);
-    onChange({ signedOut: true, changed: clearLocal, wiped: clearLocal });
+      await logout();
+      // A late answer: another tab may have signed in to another account meanwhile. Leave that one alone.
+      if (!stillOrNone(account)) return;
+      setRecord(null);
+      onChange({ signedOut: true });
+    });
+  }
+
+  /** The server copy, pulled with an empty upload: for a journal too large to upload (413). True when it arrived. */
+  async function pull(account) {
+    let res;
+    try { res = await api('POST', '/api/journal/sync', { account, journal: journal.syncCore(journal.empty()) }); } catch { return false; }
+    if (res.status === 401) { if (accountNow() === account) { setRecord(null); onChange({ signedOut: true, expired: true }); } return false; }
+    if (!res.ok) return false;
+    let remote, rev;
+    try { ({ journal: remote, rev } = await res.json()); } catch { return false; }
+    if (accountNow() !== account) return false;
+    confirmed = { account, journal: remote, rev };
+    const cur = getJournal();
+    const merged = journal.merge(cur, remote);
+    const changed = !journal.sameCore(merged, cur);
+    if (changed) setJournal(merged); // checked against storage by the caller
+    onChange({ changed, status: true });
+    return true;
   }
 
   /**
    * "Delete synced copy" of `account`, the account the page showed. A final sync brings entries from other
-   * devices here first; when it fails (offline, 409, 413, 429, or this browser cannot save), nothing is
-   * deleted. The server deletes only when its session is that account. LAST stays: the journal here was
-   * that account's, so a later sign-in to another account asks first (merge or keep apart).
+   * devices here first (for a journal too large to upload, a pull only). The server copy is deleted only when
+   * this browser's STORAGE (not only this tab's memory) holds everything in that answer, and only while the
+   * server still has that answer's rev (another device may upload after it). LAST stays: the journal here was
+   * that account's, so a later sign-in to another account asks first (merge or keep apart). Runs under the
+   * account lock; every check is made again inside it.
    */
-  async function deleteAccount({ account = accountNow() } = {}) {
-    if (!account || accountNow() !== account) throw new Error(SWITCHED);
-    if (!(await syncNow())) {
-      if (accountNow() !== account) throw new Error(record() ? SWITCHED : ENDED);
-      throw new Error('Could not sync first, so nothing was deleted. Try again online, or Export first.');
-    }
-    let res;
-    try { res = await api('DELETE', '/api/account', { account }); } catch { throw new Error(NOT_DELETED); } // offline: not "Failed to fetch"
-    if (res.status === 401) {
-      if (accountNow() === account) { setRecord(null); onChange({ signedOut: true }); }
-      throw new Error(ENDED);
-    }
-    if (res.status === 409) throw new Error(SWITCHED);
-    if (!res.ok) throw new Error(NOT_DELETED);
-    setRecord(null);
-    onChange({ signedOut: true });
+  function deleteAccount({ account = accountNow() } = {}) {
+    return exclusive(async () => {
+      const gone = () => new Error(record() ? SWITCHED : ENDED);
+      if (!account || accountNow() !== account) throw gone();
+      if (!(await syncNow())) {
+        if (accountNow() !== account) throw gone();
+        // The answer arrived, but this browser could not save it: say so, not "Try again online".
+        if (answered && confirmed?.account === account && accountNow() === account && !covers(journal.load(storage), confirmed.journal)) {
+          throw new Error(NOT_SAVED);
+        }
+        const pulled = lastStatus === 413 && (await pull(account));
+        if (!pulled) {
+          if (accountNow() !== account) throw gone();
+          throw new Error('Could not sync first, so nothing was deleted. Try again online, or Export first.');
+        }
+      }
+      if (!confirmed || confirmed.account !== account || accountNow() !== account) throw gone();
+      const { journal: remote, rev } = confirmed;
+      // Memory may hold the answer while storage does not (a save failed on an earlier try): save it again.
+      if (!covers(journal.load(storage), remote)) setJournal(journal.merge(getJournal(), remote));
+      if (!covers(journal.load(storage), remote)) throw new Error(NOT_SAVED);
+      if (typeof rev !== 'number') throw new Error(NOT_DELETED); // the Worker always sends one
+      let res;
+      try { res = await api('DELETE', '/api/account', { account, rev }); } catch { throw new Error(NOT_DELETED); } // offline: not "Failed to fetch"
+      if (res.status === 401) {
+        if (accountNow() === account) { setRecord(null); onChange({ signedOut: true }); }
+        throw new Error(ENDED);
+      }
+      if (res.status === 409) {
+        let error = null;
+        try { ({ error } = await res.json()); } catch {}
+        throw new Error(error === 'changed' ? NEWER : SWITCHED);
+      }
+      if (!res.ok) throw new Error(NOT_DELETED);
+      if (!stillOrNone(account)) return; // another tab signed in to another account meanwhile: leave it alone
+      setRecord(null);
+      onChange({ signedOut: true });
+    });
   }
 
   /** fn() runs in this tab when another tab removed the journal from this browser (signOut with clearLocal). */
@@ -235,6 +331,24 @@ export function makeSyncer({
   }
 
   return { record, syncNow, adopt, check, signOut, deleteAccount, onWipedElsewhere, api, keys };
+}
+
+/**
+ * The `setJournal` that makeSyncer() needs, for a page that keeps its journal in `state.journal`. A sync
+ * result merges with storage (another tab may have saved); only the reader's explicit "Use only this
+ * account's journal" or "Remove it from this browser" (`replace`) replaces it. A merge result stays in memory
+ * even when storage is full: the syncer checks storage, not memory, before a delete. A replace that cannot be
+ * saved changes nothing, so "Nothing changed" is true. Returns false when the save failed.
+ * @param {{ journal: object, state: { journal: object }, storage?: Storage, onFail?: (error: string) => void }} o
+ */
+export function makeSetJournal({ journal, state, storage = globalThis.localStorage, onFail = () => {} }) {
+  return (j, { replace = false } = {}) => {
+    const next = replace ? j : journal.merge(j, journal.load(storage));
+    const r = journal.save(next, storage);
+    if (r.ok || !replace) state.journal = next;
+    if (!r.ok) onFail(r.error);
+    return r.ok;
+  };
 }
 
 // ---- Browser glue: WebAuthn ceremonies ------------------------------------

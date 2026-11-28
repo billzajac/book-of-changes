@@ -8,4 +8,8 @@ export const EVENTS = ['view', 'cast', 'search', 'listen', 'say', 'journal-save'
 // Passkey sync: the name a passkey sheet shows, the account and passkey label, the session cookie.
 export const SYNC = { rpName: 'Book of Changes · 易經', accountLabel: 'Book of Changes journal', cookie: '__Host-changes_s' };
 
-export default makeWorker({ events: EVENTS, journal: journalStore, ...SYNC });
+// Every route path the pages send (the routes in app/js/app.js, without the query): '/', '/h/N' for N 1-64,
+// and the named pages. Analytics stores any other path as 'unknown'.
+export const ROUTE = /^\/(?:h\/(?:[1-9]|[1-5]\d|6[0-4])|search|browse|trigrams|journal|about|how)?$/;
+
+export default makeWorker({ events: EVENTS, journal: journalStore, ...SYNC, route: ROUTE });

@@ -2,8 +2,9 @@
 import { toast } from './core/ui.js';
 import { startRouter, registerServiceWorker } from './core/router.js';
 import { trackView } from './core/track.js';
-import { makeSyncer, available as passkeysAvailable, SYNC_EVENT } from './core/sync.js';
+import { makeSyncer, makeSetJournal, available as passkeysAvailable, SYNC_EVENT } from './core/sync.js';
 import { makeSyncUi } from './core/sync-ui.js';
+import { discardDrafts } from './core/drafts.js';
 import { PACK, journalStore } from './text/pack.js';
 import { castView } from './views/cast.js';
 import { hexagramView } from './views/hexagram.js';
@@ -38,31 +39,33 @@ export const syncer = makeSyncer({
   fetch: (...a) => fetch(...a),
   storage: lsProxy,
   getJournal: () => state.journal,
-  setJournal: (j, { replace = false } = {}) => {
-    // A sync result merges with storage (another tab may have saved); only the reader's explicit
-    // "Use only this account's journal" or "Remove it from this browser" replaces it.
-    state.journal = replace ? j : journalStore.merge(j, journalStore.load());
-    const r = journalStore.save(state.journal);
-    if (!r.ok) toast(`Could not save: ${r.error}. Export your journal now.`, { warn: true, ms: 8000 });
-    return r.ok; // false: "Delete synced copy" must not go on
-  },
+  // false: "Delete synced copy" and "Remove it from this browser" must not go on
+  setJournal: makeSetJournal({
+    journal: journalStore, state, storage: lsProxy,
+    onFail: (error) => toast(`Could not save: ${error}. Export your journal now.`, { warn: true, ms: 8000 }),
+  }),
   snapshot: (j) => journalStore.snapshot(j),
-  wipe: () => journalStore.wipeLocal(), // "Remove it from this browser" also removes the kept copy and unsent drafts
+  // "Remove it from this browser" also removes the kept copy and unsent drafts. Only the tab that runs it calls this.
+  wipe: () => journalStore.wipeLocal(),
+  locks: navigator.locks, // one sign-out or delete at a time across tabs
   onChange: (detail) => {
     if (detail.expired) toast('Signed out of sync. Sign in again on the Journal page.', { warn: true, ms: 6000 });
     if (detail.wiped) afterWipe();
     dispatchEvent(new CustomEvent(SYNC_EVENT, { detail }));
   },
 });
-export const syncUi = makeSyncUi({ syncer });
+export const syncUi = makeSyncUi({ syncer, journal: journalStore, drawWords: ['cast', 'casts'] });
 
 /**
  * "Remove it from this browser", in this tab or another: build the page again from the emptied journal, so no
- * entry or unsaved draft stays on screen and no open text box saves one back. A draft that a box saved after
- * the wipe goes too. The hashchange event rebuilds the page through the router and stops a playing Listen row.
+ * entry or unsaved draft stays on screen. First every open draft editor is discarded without a save (its timers
+ * stop), so no open text box writes a draft back; then the journal is read again; then the router builds the
+ * page (the hashchange event also stops a playing Listen row). Storage is never removed here: only the tab that
+ * ran the wipe removes it (the syncer calls `wipe`). A late WIPED event (a frozen tab that wakes up) so cannot
+ * delete a draft or a kept copy made after the wipe.
  */
 function afterWipe() {
-  journalStore.wipeLocal();
+  discardDrafts();
   state.journal = journalStore.load();
   dispatchEvent(new HashChangeEvent('hashchange'));
 }

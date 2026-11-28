@@ -12,8 +12,9 @@ const json = (body, status) => new Response(JSON.stringify(body), { status, head
  * @param {object} [cfg.journal]  the pack's journal store: with it, the Worker answers the sync routes
  * @param {string} [cfg.rpName]  @param {string} [cfg.accountLabel]  @param {string} [cfg.cookie]  see makeSyncApi()
  * @param {object} [cfg.lib]  the WebAuthn library (tests pass a stub)
+ * @param {RegExp} [cfg.route]  the shape of every route path the client sends (default ROUTE_PATH in analytics.js)
  */
-export function makeWorker({ events, journal, rpName, accountLabel, cookie, lib }) {
+export function makeWorker({ events, journal, rpName, accountLabel, cookie, lib, route }) {
   const allowed = new Set(events);
   const syncApi = journal ? makeSyncApi({ journal, rpName, accountLabel, cookie, lib }) : null;
   return {
@@ -22,7 +23,7 @@ export function makeWorker({ events, journal, rpName, accountLabel, cookie, lib 
       if (url.pathname === '/api/e') {
         if (request.method !== 'POST') return new Response(null, { status: 405, headers: { allow: 'POST' } });
         // Analytics never fails a page: any error is a silent 204.
-        try { return await recordEvents(request, env, { events: allowed }); } catch { return new Response(null, { status: 204 }); }
+        try { return await recordEvents(request, env, { events: allowed, route }); } catch { return new Response(null, { status: 204 }); }
       }
       if (syncApi) {
         const res = await syncApi(request, env);

@@ -284,7 +284,7 @@ test('logout ends the session; delete account removes every row', async () => {
   assert.ok(out.headers.get('set-cookie').includes('Max-Age=0'));
   assert.equal((await call('GET', '/api/session', undefined, { cookie: s1.token })).body.account, null);
   const s2 = await signUp('c2');
-  assert.equal((await call('DELETE', '/api/account', { account: s2.id }, { cookie: s2.token })).status, 200);
+  assert.equal((await call('DELETE', '/api/account', { account: s2.id, rev: 0 }, { cookie: s2.token })).status, 200);
   const id = s2.res.body.account.id;
   const count = (sql) => env.SYNC_DB.raw.prepare(sql).get(id).n;
   assert.equal(count('SELECT COUNT(*) AS n FROM journals WHERE user_id = ?'), 0);
@@ -451,12 +451,12 @@ test('delete needs the account it deletes: a session of another account deletes 
   const b = await signUp('cred-b');
   const rows = (id) => env.SYNC_DB.raw.prepare('SELECT COUNT(*) AS n FROM users WHERE id = ?').get(id).n
     + env.SYNC_DB.raw.prepare('SELECT COUNT(*) AS n FROM journals WHERE user_id = ?').get(id).n;
-  for (const body of [{ account: a.id }, {}, undefined]) {
+  for (const body of [{ account: a.id, rev: 0 }, { rev: 0 }, {}]) {
     const r = await call('DELETE', '/api/account', body, { cookie: b.token }); // the confirm showed A; the cookie is B's now
     assert.deepEqual([r.status, r.body], [409, { error: 'account-changed' }], JSON.stringify(body));
   }
   assert.deepEqual([rows(a.id), rows(b.id)], [2, 2], 'both accounts are whole');
-  assert.equal((await call('DELETE', '/api/account', { account: b.id }, { cookie: b.token })).status, 200);
+  assert.equal((await call('DELETE', '/api/account', { account: b.id, rev: 0 }, { cookie: b.token })).status, 200);
   assert.deepEqual([rows(a.id), rows(b.id)], [2, 0]);
 });
 
@@ -483,4 +483,52 @@ test('a login whose counter does not move past the stored one starts no session;
   assert.equal(stored(), 7);
   assert.equal((await login(8)).status, 200);
   assert.equal(stored(), 8);
+});
+
+// ---- F2, F11: a delete names the rev the client holds; the body must be readable ----
+
+test('delete deletes only while the server copy still has the rev the client confirmed', async () => {
+  const { call, signUp, sync, env } = setup();
+  const a = await signUp('cred-a');
+  const count = (sql) => env.SYNC_DB.raw.prepare(sql).get(a.id).n;
+  const all = () => ['SELECT COUNT(*) AS n FROM journals WHERE user_id = ?', 'SELECT COUNT(*) AS n FROM sessions WHERE user_id = ?',
+    'SELECT COUNT(*) AS n FROM credentials WHERE user_id = ?', 'SELECT COUNT(*) AS n FROM users WHERE id = ?'].map(count);
+  const j = J.empty();
+  J.addEntry(j, { unit: 1, text: 'from another device' }, '2026-11-25T10:00:00.000Z');
+  assert.equal((await sync(j, a)).body.rev, 1); // another device uploads after this browser's answer (rev 0)
+  const r = await call('DELETE', '/api/account', { account: a.id, rev: 0 }, { cookie: a.token });
+  assert.deepEqual([r.status, r.body], [409, { error: 'changed' }]);
+  assert.deepEqual(all(), [1, 1, 1, 1], 'nothing was deleted');
+  const ok = await call('DELETE', '/api/account', { account: a.id, rev: 1 }, { cookie: a.token });
+  assert.equal(ok.status, 200);
+  assert.ok(ok.headers.get('set-cookie').includes('Max-Age=0'));
+  assert.deepEqual(all(), [0, 0, 0, 0]);
+});
+
+test('every delete statement checks the rev in one batch, and the journal row goes last', async () => {
+  const { call, signUp, env } = setup();
+  const a = await signUp('cred-a');
+  const batches = [];
+  const inner = env.SYNC_DB.batch;
+  env.SYNC_DB.batch = (list) => { batches.push(list.map((st) => st.sql)); return inner(list); };
+  assert.equal((await call('DELETE', '/api/account', { account: a.id, rev: 0 }, { cookie: a.token })).status, 200);
+  const del = batches.find((b) => b.some((q) => q.startsWith('DELETE FROM users')));
+  assert.ok(del, 'one batch deletes the account');
+  assert.match(del.at(-1), /^DELETE FROM journals WHERE user_id = \? AND rev = \?$/);
+  for (const q of del.slice(0, -1)) assert.match(q, /EXISTS \(SELECT 1 FROM journals WHERE user_id = \? AND rev = \?\)/, q);
+});
+
+test('a delete body must be JSON under the cap with a numeric rev: empty or bad JSON is 400, over the cap 413', async () => {
+  const { call, signUp, env } = setup();
+  const a = await signUp('cred-a');
+  const users = () => env.SYNC_DB.raw.prepare('SELECT COUNT(*) AS n FROM users WHERE id = ?').get(a.id).n;
+  for (const [what, body] of [['empty', undefined], ['empty string', ''], ['bad JSON', '{"account":'], ['not an object', '7'],
+    ['no rev', { account: a.id }], ['rev not a number', { account: a.id, rev: '0' }]]) {
+    const r = await call('DELETE', '/api/account', body, { cookie: a.token });
+    assert.deepEqual([r.status, r.body], [400, { error: 'invalid' }], what);
+  }
+  const big = JSON.stringify({ account: a.id, rev: 0, pad: 'x'.repeat(512 * 1024) });
+  const r = await call('DELETE', '/api/account', big, { cookie: a.token });
+  assert.deepEqual([r.status, r.body], [413, { error: 'too-large' }]);
+  assert.equal(users(), 1, 'nothing was deleted');
 });

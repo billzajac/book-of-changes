@@ -91,3 +91,17 @@ test('every rate limit the Worker reads is bound, with a namespace id of this ap
   for (const id of ids) assert.ok(id >= 4201 && id <= 4204, String(id));
   assert.deepEqual(byName.EVENTS_LIMIT.simple, { limit: 60, period: 60 });
 });
+
+test('the pack Worker keeps only real routes in analytics; any other path is "unknown"', async () => {
+  const ANALYTICS = new URL('../worker/analytics-schema.sql', import.meta.url);
+  const env = { ANALYTICS_DB: fakeD1(ANALYTICS), ASSETS };
+  const real = ['/', '/h/1', '/h/9', '/h/10', '/h/64', '/search', '/browse', '/trigrams', '/journal', '/about', '/how'];
+  const fake = ['/diary', '/h/0', '/h/65', '/h/07', '/h', '/journal/2', '/about/1'];
+  const events = [...real, ...fake].map((path) => ({ ev: 'view', path }));
+  const res = await worker.fetch(new Request(`${ORIGIN}/api/e`, {
+    method: 'POST', body: JSON.stringify(events), headers: { 'sec-fetch-site': 'same-origin' },
+  }), env);
+  assert.equal(res.status, 204);
+  const paths = env.ANALYTICS_DB.raw.prepare('SELECT path FROM events ORDER BY id').all().map((r) => r.path);
+  assert.deepEqual(paths, [...real, ...fake.map(() => 'unknown')]);
+});

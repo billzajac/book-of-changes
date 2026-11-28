@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { hexagramDocs } from '../scripts/build-search.mjs';
 import { loadModel, loadIndex, rank, knowsAWord } from '../app/js/core/search.js';
-import { visibleResults } from '../app/js/core/search-view.js';
+import { visibleResults, searchResults } from '../app/js/core/search-view.js';
 import { SUGGEST, FILTERS, LABEL, resultHref } from '../app/js/text/search.js';
 
 const root = new URL('../', import.meta.url);
@@ -126,7 +126,7 @@ const model = loadModel(meta, bin.buffer.slice(bin.byteOffset, bin.byteOffset + 
 const ix = read('app/data/search/index.json');
 const vb = readFileSync(new URL('app/data/search/vecs.bin', root));
 const index = loadIndex(ix, vb.buffer.slice(vb.byteOffset, vb.byteOffset + vb.byteLength)); // as the page loads it
-const shown = (q) => visibleResults(rank(model, q, index, { limit: 40 }), { meaning: knowsAWord(model, q) }).map(([d]) => ix.docs[d]); // as the page does
+const shown = (q) => searchResults(model, q, index).map(([d]) => ix.docs[d]); // as the page does
 
 test('every suggestion finds at least one result', () => {
   assert.ok(SUGGEST.length >= 6 && SUGGEST.length <= 8, `${SUGGEST.length} suggestions`);
@@ -182,4 +182,16 @@ test('made-up words find nothing, so the page says "Nothing close"; real queries
   assert.equal(shown('yellow skirt')[0].title, '黃裳: The Yellow Lower Garment');
   assert.ok(shown('crossing the great river').slice(0, 2).every((d) => /crossing the great river/i.test(d.title)));
   assert.equal(shown('the cultivated one')[0].title, '君子: the cultivated one');
+});
+
+test('an exact word past rank 40 still shows: the page filters before it caps', () => {
+  // Each word is in one note only, and 40 or more docs are closer in meaning. Capped first, the note was cut
+  // and the page said "Nothing close".
+  for (const [q, title] of [['canopy', '維心亨'], ['attests', 'The Lord of Kang']]) {
+    const old = visibleResults(rank(model, q, index, { limit: 40 }), { meaning: knowsAWord(model, q) });
+    assert.equal(old.length, 0, `${q}: hidden when the cap comes first`);
+    const got = shown(q);
+    assert.ok(got.some((d) => d.type === 'note' && d.title.includes(title)), `${q}: ${got.map((d) => d.title).join(' | ')}`);
+  }
+  for (const q of ['water', 'Legge', 'the', '井']) assert.ok(shown(q).length <= 40, `${q}: at most 40 are shown`);
 });

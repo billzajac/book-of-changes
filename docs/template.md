@@ -39,7 +39,10 @@ generated block of `sw.js`, so cache names start with it. Core tests in
   it is off under Do Not Track, Global Privacy Control, and on a page that is not https. The Worker stores
   only the names in the pack's event list, clips every field, and keeps no IP and no user-agent string. It
   stores nothing (204) for a request with `DNT: 1` or `Sec-GPC: 1`, an `Origin` other than `ORIGIN`, or one
-  over the per-IP limit `EVENTS_LIMIT` (without that binding it stores: analytics fails open). The pack
+  over the per-IP limit `EVENTS_LIMIT` (without that binding it stores: analytics fails open). It stores a
+  `path` or `prev` only in route shape (`ROUTE_PATH`: one lowercase word and an optional number of one or
+  two digits; a pack passes its exact routes as `route` to `makeWorker()`, so a path such as `/diary` is
+  stored as `unknown`), and any other text as `unknown`. The pack
   supplies: `configureTrack({ app })` (`text/pack.js`); `trackView(location.hash, routes)` on every route
   change, with the router's own routes (`app.js`): a fragment that matches none is sent as `unknown`, so a
   route pattern must not take free text into its path part; `track('<name>', detail)` in its views;
@@ -52,8 +55,10 @@ generated block of `sw.js`, so cache names start with it. Core tests in
   The session cookie is `__Host-` (HttpOnly, Secure, SameSite=Strict) and only a hash of its token is
   stored; a write needs the site's Origin; every answer is `no-store`; no answer echoes a request body.
   A sync and a delete name the account they are for, and the Worker refuses another account's session
-  (409 `account-changed`): tabs share one sign-in. A login gets a session only when a moving passkey
-  counter goes up.
+  (409 `account-changed`): tabs share one sign-in. A delete also names the `rev` of the server copy that
+  the browser's storage holds: the Worker deletes, in one batch, only while the copy still has that rev
+  (else 409 `changed`), and it refuses a body that is empty, not JSON, or has no numeric `rev` (400) or is
+  over the cap (413). A login gets a session only when a moving passkey counter goes up.
   The pack supplies: `text/identity.js` (`PACK`, `isUnit`, `sanitizeDraw`, `journalStore`, with no DOM, so
   the Worker can import it); `SYNC` in `worker/pack.js` (`rpName`, `accountLabel`, and `cookie`, which must
   start with `__Host-`); a D1 database bound as `SYNC_DB` (schema `worker/sync-schema.sql`); the vars
@@ -65,18 +70,28 @@ generated block of `sw.js`, so cache names start with it. Core tests in
 - `core/sync.js` + `core/sync-ui.js`: the sync client and its UI. `makeSyncer()` runs one sync at a time
   (a trigger during a run queues one more), merges the answer into the current journal, and never sends
   `lastExportAt`. An answer is used only while the account it was sent for is still signed in.
-  `deleteAccount({ account })` deletes the account the page showed, and only after a final sync that
-  worked; the browser keeps that account as the owner of its journal, so a later sign-in to another
-  account asks first. `signOut({ clearLocal: true })` removes the journal only when the server holds all
-  that this browser holds, then marks the wipe so other tabs hear of it. `makeSyncUi({ syncer })` gives
+  `deleteAccount({ account })` deletes the account the page showed, only after a final sync that worked
+  (a journal too large to upload pulls instead), and only when the browser's storage, not only memory,
+  holds the server's answer; the browser keeps that account as the owner of its journal, so a later
+  sign-in to another account asks first. `signOut({ clearLocal, account })` signs out of the account the
+  page showed; a late answer never signs out an account that another tab signed in to since. With
+  `clearLocal` it removes the journal only when the server holds all that this browser holds and the empty
+  journal could be saved, then marks the wipe so other tabs hear of it. Both run one at a time across tabs
+  under a Web Lock (`locks`, the pack passes `navigator.locks`); ordinary saves are not under it.
+  `makeSetJournal({ journal, state, storage, onFail })` is the `setJournal` for a page that keeps its journal
+  in `state.journal`. `makeSyncUi({ syncer, journal, drawWords })` gives
   `syncCard()` (offered after a draw until the reader turns sync on or says "Not now"),
   `syncSection(render, { more })` (status, Sign out, and a "More" box for the page's own controls; an open
-  confirm closes when the account changes, also in another tab), and `onSyncNews(root, render)`.
+  confirm closes when the account changes, also in another tab, and a sign-in change calls `render()` for
+  the whole page; the Remove confirm names a kept journal with its counts, in `drawWords`), and
+  `onSyncNews(root, render)`.
   `keptJournal()` restores the journal that "Use only this account's journal" kept aside. The pack
   supplies, in `app.js`: `makeSyncer({ app, journal, fetch, storage, getJournal, setJournal, snapshot,
-  wipe, onChange })`, where `setJournal` returns false when it could not save and `onChange` dispatches
+  wipe, locks, onChange })`, where `setJournal` returns false when it could not save and `onChange` dispatches
   `SYNC_EVENT`; a rebuild of the page (fire `hashchange`) after a wipe, through `onChange` (`wiped`) here
-  and `syncer.onWipedElsewhere(fn)` for the other tabs, which also clears their drafts; `syncer.syncNow()`
+  and `syncer.onWipedElsewhere(fn)` for the other tabs. Before the rebuild, `discardDrafts()`
+  (`core/drafts.js`) stops every open draft editor without a save; each editor writes its draft through a
+  `draftWriter()`. Only the tab that ran the wipe removes storage (`wipe`); the rebuild never does. `syncer.syncNow()`
   after each good save (in `persist()`); and `syncer.check()` at start, with `visibilitychange` (keepalive
   when hidden) and `online` triggers. In its views: `syncCard()` after a draw, `syncSection()` and a
   restore box (in its own words) on the Journal page, and `onSyncNews()` on every page that lists the
@@ -87,9 +102,13 @@ generated block of `sw.js`, so cache names start with it. Core tests in
   with the same code that embeds a query. `makeSearchData()` loads the model and the index on first use
   (`sw.js` caches them; they are never precached) and tries again after a failed load. `index.json` names
   the hash of its `vecs.bin` (`vecsHash`); a pair from two builds is dropped from the cache and fetched
-  once more before the page says it could not load. `searchPage()` is
-  the page: the box, filter pills, suggestions, and results. The `search` event carries the filter key,
-  never the words, and the route drops `?q=`; it counts a search the reader made, once. The pack supplies: the model files in `app/model/` (copy
+  once more before the page says it could not load (a request with `cache: 'reload'` passes the `sw.js`
+  cache and replaces its copy). `searchPage()` is
+  the page: the box, filter pills, suggestions, and results. `searchResults()` ranks every document,
+  filters the ones that may show, and only then keeps the first 40, so an exact match is never cut by
+  hidden ones. The `search` event carries the filter key,
+  never the words, and the route drops `?q=`; it counts a search the reader made, once, and clearing the
+  box stops a pending count at once. The pack supplies: the model files in `app/model/` (copy
   them byte for byte; do not re-vendor); its documents (`scripts/build-search.mjs`: one
   `{ type, key, title, body, units, snippet?, names? }` per document, written by `writeIndex()` in `npm run build`;
   `names` are the short names a reader may type alone, such as a surname or a unit's name: a query equal to
@@ -134,7 +153,8 @@ generated block of `sw.js`, so cache names start with it. Core tests in
   prints the cost at list price and calls no API; `--list N` shows the forced readings; `--drop N` removes a
   recording). It checks the whole command line before it reads, writes, or sends anything (an unknown
   argument or a mix of modes exits 2), holds `.listen.lock` beside the app folder while it records or
-  drops (one run at a time), and writes no take that the check below would refuse. `listenCheckMain(argv, cfg)` checks each recording against its text and readings (in
+  drops (one run at a time; a lock under 5 s old counts as held, a stale one is taken over safely, and a run
+  removes only its own lock), and writes no take that the check below would refuse. `listenCheckMain(argv, cfg)` checks each recording against its text and readings (in
   `npm run check`; with `--all`, every unit needs one). `readingsMain(argv, cfg)` lists the places that need
   a reading decision, with the gloss of each place, and seeds a readings file from another text's file.
   The pack supplies `scripts/listen-config.mjs`: `units`, `who(n)` (the unit's name in messages),

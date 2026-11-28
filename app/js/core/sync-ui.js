@@ -8,6 +8,8 @@ const PRIVACY = 'Sync is optional. When it is on, your journal is stored on our 
 // The reader is in the middle of something: typed text or an open confirm box. (A file input holds nothing typed.)
 const BUSY = 'textarea, input:not([type="file"]), .confirm';
 
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
 function ago(ms) {
   const m = Math.round((Date.now() - ms) / 60000);
   if (m < 1) return 'just now';
@@ -31,11 +33,17 @@ function switchPrompt(box) {
   });
 }
 
-/** @param {{ syncer: ReturnType<import('./sync.js').makeSyncer> }} o */
-export function makeSyncUi({ syncer }) {
+/**
+ * @param {object} o
+ * @param {ReturnType<import('./sync.js').makeSyncer>} o.syncer
+ * @param {object} [o.journal]  the pack's journal store: with it, the Remove confirm names a kept journal
+ * @param {[string, string]} [o.drawWords]  the pack's word for a draw, one and many (e.g. ['cast', 'casts'])
+ * @param {Storage} [o.storage]
+ */
+export function makeSyncUi({ syncer, journal = null, drawWords = ['draw', 'draws'], storage = globalThis.localStorage }) {
   const { DISMISSED, LAST } = syncer.keys;
-  const dismissed = () => { try { return localStorage.getItem(DISMISSED) === '1'; } catch { return false; } };
-  const syncedHereBefore = () => { try { return !!localStorage.getItem(LAST); } catch { return false; } };
+  const dismissed = () => { try { return storage.getItem(DISMISSED) === '1'; } catch { return false; } };
+  const syncedHereBefore = () => { try { return !!storage.getItem(LAST); } catch { return false; } };
 
   /**
    * The passkey buttons. A browser that synced before gets "Sign in with passkey".
@@ -81,7 +89,7 @@ export function makeSyncUi({ syncer }) {
   function syncCard() {
     if (!available() || syncer.record() || dismissed()) return null;
     const card = h('aside', { class: 'sync-card', 'aria-label': 'Sync' });
-    const notNow = h('button', { class: 'btn quiet', type: 'button', text: 'Not now', onclick: () => { try { localStorage.setItem(DISMISSED, '1'); } catch {} card.remove(); } });
+    const notNow = h('button', { class: 'btn quiet', type: 'button', text: 'Not now', onclick: () => { try { storage.setItem(DISMISSED, '1'); } catch {} card.remove(); } });
     const { row, msg, note } = passkeyFlow(card, () => card.remove(), [notNow]);
     fill(card,
       h('p', { class: 'sync-lead', text: 'Keep this journal on all your devices.' }),
@@ -109,10 +117,14 @@ export function makeSyncUi({ syncer }) {
     const stop = () => { removeEventListener(SYNC_EVENT, onNews); removeEventListener('storage', onStorage); };
     const onNews = () => {
       if (!box.isConnected) { stop(); return; }
+      const changed = (syncer.record()?.account ?? null) !== shown;
       // An open confirm waits for the reader, unless the account changed (here or in another tab): then its
       // words and its action are about an account this browser has left.
-      if (box.querySelector('.confirm') && (syncer.record()?.account ?? null) === shown) return;
+      if (box.querySelector('.confirm') && !changed) return;
       stop();
+      // A sign-in or sign-out changes more than this section (the page's Export button and note, say):
+      // build the whole page again. A render that does not rebuild this section leaves it to refresh().
+      if (changed) render();
       refresh();
     };
     const onStorage = (e) => { if (e.key === syncer.keys.REC) onNews(); }; // another tab signed in or out
@@ -137,34 +149,61 @@ export function makeSyncUi({ syncer }) {
     const status = r.error === 'too-large'
       ? h('p', { class: 'sync-warn', text: 'The journal is too large to sync. Export keeps a full copy.' })
       : h('p', { class: 'muted small', text: `Sync is on · ${r.label} · ${r.at ? `synced ${ago(r.at)}` : 'not synced yet'}` });
+    // While a sign-out or a delete runs, its confirm buttons and the openers stay disabled: a second tap must
+    // not start another, and no new confirm opens.
+    let busy = false;
+    const openers = [];
+    const running = (on) => {
+      busy = on;
+      for (const b of [...area.querySelectorAll('button'), ...openers]) b.disabled = on;
+    };
+    // The reader may have left the page while the request ran: then render() would build a page that is not
+    // shown, with window listeners that nothing removes.
+    const renderIfShown = () => { if (box.isConnected) render(); };
     const out = async (clearLocal) => {
-      try { await syncer.signOut({ clearLocal }); } catch (e) { fill(area, h('p', { class: 'sync-warn', text: e.message })); return; }
+      if (busy) return;
+      running(true);
+      try { await syncer.signOut({ clearLocal, account: shown }); } catch (e) { running(false); fill(area, h('p', { class: 'sync-warn', text: e.message })); return; }
       track('sync-off');
       toast(clearLocal ? 'Signed out. The journal is on the server, not in this browser.' : 'Signed out. The journal stays in this browser.');
-      render();
+      renderIfShown();
     };
-    // A confirm box in `area`: focus goes to its first button, and Cancel gives it back to the button that opened it.
-    const ask = (opener, label, text, buttons, after = []) => {
+    // A confirm box in `area`: focus goes to its first button (to Cancel with `focusCancel`, for one that cannot
+    // be undone), and Cancel gives it back to the button that opened it.
+    const ask = (opener, label, text, buttons, after = [], { focusCancel = false } = {}) => {
+      if (busy) return;
       const cancel = h('button', { class: 'btn quiet', type: 'button', text: 'Cancel', onclick: () => { fill(area); opener.focus(); } });
       fill(area, h('div', { class: 'confirm', role: 'alertdialog', 'aria-label': label }, h('span', { text }), ...buttons, ...after, cancel));
-      buttons[0].focus();
+      (focusCancel ? cancel : buttons[0]).focus();
+    };
+    // "Remove it from this browser" also removes the journal kept aside by "Use only this account's journal":
+    // say so, with its counts.
+    const keptLine = () => {
+      const kept = journal ? keptJournal({ journal, state: null, storage }) : null;
+      if (!kept) return null;
+      const what = [kept.entries ? plural(kept.entries, 'entry', 'entries') : null,
+        kept.draws ? plural(kept.draws, ...drawWords) : null].filter(Boolean).join(', ');
+      return h('span', { class: 'small', text: `Removing also deletes the journal kept from before you chose “Use only this account’s journal” (${what}). To keep it, restore it into this journal first, then Export.` });
     };
     const signOutBtn = h('button', { class: 'btn', type: 'button', text: 'Sign out', onclick: () => ask(signOutBtn, 'Sign out',
       'Sign out of sync on this browser. Keep the journal here too?', [
         h('button', { class: 'btn', type: 'button', text: 'Keep it here', onclick: () => out(false) }),
         h('button', { class: 'btn danger', type: 'button', text: 'Remove it from this browser', onclick: () => out(true) }),
-      ], [h('span', { class: 'muted small', text: 'Removing also deletes unsaved drafts here.' })]) });
+      ], [h('span', { class: 'muted small', text: 'Removing also deletes unsaved drafts here.' }), keptLine()].filter(Boolean)) });
     const deleteBtn = h('button', { class: 'btn quiet', type: 'button', text: 'Delete synced copy', onclick: () => ask(deleteBtn, 'Delete synced copy',
       'Delete the synced copy from the server? This browser keeps its journal. Your other devices stop syncing.', [
         h('button', { class: 'btn danger', type: 'button', text: 'Delete synced copy', onclick: async () => {
+          if (busy) return;
+          running(true);
           try {
             await syncer.deleteAccount({ account: shown });
             track('sync-delete');
             toast(`Deleted. You can also remove the passkey “${r.label}” from your passwords app.`, { ms: 8000 });
-            render();
-          } catch (e) { toast(e.message, { warn: true }); render(); }
+            renderIfShown();
+          } catch (e) { toast(e.message, { warn: true }); running(false); renderIfShown(); }
         } }),
-      ]) });
+      ], [], { focusCancel: true }) });
+    openers.push(signOutBtn, deleteBtn);
     return fill(box,
       h('h2', { text: 'Sync' }),
       status,

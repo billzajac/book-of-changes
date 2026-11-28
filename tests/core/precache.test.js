@@ -135,10 +135,10 @@ function loadSw(fetchLog, { store = new Map(), src = read('app/sw.js') } = {}) {
   vm.runInContext(src, ctx);
   const names = vm.runInContext('({ CACHE, MODEL_CACHE, SEARCH_CACHE, AUDIO_CACHE, LISTEN_CACHE, APP })', ctx);
   const run = async (type, extra = {}) => { const waits = []; on[type]({ waitUntil: (p) => waits.push(p), ...extra }); await Promise.all(waits); };
-  async function get(path, headers = {}) {
+  async function get(path, headers = {}, init = {}) {
     let answer = null;
     const waits = [];
-    on.fetch({ request: new Request(`${ORIGIN}${path}`, { headers }), respondWith: (p) => { answer = Promise.resolve(p); }, waitUntil: (p) => waits.push(p) });
+    on.fetch({ request: new Request(`${ORIGIN}${path}`, { headers, ...init }), respondWith: (p) => { answer = Promise.resolve(p); }, waitUntil: (p) => waits.push(p) });
     const res = answer && await answer;
     await Promise.all(waits);
     return res;
@@ -245,4 +245,18 @@ test('a failed first install leaves no half-filled cache', async () => {
   sw.setOnline(false);
   await assert.rejects(sw.run('install'));
   assert.equal(sw.store.has(sw.names.CACHE), false);
+});
+
+test('a lazy request with cache "reload" goes to the network and replaces the cached copy', async () => {
+  const fetched = [];
+  const sw = loadSw(fetched);
+  await sw.run('install');
+  await sw.put(sw.names.SEARCH_CACHE, '/data/search/index.json', 'old build');
+  fetched.length = 0;
+  assert.equal(await (await sw.get('/data/search/index.json')).text(), 'old build', 'a plain request uses the cache');
+  assert.deepEqual(fetched, []);
+  const fresh = await sw.get('/data/search/index.json', {}, { cache: 'reload' }); // the page's retry after a mismatch
+  assert.equal(await fresh.text(), `net ${ORIGIN}/data/search/index.json`);
+  assert.deepEqual(fetched, ['/data/search/index.json']);
+  assert.equal(await (await sw.get('/data/search/index.json')).text(), `net ${ORIGIN}/data/search/index.json`, 'the new copy replaced the old one');
 });

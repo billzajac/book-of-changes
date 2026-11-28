@@ -1,7 +1,7 @@
 // The sync client (core/sync.js) with a fake server and storage, and the kept-journal restore (core/sync-ui.js).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { makeSyncer, syncKeys } from '../../app/js/core/sync.js';
+import { makeSyncer, syncKeys, makeSetJournal } from '../../app/js/core/sync.js';
 import { keptJournal } from '../../app/js/core/sync-ui.js';
 import { J } from './helpers/journal.js';
 
@@ -22,7 +22,10 @@ function harness({ signedIn = true } = {}) {
     storage.setItem(REC, JSON.stringify({ account: 'u1', label: 'L', at: null }));
     storage.setItem(LAST, 'u1');
   }
+  let saves = true; // false: storage is full, setJournal saves nothing
   let server = J.empty();
+  let rev = 0; // the server copy's revision: up by one at each change, as in the Worker
+  const deletes = [];
   let journal = J.empty();
   const sent = [];
   const events = [];
@@ -32,27 +35,40 @@ function harness({ signedIn = true } = {}) {
       const body = JSON.parse(init.body);
       sent.push(body);
       if (hold) await hold;
-      server = J.merge(server, body.journal);
-      delete server.lastExportAt;
-      return reply(200, { journal: server, rev: sent.length });
+      const next = J.merge(server, body.journal);
+      delete next.lastExportAt;
+      if (!J.sameCore(next, server)) rev++;
+      server = next;
+      return reply(200, { journal: server, rev });
     }
     if (path === '/api/session') return reply(200, { account: signedIn ? { id: 'u1', label: 'L' } : null });
     if (path === '/api/auth/logout') return reply(200, { ok: true });
-    if (path === '/api/account') return reply(200, { ok: true });
+    if (path === '/api/account') { deletes.push(init.body === undefined ? undefined : JSON.parse(init.body)); return reply(200, { ok: true }); }
     throw new Error(`unexpected ${path}`);
   };
   const snaps = [];
   const s = makeSyncer({
     app: 'test', journal: J,
     fetch: (...a) => h.fetch(...a), storage, now: () => 1000,
-    getJournal: () => journal, setJournal: (j) => { journal = j; },
+    getJournal: () => journal,
+    // As app.js does: a merge result goes into memory even when storage is full; a replace that cannot be
+    // saved changes nothing.
+    setJournal: (j, { replace = false } = {}) => {
+      if (!saves && replace) return false;
+      journal = j;
+      if (!saves) return false;
+      J.save(j, storage);
+      return true;
+    },
     snapshot: (j) => { snaps.push(j); return true; }, onChange: (e) => events.push(e),
   });
   const h = {
-    s, storage, sent, events, snaps, fetch,
+    s, storage, sent, events, snaps, fetch, deletes,
+    get rev() { return rev; },
     get journal() { return journal; }, set journal(j) { journal = j; },
     get server() { return server; }, set server(j) { server = j; },
     hold(p) { hold = p; },
+    setSaves(v) { saves = v; },
   };
   return h;
 }
@@ -370,7 +386,8 @@ for (const [what, answer] of FAILED_SYNCS) {
     const paths = [];
     h.fetch = async (p) => { paths.push(p); return p === '/api/journal/sync' ? answer() : reply(200, { ok: true }); };
     await assert.rejects(h.s.deleteAccount({ account: 'u1' }), /^Error: Could not sync first, so nothing was deleted\. Try again online, or Export first\.$/);
-    assert.deepEqual(paths, ['/api/journal/sync']);
+    // 413: the journal is too large to upload, so a pull (an empty upload) follows; here it gets 413 too.
+    assert.deepEqual(paths, what.startsWith('413') ? ['/api/journal/sync', '/api/journal/sync'] : ['/api/journal/sync']);
     assert.equal(JSON.parse(h.storage.getItem(REC)).account, 'u1', 'still signed in');
   });
 }
@@ -386,7 +403,8 @@ test('delete stops when this browser cannot save what the final sync brought dow
     fetch: async (p, i) => { paths.push(p); return h.fetch(p, i); },
     getJournal: () => h.journal, setJournal: () => false, // storage full
   });
-  await assert.rejects(s.deleteAccount({ account: 'u1' }), /Could not sync first, so nothing was deleted/);
+  // The final sync reached the server; only the local save failed.
+  await assert.rejects(s.deleteAccount({ account: 'u1' }), /^Error: This browser could not save the synced copy, so nothing was deleted\./);
   assert.deepEqual(paths, ['/api/journal/sync']);
 });
 
@@ -404,7 +422,7 @@ test('delete names the account it deletes, and deletes nothing for an account th
   const inner = h.fetch;
   h.fetch = async (p, i) => { calls.push([p, i.method, i.body === undefined ? undefined : JSON.parse(i.body)]); return inner(p, i); };
   await h.s.deleteAccount({ account: 'u1' });
-  assert.deepEqual(calls.find(([p]) => p === '/api/account'), ['/api/account', 'DELETE', { account: 'u1' }]);
+  assert.deepEqual(calls.find(([p]) => p === '/api/account'), ['/api/account', 'DELETE', { account: 'u1', rev: 0 }], 'with the rev of the last answer');
 
   const g = harness();
   g.storage.setItem(REC, JSON.stringify({ account: 'u2', label: 'B', at: null })); // another tab signed in to B
@@ -526,4 +544,277 @@ test('"Remove it from this browser" removes nothing when another tab saved what 
   assert.equal(wiped, false);
   assert.equal(h.storage.getItem(WIPED), null);
   assert.equal(JSON.parse(h.storage.getItem(REC)).account, 'u1', 'still signed in: the reader can try again');
+});
+
+// ---- F1, F2: delete only what this browser's STORAGE holds, tied to the server revision ----
+
+test('delete refuses while storage lacks the server copy, even when memory has it (a save failed on an earlier try)', async () => {
+  const h = harness();
+  const other = J.empty();
+  J.addEntry(other, { unit: 2, text: 'only on the server' }, T(2));
+  h.server = other;
+  h.setSaves(false);
+  await assert.rejects(h.s.deleteAccount({ account: 'u1' }), /^Error: This browser could not save the synced copy, so nothing was deleted\./);
+  assert.equal(h.journal.entries.length, 1, 'memory holds the answer');
+  assert.equal(J.load(h.storage).entries.length, 0, 'storage does not');
+  // The retry: the sync sees "no change" in memory. Storage still lacks the entry, so nothing is deleted.
+  await assert.rejects(h.s.deleteAccount({ account: 'u1' }), /^Error: This browser could not save the synced copy, so nothing was deleted\./);
+  assert.deepEqual(h.deletes, [], 'no DELETE was sent');
+  assert.equal(JSON.parse(h.storage.getItem(REC)).account, 'u1');
+  // Storage works again: the next try saves the answer, then deletes.
+  h.setSaves(true);
+  await h.s.deleteAccount({ account: 'u1' });
+  assert.deepEqual(J.load(h.storage).entries.map((e) => e.text), ['only on the server']);
+  assert.equal(h.deletes.length, 1);
+});
+
+test('delete of a journal over the sync cap pulls the server copy, saves it, then deletes', async () => {
+  const h = harness();
+  J.addEntry(h.journal, { unit: 1, text: 'too large to upload' }, T(1));
+  J.save(h.journal, h.storage);
+  const other = J.empty();
+  J.addEntry(other, { unit: 2, text: 'from another device' }, T(2));
+  h.server = other;
+  const inner = h.fetch;
+  h.fetch = async (p, i) => {
+    if (p === '/api/journal/sync' && JSON.parse(i.body).journal.entries.length) return reply(413, { error: 'too-large' });
+    return inner(p, i);
+  };
+  await h.s.deleteAccount({ account: 'u1' });
+  assert.deepEqual(h.sent.map((b) => [b.account, b.journal.entries.length]), [['u1', 0]], 'the pull sends an empty journal');
+  assert.deepEqual(J.load(h.storage).entries.map((e) => e.text), ['too large to upload', 'from another device']);
+  assert.deepEqual(h.deletes, [{ account: 'u1', rev: h.rev }]);
+  assert.equal(h.storage.getItem(REC), null);
+
+  // The same, when this browser cannot save what the pull brought: nothing is deleted.
+  const g = harness();
+  J.addEntry(g.journal, { unit: 1, text: 'big' }, T(1));
+  J.save(g.journal, g.storage);
+  g.server = other;
+  const gin = g.fetch;
+  g.fetch = async (p, i) => (p === '/api/journal/sync' && JSON.parse(i.body).journal.entries.length ? reply(413, { error: 'too-large' }) : gin(p, i));
+  g.setSaves(false);
+  await assert.rejects(g.s.deleteAccount({ account: 'u1' }), /could not save the synced copy, so nothing was deleted/);
+  assert.deepEqual(g.deletes, []);
+});
+
+test('delete sends the rev of the confirmed answer; 409 changed says something new arrived', async () => {
+  const h = harness();
+  J.addEntry(h.journal, { unit: 1, text: 'a' }, T(1));
+  const inner = h.fetch;
+  h.fetch = async (p, i) => (p === '/api/account' ? (h.deletes.push(JSON.parse(i.body)), reply(409, { error: 'changed' })) : inner(p, i));
+  await assert.rejects(h.s.deleteAccount({ account: 'u1' }), /^Error: Something new reached the synced copy, so nothing was deleted\. Try again\.$/);
+  assert.deepEqual(h.deletes, [{ account: 'u1', rev: 1 }]);
+  assert.equal(JSON.parse(h.storage.getItem(REC)).account, 'u1', 'still signed in');
+});
+
+// ---- F3, F4: one account operation at a time across tabs; each is pinned to the account the page showed ----
+
+/** A stand-in for navigator.locks: one holder at a time, in order. */
+function fakeLocks() {
+  let tail = Promise.resolve();
+  return { request(name, fn) { const run = tail.then(() => fn()); tail = run.catch(() => {}); return run; } };
+}
+
+test('a delete in one tab and remove-from-browser in another never both run: one copy stays', async () => {
+  const h = harness();
+  J.addEntry(h.journal, { unit: 1, text: 'the only words' }, T(1));
+  J.save(h.journal, h.storage);
+  const locks = fakeLocks();
+  let release;
+  const gate = new Promise((r) => { release = r; });
+  let serverGone = false;
+  const fetch = async (p, i) => {
+    if (p === '/api/account') { await gate; serverGone = true; return reply(200, { ok: true }); }
+    return h.fetch(p, i);
+  };
+  let tab2Journal = J.load(h.storage);
+  const mk = (getJournal, setJournal) => makeSyncer({ app: 'test', journal: J, fetch, storage: h.storage, now: () => 1000, locks, getJournal, setJournal });
+  const tab1 = mk(() => h.journal, (j) => { h.journal = j; J.save(j, h.storage); return true; });
+  const tab2 = mk(() => tab2Journal, (j) => { tab2Journal = j; J.save(j, h.storage); return true; });
+  const del = tab1.deleteAccount({ account: 'u1' });
+  for (let i = 0; i < 20; i++) await Promise.resolve(); // tab 1 is waiting on the DELETE answer
+  const out = tab2.signOut({ clearLocal: true, account: 'u1' });
+  release();
+  await del;
+  await assert.rejects(out, /nothing changed/i);
+  assert.equal(serverGone, true);
+  assert.deepEqual(J.load(h.storage).entries.map((e) => e.text), ['the only words'], 'this browser keeps the journal');
+});
+
+test('the lock wraps signOut and deleteAccount under the app\'s name; without locks they still run', async () => {
+  const names = [];
+  const h = harness();
+  const locks = { request: (name, fn) => { names.push(name); return fn(); } };
+  const s = makeSyncer({ app: 'test', journal: J, fetch: (...a) => h.fetch(...a), storage: h.storage, locks, getJournal: () => h.journal, setJournal: () => true });
+  await s.signOut({ account: 'u1' });
+  h.storage.setItem(REC, JSON.stringify({ account: 'u1', label: 'L', at: null }));
+  await s.deleteAccount({ account: 'u1' });
+  assert.deepEqual(names, ['test-sync-account', 'test-sync-account']);
+});
+
+test('signOut names the account the page showed; another account signed in meanwhile is left alone', async () => {
+  const h = harness();
+  h.storage.setItem(REC, JSON.stringify({ account: 'u2', label: 'B', at: null }));
+  const paths = [];
+  const inner = h.fetch;
+  h.fetch = async (p, i) => { paths.push(p); return inner(p, i); };
+  await assert.rejects(h.s.signOut({ account: 'u1' }), /changed in another tab, so nothing changed/);
+  await assert.rejects(h.s.signOut({ clearLocal: true, account: 'u1' }), /changed in another tab, so nothing changed/);
+  assert.deepEqual(paths, [], 'no sync, no logout');
+  assert.equal(JSON.parse(h.storage.getItem(REC)).account, 'u2');
+  h.storage.removeItem(REC); // another tab signed out
+  await assert.rejects(h.s.signOut({ account: 'u1' }), /session ended in another tab, so nothing changed/);
+});
+
+test('a late logout answer does not sign out the account another tab signed in to', async () => {
+  const h = harness();
+  let release;
+  const gate = new Promise((r) => { release = r; });
+  const inner = h.fetch;
+  h.fetch = async (p, i) => { if (p === '/api/auth/logout') await gate; return inner(p, i); };
+  const out = h.s.signOut({ account: 'u1' });
+  for (let i = 0; i < 5; i++) await Promise.resolve();
+  h.storage.setItem(REC, JSON.stringify({ account: 'u2', label: 'B', at: null }));
+  release();
+  await out;
+  assert.equal(JSON.parse(h.storage.getItem(REC)).account, 'u2');
+  assert.ok(!h.events.some((e) => e.signedOut), 'no "signed out" news for B');
+});
+
+test('a late DELETE answer does not sign out the account another tab signed in to', async () => {
+  const h = harness();
+  let release;
+  const gate = new Promise((r) => { release = r; });
+  const inner = h.fetch;
+  h.fetch = async (p, i) => { if (p === '/api/account') await gate; return inner(p, i); };
+  const del = h.s.deleteAccount({ account: 'u1' });
+  for (let i = 0; i < 20; i++) await Promise.resolve();
+  h.storage.setItem(REC, JSON.stringify({ account: 'u2', label: 'B', at: null }));
+  release();
+  await del;
+  assert.equal(JSON.parse(h.storage.getItem(REC)).account, 'u2');
+  assert.ok(!h.events.some((e) => e.signedOut));
+});
+
+// ---- F5, F6: "Remove it from this browser" saves the empty journal first, and tells this tab before the logout ----
+
+test('remove-from-browser changes nothing when this browser cannot save the empty journal', async () => {
+  const h = harness();
+  J.addEntry(h.journal, { unit: 1, text: 'kept' }, T(1));
+  J.save(h.journal, h.storage);
+  await h.s.syncNow();
+  h.setSaves(false); // the empty journal cannot be saved
+  let wiped = false;
+  const s = makeSyncer({
+    app: 'test', journal: J, fetch: (...a) => h.fetch(...a), storage: h.storage, now: () => 1000,
+    getJournal: () => h.journal, setJournal: (j, o) => (o?.replace ? false : (h.journal = j, true)), wipe: () => { wiped = true; },
+  });
+  await assert.rejects(s.signOut({ clearLocal: true, account: 'u1' }), /^Error: This browser could not remove the journal\. Nothing changed\.$/);
+  assert.equal(JSON.parse(h.storage.getItem(REC)).account, 'u1', 'still signed in');
+  assert.deepEqual(J.load(h.storage).entries.map((e) => e.text), ['kept']);
+  assert.equal(wiped, false);
+  assert.equal(h.storage.getItem(WIPED), null);
+});
+
+test('remove-from-browser empties storage, marks WIPED, and tells this tab before the logout request', async () => {
+  const h = harness();
+  J.addEntry(h.journal, { unit: 1, text: 'a' }, T(1));
+  J.save(h.journal, h.storage);
+  const order = [];
+  const inner = h.fetch;
+  h.fetch = async (p, i) => {
+    if (p === '/api/auth/logout') order.push(['logout', h.storage.getItem(REC), h.storage.getItem(WIPED), J.load(h.storage).entries.length, h.events.some((e) => e.wiped)]);
+    return inner(p, i);
+  };
+  await h.s.signOut({ clearLocal: true, account: 'u1' });
+  assert.deepEqual(order.map(([, rec, mark, n, told]) => [rec, !!mark, n, told]), [[null, true, 0, true]]);
+});
+
+// ---- F5: the pack's setJournal (makeSetJournal) ----
+
+test('setJournal: a merge result stays in memory when storage is full; a replace that cannot be saved changes nothing', () => {
+  const storage = memStorage();
+  const state = { journal: J.empty() };
+  J.addEntry(state.journal, { unit: 1, text: 'mine' }, T(1));
+  J.save(state.journal, storage);
+  const fails = [];
+  const set = makeSetJournal({ journal: J, state, storage, onFail: (e) => fails.push(e) });
+  const remote = J.empty();
+  J.addEntry(remote, { unit: 2, text: 'from the server' }, T(2));
+  assert.equal(set(remote), true);
+  assert.deepEqual(state.journal.entries.map((e) => e.text), ['mine', 'from the server'], 'merged with storage');
+  assert.deepEqual(J.load(storage).entries.length, 2);
+
+  storage.setItem = () => { throw new Error('QuotaExceededError'); };
+  const more = J.empty();
+  J.addEntry(more, { unit: 3, text: 'more' }, T(3));
+  assert.equal(set(J.merge(state.journal, more)), false);
+  assert.equal(state.journal.entries.length, 3, 'a merge result lives in memory (sync checks storage before a delete)');
+  const before = state.journal;
+  assert.equal(set(J.empty(), { replace: true }), false);
+  assert.equal(state.journal, before, 'a failed replace leaves memory alone: "Nothing changed" is true');
+  assert.equal(fails.length, 2);
+});
+
+// ---- Y1, Y3, Y4, Y5 ----
+
+test('replace changes nothing when this browser cannot set the old journal aside (the empty journal is not saved)', async () => {
+  const h = harness({ signedIn: false });
+  h.storage.setItem(LAST, 'someone-else');
+  J.addEntry(h.journal, { unit: 1, text: 'their journal' }, T(1));
+  h.setSaves(false); // a replace that cannot be saved returns false and changes nothing
+  const paths = [];
+  const inner = h.fetch;
+  h.fetch = async (p, i) => { paths.push(p); return inner(p, i); };
+  await assert.rejects(h.s.adopt({ id: 'u1', label: 'L' }, { onSwitch: async () => 'replace' }),
+    /^Error: This browser could not set the old journal aside, so nothing changed\.$/);
+  assert.equal(h.journal.entries[0].text, 'their journal');
+  assert.equal(h.storage.getItem(REC), null, 'not signed in');
+  assert.equal(h.storage.getItem(LAST), 'someone-else', 'the journal still belongs to the old account');
+  assert.deepEqual(h.sent, [], 'nothing was uploaded to the new account');
+  assert.deepEqual(paths, ['/api/auth/logout']);
+});
+
+test('a sync answer that arrives after a wipe (WIPED changed) is dropped', async () => {
+  const h = harness();
+  let release;
+  h.hold(new Promise((r) => { release = r; }));
+  const other = J.empty();
+  J.addEntry(other, { unit: 4, text: 'server only' }, T(1));
+  h.server = other;
+  const run = h.s.syncNow();
+  await Promise.resolve();
+  // Another tab removed the journal from this browser, and the reader signed in again to the same account
+  // before this answer came back: the record is the same, but WIPED is new.
+  h.storage.setItem(WIPED, 'w1');
+  release();
+  assert.equal(await run, false);
+  assert.equal(h.journal.entries.length, 0, 'the old answer does not bring the journal back');
+});
+
+test('check: a session answer that arrives after a wipe or with a sign-out pending adopts nothing', async () => {
+  for (const [what, act] of [['wipe', (st) => st.setItem(WIPED, 'w1')], ['logout', (st) => st.setItem(PENDING_LOGOUT, '1')]]) {
+    const h = harness({ signedIn: true });
+    h.storage.removeItem(REC); // a session that storage forgot: check() would resume it
+    let release;
+    const held = new Promise((r) => { release = r; });
+    const inner = h.fetch;
+    h.fetch = async (p, i) => { if (p === '/api/session') { await held; act(h.storage); } return inner(p, i); };
+    const run = h.s.check();
+    release();
+    await run;
+    assert.equal(h.storage.getItem(REC), null, `${what}: not resumed`);
+    assert.deepEqual(h.sent, [], `${what}: no sync`);
+  }
+});
+
+test('remove-from-browser says a journal too large to sync is too large, not "Could not reach the server"', async () => {
+  const h = harness();
+  J.addEntry(h.journal, { unit: 1, text: 'big' }, T(1));
+  h.fetch = async (p) => (p === '/api/journal/sync' ? reply(413, { error: 'too-large' }) : reply(200, { ok: true }));
+  await assert.rejects(h.s.signOut({ clearLocal: true, account: 'u1' }),
+    /^Error: The journal is too large to sync, so it stays in this browser\. Export keeps a full copy\.$/);
+  assert.equal(h.journal.entries.length, 1);
+  assert.ok(h.storage.getItem(REC));
 });

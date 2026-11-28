@@ -22,6 +22,21 @@ export function visibleResults(ranked, { meaning = true } = {}) {
   return may.filter(([, s]) => s >= Math.max(0.12, top * 0.6));
 }
 
+/** At most this many results show. */
+export const MAX_RESULTS = 40;
+
+/**
+ * The results the page shows for query q: every doc is ranked, visibleResults() filters them, and only then the
+ * list is capped. Capped first, an exact match behind 40 meaning-only docs that may not show was cut, and the
+ * page said "Nothing close".
+ * @param {object | null} model  @param {string} q  @param {object} index
+ * @param {{ filter?: (d: number) => boolean, limit?: number }} [o]
+ */
+export function searchResults(model, q, index, { filter = null, limit = MAX_RESULTS } = {}) {
+  const ranked = rank(model, q, index, { limit: Infinity, filter });
+  return visibleResults(ranked, { meaning: knowsAWord(model, q) }).slice(0, limit);
+}
+
 /**
  * filters: [[key, label, document types | null]], the first one selected; suggest: string[];
  * renderResult(doc) → li.result; data: { fetchIndex(), fetchModel() }; track: the analytics call (default
@@ -64,8 +79,7 @@ export function searchPage({ initial = '', intro, suggest = [], filters, renderR
     if (!q) { fill(results); setStatus(); return; } // no "2 results" over an empty list
     if (!index) { fill(results); return; }
     const types = filters.find(([k]) => k === filter)[2];
-    const ranked = rank(model, q, index, { limit: 40, filter: types ? (d) => types.includes(index.docs[d].type) : null });
-    const shown = visibleResults(ranked, { meaning: knowsAWord(model, q) });
+    const shown = searchResults(model, q, index, { filter: types ? (d) => types.includes(index.docs[d].type) : null });
     fill(results, ...shown.map(([d]) => renderResult(index.docs[d])));
     if (!shown.length) results.append(h('li', { class: 'muted', text: 'Nothing close. Try other words, or fewer.' }));
     if (model) status.textContent = shown.length ? `${shown.length} result${shown.length === 1 ? '' : 's'}` : 'No close matches.';
@@ -88,7 +102,11 @@ export function searchPage({ initial = '', intro, suggest = [], filters, renderR
     type: 'button', class: 'pill', 'aria-pressed': String(filter === k), text: label, onclick: () => { filter = k; drawPills(); search(); },
   })));
   drawPills();
-  input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 160); });
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    if (!input.value.trim()) clearTimeout(searchTimer); // cleared: a pending count stops now, not after the debounce
+    timer = setTimeout(search, 160);
+  });
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { clearTimeout(timer); search(); input.blur(); } });
 
   setStatus();

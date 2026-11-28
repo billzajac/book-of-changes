@@ -256,15 +256,28 @@ export function makeSyncApi({ journal, rpName, accountLabel, cookie: cookieName,
   }
 
   async function deleteAccount(request, db, user) {
+    // The body must be readable: JSON under the cap. An empty body is no old client here (every client of
+    // this app names its account), so it is refused like bad JSON.
+    const text = await readCapped(request, MAX_BODY);
+    if (text === null) return err(413, 'too-large');
+    let body;
+    try { body = JSON.parse(text); } catch { return err(400, 'invalid'); }
+    if (!body || typeof body !== 'object') return err(400, 'invalid');
     // The client names the account the reader confirmed; a session switched since (in another tab) is not deleted.
-    const { body } = await readJson(request);
-    if (body?.account !== user.id) return err(409, 'account-changed');
-    await db.batch([
-      db.prepare('DELETE FROM journals WHERE user_id = ?').bind(user.id),
-      db.prepare('DELETE FROM sessions WHERE user_id = ?').bind(user.id),
-      db.prepare('DELETE FROM credentials WHERE user_id = ?').bind(user.id),
-      db.prepare('DELETE FROM users WHERE id = ?').bind(user.id),
+    if (body.account !== user.id) return err(409, 'account-changed');
+    // The client names the rev of the server copy that its storage holds. Another device can upload a newer
+    // rev after that; then nothing is deleted. A client without a rev (a page cached before this rule) is
+    // refused: it can try again after its update. Every statement checks the rev in the same batch, and the
+    // journal row goes last, so the check sees the row until the end.
+    if (!Number.isInteger(body.rev)) return err(400, 'invalid');
+    const guard = 'EXISTS (SELECT 1 FROM journals WHERE user_id = ? AND rev = ?)';
+    const out = await db.batch([
+      db.prepare(`DELETE FROM sessions WHERE user_id = ? AND ${guard}`).bind(user.id, user.id, body.rev),
+      db.prepare(`DELETE FROM credentials WHERE user_id = ? AND ${guard}`).bind(user.id, user.id, body.rev),
+      db.prepare(`DELETE FROM users WHERE id = ? AND ${guard}`).bind(user.id, user.id, body.rev),
+      db.prepare('DELETE FROM journals WHERE user_id = ? AND rev = ?').bind(user.id, body.rev),
     ]);
+    if (out[3]?.meta?.changes !== 1) return err(409, 'changed');
     return json({ ok: true }, 200, { 'set-cookie': clearCookie });
   }
 

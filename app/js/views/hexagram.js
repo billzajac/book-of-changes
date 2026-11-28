@@ -3,6 +3,7 @@ import { h, fill, fmtDate, keepAboveKeyboard, toast } from '../core/ui.js';
 import { rich, hanify } from '../core/notes.js';
 import { openSheet } from '../core/sheet.js';
 import { track } from '../core/track.js';
+import { draftWriter } from '../core/drafts.js';
 import { listenRow, followPage, recordingFits } from '../core/listen.js';
 import { planLine, wrapWords, wordCell } from '../core/words.js';
 import { getHexagram, getText, getTranslators, getListen } from '../text/data.js';
@@ -213,12 +214,20 @@ function questionSection(qs, jbox) {
       h('button', { class: 'btn quiet small', type: 'button', text: 'Write about this', onclick: () => jbox.answer(q) }))));
 }
 
+// The draft writer of the journal box on screen. Leaving the page ends it; "Remove it from this browser"
+// ends it without a save (discardDrafts in app.js), so an input that arrives late writes nothing back.
+let current = null;
+addEventListener('hashchange', () => { current?.release(); current = null; });
+
 function journalBox(n, draw) {
   const ta = keepAboveKeyboard(h('textarea', { id: `journal-${n}`, rows: 5, placeholder: 'What arises?', 'aria-label': 'Journal entry' }));
   ta.value = journalStore.loadDraft(n);
   let q = null;
   const qLine = h('p', { class: 'muted small', hidden: true });
-  ta.addEventListener('input', () => journalStore.saveDraft(n, ta.value));
+  current?.release();
+  const writer = draftWriter(() => journalStore.saveDraft(n, ta.value));
+  current = writer;
+  ta.addEventListener('input', () => writer.schedule());
   const list = h('ul', { class: 'entries' });
   const drawList = () => fill(list, state.journal.entries.filter((e) => e.unit === n).reverse().map((e) => h('li', {},
     h('p', { class: 'muted small', text: `${fmtDate(e.createdAt)}${e.q ? ` · ${e.q.claim}` : ''}` }), h('p', { class: 'entry-text', text: e.text }))));
