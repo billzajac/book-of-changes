@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { SETTINGS, buildSsml, resolveReading, sourceHash } from '../../scripts/core/listen-ssml.mjs';
 import { checkListen, listenCheckMain } from '../../scripts/core/listen-check.mjs';
+import { enSource, enSourceHash } from '../../scripts/core/listen-en.mjs';
 import { capture, listenApp } from './helpers/listen.js';
 
 const CL_READ = { engine: ['一'], at: {}, chars: {}, extra: {} };
@@ -144,5 +145,89 @@ test('listenCheckMain: a good recording passes, with or without --all', async ()
     const { result, out } = await capture(() => listenCheckMain(['node', 'x'], t.cfg));
     assert.equal(result, 1);
     assert.deepEqual(out, ['audio/listen/1.zh.00000000.mp3 is not named by any entry in listen.json.', 'audio check: 1 error(s)']);
+  } finally { t.done(); }
+});
+
+// English entries: the word count, the source hash over the markup and pronunciations, and word starts apart.
+const EN_IPA = { dao: 'daʊ' };
+const EN_SECTIONS = { 1: [['The [[Dao|dao]] that can be told'], ['is not the constant Dao.']] };
+function enGood() {
+  const a = clGood();
+  a.manifest.en = { 1: { file: 'audio/listen/01.en.cccccccc.mp3', src: enSourceHash(enSource(EN_SECTIONS[1], EN_IPA)), n: 11, end: 9, t: Array.from({ length: 11 }, (_, i) => 0.1 + i * 0.5) } };
+  a.mp3s.push('01.en.cccccccc.mp3');
+  a.sectionsOf = (n) => EN_SECTIONS[n] ?? null;
+  a.ipa = EN_IPA;
+  return a;
+}
+const enRun = (mut) => { const a = enGood(); mut(a); return checkListen(a); };
+
+test('an English entry made by the builder has no errors; its MP3 is not a stray', () => {
+  assert.deepEqual(checkListen(enGood()), []);
+});
+test('changed English gives the exact message', () => {
+  assert.deepEqual(enRun((a) => { a.sectionsOf = () => [['The [[Dao|dao]] that can be said'], ['is not the constant Dao.']]; }),
+    ['Scroll 1 English changed after the recording. Run `npm run audio -- --en 1`, or `npm run audio -- --en --drop 1`.']);
+  assert.equal(enRun((a) => { a.ipa = { dao: 'daʊ', the: 'ðə' }; }).length, 1, 'a changed IPA table is stale too');
+  assert.equal(enRun((a) => { a.sectionsOf = () => [['The [[Dao|dao]] that can be told', 'is not the constant Dao.']]; }).length, 1, 'a changed section break is stale too');
+});
+test('with requireAll every unit with English needs an English recording', () => {
+  const missing = (a) => { delete a.manifest.en[1]; a.mp3s.pop(); };
+  assert.deepEqual(enRun((a) => { missing(a); a.requireAll = true; }), ['Scroll 1 has no English recording. Run `npm run audio -- --en 1`.']);
+  assert.deepEqual(enRun((a) => { missing(a); a.requireAll = true; a.sectionsOf = () => null; }), [], 'no rendering: no English needed');
+  assert.deepEqual(enRun(missing), [], 'without requireAll a missing English recording is not an error');
+});
+test('English starts are at least 0.03 s apart', () => {
+  const e = enRun((a) => { a.manifest.en[1].t[3] = a.manifest.en[1].t[2] + 0.02; });
+  assert.deepEqual(e, ['Scroll 1 English: words 2 and 3 start 0.02 s apart (under 0.03 s).']);
+});
+test('English n and t must match the word count', () => {
+  const e = enRun((a) => { a.manifest.en[1].n = 10; a.manifest.en[1].t.pop(); });
+  assert.deepEqual(e, ['Scroll 1 English: n is 10 and t has 10 times, but the text has 11 words.']);
+});
+test('English file and prev are checked, and an unnamed English MP3 is a stray', () => {
+  let e = enRun((a) => { a.exists = (rel) => !rel.includes('cccccccc'); });
+  assert.equal(e.length, 1); assert.match(e[0], /01\.en\.cccccccc\.mp3 does not exist/);
+  e = enRun((a) => { a.manifest.en[1].prev = 'audio/listen/01.en.dddddddd.mp3'; a.mp3s.push('01.en.dddddddd.mp3'); });
+  assert.deepEqual(e, []);
+  e = enRun((a) => { a.mp3s.push('01.en.eeeeeeee.mp3'); });
+  assert.deepEqual(e, ['audio/listen/01.en.eeeeeeee.mp3 is not named by any entry in listen.json.']);
+});
+test('an English entry with no rendering is an error', () => {
+  const e = enRun((a) => { a.sectionsOf = () => null; });
+  assert.equal(e.length, 1); assert.match(e[0], /Scroll 1 English.*no rendering/);
+});
+test('an English entry for a number that is not a unit is an error', () => {
+  const e = enRun((a) => { a.manifest.en[7] = { ...a.manifest.en[1] }; });
+  assert.deepEqual(e, ['Scroll 7 English is in listen.json but is not a unit. Run `npm run audio -- --en --drop 7`.']);
+});
+test('listenCheckMain --all: a unit with English needs both recordings', async () => {
+  const t = listenApp({ units: 1, sections: { 1: [['A way.']] } });
+  try {
+    const { result, out } = await capture(() => listenCheckMain(['node', 'x', '--all'], t.cfg));
+    assert.equal(result, 1);
+    assert.deepEqual(out, [
+      'Scroll 1 has no Chinese recording. Run `npm run audio -- 1`.',
+      'Scroll 1 has no English recording. Run `npm run audio -- --en 1`.',
+      'audio check: 2 error(s)',
+    ]);
+  } finally { t.done(); }
+});
+test('listenCheckMain: an English recording is checked against the IPA file', async () => {
+  const sections = [['The [[Dao|dao]] way.']];
+  const t = listenApp({ units: 1, sections: { 1: sections }, ipa: { dao: 'daʊ' } });
+  try {
+    mkdirSync(join(t.app, 'audio/listen'), { recursive: true });
+    mkdirSync(join(t.app, 'data'));
+    const zhFile = `audio/listen/1.zh.${sha('zh bytes').slice(0, 8)}.mp3`;
+    const enFile = `audio/listen/1.en.${sha('en bytes').slice(0, 8)}.mp3`;
+    writeFileSync(join(t.app, zhFile), 'zh bytes');
+    writeFileSync(join(t.app, enFile), 'en bytes');
+    const zhSrc = sourceHash(buildSsml(['道。'], () => null, { pauseAfter: t.cfg.pauseAfter }));
+    const enSrc = enSourceHash(enSource(sections, { dao: 'daʊ' }));
+    writeFileSync(join(t.app, 'data/listen.json'), JSON.stringify({ v: 1, voice: SETTINGS.voice, rate: SETTINGS.rate,
+      zh: { 1: { file: zhFile, src: zhSrc, n: 1, end: 1, t: [0.1] } }, en: { 1: { file: enFile, src: enSrc, n: 3, end: 2, t: [0.1, 0.5, 0.9] } } }));
+    const { result, out } = await capture(() => listenCheckMain(['node', 'x', '--all'], t.cfg));
+    assert.equal(result, 0, out.join('\n'));
+    assert.deepEqual(out, ['audio check: ok']);
   } finally { t.done(); }
 });

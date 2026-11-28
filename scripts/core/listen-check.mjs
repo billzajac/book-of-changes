@@ -7,6 +7,10 @@ import { fileURLToPath } from 'node:url';
 import { basename, join } from 'node:path';
 import { passageChars } from '../../app/js/core/markup.js';
 import { resolveReading, buildSsml, sourceHash, validateReadings, validateGlobalReadings } from './listen-ssml.mjs';
+import { enSource, enSourceHash, hasLines } from './listen-en.mjs';
+
+/** English word starts closer than this (s) are an error. */
+const MIN_EN_GAP = 0.03;
 
 /** The 8 hex digits in a recording's name (<stem>.<h8>.mp3), or null. */
 const nameHash = (file) => /\.([0-9a-f]{8})\.mp3$/.exec(file)?.[1] ?? null;
@@ -15,9 +19,11 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 /**
  * Return a list of error strings; an empty list means the recordings are good.
  * `mp3s` holds the file basenames in outDir; `exists(rel)` and `hashOf(rel)` (SHA-256 hex) take app-relative paths.
- * `units` lists the unit numbers; with `requireAll`, each needs a `zh` entry. `who(n)` names a unit in messages.
+ * `units` lists the unit numbers; with `requireAll`, each needs a `zh` entry, and each with English an `en` entry.
+ * `sectionsOf(n)` gives unit n's English sections (or null) and `ipa` the romanized-word table; both are used only
+ * for `en` entries. `who(n)` names a unit in messages.
  */
-export function checkListen({ manifest, units = [], segmentsOf, pauseAfter, readings, lex, exists, hashOf, mp3s = [], who = (n) => `unit ${n}`, outDir = 'audio/listen', manifestName = 'listen.json', requireAll = false }) {
+export function checkListen({ manifest, units = [], segmentsOf, pauseAfter, sectionsOf, ipa = {}, readings, lex, exists, hashOf, mp3s = [], who = (n) => `unit ${n}`, outDir = 'audio/listen', manifestName = 'listen.json', requireAll = false }) {
   const Who = (n) => cap(who(n));
   const global = validateGlobalReadings(readings, lex);
   const errs = [...global];
@@ -35,9 +41,12 @@ export function checkListen({ manifest, units = [], segmentsOf, pauseAfter, read
     if (e.prev != null) checkFile(n, 'prev', e.prev);
   };
   if (requireAll) {
-    for (const n of units) if (!manifest.zh?.[n]) errs.push(`${Who(n)} has no Chinese recording. Run \`npm run audio -- ${n}\`.`);
+    for (const n of units) {
+      if (!manifest.zh?.[n]) errs.push(`${Who(n)} has no Chinese recording. Run \`npm run audio -- ${n}\`.`);
+      if (hasLines(sectionsOf?.(n)) && !manifest.en?.[n]) errs.push(`${Who(n)} has no English recording. Run \`npm run audio -- --en ${n}\`.`);
+    }
   }
-  // n and t match the unit's count of characters, t starts at 0 or later and increases, end is after the last mark.
+  // n and t match the unit's count of characters or words, t starts at 0 or later and increases, end is after the last mark.
   const checkEntry = (label, n, e, count, unit) => {
     if (e.t.length !== e.n) errs.push(`${label}: t has ${e.t.length} times, but n is ${e.n}.`);
     else if (e.n !== count) errs.push(`${label}: n is ${e.n} and t has ${e.t.length} times, but the text has ${count} ${unit}.`);
@@ -65,6 +74,23 @@ export function checkListen({ manifest, units = [], segmentsOf, pauseAfter, read
     }
     checkEntry(Who(n), n, e, passageChars(segments).length, 'characters');
   }
+  for (const [key, e] of Object.entries(manifest.en ?? {})) {
+    const n = Number(key);
+    const label = `${Who(n)} English`;
+    if (!units.includes(n)) { errs.push(`${label} is in ${manifestName} but is not a unit. Run \`npm run audio -- --en --drop ${n}\`.`); continue; }
+    const sections = sectionsOf?.(n);
+    if (!hasLines(sections)) { errs.push(`${label}: the unit has no rendering.`); checkFiles(n, e); continue; }
+    const source = enSource(sections, ipa);
+    if (e.src !== enSourceHash(source)) {
+      errs.push(`${label} changed after the recording. Run \`npm run audio -- --en ${n}\`, or \`npm run audio -- --en --drop ${n}\`.`);
+    }
+    checkEntry(label, n, e, source.count, 'words');
+    // listen-build spreads close starts (spreadTimes): two words must not light at once.
+    for (let i = 1; i < e.t.length; i++) {
+      const d = e.t[i] - e.t[i - 1];
+      if (d < MIN_EN_GAP) { errs.push(`${label}: words ${i - 1} and ${i} start ${Number(d.toFixed(3))} s apart (under ${MIN_EN_GAP} s).`); break; }
+    }
+  }
   for (const f of mp3s) if (!named.has(f)) errs.push(`${outDir}/${f} is not named by any entry in ${manifestName}.`);
   return errs;
 }
@@ -88,6 +114,8 @@ export function listenCheckMain(argv, cfg) {
     units: cfg.units,
     segmentsOf: cfg.segmentsOf,
     pauseAfter: cfg.pauseAfter,
+    sectionsOf: cfg.sectionsOf,
+    ipa: cfg.ipa && existsSync(cfg.ipa) ? readJson(cfg.ipa) : {},
     readings: readJson(cfg.readings),
     lex: readJson(cfg.lexicon),
     exists: (rel) => existsSync(join(app, rel)),

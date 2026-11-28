@@ -3,8 +3,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { listenSegments, zhPauseAfter } from '../app/js/text/sections.js';
+import { listenSegments, listenSections, zhPauseAfter } from '../app/js/text/sections.js';
 import { buildSsml, validateGlobalReadings } from '../scripts/core/listen-ssml.mjs';
+import { romanizedCandidates } from '../scripts/core/listen-en.mjs';
 import cfg, { glossOf } from '../scripts/listen-config.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -12,6 +13,8 @@ const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
 const text = read('app/data/text.json');
 const lex = read('app/data/lexicon.json');
 const readings = read('scripts/audio-readings.json');
+const ipa = read('scripts/audio-en-lexicon.json');
+const hexes = text.map((t) => read(`app/data/hexagrams/${String(t.n).padStart(2, '0')}.json`));
 
 test('each hexagram reads judgment, image, then label and text per line', () => {
   for (const t of text) {
@@ -63,4 +66,26 @@ test('the recordings use the tao gcloud configuration and bill the tao-of-power 
   assert.equal(cfg.who(3), 'hexagram 3');
   assert.equal(cfg.manifest, 'data/listen.json');
   assert.equal(cfg.outDir, 'audio/listen');
+});
+
+test('English sections are judgment, image, then each line', () => {
+  for (const r of hexes) {
+    const s = listenSections(r);
+    assert.equal(s.length, 2 + r.lines.length, `hexagram ${r.n}`);
+    assert.deepEqual(s[0], r.judgment.rendering);
+    assert.deepEqual(s[1], r.image.rendering);
+    r.lines.forEach((l, i) => assert.deepEqual(s[2 + i], l.rendering, `hexagram ${r.n} line ${i + 1}`));
+  }
+  assert.equal(listenSections(null), null);
+  assert.deepEqual(cfg.sectionsOf(1), listenSections(hexes[0]));
+});
+test('no English word looks romanized without a pronunciation', () => {
+  assert.deepEqual(romanizedCandidates(hexes.map((r) => listenSections(r).flat()), ipa), []);
+});
+test('the lexicon has the required readings', () => {
+  // The romanized names in the renderings: Di (帝, 59) and Di Yi (帝乙, 11 and 54), Yi (易, a place: 34 and 56),
+  // the jia day (甲, 18), the Lord of Kang (康侯, 35), the Lord of Ji (箕子, 36), Mount Qi (岐山, 46),
+  // a hundred li (里, 51), the geng day (庚, 57), the Gui lands (鬼方, 63 and 64). No tones: an English voice reads them.
+  const want = { di: 'diː', yi: 'jiː', jia: 'dʒjɑː', kang: 'kɑːŋ', ji: 'dʒiː', qi: 'tʃiː', li: 'liː', geng: 'ɡʌŋ', gui: 'ɡweɪ' };
+  for (const [w, ph] of Object.entries(want)) assert.equal(ipa[w], ph, w);
 });

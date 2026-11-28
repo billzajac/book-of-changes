@@ -24,6 +24,7 @@ scripts/subset-fonts.sh             # after content changes (needs fonttools)
 python3 -I scripts/core/vendor-audio.py   # syllable recordings for new lexicon readings (downloads from GitHub)
 npm run audio -- --estimate --all   # Listen: what recording all 64 costs (no API call); see the Listen rule
 npm run audio -- N                  # Listen: record hexagram N with Google Cloud (gcloud configuration tao)
+npm run audio -- --en N             # Listen: record the English of hexagram N (add --estimate for the cost)
 node scripts/check-audio.mjs [--all]   # check the recordings (part of npm run check); --all: every hexagram needs one
 node scripts/list-readings.mjs [--all] # the places that need a reading decision (TSV, with the gloss of each place)
 node scripts/dev/drive.mjs <url> <outdir> '<steps json>'   # headless Chrome at 390 px
@@ -130,7 +131,13 @@ Run `npm test` and `npm run check` before you say a change is done. Run
   them. Chinese voice: `cmn-CN-Wavenet-B`, rate 0.8, a `<mark>` before each
   character. It reads the judgment, the image, then each line's label and text
   (`listenSegments` in `text/sections.js`), with 700 ms after each section and
-  line and 250 ms after a label. A character with more than one reading needs a
+  line and 250 ms after a label. English voice: `en-US-Chirp3-HD-Callirrhoe`,
+  rate 1.0, markup input; it reads the renderings of the judgment, the image,
+  and each line (`listenSections`), with `[pause long]` between them, and
+  Speech-to-Text (`chirp_2`, us-central1) times the words. A romanized name in a
+  rendering (Di Yi, Kang, geng) needs an IPA entry in
+  `scripts/audio-en-lexicon.json`; `tests/listen-pack.test.js` lists any that is
+  missing. A character with more than one reading needs a
   decision in `scripts/audio-readings.json` (`chars` for every place, an `at`
   entry `"N:seg:k": { ch, py, ctx }` for a place that differs, `extra` for a
   reading the lexicon lacks, with `why`; `engine` is 一 and 不). `node

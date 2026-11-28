@@ -3,7 +3,7 @@
 importScripts('js/core/sw-range.js'); // swRange: Range (206) answers for cached audio, and the recordings to keep
 // <precache>
 const APP = 'changes';
-const VERSION = '937b0097551d';
+const VERSION = 'e746a3c0ee06';
 const MODEL_VERSION = 'a31ada72';
 const SEARCH_VERSION = '537bd636';
 const AUDIO_VERSION = '58ae80ee';

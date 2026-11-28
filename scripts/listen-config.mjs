@@ -1,9 +1,10 @@
 // The Listen recordings of the Book of Changes: what the core scripts (scripts/core/listen-*.mjs,
-// readings-audit.mjs) read, record, and check. One recording per hexagram per language.
+// readings-audit.mjs) read, record, and check. One recording per hexagram per language: the Chinese of
+// text.json (listenSegments) and the English renderings of the hexagram files (listenSections).
 // Google Cloud: the gcloud configuration `tao` (project tao-of-power, the same project as the Tao app), never
 // the default configuration; every request sends x-goog-user-project: tao-of-power.
 import { readFileSync, existsSync } from 'node:fs';
-import { listenSegments, zhPauseAfter } from '../app/js/text/sections.js';
+import { listenSegments, listenSections, zhPauseAfter } from '../app/js/text/sections.js';
 
 const app = new URL('../app/', import.meta.url);
 const read = (u) => JSON.parse(readFileSync(u, 'utf8'));
@@ -30,7 +31,7 @@ export default {
   who: (n) => `hexagram ${n}`,
   segmentsOf: (n) => listenSegments(entry(n)),
   pauseAfter: zhPauseAfter,
-  sectionsOf: () => null, // the English recordings come later
+  sectionsOf: (n) => listenSections(hexagram(n)),
   readings: new URL('audio-readings.json', import.meta.url),
   ipa: new URL('audio-en-lexicon.json', import.meta.url),
   lexicon: new URL('data/lexicon.json', app),

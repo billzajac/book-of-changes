@@ -1,6 +1,7 @@
 // Record the Listen read-aloud audio (core script): one MP3 per unit and language, and its timings in the
 // manifest (cfg.manifest under the app folder). Chinese: Google Text-to-Speech with an SSML mark before each
-// character, so the voice itself gives each character's time. The pack's CLI calls runListen(process.argv, cfg).
+// character, so the voice itself gives each character's time. English: Chirp 3 HD reads markup (no marks), and
+// Speech-to-Text hears the words to time them. The pack's CLI calls runListen(process.argv, cfg).
 // Every Google request uses the pack's gcloud configuration and names the project it bills; there is no default.
 import { readFileSync, writeFileSync, renameSync, readdirSync, unlinkSync, existsSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -9,8 +10,11 @@ import { fileURLToPath } from 'node:url';
 import { basename, dirname, join } from 'node:path';
 import { passageChars } from '../../app/js/core/markup.js';
 import { SETTINGS, resolveReading, needsDecision, buildSsml, sourceHash, validateReadings, validateGlobalReadings, forcedReadings } from './listen-ssml.mjs';
+import { SETTINGS_EN, enSource, enSourceHash, hasLines, romanizedCandidates } from './listen-en.mjs';
+import { alignWords, recognize } from './align.mjs';
 
 const ENDPOINT = 'https://texttospeech.googleapis.com/v1beta1/text:synthesize';
+const ENDPOINT_EN = 'https://texttospeech.googleapis.com/v1/text:synthesize';
 const USAGE = 'Usage: npm run audio -- [--en] [N... | --all] | [--en] --estimate [N... | --all] | [--en] --drop N | --list N | --no-force --out <path> N';
 const FFMPEG = existsSync('/opt/homebrew/bin/ffmpeg') ? '/opt/homebrew/bin/ffmpeg' : 'ffmpeg';
 
@@ -23,6 +27,8 @@ export const PRICES = Object.freeze({ checked: '2026-11-27', wavenetPerM: 4, wav
 const ZH_SECONDS_PER_CHAR = 0.4;
 /** One <phoneme alphabet="pinyin" ph="…">…</phoneme> adds at most this many characters to the SSML. */
 const PHONEME_CHARS = 50;
+/** The English voice at rate 1 reads about this many words a minute (for the estimate only). */
+const EN_WORDS_PER_MIN = 150;
 
 /** Read a WAV buffer: find the fmt and data chunks (the header length varies). */
 export function parseWav(buf) {
@@ -187,7 +193,9 @@ const readContext = (cfg) => ({ lex: readJson(cfg.lexicon), readings: readJson(c
 function zhLanguage(cfg, ctx, noForce = false) {
   return {
     key: 'zh',
+    unit: 'marks',
     label: (n) => cfg.who(n),
+    has: () => true,
     build: (n) => buildSsml(cfg.segmentsOf(n), noForce ? () => null : (c) => resolveReading(n, c, ctx.readings), { pauseAfter: cfg.pauseAfter }),
     hash: (parts) => sourceHash(parts) + (noForce ? ':plain' : ''),
     validate: (n) => (noForce ? [] : [...ctx.globalErrs, ...validateReadings(n, cfg.segmentsOf(n), ctx.readings, ctx.lex, { who: cfg.who(n) })]),
@@ -231,6 +239,101 @@ async function speakZh(parts, lang, who, api) {
   return { t, end, rate, pcm: Buffer.concat(got.map((g) => g.pcm)) };
 }
 
+/** Throw unless t starts at 0 or later, strictly increases, and ends before end (the check-audio rules). */
+export function enCheckTimes(t, end, who) {
+  if (t.length && !(t[0] >= 0)) throw new Error(`${who}: the first time is ${t[0]}; nothing written`);
+  for (let i = 1; i < t.length; i++) if (!(t[i] > t[i - 1])) throw new Error(`${who}: t does not increase at word ${i}; nothing written`);
+  if (t.length && !(end > t[t.length - 1])) throw new Error(`${who}: end (${end}) is not after the last time (${t[t.length - 1]}); nothing written`);
+}
+
+/**
+ * Spread each run of starts less than minGap s apart evenly between the run's first start
+ * and the next start after the run (end, for a run at the tail). t is strictly increasing,
+ * in whole ms, and before end; so is the result. Two recognizer words that start together
+ * then light one after the other, not both at once.
+ */
+export function spreadTimes(t, end, minGap = 0.06) {
+  const ms = t.map((x) => Math.round(x * 1000));
+  const gap = Math.round(minGap * 1000);
+  for (let i = 0; i < ms.length;) {
+    let j = i;
+    while (j + 1 < ms.length && ms[j + 1] - ms[j] < gap) j++;
+    const next = j + 1 < ms.length ? ms[j + 1] : Math.round(end * 1000);
+    const len = j - i + 1;
+    // Each step is at least 1 ms: the times were strictly increasing in whole ms, and before end.
+    for (let k = 1; k < len; k++) ms[i + k] = Math.round(ms[i] + (k * (next - ms[i])) / len);
+    i = j + 1;
+  }
+  return ms.map((x) => x / 1000);
+}
+
+/**
+ * English word times (s) from heard words: alignWords (wild = lexicon words), minus
+ * SETTINGS_EN.alignBias (not below 0), in whole ms, each at least 1 ms after the one before
+ * and 1 ms before end, then spreadTimes. Throws when fewer than 90 % of the words matched, or the times fail the check rules.
+ */
+export function enTimes(words, heard, end, who, wild = new Set()) {
+  const { t, matched, wild: wildMatched } = alignWords(words, heard, { wild, end });
+  if (matched < 0.9 * words.length) throw new Error(`${who}: matched ${matched} of ${words.length} words (under 90 %); nothing written`);
+  const ms = t.map((x) => Math.max(0, Math.round((x - SETTINGS_EN.alignBias) * 1000)));
+  for (let i = 1; i < ms.length; i++) ms[i] = Math.max(ms[i], ms[i - 1] + 1);
+  for (let i = ms.length - 1, cap = Math.round(end * 1000) - 1; i >= 0; i--) { ms[i] = Math.min(ms[i], cap); cap = ms[i] - 1; }
+  const out = spreadTimes(ms.map((x) => x / 1000), end);
+  enCheckTimes(out, end, who);
+  return { t: out, matched, wild: wildMatched };
+}
+
+/**
+ * The English language object: cfg.sectionsOf(n) gives unit n's sections of rendering lines (or null), and
+ * ipa (default: the cfg.ipa file) the IPA of the romanized words, which also match any heard word in alignWords.
+ */
+export function enLanguage(cfg, ipa = readJson(cfg.ipa)) {
+  const table = cfg.ipa ? basename(fileURLToPath(cfg.ipa)) : 'the English lexicon';
+  return {
+    key: 'en',
+    unit: 'words',
+    label: (n) => `${cfg.who(n)} English`,
+    has: (n) => hasLines(cfg.sectionsOf(n)),
+    build: (n) => enSource(cfg.sectionsOf(n), ipa),
+    hash: enSourceHash,
+    validate: (n) => {
+      const sections = cfg.sectionsOf(n);
+      if (!hasLines(sections)) return [`${cfg.who(n)}: no English rendering`];
+      return romanizedCandidates([sections.flatMap((s) => s ?? [])], ipa).map((w) => `${cfg.who(n)}: "${w}" looks romanized; add it to ${table}`);
+    },
+    /** Google bills the markup and each custom pronunciation's phrase and IPA. */
+    measure: (built) => ({
+      chars: [...built.markup].length + built.pronunciations.reduce((s, p) => s + [...p.phrase].length + [...p.pronunciation].length, 0),
+      seconds: (built.count / EN_WORDS_PER_MIN / SETTINGS_EN.rate) * 60,
+      words: built.count,
+    }),
+    voice: { languageCode: SETTINGS_EN.lang, name: SETTINGS_EN.voice },
+    rate: SETTINGS_EN.rate,
+    wild: new Set(Object.keys(ipa)),
+    speak: speakEn,
+  };
+}
+
+/** Mono 16-bit PCM at sampleRate to 16 kHz, for the recognizer. */
+const to16k = (ffmpeg, pcm, sampleRate) => ffmpeg(['-loglevel', 'error', '-f', 's16le', '-ar', String(sampleRate), '-ac', '1', '-i', '-',
+  '-ar', '16000', '-f', 's16le', '-'], pcm).stdout;
+
+/** English: one Chirp request for the unit; the recognizer hears the words, and enTimes times them. */
+async function speakEn(built, lang, who, api) {
+  const json = await api.call(ENDPOINT_EN, {
+    input: { markup: built.markup, ...(built.pronunciations.length ? { customPronunciations: { pronunciations: built.pronunciations } } : {}) },
+    voice: lang.voice,
+    audioConfig: { audioEncoding: SETTINGS_EN.encoding, speakingRate: lang.rate },
+  }, 'TTS');
+  const wav = parseWav(Buffer.from(json.audioContent, 'base64'));
+  if (wav.channels !== 1) throw new Error(`${who}: expected mono audio`);
+  const heard = await recognize(to16k(api.ffmpeg, wav.pcm, wav.sampleRate), { ffmpeg: api.ffmpeg, post: (url, body) => api.call(url, body, 'STT'), project: api.project });
+  const end = r3(wav.pcm.length / 2 / wav.sampleRate);
+  const { t, matched, wild } = enTimes(built.words, heard, end, who, lang.wild);
+  console.log(`${who}: matched ${matched} of ${built.count} words (exact ${matched - wild}, wildcard ${wild}; ${heard.length} heard)`);
+  return { t, end, rate: wav.sampleRate, pcm: wav.pcm };
+}
+
 /** lang.build(n), with the unit named in any error. */
 function buildOf(lang, n) {
   try {
@@ -246,27 +349,38 @@ function buildOf(lang, n) {
  */
 export function estimate(units, cfg, { en = false } = {}) {
   const { project } = gcloudOf(cfg);
-  if (en) throw new Error('listen: English estimates are not built yet');
-  const lang = zhLanguage(cfg, readContext(cfg));
+  const lang = en ? enLanguage(cfg) : zhLanguage(cfg, readContext(cfg));
   const paths = pathsOf(cfg);
   const m = loadManifest(paths.manifest);
   const exists = (rel) => existsSync(join(paths.app, rel));
   let count = 0, chars = 0, seconds = 0, open = 0;
   for (const n of units) {
     const who = lang.label(n);
+    if (!lang.has(n)) { console.log(`${who}: no English rendering`); continue; }
     const built = buildOf(lang, n);
     if (isUpToDate(m[lang.key]?.[n], lang.hash(built), exists)) { console.log(`${who}: up to date`); continue; }
     const u = lang.measure(built);
-    const undecided = lang.undecided(n);
+    const undecided = lang.undecided?.(n) ?? 0;
     count++; chars += u.chars; seconds += u.seconds; open += undecided;
-    console.log(`${who}: ${num(u.chars)} billable characters, about ${u.seconds.toFixed(1)} s${undecided ? ` (${plural(undecided, 'place needs', 'places need')} a reading decision)` : ''}`);
+    const words = u.words != null ? `, ${plural(u.words, 'word', 'words')}` : '';
+    console.log(`${who}: ${num(u.chars)} billable characters${words}, about ${u.seconds.toFixed(1)} s${undecided ? ` (${plural(undecided, 'place needs', 'places need')} a reading decision)` : ''}`);
   }
-  const cost = (chars / 1e6) * PRICES.wavenetPerM;
-  console.log(`total: ${plural(count, 'recording', 'recordings')}, ${num(chars)} billable characters, about ${(seconds / 60).toFixed(1)} min of audio`);
+  const minutes = seconds / 60;
+  console.log(`total: ${plural(count, 'recording', 'recordings')}, ${num(chars)} billable characters, about ${minutes.toFixed(1)} min of audio`);
   if (open) console.log(`${plural(open, 'place still needs', 'places still need')} a reading decision; forcing them adds up to ${num(open * PHONEME_CHARS)} characters (${PHONEME_CHARS} each).`);
-  console.log(`cost at list price: US$${cost.toFixed(2)} (WaveNet: US$${PRICES.wavenetPerM} per 1 M characters; the first ${PRICES.wavenetFreeM} M each month are free)`);
+  let cost;
+  if (en) {
+    const voice = (chars / 1e6) * PRICES.chirpHdPerM;
+    const stt = minutes * PRICES.sttPerMin;
+    cost = voice + stt;
+    console.log(`cost at list price: US$${voice.toFixed(2)} for the voice (Chirp 3 HD: US$${PRICES.chirpHdPerM} per 1 M characters; the first ${PRICES.chirpHdFreeM} M each month are free)`
+      + ` + US$${stt.toFixed(2)} for Speech-to-Text (US$${PRICES.sttPerMin} a minute) = US$${cost.toFixed(2)}`);
+  } else {
+    cost = (chars / 1e6) * PRICES.wavenetPerM;
+    console.log(`cost at list price: US$${cost.toFixed(2)} (WaveNet: US$${PRICES.wavenetPerM} per 1 M characters; the first ${PRICES.wavenetFreeM} M each month are free)`);
+  }
   console.log(`The free tiers count per project: every app that bills project ${project} uses the same monthly allowance. Prices checked ${PRICES.checked}.`);
-  return { count, chars, minutes: seconds / 60, cost };
+  return { count, chars, minutes, cost };
 }
 
 /** Record one unit in one language. Returns the manifest entry (or null when --out is used or nothing changed). */
@@ -283,7 +397,7 @@ async function record(n, lang, { cfg, paths, api, out, stored }) {
   if (out) { encodeMp3(api.ffmpeg, pcm, rate, out); console.log(`${who}: wrote ${out} (${end} s)`); return null; }
   mkdirSync(paths.out, { recursive: true });
   const name = writeMp3(paths.out, stemOf(cfg, n, lang.key), pcm, rate, (p, r, o) => encodeMp3(api.ffmpeg, p, r, o));
-  console.log(`${who}: ${name}, ${t.length} marks, ${end} s`);
+  console.log(`${who}: ${name}, ${t.length} ${lang.unit}, ${end} s`);
   return { file: `${cfg.outDir}/${name}`, src, n: t.length, end, t };
 }
 
@@ -322,8 +436,7 @@ export async function runListen(argv, cfg) {
     if (!cfg.units.includes(n)) return notUnits([n], cfg);
     return listForced(cfg, n);
   }
-  if (en) { console.error('English recordings are not built yet'); return 2; }
-  const key = 'zh';
+  const key = en ? 'en' : 'zh';
   const di = args.indexOf('--drop');
   if (di >= 0) {
     const n = numberAfter(args, di);
@@ -353,12 +466,18 @@ export async function runListen(argv, cfg) {
   let list;
   if (nums.length) list = nums;
   else if (!all) list = Object.keys(m[key] ?? {}).map(Number);
+  else if (en) list = cfg.units.filter((n) => hasLines(cfg.sectionsOf(n)));
   else list = [...cfg.units];
   if (est) { estimate(list, cfg, { en }); return 0; }
 
-  const ctx = readContext(cfg);
-  ctx.globalErrs = noForce ? [] : validateGlobalReadings(ctx.readings, ctx.lex); // once, not once per unit
-  const lang = zhLanguage(cfg, ctx, noForce);
+  let lang;
+  if (en) {
+    lang = enLanguage(cfg);
+  } else {
+    const ctx = readContext(cfg);
+    ctx.globalErrs = noForce ? [] : validateGlobalReadings(ctx.readings, ctx.lex); // once, not once per unit
+    lang = zhLanguage(cfg, ctx, noForce);
+  }
   const api = googleApi(gcloud, deps);
   let code = 0;
   for (const n of list) {

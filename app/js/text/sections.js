@@ -12,3 +12,9 @@ export const listenSegments = (t) => [t.judgment, t.image, ...t.lines.flatMap((l
 
 /** The pause (ms) after Chinese segment seg: 700 after the judgment, the image, and a line text; 250 after a label. */
 export const zhPauseAfter = (seg) => (seg < 2 || seg % 2 === 1 ? 700 : 250);
+
+/**
+ * The English that a Listen recording reads, one section per block of the page: the rendering of the judgment,
+ * of the image, then of each line (the line labels are not read). null when the hexagram file is not written.
+ */
+export const listenSections = (r) => (r ? [r.judgment.rendering, r.image.rendering, ...r.lines.map((l) => l.rendering)] : null);

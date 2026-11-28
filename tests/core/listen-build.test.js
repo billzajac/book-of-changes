@@ -6,8 +6,10 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, exist
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { joinTimes, parseWav, isUpToDate, withPrev, removeOld, writeMp3, PRICES, estimate, runListen } from '../../scripts/core/listen-build.mjs';
+import { joinTimes, parseWav, isUpToDate, withPrev, removeOld, writeMp3, PRICES, estimate, runListen, enLanguage, enTimes, enCheckTimes, spreadTimes } from '../../scripts/core/listen-build.mjs';
 import { sourceHash } from '../../scripts/core/listen-ssml.mjs';
+import { SETTINGS_EN, enSourceHash, enSource } from '../../scripts/core/listen-en.mjs';
+import { sttEndpoint } from '../../scripts/core/align.mjs';
 import { wav, capture, listenApp } from './helpers/listen.js';
 
 const sha8 = (s) => createHash('sha256').update(s).digest('hex').slice(0, 8);
@@ -269,5 +271,198 @@ test('an unknown character names the unit and writes nothing', async () => {
     assert.equal(result, 1);
     assert.match(out.join('\n'), /scroll 2: unit text has unexpected character: x/);
     assert.equal(t.calls.post.length, 0);
+  } finally { t.done(); }
+});
+
+// English: Chirp 3 HD reads markup (no marks), so Speech-to-Text hears the words and alignWords times them.
+
+test('the English language object builds, hashes, and counts words', () => {
+  const sections = [['A way, the [[Dao|dao]].', '', 'is not.']];
+  const t = listenApp({ sections: { 1: sections }, ipa: { dao: 'daʊ' } });
+  try {
+    const lang = enLanguage(t.cfg);
+    assert.equal(lang.key, 'en');
+    assert.deepEqual(lang.voice, { languageCode: SETTINGS_EN.lang, name: SETTINGS_EN.voice });
+    assert.equal(lang.rate, SETTINGS_EN.rate);
+    const built = lang.build(1);
+    assert.deepEqual(built, enSource(sections, { dao: 'daʊ' }));
+    assert.deepEqual(built.words, ['A', 'way', 'the', 'Dao', 'is', 'not']);
+    assert.deepEqual([...lang.wild], ['dao']);
+    assert.equal(built.count, 6);
+    assert.equal(built.pronunciations.length, 1);
+    assert.equal(lang.hash(built), enSourceHash(built));
+    assert.deepEqual(lang.validate(1), []);
+    assert.equal(lang.validate(2).length, 1);
+    assert.match(lang.validate(2)[0], /scroll 2: no English rendering/);
+    t.cfg.sectionsOf = () => [['the qi rises']];
+    assert.match(enLanguage(t.cfg, {}).validate(1)[0], /scroll 1: "qi" looks romanized/);
+  } finally { t.done(); }
+});
+test('enTimes subtracts the bias (not below 0), rounds to 3 decimals, and fails under 90 % matched', () => {
+  const heard = [{ word: 'a', start: 0.03 }, { word: 'way', start: 0.5 }, { word: 'is', start: 1.0004 }];
+  assert.deepEqual(enTimes(['a', 'way', 'is'], heard, 5, 'p'), { t: [0, 0.434, 0.934], matched: 3, wild: 0 });
+  const ten = Array.from({ length: 10 }, (_, i) => `w${i}`);
+  const nine = ten.slice(0, 9).map((word, i) => ({ word, start: i + 1 }));
+  assert.equal(enTimes(ten, nine, 20, 'p').matched, 9);
+  assert.throws(() => enTimes(ten, nine.slice(1), 20, 'p'), /p: matched 8 of 10 words/);
+});
+test('enTimes makes times strictly increase when two words clamp to 0', () => {
+  const heard = [{ word: 'a', start: 0.01 }, { word: 'way', start: 0.05 }, { word: 'is', start: 0.5 }];
+  assert.deepEqual(enTimes(['a', 'way', 'is'], heard, 5, 'p').t, [0, 0.217, 0.434]); // then spread
+});
+test('enTimes makes times strictly increase when starts are equal', () => {
+  const heard = [{ word: 'a', start: 1.08 }, { word: 'way', start: 1.08 }, { word: 'is', start: 1.08 }];
+  assert.deepEqual(enTimes(['a', 'way', 'is'], heard, 5, 'p').t, [1.014, 2.343, 3.671]); // then spread to end
+});
+test('enTimes keeps every time before end', () => {
+  const ten = Array.from({ length: 10 }, (_, i) => `w${i}`);
+  const heard = ten.map((word, i) => ({ word, start: i === 9 ? 5.2 : i * 0.5 }));
+  const { t } = enTimes(ten, heard, 5, 'p');
+  assert.ok(t.at(-1) < 5 && t.at(-1) <= 4.999, String(t));
+  for (let i = 1; i < t.length; i++) assert.ok(t[i] > t[i - 1], String(t));
+});
+test('enTimes spreads an unmatched tail before end', () => {
+  const ten = Array.from({ length: 10 }, (_, i) => `w${i}`);
+  const heard = ten.slice(0, 9).map((word, i) => ({ word, start: i * 0.3 + 0.066 }));
+  const { t } = enTimes(ten, heard, 2.7, 'p');
+  assert.ok(t[9] > t[8] && t[9] < 2.7, String(t));
+});
+test('spreadTimes spreads a run of close starts evenly up to the next start', () => {
+  assert.deepEqual(spreadTimes([1, 1.01, 1.02, 1.3], 5), [1, 1.1, 1.2, 1.3]);
+  assert.deepEqual(spreadTimes([0, 0.5, 1], 5), [0, 0.5, 1], 'no run: unchanged');
+  assert.deepEqual(spreadTimes([0, 0.05, 0.5, 0.52, 1], 5), [0, 0.25, 0.5, 0.75, 1], 'two runs');
+  assert.deepEqual(spreadTimes([1, 1.001], 2), [1, 1.5], 'a run at the tail spreads up to end');
+  assert.deepEqual(spreadTimes([1, 1.05, 1.2], 5, 0.04), [1, 1.05, 1.2], 'minGap is a parameter');
+  assert.deepEqual(spreadTimes([], 5), []);
+});
+test('spreadTimes keeps times strictly increasing and before end, in whole ms', () => {
+  const t = spreadTimes([0, 0.001, 0.002, 0.003, 0.004], 0.009);
+  for (let i = 1; i < t.length; i++) assert.ok(t[i] > t[i - 1], String(t));
+  assert.ok(t.at(-1) < 0.009, String(t));
+  assert.ok(t.every((x) => Number.isInteger(Math.round(x * 1000)) && Math.abs(x * 1000 - Math.round(x * 1000)) < 1e-9), String(t));
+});
+test('spreadTimes on recorded starts: two words heard 1 ms apart light at least 60 ms apart', () => {
+  const t = spreadTimes([1.014, 1.054, 1.414, 1.415, 1.774, 2.014], 38.64); // six word starts as a recording gave them
+  assert.ok(t[3] - t[2] >= 0.06, String(t));
+  assert.deepEqual(t, [1.014, 1.214, 1.414, 1.594, 1.774, 2.014]);
+  assert.deepEqual(spreadTimes(t, 38.64), t, 'spreading twice changes nothing');
+});
+test('enCheckTimes throws on times the check would reject', () => {
+  assert.doesNotThrow(() => enCheckTimes([0, 0.5], 1, 'p'));
+  assert.throws(() => enCheckTimes([0, 0], 1, 'p'), /p: t does not increase/);
+  assert.throws(() => enCheckTimes([0, 1], 1, 'p'), /p: end/);
+});
+test('--en --drop without a unit number and --en with --out print usage and exit 2', async () => {
+  const t = listenApp();
+  try {
+    const { out } = await capture(async () => {
+      assert.equal(await runListen(['node', 'x', '--en', '--drop'], t.cfg), 2);
+      assert.equal(await runListen(['node', 'x', '--en', '--no-force', '--out', 'x.mp3', '1'], t.cfg), 2);
+      assert.equal(await runListen(['node', 'x', '--en', '--list', '1'], t.cfg), 2);
+    });
+    assert.equal(out.length, 3);
+  } finally { t.done(); }
+});
+
+const EN2 = [['The [[Dao|dao]] that'], ['can be told.']];
+const EN2_MARKUP = 'The Dao that [pause long] can be told. [pause short]';
+const EN2_PRON = [{ phrase: 'Dao', phoneticEncoding: 'PHONETIC_ENCODING_IPA', pronunciation: 'daʊ' }];
+
+test('the English estimate counts the markup, the pronunciations, and the minutes, with no API call', async () => {
+  const t = listenApp({ sections: { 1: EN2 }, ipa: { dao: 'daʊ' } });
+  try {
+    const { result, out } = await capture(() => runListen(['node', 'x', '--en', '--estimate', '1', '2'], t.cfg));
+    assert.equal(result, 0);
+    const billed = [...EN2_MARKUP].length + [...'Dao'].length + [...'daʊ'].length; // 52 + 3 + 3
+    assert.ok(out.some((l) => l.startsWith(`scroll 1 English: ${billed} billable characters, 6 words`)), out.join('\n'));
+    assert.ok(out.includes('scroll 2 English: no English rendering'), out.join('\n'));
+    assert.ok(out.some((l) => /^total: 1 recording, 58 billable characters/.test(l)), out.join('\n'));
+    assert.ok(out.some((l) => /Chirp 3 HD/.test(l) && /Speech-to-Text/.test(l)), out.join('\n'));
+    const { result: totals } = await capture(() => estimate([1], t.cfg, { en: true }));
+    assert.equal(totals.count, 1);
+    assert.equal(totals.chars, 58);
+    assert.equal(Math.round(totals.minutes * 1000) / 1000, 0.04); // 6 words at 150 a minute
+  } finally { t.done(); }
+});
+
+/** A test app whose post answers TTS with 3 s of audio and Speech-to-Text with the words heard, and whose ffmpeg writes the MP3. */
+function englishApp({ units = 12 } = {}) {
+  const calls = { post: [], token: [], ffmpeg: [] };
+  const t = listenApp({
+    units,
+    sections: { 2: EN2 },
+    ipa: { dao: 'daʊ' },
+    deps: {
+      token: (configuration) => { calls.token.push(configuration); return `tok-${configuration}`; },
+      post: async (url, body, headers) => {
+        calls.post.push({ url, body, headers });
+        if (url.includes('texttospeech')) return { audioContent: wav(72000).toString('base64') };
+        const said = [['the', 0.2], ['dow', 0.5], ['that', 0.9], ['can', 1.6], ['be', 1.9], ['told', 2.1]];
+        return { results: [{ alternatives: [{ words: said.map(([word, s]) => ({ word, startOffset: `${s}s`, endOffset: `${s + 0.2}s` })) }] }] };
+      },
+      ffmpeg: (args, input) => {
+        calls.ffmpeg.push(args);
+        const a = args.join(' ');
+        if (a.includes('silencedetect')) return { stdout: Buffer.alloc(0), stderr: '' };
+        if (a.includes('-f flac')) return { stdout: Buffer.from('flac bytes'), stderr: '' };
+        if (a.includes('-ar 16000')) return { stdout: Buffer.alloc(16000 * 2 * 3), stderr: '' };
+        writeFileSync(args.at(-1), `mp3 of ${input.length} bytes`);
+        return { stdout: Buffer.alloc(0), stderr: '' };
+      },
+    },
+  });
+  return { ...t, calls };
+}
+
+test('an English recording sends Chirp markup and Speech-to-Text requests to the project, with the project header', async () => {
+  const t = englishApp();
+  try {
+    const { result, out } = await capture(() => runListen(['node', 'x', '--en', '2'], t.cfg));
+    assert.equal(result, 0, out.join('\n'));
+    assert.deepEqual(t.calls.token, ['test-config']);
+    const [tts, stt] = t.calls.post;
+    assert.equal(t.calls.post.length, 2);
+    assert.equal(tts.url, 'https://texttospeech.googleapis.com/v1/text:synthesize');
+    assert.deepEqual(tts.body, {
+      input: { markup: EN2_MARKUP, customPronunciations: { pronunciations: EN2_PRON } },
+      voice: { languageCode: 'en-US', name: 'en-US-Chirp3-HD-Callirrhoe' },
+      audioConfig: { audioEncoding: 'LINEAR16', speakingRate: 1 },
+    });
+    assert.equal(stt.url, sttEndpoint('test-project'));
+    assert.equal(Buffer.from(stt.body.content, 'base64').toString(), 'flac bytes');
+    for (const c of t.calls.post) {
+      assert.deepEqual(c.headers, { Authorization: 'Bearer tok-test-config', 'x-goog-user-project': 'test-project', 'Content-Type': 'application/json' });
+    }
+    const down = t.calls.ffmpeg.find((a) => a.includes('16000'));
+    assert.equal(down[down.indexOf('-ar') + 1], '24000', 'the recognizer gets the TTS audio at 16 kHz');
+    assert.ok(out.includes('scroll 2 English: matched 6 of 6 words (exact 5, wildcard 1; 6 heard)'), out.join('\n'));
+  } finally { t.done(); }
+});
+test('an English recording writes NN.en.<h8>.mp3 and its word times, and keeps the Chinese entries', async () => {
+  const t = englishApp();
+  try {
+    mkdirSync(join(t.app, 'data'));
+    const zh = { file: 'audio/listen/02.zh.aaaaaaaa.mp3', src: 'S', n: 1, end: 1, t: [0] };
+    writeFileSync(join(t.app, 'data/listen.json'), JSON.stringify({ v: 1, voice: 'cmn-CN-Wavenet-B', rate: 0.8, zh: { 2: zh }, en: {} }));
+    await capture(() => runListen(['node', 'x', '--en', '2'], t.cfg));
+    const name = `02.en.${sha8('mp3 of 144000 bytes')}.mp3`;
+    assert.deepEqual(readdirSync(join(t.app, 'audio/listen')), [name]);
+    const m = JSON.parse(readFileSync(join(t.app, 'data/listen.json'), 'utf8'));
+    assert.deepEqual(m.en['2'], { file: `audio/listen/${name}`, src: enSourceHash(enSource(EN2, { dao: 'daʊ' })), n: 6, end: 3, t: [0.134, 0.434, 0.834, 1.534, 1.834, 2.034] });
+    assert.deepEqual(m.zh['2'], zh);
+    const again = await capture(() => runListen(['node', 'x', '--en', '2'], t.cfg));
+    assert.deepEqual(again.out, ['scroll 2 English: up to date']);
+    const dropped = await capture(() => runListen(['node', 'x', '--en', '--drop', '2'], t.cfg));
+    assert.deepEqual(dropped.out, ['scroll 2: en dropped']);
+    assert.deepEqual(JSON.parse(readFileSync(join(t.app, 'data/listen.json'), 'utf8')).zh['2'], zh);
+  } finally { t.done(); }
+});
+test('--en --all records only the units with English', async () => {
+  const t = englishApp({ units: 3 });
+  try {
+    const { result, out } = await capture(() => runListen(['node', 'x', '--en', '--all'], t.cfg));
+    assert.equal(result, 0, out.join('\n'));
+    assert.equal(t.calls.post.filter((c) => c.url.includes('texttospeech')).length, 1);
+    assert.deepEqual(Object.keys(JSON.parse(readFileSync(join(t.app, 'data/listen.json'), 'utf8')).en), ['2']);
   } finally { t.done(); }
 });
