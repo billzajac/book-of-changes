@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { visibleResults, searchPage } from '../../app/js/core/search-view.js';
-import { loadIndex } from '../../app/js/core/search.js';
+import { loadIndex, makeSearchData } from '../../app/js/core/search.js';
 import { h } from '../../app/js/core/ui.js';
 import { fakeBrowser, elements } from './helpers/fake-browser.js';
 
@@ -56,5 +56,20 @@ test('the search event carries the filter, never the query', async () => {
     b.tick(1);
     assert.deepEqual(calls, [['search', 'notes']], 'one event, 1.5 s after the last search, with the filter only');
     assert.ok(calls.flat().every((a) => !/grief|loss/i.test(String(a))), 'no argument holds a word of the query');
+  } finally { b.restore(); }
+});
+
+test('an index whose vectors do not fit shows the could-not-load message', async () => {
+  const b = fakeBrowser({ hash: '#/search' });
+  try {
+    const ix = { dim: 2, count: 2, docs: [{ type: 'note', key: 'a', title: 'a', units: [1] }, { type: 'note', key: 'b', title: 'b', units: [1] }], text: ['a', 'b'] };
+    const files = { 'data/search/index.json': JSON.stringify(ix), 'data/search/vecs.bin': new Int8Array(2).buffer }; // one vector for two docs
+    const data = makeSearchData({ fetchFn: async (path) => new Response(files[path] ?? 'missing', { status: path in files ? 200 : 404 }) });
+    const page = searchPage({ filters: FILTERS, renderResult: (d) => h('li', { text: d.title }), data });
+    b.document.body.append(page);
+    for (let i = 0; i < 5; i++) await settle();
+    b.tick(0);
+    const status = elements(page).find((e) => e.getAttribute('role') === 'status');
+    assert.equal(status.textContent, 'The search index could not load. If you are offline, open Search once while online.');
   } finally { b.restore(); }
 });

@@ -63,7 +63,7 @@ test('rank: a doc that the whole query names goes first; the other scores do not
     ['Following and Decay', 'the pair of units on following and on decay.'],
     ['18 蠱 · Decay', 'the bowl of worms: what has spoiled, and the work of setting it right.', ['蠱', 'Decay']],
   ];
-  const ix = { dim: model.dim, docs: rows.map(([title, , names]) => ({ title, ...(names ? { names } : {}) })), text: rows.map(([t, b]) => `${t}. ${b}`.toLowerCase()) };
+  const ix = { dim: model.dim, count: rows.length, docs: rows.map(([title, , names]) => ({ title, ...(names ? { names } : {}) })), text: rows.map(([t, b]) => `${t}. ${b}`.toLowerCase()) };
   const vecs = new Int8Array(rows.length * model.dim);
   ix.text.forEach((t, i) => vecs.set(toInt8(embed(model, t)), i * model.dim));
   const idx = loadIndex(ix, vecs.buffer);
@@ -96,13 +96,20 @@ test('rank: a doc that the whole query names goes first; the other scores do not
 });
 
 test('loadIndex: the index as rank() reads it, with titles and names folded', () => {
-  const idx = loadIndex({ dim: 2, docs: [{ title: 'Café Night', names: ['Café', 'NIGHT  owl!'] }, { title: '18 蠱 · Decay' }], text: ['cafe night. a', 'x'] },
+  const idx = loadIndex({ dim: 2, count: 2, docs: [{ title: 'Café Night', names: ['Café', 'NIGHT  owl!'] }, { title: '18 蠱 · Decay' }], text: ['cafe night. a', 'x'] },
     new Int8Array([1, -2, 3, -4]).buffer);
   assert.deepEqual(idx.titles, ['cafe night', '18 蠱 · decay']);
   // The word forms a whole query must equal to put the doc first: the title, then each name.
   assert.deepEqual(idx.names, [['cafe night', 'cafe', 'night owl'], ['18 蠱 decay']]);
   assert.deepEqual([...idx.vecs], [1, -2, 3, -4]);
   assert.deepEqual([idx.dim, idx.texts], [2, ['cafe night. a', 'x']]);
+});
+
+test('loadIndex refuses vectors that do not fit the index (count x dim)', () => {
+  const ix = { dim: 2, count: 2, docs: [{ title: 'a' }, { title: 'b' }], text: ['a', 'b'] };
+  assert.equal(loadIndex(ix, new Int8Array(4).buffer).vecs.length, 4);
+  for (const n of [3, 6, 0]) assert.throws(() => loadIndex(ix, new Int8Array(n).buffer), /vecs\.bin holds \d+ values; index\.json needs 2 x 2/, `${n} values`);
+  assert.throws(() => loadIndex({ ...ix, count: undefined }, new Int8Array(4).buffer), /index\.json needs/, 'an index with no count');
 });
 
 // A fetch that serves a fixed set of paths with real Response objects and records every request.
@@ -139,6 +146,14 @@ test('fetchIndex loads the index and the vectors once, with titles folded like t
   // keywords('café') is 'cafe': the title bonus must see the same folding.
   assert.deepEqual(ix.titles, ['cafe night', 'morning']);
   assert.deepEqual(ix.names, [['cafe night'], ['morning']]);
+});
+
+test('fetchIndex rejects an index whose vectors are from another build, and tries again on the next call', async () => {
+  const f = fakeFetch({ ...indexFiles, 'data/search/vecs.bin': new Int8Array(6).buffer }); // three vectors for two docs
+  const data = makeSearchData({ fetchFn: f.fn });
+  await assert.rejects(data.fetchIndex(), /vecs\.bin holds 6 values; index\.json needs 2 x 2/);
+  await assert.rejects(data.fetchIndex(), /vecs\.bin/);
+  assert.equal(f.asked.length, 4, 'the failed load was not kept');
 });
 
 test('fetchModel reads the vendored model files and gives the same embeddings', async () => {

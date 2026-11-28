@@ -163,11 +163,17 @@ export function rank(model, query, { vecs, dim, texts, titles, names }, { limit 
 
 /**
  * The index as rank() reads it, from index.json and the ArrayBuffer of vecs.bin. titles are folded like the
- * query keywords; names[d] is the word form of the title and of each name in docs[d].names.
+ * query keywords; names[d] is the word form of the title and of each name in docs[d].names. Throws when
+ * vecs.bin does not hold count x dim values: the two files come from different builds (one of them cached),
+ * and the page then says that the index could not load.
  */
 export function loadIndex(ix, buf) {
+  const vecs = new Int8Array(buf);
+  if (vecs.length !== ix.count * ix.dim) {
+    throw new Error(`search index: vecs.bin holds ${vecs.length} values; index.json needs ${ix.count} x ${ix.dim}`);
+  }
   return {
-    docs: ix.docs, dim: ix.dim, vecs: new Int8Array(buf), texts: ix.text,
+    docs: ix.docs, dim: ix.dim, vecs, texts: ix.text,
     titles: ix.docs.map((d) => foldCase(d.title)),
     names: ix.docs.map((d) => [d.title, ...(d.names || [])].map(wordsOf)),
   };
