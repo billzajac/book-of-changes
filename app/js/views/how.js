@@ -2,6 +2,7 @@
 import { h, s } from '../core/ui.js';
 import { ODDS } from '../text/cast.js';
 import { figure } from '../text/figure.js';
+import { howDemo } from './how-demo.js';
 
 function oddsChart() {
   const W = 320, rowH = 30, pad = 118;
@@ -23,6 +24,8 @@ function oddsChart() {
 export function howView() {
   return h('article', { class: 'how' },
     h('h1', { text: 'How a cast works' }),
+    h('p', { class: 'intro', text: 'Follow a worked example with yarrow stalks or three coins. These practice casts stay out of your journal.' }),
+    howDemo(),
     h('section', {}, h('h2', { text: 'Fifty stalks, one set aside' }),
       h('p', {}, 'The method comes from the Great Commentary (繫辭上, ch. 9): ', h('span', { lang: 'zh-Hant', text: '大衍之數五十，其用四十有九' }), ', “the great expansion numbers fifty; forty-nine are used.” One stalk is laid aside before the cast and never counted. The app shows it at the edge of the field.'),
       h('ol', {},

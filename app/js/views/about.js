@@ -41,6 +41,8 @@ export async function aboutView(sectionId) {
         h('li', { text: 'Chinese text: the received Zhouyi with the Ten Wings, from Wikisource (周易). The classical text is in the public domain.' }),
         h('li', { text: 'Legge: The Yî King, Sacred Books of the East vol. 16 (Oxford, 1882). Hexagrams 1–31 from the Wikisource transcription; 32–64 from an OCR scan on archive.org, lightly cleaned.' }),
         h('li', { text: 'Character data: Unicode Unihan; the Shuowen Jiezi (c. 100 CE).' }),
+        h('li', {}, h('i', { text: 'Fuxi, the maker of men' }), ' by Guo Xu, 1503, Shanghai Museum. ',
+          h('a', { href: 'https://commons.wikimedia.org/wiki/File:Guo_Xu_album_dated_1503_(1).jpg', text: 'Public-domain reproduction on Wikimedia Commons' }), '.'),
         h('li', { text: 'The English renderings, notes, and commentary are new (2026).' }))),
   );
   if (sectionId) queueMicrotask(() => root.querySelector(`#${CSS.escape(sectionId)}`)?.scrollIntoView());

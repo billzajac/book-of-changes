@@ -1,5 +1,6 @@
 // The cast: yarrow stalks (49, three changes a line) or three coins. Six lines, then the turn.
 import { h, s, fill, fmtDate, reducedMotion } from '../core/ui.js';
+import { openSheet } from '../core/sheet.js';
 import { castHexagram } from '../text/cast.js';
 import { readCast, bitsOf, trigramsOf, TRIGRAMS } from '../text/hexagram.js';
 import { figure, castFigure, hexFigure, picto } from '../text/figure.js';
@@ -36,17 +37,34 @@ export async function castView() {
 
   fill(root,
     h('header', { class: 'home-head' },
-      h('p', { class: 'big-zh', lang: 'zh-Hant', 'aria-hidden': 'true', text: '易' }),
       h('h1', {}, 'Book of Changes ', h('span', { class: 'zh', lang: 'zh-Hant', text: '易經' })),
-      h('p', { class: 'intro' }, 'Cast a hexagram, read the moment it names, and watch it turn into the next. A new English rendering from the Chinese, with the translators’ choices one tap away. ',
+      h('p', { class: 'intro' }, 'Cast a hexagram and read how its moving lines change it. ',
         h('a', { href: '#/about', text: 'About this translation' }))),
-    h('p', { class: 'lede', text: 'Settle. Hold a question, or only the day. Then let the stalks divide.' }),
+    homeArt(),
+    h('p', { class: 'lede', text: 'Settle. Hold a question, or only the day.' }),
     tabs,
     h('div', { class: 'row actions' }, h('button', { class: 'btn primary', type: 'button', text: 'Cast', onclick: () => run(root, method, text) })),
     h('p', { class: 'small how-link' }, h('a', { href: '#/how', class: 'muted', text: 'How does a cast work?' })),
     recentList(text, idx),
   );
   return root;
+}
+
+function homeArt() {
+  const title = 'Fu Xi contemplating a trigram';
+  const image = () => h('img', {
+    src: 'art/fuxi-guo-xu.jpg', alt: 'A seated figure in an animal-skin garment studies a trigram on a sheet beside a small pot.',
+    width: 960, height: 578, loading: 'eager', decoding: 'async',
+  });
+  return h('figure', { class: 'home-art' },
+    h('button', {
+      type: 'button', 'aria-haspopup': 'dialog', 'aria-label': `Enlarge ${title}`,
+      onclick: () => openSheet({
+        title,
+        build: () => h('figure', { class: 'sheet-art' }, image(), h('figcaption', { text: 'Guo Xu, 1503 · Shanghai Museum' })),
+      }),
+    }, image()),
+    h('figcaption', { text: `${title} · Guo Xu, 1503` }));
 }
 
 function nameOf(text, idx, n) { return `${n} ${text[n - 1].name}${idx[n]?.en ? ` · ${idx[n].en}` : ''}`; }
@@ -154,16 +172,20 @@ async function animateYarrow(stalks, line, i, status, wait) {
 
 function makeCoins(svg) {
   return [0, 1, 2].map((k) => {
-    const g = s('g', { class: 'coin', transform: `translate(${80 + k * 100} 95)` });
+    const g = s('g', { class: 'coin' });
     g.append(s('circle', { r: 38 }), s('rect', { class: 'hole', x: -9, y: -9, width: 18, height: 18 }), s('text', { class: 'face', y: 52 + 14, 'text-anchor': 'middle', text: '' }));
-    svg.append(g);
+    svg.append(s('g', { transform: `translate(${80 + k * 100} 95)` }, g));
     return g;
   });
 }
 
 async function animateCoins(coins, line, i, status, wait) {
   status.textContent = `Line ${i + 1}: three coins in the air.`;
-  coins.forEach((g) => { g.classList.remove('heads', 'tails'); g.classList.add('spin'); });
+  coins.forEach((g) => {
+    g.querySelector('.face').textContent = '';
+    g.classList.remove('heads', 'tails');
+    g.classList.add('spin');
+  });
   await wait(650);
   line.coins.forEach((v, k) => {
     const g = coins[k];
