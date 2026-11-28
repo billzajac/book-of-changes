@@ -1,11 +1,12 @@
 // Listen for the Book of Changes: what each hexagram's recording reads and in what order, its pauses, the
-// glosses the reading audit prints, the seeded reading decisions, and the Google Cloud configuration.
+// glosses the reading audit prints, the seeded reading decisions, the Google Cloud configuration, and the
+// cells the hexagram page lights against what was recorded.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { listenSegments, listenSections, zhPauseAfter } from '../app/js/text/sections.js';
+import { listenSegments, listenSections, zhPauseAfter, expectedChars, expectedWords } from '../app/js/text/sections.js';
 import { buildSsml, validateGlobalReadings, validateReadings } from '../scripts/core/listen-ssml.mjs';
-import { romanizedCandidates } from '../scripts/core/listen-en.mjs';
+import { romanizedCandidates, enSource } from '../scripts/core/listen-en.mjs';
 import cfg, { glossOf } from '../scripts/listen-config.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -92,4 +93,39 @@ test('the lexicon has the required readings', () => {
 test('every character that needs a reading has a decision', () => {
   const errs = text.flatMap((t) => validateReadings(t.n, listenSegments(t), readings, lex, { who: `hexagram ${t.n}` }));
   assert.deepEqual(errs, []);
+});
+
+// The hexagram page (views/hexagram.js) lights one cell per recorded character or word, in recording order.
+test('expectedChars: each Han character the Chinese recording reads, the line labels too', () => {
+  assert.deepEqual(expectedChars(text[0]).slice(0, 20), [...'元亨利貞天行健君子以自強不息初九潛龍勿用']);
+  for (const t of text) {
+    const labels = t.lines.reduce((k, l) => k + [...l.label].length, 0);
+    assert.equal(expectedChars(t).length, [...t.judgment + t.image + t.lines.map((l) => l.zh).join('')].filter((c) => /\p{Script=Han}/u.test(c)).length + labels, `hexagram ${t.n}`);
+  }
+});
+test('expectedWords: the words of the English renderings, markup removed, line labels not read', () => {
+  assert.deepEqual(expectedWords(hexes[0]).slice(0, 9), ['Source', 'Flowing', 'through', 'Fitting', 'to', 'hold', 'steady', 'The', 'sky']);
+});
+test('expectedWords counts the words the English source counts', () => {
+  for (const r of hexes) assert.equal(expectedWords(r).length, enSource(listenSections(r), ipa).count, `hexagram ${r.n}`);
+});
+test('the page reads what was recorded', () => {
+  const listen = read('app/data/listen.json');
+  for (const [n, e] of Object.entries(listen.zh)) assert.equal(e.n, expectedChars(text[Number(n) - 1]).length, `zh ${n}`);
+  for (const [n, e] of Object.entries(listen.en)) assert.equal(e.n, expectedWords(hexes[Number(n) - 1]).length, `en ${n}`);
+  for (const n of ['1', '2']) assert.ok(listen.zh[n] && listen.en[n], `hexagram ${n} is recorded in both languages`);
+});
+test('getListen reads data/listen.json, and gives null when it cannot', async () => {
+  const real = globalThis.fetch;
+  const asked = [];
+  try {
+    const { getListen } = await import('../app/js/text/data.js?listen');
+    globalThis.fetch = async (path) => { asked.push(path); throw new TypeError('Failed to fetch'); }; // offline
+    assert.equal(await getListen(), null);
+    globalThis.fetch = async (path) => { asked.push(path); return new Response('missing', { status: 404 }); };
+    assert.equal(await getListen(), null);
+    globalThis.fetch = async (path) => { asked.push(path); return new Response('{"v":1,"zh":{},"en":{}}'); };
+    assert.deepEqual(await getListen(), { v: 1, zh: {}, en: {} });
+    assert.deepEqual(asked, ['data/listen.json', 'data/listen.json', 'data/listen.json'], 'a failed load is tried again');
+  } finally { globalThis.fetch = real; }
 });

@@ -1,18 +1,20 @@
-// One hexagram: the figure and its images, judgment, Great Image, six lines, translators, lenses, questions, journal.
+// One hexagram: the figure and its images, judgment, Great Image, six lines, Listen, translators, lenses, questions, journal.
 import { h, fill, fmtDate, keepAboveKeyboard, toast } from '../core/ui.js';
 import { rich, hanify } from '../core/notes.js';
 import { openSheet } from '../core/sheet.js';
 import { track } from '../core/track.js';
-import { getHexagram, getText, getTranslators } from '../text/data.js';
+import { listenRow, followPage, sameSequence } from '../core/listen.js';
+import { planLine, wrapWords, wordCell } from '../core/words.js';
+import { getHexagram, getText, getTranslators, getListen } from '../text/data.js';
 import { bitsOf, trigramsOf, TRIGRAMS, opposite, inverse, nuclear, parseLabel, POSITION } from '../text/hexagram.js';
 import { figure, hexFigure, picto } from '../text/figure.js';
 import { journalStore } from '../text/pack.js';
-import { LENS } from '../text/sections.js';
+import { LENS, expectedChars, expectedWords } from '../text/sections.js';
 import { state } from '../app.js';
 
 export async function hexagramView(n, drawId, line = null) {
   if (!(n >= 1 && n <= 64)) return h('p', { text: 'There are 64 hexagrams.' });
-  const [{ text: t, rich: r }, all, tr] = await Promise.all([getHexagram(n), getText(), getTranslators()]);
+  const [{ text: t, rich: r }, all, tr, listen] = await Promise.all([getHexagram(n), getText(), getTranslators(), getListen()]);
   const draw = drawId ? state.journal.draws.find((d) => d.id === drawId) : null;
   const moving = draw?.unit === n ? draw.moving || [] : [];
   const ctx = { notes: r?.notes || {} };
@@ -55,13 +57,14 @@ export async function hexagramView(n, drawId, line = null) {
   }
   if (!r) root.append(h('p', { class: 'pending' }, 'Our rendering of this hexagram is still being written. The Chinese and Legge’s 1882 version are below.'));
 
-  // Judgment.
+  // Judgment. Listen reads the Chinese blocks in data-zh-seg order and the English blocks in data-en-sec order
+  // (listenSegments and listenSections in text/sections.js).
   root.append(section('The judgment', '卦辭', 'Zhouyi · Western Zhou',
-    zhBlock(t.judgment, r?.judgment?.gloss, ctx), renderBlock(r?.judgment?.rendering, ctx), leggeBlock(t.legge.judgment, t.legge.ocr)));
+    zhBlock(t.judgment, r?.judgment?.gloss, ctx, 0), renderBlock(r?.judgment?.rendering, ctx, 0), leggeBlock(t.legge.judgment, t.legge.ocr)));
 
   // The Great Image (Ten Wings).
   root.append(section('The image', '大象', 'Ten Wings · later commentary',
-    zhBlock(t.image, null, ctx), renderBlock(r?.image?.rendering, ctx)));
+    zhBlock(t.image, null, ctx, 1), renderBlock(r?.image?.rendering, ctx, 1)));
 
   // Lines, bottom to top.
   const lines = h('section', { class: 'lines', 'aria-label': 'The lines' }, h('h2', {}, 'The lines ', h('span', { class: 'zh-h', lang: 'zh-Hant', text: '爻辭' })),
@@ -74,13 +77,17 @@ export async function hexagramView(n, drawId, line = null) {
     lines.append(h('div', { class: `line${isMoving ? ' moving' : ''}`, id: `line-${pos}` },
       h('div', { class: 'line-fig' }, pos <= 6 ? figure(bits, { size: 30, highlight: pos }) : figure(bits, { size: 30, moving: [1, 2, 3, 4, 5, 6] })),
       h('div', { class: 'line-body' },
-        h('h3', {}, h('span', { lang: 'zh-Hant', text: ln.label }), ' ', h('span', { class: 'muted', text: where }), isMoving ? h('span', { class: 'badge', text: 'moving' }) : null),
-        zhBlock(ln.zh, rl?.gloss, ctx),
-        renderBlock(rl?.rendering, ctx),
+        // The label is read too (初九): one span.lc per character, so Listen can light it.
+        h('h3', {}, h('span', { lang: 'zh-Hant', 'data-zh-seg': 2 + 2 * i }, [...ln.label].map((c) => h('span', { class: 'lc', text: c }))),
+          ' ', h('span', { class: 'muted', text: where }), isMoving ? h('span', { class: 'badge', text: 'moving' }) : null),
+        zhBlock(ln.zh, rl?.gloss, ctx, 3 + 2 * i),
+        renderBlock(rl?.rendering, ctx, 2 + i),
         rl?.comment ? h('p', { class: 'comment' }, rich(rl.comment, ctx)) : null,
         leggeBlock(t.legge.lines[i], t.legge.ocr))));
   });
   root.append(lines);
+  // Below the text it reads: a playing row sticks to the screen bottom, which only moves it up.
+  root.append(...listenRows(n, t, r, root, listen));
 
   if (r?.translators?.length) root.append(translatorsSection(r.translators, tr, ctx));
   if (r?.lenses) {
@@ -100,18 +107,62 @@ export async function hexagramView(n, drawId, line = null) {
 function section(title, zh, layer, ...kids) {
   return h('section', { class: 'part' }, h('h2', {}, title, ' ', h('span', { class: 'zh-h', lang: 'zh-Hant', text: zh }), h('span', { class: 'layer', text: layer })), ...kids);
 }
-const zhBlock = (txt, gloss, ctx) => h('p', { class: 'zh-text', lang: 'zh-Hant' }, hanify(txt || '', ctx, { gloss }));
-function renderBlock(lines, ctx) {
+const zhBlock = (txt, gloss, ctx, seg) => h('p', { class: 'zh-text', lang: 'zh-Hant', 'data-zh-seg': seg }, hanify(txt || '', ctx, { gloss }));
+/** An English rendering: stanzas of lines, each line in span.rl (the line Listen follows); sec is its Listen section. */
+function renderBlock(lines, ctx, sec) {
   if (!lines?.length) return null;
-  const box = h('div', { class: 'rendering' });
+  const box = h('div', { class: 'rendering', 'data-en-sec': sec });
   let stanza = h('p', {});
   for (const l of lines) {
     if (l === '') { if (stanza.childNodes.length) box.append(stanza); stanza = h('p', {}); continue; }
     if (stanza.childNodes.length) stanza.append(h('br'));
-    stanza.append(rich(l, ctx));
+    stanza.append(h('span', { class: 'rl' }, rich(l, ctx)));
   }
   if (stanza.childNodes.length) box.append(stanza);
   return box;
+}
+
+/** The blocks of root marked with attr (data-zh-seg or data-en-sec), in that number's order. */
+const blocksBy = (root, attr) => [...root.querySelectorAll(`[${attr}]`)].sort((a, b) => Number(a.getAttribute(attr)) - Number(b.getAttribute(attr)));
+
+/**
+ * The Listen rows of hexagram n (Chinese first), for the recordings in listen (data/listen.json). A row shows
+ * only when the page holds what was recorded: the same characters or words in the same order, as many as the
+ * recording times. Otherwise it logs the disagreement and shows no row, so a text edited after its recording
+ * never lights the wrong cell. English words are wrapped in span.w only when they agree.
+ */
+function listenRows(n, t, r, root, listen) {
+  const rows = [];
+  const agrees = (lang, rec, expected, actual) => {
+    if (sameSequence(expected, actual) && rec.n === actual.length && rec.t?.length === actual.length) return true;
+    console.error(`hexagram ${n}: page and recording disagree (${lang}: ${actual.length} on the page, ${expected.length} in the text, ${rec.n} recorded)`);
+    return false;
+  };
+  const row = (kind, rec, cells, lineEls, lineOf) => {
+    let el = null;
+    const f = followPage({ lineEls, lineOf, row: () => el });
+    el = listenRow({ kind, n, file: rec.file, times: rec.t, end: rec.end, cells, onIndex: f.follow, onPress: f.press });
+    if (el) rows.push(el);
+  };
+
+  const zh = listen?.zh?.[n];
+  if (zh) {
+    const segs = blocksBy(root, 'data-zh-seg');
+    const cells = [], lineOf = [];
+    segs.forEach((b, li) => { for (const c of b.querySelectorAll('.han, .lc')) { cells.push(c); lineOf.push(li); } });
+    if (agrees('Chinese', zh, expectedChars(t), cells.map((c) => c.textContent))) row('zh', zh, cells, segs, lineOf);
+  }
+  const en = r ? listen?.en?.[n] : null;
+  if (en) {
+    const lineEls = blocksBy(root, 'data-en-sec').flatMap((b) => [...b.querySelectorAll('.rl')]);
+    const plans = lineEls.map(planLine);
+    if (agrees('English', en, expectedWords(r), plans.flatMap((p) => p.words))) {
+      const cells = [], lineOf = [];
+      lineEls.forEach((el, li) => { for (const c of wrapWords(el, cells.length, plans[li]).cells) { cells.push(wordCell(c)); lineOf.push(li); } });
+      row('en', en, cells, lineEls, lineOf);
+    }
+  }
+  return rows;
 }
 function leggeBlock(txt, ocr) {
   if (!txt) return h('p', { class: 'legge-missing muted small', text: 'Legge 1882: this line is not yet transcribed from the scan.' });

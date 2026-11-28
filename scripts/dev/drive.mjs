@@ -9,7 +9,9 @@ const steps = JSON.parse(stepsJson || '[]');
 mkdirSync(out, { recursive: true });
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const port = 9300 + Math.floor(Math.random() * 500);
-const proc = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${port}`, '--disable-gpu', '--hide-scrollbars', `--user-data-dir=/tmp/boc-chrome-${port}`, 'about:blank'], { stdio: 'ignore' });
+// Listen checks press play from a script: no user gesture is needed, and nothing is heard.
+const proc = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${port}`, '--disable-gpu', '--hide-scrollbars', '--autoplay-policy=no-user-gesture-required', '--mute-audio',
+  `--user-data-dir=/tmp/boc-chrome-${port}`, 'about:blank'], { stdio: 'ignore' });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let ws;
 for (let i = 0; i < 50; i++) {

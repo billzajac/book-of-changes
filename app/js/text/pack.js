@@ -3,6 +3,7 @@ import { PACK, journalStore } from './identity.js';
 import { h } from '../core/ui.js';
 import { configureNotes } from '../core/notes.js';
 import { configureTrack } from '../core/track.js';
+import { configureListen } from '../core/listen.js';
 import { sayButton } from '../core/audio.js';
 import { getLexicon, charLinks } from './data.js';
 
@@ -21,3 +22,4 @@ const charHead = (c, e) => (e.py?.length
 
 configureNotes({ kindLabel: KIND_LABEL, getLexicon, charLinks, charHead });
 configureTrack({ app: PACK.app });
+configureListen({ app: PACK.app });

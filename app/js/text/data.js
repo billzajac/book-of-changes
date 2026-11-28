@@ -17,6 +17,8 @@ export const getText = () => json('data/text.json');
 export const getLexicon = () => json('data/lexicon.json');
 export const getTranslators = () => json('data/translators.json');
 export const getIndex = () => json('data/index.json').catch(() => ({}));
+/** The Listen recordings (data/listen.json: zh and en entries by hexagram), or null when it cannot load. */
+export const getListen = () => json('data/listen.json').catch(() => null);
 
 /** {text, rich|null}. rich is null while the hexagram file is not written yet. */
 export async function getHexagram(n) {

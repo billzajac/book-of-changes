@@ -43,7 +43,7 @@ Run `npm test` and `npm run check` before you say a change is done. Run
   relations, `readCast`), `cast.js` (yarrow and coins), `figure.js` (SVG
   figures, trigram pictograms, Shao Yong circle), `data.js`, `identity.js`
   (`PACK` and `journalStore`, no DOM: the Worker imports it too), `sections.js`
-  (the reflection lenses; what Listen reads, and its pauses), `search.js` (the search page's words), `pack.js`.
+  (the reflection lenses; what Listen reads, its pauses, and the cells it lights), `search.js` (the search page's words), `pack.js`.
 - `app/js/views/` one module per page: cast, hexagram, browse, trigrams,
   journal, about, how, search.
 - `app/data/hexagrams/NN.json` one file per hexagram (shape in
@@ -144,7 +144,11 @@ Run `npm test` and `npm run check` before you say a change is done. Run
   scripts/list-readings.mjs` lists the open places; a recording is refused
   while one is open. Run `npm run audio -- --estimate --all` before a large run;
   stop and ask Billy when it is over US$10. Recordings: `app/audio/listen/`,
-  times in `app/data/listen.json`. `node scripts/check-audio.mjs` fails when a
+  times in `app/data/listen.json`. The hexagram page shows a Chinese and an
+  English Listen row after the lines. A row shows only when the page's
+  characters or words equal what was recorded (`expectedChars`,
+  `expectedWords` in `text/sections.js`); if not, the console says
+  `hexagram N: page and recording disagree`. `node scripts/check-audio.mjs` fails when a
   text or a reading changed after its recording: record it again
   (`npm run audio -- N`) or drop it (`npm run audio -- --drop N`).
 - **Template.** The list of future texts is in `docs/TODO.md` (Meditations is next).
