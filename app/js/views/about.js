@@ -1,6 +1,8 @@
-// About: the book's origins and history, why use this site, the translation's approach, the two layers of the book, the term table, the translators.
+// About: story cards (about-story.js), then the book's origins and history, why use this site, the translation's approach, the two layers of the book, the term table, the translators.
 import { h, scrollSoon } from '../core/ui.js';
-import { getTranslators } from '../text/data.js';
+import { getTranslators, getIndex } from '../text/data.js';
+import { storyCards } from './about-story.js';
+import { CREDITS } from '../text/story.js';
 import { openTranslator } from './hexagram.js';
 import { castingWalkthrough } from './how.js';
 import { trigramsContent } from './trigrams.js';
@@ -17,10 +19,11 @@ const TERMS = [
 ];
 
 export async function aboutView(sectionId) {
-  const tr = await getTranslators();
+  const [tr, index] = await Promise.all([getTranslators(), getIndex()]);
   const root = h('article', { class: 'about' },
     h('h1', { text: 'About the Book of Changes' }),
     h('p', { class: 'lede', text: 'The Book of Changes is a book of moments. Each hexagram names a time, a configuration of forces already turning into the next. This rendering tries to keep it that way.' }),
+    h('div', { class: 'story' }, ...storyCards(index)),
     h('section', { id: 'why' }, h('h2', { text: 'Why read it' }),
       h('p', { text: 'For about three thousand years, people have opened this book at a turning point: a marriage, a war, a journey, a hard choice, or an ordinary morning. It does not say what will happen. It names the kind of time you are in and shows how that time is already changing into another.' }),
       h('p', { text: 'Kings asked it about battles. Scholars made it the head of the classics. Poets, doctors, mathematicians, composers, and novelists have all taken something from it. Read slowly, it is a mirror for your own question and a store of plain, practical wisdom about timing: when to push, when to wait, when to yield.' })),
@@ -72,6 +75,8 @@ export async function aboutView(sectionId) {
         h('li', { text: 'Character data: Unicode Unihan; the Shuowen Jiezi (c. 100 CE).' }),
         h('li', {}, h('i', { text: 'Fuxi, the maker of men' }), ' by Guo Xu, 1503, Shanghai Museum. ',
           h('a', { href: 'https://commons.wikimedia.org/wiki/File:Guo_Xu_album_dated_1503_(1).jpg', text: 'Public-domain reproduction on Wikimedia Commons' }), '.'),
+        h('li', {}, 'The other pictures on this page, all public domain, from Wikimedia Commons: ',
+          CREDITS.map(([what, url], i) => [i ? '; ' : '', ext(what, url)]), '.'),
         h('li', {}, 'The coin drawings take their design from the Tang dynasty’s Kaiyuan Tongbao. The face bears four characters around a square hole. Some reverses have a crescent. See François Louis, ',
           ext('“Chinese Coins”', 'https://www.iseas.edu.sg/wp-content/uploads/2016/05/11_louis3_224to227.pdf'), '.'),
         h('li', { text: 'Search: a trimmed copy of the Model2Vec potion-retrieval-32M static embedding model by MinishLab (MIT License), distilled from BAAI’s bge-base-en-v1.5 (MIT License). It runs entirely in your browser; nothing you type is sent anywhere.' }),

@@ -45,9 +45,12 @@ offer a Reload button and ask first when a text box holds text.
   relations, `readCast`), `cast.js` (yarrow and coins), `figure.js` (SVG
   figures, trigram pictograms, Shao Yong circle), `data.js`, `identity.js`
   (`PACK` and `journalStore`, no DOM: the Worker imports it too), `sections.js`
-  (the reflection lenses; what Listen reads, its pauses, and the cells it lights), `search.js` (the search page's words), `pack.js`.
+  (the reflection lenses; what Listen reads, its pauses, and the cells it lights), `search.js` (the search page's words), `story.js` (the About page's story cards), `pack.js`.
 - `app/js/views/` one module per page: cast, hexagram, browse, trigrams,
-  journal, about, how, search.
+  journal, about (its story cards in `about-story.js`), how, search.
+- `app/art/` pictures. `app/art/lazy/` is never precached: the service worker
+  caches each picture on first view, in a cache named by the folder's hash.
+  Only public-domain pictures, each credited under Sources on the About page.
 - `app/data/hexagrams/NN.json` one file per hexagram (shape in
   `docs/creation-brief.md`). `text.json`, `lexicon.json`, `index.json` are generated.
 - `app/data/translators.json` translator profiles; `docs/translators.md` is generated from it and the hexagram files.

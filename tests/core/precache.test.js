@@ -9,7 +9,7 @@ import { LAZY, listFiles, readApp, precacheBlock, build } from '../../scripts/bu
 
 const root = new URL('../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
-const blockValues = (src) => new Function(`${src}\nreturn { APP, VERSION, MODEL_VERSION, SEARCH_VERSION, AUDIO_VERSION, FILES };`)();
+const blockValues = (src) => new Function(`${src}\nreturn { APP, VERSION, MODEL_VERSION, SEARCH_VERSION, AUDIO_VERSION, ART_VERSION, FILES };`)();
 
 function tree(files) {
   const dir = mkdtempSync(join(tmpdir(), 'precache-'));
@@ -17,10 +17,10 @@ function tree(files) {
   return dir;
 }
 
-test('lazy folders, dotfiles, sw.js, index.html, and the phone frame are not precached', () => {
+test('lazy folders (art/lazy/ too), dotfiles, sw.js, index.html, and the phone frame are not precached', () => {
   const dir = tree({
     'index.html': 'x', 'sw.js': 'x', 'phone.html': 'x', 'phone.js': 'x', '.assetsignore': 'x', 'css/.DS_Store': 'x', '.well-known/a.txt': 'x',
-    'model/m.bin': 'x', 'data/search/vecs.bin': 'x', 'audio/ba1.mp3': 'x', 'audio/listen/01.zh.mp3': 'x', 'icons/src/icon.svg': 'x',
+    'model/m.bin': 'x', 'data/search/vecs.bin': 'x', 'audio/ba1.mp3': 'x', 'audio/listen/01.zh.mp3': 'x', 'icons/src/icon.svg': 'x', 'art/lazy/photo.jpg': 'x',
     'js/app.js': 'x', 'data/text.json': 'x', 'icons/icon-192.png': 'x',
   });
   assert.deepEqual(listFiles(dir), ['data/text.json', 'icons/icon-192.png', 'js/app.js']);
@@ -48,23 +48,23 @@ test('readApp reads data-app and refuses a page without it', () => {
 });
 
 test('the block names the app, the versions, and the files', () => {
-  const b = precacheBlock({ app: 'x', version: 'v', model: 'm', search: 's', audio: 'a', files: ['./'] });
+  const b = precacheBlock({ app: 'x', version: 'v', model: 'm', search: 's', audio: 'a', art: 'p', files: ['./'] });
   assert.ok(b.startsWith('// <precache>\n'));
   assert.ok(b.endsWith('// </precache>'));
   for (const s of ["const APP = 'x';", "const MODEL_VERSION = 'm';", 'const FILES = [']) assert.ok(b.includes(s), s);
-  assert.deepEqual(blockValues(b), { APP: 'x', VERSION: 'v', MODEL_VERSION: 'm', SEARCH_VERSION: 's', AUDIO_VERSION: 'a', FILES: ['./'] });
+  assert.deepEqual(blockValues(b), { APP: 'x', VERSION: 'v', MODEL_VERSION: 'm', SEARCH_VERSION: 's', AUDIO_VERSION: 'a', ART_VERSION: 'p', FILES: ['./'] });
 });
 
 test('build writes the block; the version follows the page and the precached files, each lazy folder has its own', () => {
   const sw = '// head\n// <precache>\n// </precache>\nconst CACHE = `${APP}-${VERSION}`;\n';
-  const dir = tree({ 'index.html': '<html data-app="myapp">', 'sw.js': sw, 'js/a.js': 'a', 'audio/ba1.mp3': '1', 'audio/listen/01.zh.mp3': 'z', 'model/m.json': 'm' });
+  const dir = tree({ 'index.html': '<html data-app="myapp">', 'sw.js': sw, 'js/a.js': 'a', 'audio/ba1.mp3': '1', 'audio/listen/01.zh.mp3': 'z', 'model/m.json': 'm', 'art/lazy/a.jpg': 'p' });
   const run = () => { const r = build(dir); return { r, v: blockValues(readFileSync(join(dir, 'sw.js'), 'utf8').split('\nconst CACHE')[0]) }; };
   const first = run();
   assert.deepEqual(first.r, { app: 'myapp', version: first.v.VERSION, files: ['js/a.js'] });
   assert.equal(first.v.APP, 'myapp');
   assert.deepEqual(first.v.FILES, ['./', 'js/a.js']);
   assert.match(first.v.VERSION, /^[0-9a-f]{12}$/);
-  for (const k of ['MODEL_VERSION', 'SEARCH_VERSION', 'AUDIO_VERSION']) assert.match(first.v[k], /^[0-9a-f]{8}$/, k);
+  for (const k of ['MODEL_VERSION', 'SEARCH_VERSION', 'AUDIO_VERSION', 'ART_VERSION']) assert.match(first.v[k], /^[0-9a-f]{8}$/, k);
   assert.ok(readFileSync(join(dir, 'sw.js'), 'utf8').startsWith('// head\n// <precache>\n'));
 
   writeFileSync(join(dir, 'index.html'), '<html data-app="myapp"><title>new</title>');
@@ -79,6 +79,10 @@ test('build writes the block; the version follows the page and the precached fil
   assert.equal(fourth.v.VERSION, third.v.VERSION);
   assert.notEqual(fourth.v.AUDIO_VERSION, third.v.AUDIO_VERSION);
   assert.notEqual(fourth.v.MODEL_VERSION, third.v.MODEL_VERSION);
+  writeFileSync(join(dir, 'art/lazy/a.jpg'), 'p2'); // a changed picture: a new picture cache, the same shell
+  const fifth = run();
+  assert.equal(fifth.v.VERSION, fourth.v.VERSION);
+  assert.notEqual(fifth.v.ART_VERSION, fourth.v.ART_VERSION);
   assert.throws(() => build(tree({ 'index.html': '<html data-app="myapp">', 'sw.js': '// no markers\n' })));
 });
 
@@ -133,7 +137,7 @@ function loadSw(fetchLog, { store = new Map(), src = read('app/sw.js') } = {}) {
   sandbox.importScripts = (...paths) => { for (const p of paths) vm.runInContext(read(`app/${p}`), ctx); };
   const ctx = vm.createContext(sandbox);
   vm.runInContext(src, ctx);
-  const names = vm.runInContext('({ CACHE, MODEL_CACHE, SEARCH_CACHE, AUDIO_CACHE, LISTEN_CACHE, APP })', ctx);
+  const names = vm.runInContext('({ CACHE, MODEL_CACHE, SEARCH_CACHE, AUDIO_CACHE, ART_CACHE, LISTEN_CACHE, APP })', ctx);
   const run = async (type, extra = {}) => { const waits = []; on[type]({ waitUntil: (p) => waits.push(p), ...extra }); await Promise.all(waits); };
   async function get(path, headers = {}, init = {}) {
     let answer = null;
@@ -168,13 +172,26 @@ test('the worker leaves /api/ alone, keeps each lazy folder in its own cache, an
   assert.deepEqual(fetched, ['/model/m.json', '/data/search/index.json', '/audio/ba1.mp3']);
 });
 
+test('a large picture is cached on first view, served offline, and an uncached one offline is an error, not the page', async () => {
+  const fetched = [];
+  const sw = loadSw(fetched);
+  await sw.run('install');
+  fetched.length = 0;
+  await sw.get('/art/lazy/oracle-bone.jpg');
+  assert.ok(sw.store.get(sw.names.ART_CACHE).has(`${ORIGIN}/art/lazy/oracle-bone.jpg`));
+  assert.equal(sw.store.get(sw.names.CACHE).has(`${ORIGIN}/art/lazy/oracle-bone.jpg`), false);
+  sw.setOnline(false);
+  assert.equal(await (await sw.get('/art/lazy/oracle-bone.jpg')).text(), `net ${ORIGIN}/art/lazy/oracle-bone.jpg`);
+  await assert.rejects(sw.get('/art/lazy/not-seen.jpg'));
+});
+
 test('activate drops old caches of this app only', async () => {
   const sw = loadSw([]);
-  const { APP, CACHE, MODEL_CACHE, SEARCH_CACHE, AUDIO_CACHE, LISTEN_CACHE } = sw.names;
+  const { APP, CACHE, MODEL_CACHE, SEARCH_CACHE, AUDIO_CACHE, ART_CACHE, LISTEN_CACHE } = sw.names;
   assert.equal(LISTEN_CACHE, `${APP}-listen`); // not versioned: activate prunes it instead
-  for (const n of [CACHE, MODEL_CACHE, SEARCH_CACHE, AUDIO_CACHE, LISTEN_CACHE, `${APP}-0123456789ab`, `${APP}-model-0000aaaa`, 'other-1']) sw.store.set(n, new Map());
+  for (const n of [CACHE, MODEL_CACHE, SEARCH_CACHE, AUDIO_CACHE, ART_CACHE, LISTEN_CACHE, `${APP}-art-0000aaaa`, `${APP}-0123456789ab`, `${APP}-model-0000aaaa`, 'other-1']) sw.store.set(n, new Map());
   await sw.run('activate');
-  assert.deepEqual([...sw.store.keys()].sort(), [CACHE, MODEL_CACHE, SEARCH_CACHE, AUDIO_CACHE, LISTEN_CACHE, 'other-1'].sort());
+  assert.deepEqual([...sw.store.keys()].sort(), [CACHE, MODEL_CACHE, SEARCH_CACHE, AUDIO_CACHE, ART_CACHE, LISTEN_CACHE, 'other-1'].sort());
 });
 
 test('a recording is stored whole and a Range gets a 206 from the cache, also offline', async () => {

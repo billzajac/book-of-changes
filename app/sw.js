@@ -3,10 +3,11 @@
 importScripts('js/core/sw-range.js'); // swRange: Range (206) answers for cached audio, and the recordings to keep
 // <precache>
 const APP = 'changes';
-const VERSION = 'dfed5dd61609';
+const VERSION = '706448f8f192';
 const MODEL_VERSION = 'a31ada72';
 const SEARCH_VERSION = '3aaf9d89';
 const AUDIO_VERSION = '58ae80ee';
+const ART_VERSION = '56a3de5f';
 const FILES = [
  "./",
  "art/fuxi-guo-xu.jpg",
@@ -118,6 +119,8 @@ const FILES = [
  "js/text/pack.js",
  "js/text/search.js",
  "js/text/sections.js",
+ "js/text/story.js",
+ "js/views/about-story.js",
  "js/views/about.js",
  "js/views/browse.js",
  "js/views/cast.js",
@@ -132,15 +135,17 @@ const FILES = [
 // </precache>
 const CACHE = `${APP}-${VERSION}`;
 // Cached on first use, never at install: the search model (4 MB), the search index, the syllable recordings,
-// and the Listen recordings. Each has its own cache, so a new build refreshes only what changed.
+// the Listen recordings, and the large pictures. Each has its own cache, so a new build refreshes only what changed.
 const MODEL_CACHE = `${APP}-model-${MODEL_VERSION}`;
 const SEARCH_CACHE = `${APP}-search-${SEARCH_VERSION}`;
 const AUDIO_CACHE = `${APP}-audio-${AUDIO_VERSION}`;
+// Large pictures (art/lazy/): a new or changed picture changes ART_VERSION, so the next release fetches them again.
+const ART_CACHE = `${APP}-art-${ART_VERSION}`;
 // Listen recordings: not versioned (each file name carries a hash of what it reads); activate prunes the
 // files that data/listen.json no longer names.
 const LISTEN_CACHE = `${APP}-listen`;
 // The first match wins, so '/audio/listen/' comes before '/audio/'.
-const LAZY = [['/audio/listen/', LISTEN_CACHE], ['/model/', MODEL_CACHE], ['/data/search/', SEARCH_CACHE], ['/audio/', AUDIO_CACHE]];
+const LAZY = [['/audio/listen/', LISTEN_CACHE], ['/model/', MODEL_CACHE], ['/data/search/', SEARCH_CACHE], ['/audio/', AUDIO_CACHE], ['/art/lazy/', ART_CACHE]];
 
 // Delete the cached recordings that the current data/listen.json no longer names (as file or prev).
 async function pruneListen() {
@@ -177,7 +182,7 @@ self.addEventListener('message', (event) => { if (event.data === 'skipWaiting') 
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    const keep = [CACHE, MODEL_CACHE, SEARCH_CACHE, AUDIO_CACHE, LISTEN_CACHE];
+    const keep = [CACHE, MODEL_CACHE, SEARCH_CACHE, AUDIO_CACHE, ART_CACHE, LISTEN_CACHE];
     for (const k of await caches.keys()) if (k.startsWith(`${APP}-`) && !keep.includes(k)) await caches.delete(k);
     await pruneListen().catch(() => {}); // never block activation on pruning
     await self.clients.claim();

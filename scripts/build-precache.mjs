@@ -8,8 +8,8 @@ import { fileURLToPath } from 'node:url';
 const APP_DIR = fileURLToPath(new URL('../app/', import.meta.url));
 // Never precached: the service worker itself, the page (precached as './'), the dev phone frame, icon sources.
 const SKIP = [/^sw\.js$/, /^index\.html$/, /^phone\.(html|js)$/, /^icons\/src\//];
-// Cached on first use, never at install: the search model, the search index, and audio (sw.js keeps a cache for each).
-export const LAZY = ['model/', 'data/search/', 'audio/'];
+// Cached on first use, never at install: the search model, the search index, audio, and large pictures (sw.js keeps a cache for each).
+export const LAZY = ['model/', 'data/search/', 'audio/', 'art/lazy/'];
 const MARKERS = /\/\/ <precache>[\s\S]*?\/\/ <\/precache>/;
 const posixRel = (from, p) => relative(from, p).split(sep).join('/');
 
@@ -54,7 +54,7 @@ export function listFiles(dir = APP_DIR) {
   return out.sort();
 }
 
-export function precacheBlock({ app, version, model, search, audio, files }) {
+export function precacheBlock({ app, version, model, search, audio, art, files }) {
   return [
     '// <precache>',
     `const APP = '${app}';`,
@@ -62,6 +62,7 @@ export function precacheBlock({ app, version, model, search, audio, files }) {
     `const MODEL_VERSION = '${model}';`,
     `const SEARCH_VERSION = '${search}';`,
     `const AUDIO_VERSION = '${audio}';`,
+    `const ART_VERSION = '${art}';`,
     `const FILES = ${JSON.stringify(files, null, 1)};`,
     '// </precache>',
   ].join('\n');
@@ -77,6 +78,7 @@ export function build(dir = APP_DIR) {
     app, version,
     model: hashDir(dir, 'model'), search: hashDir(dir, 'data/search'),
     audio: hashDir(dir, 'audio', ['listen']), // Listen recordings have their own cache, pruned by data/listen.json
+    art: hashDir(dir, 'art/lazy'),
     files: ['./', ...files],
   });
   const swPath = join(dir, 'sw.js');
