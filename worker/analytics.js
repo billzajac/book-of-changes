@@ -1,7 +1,9 @@
 // POST /api/e: anonymous usage events into D1 (binding ANALYTICS_DB, schema worker/analytics-schema.sql). (Core.)
 // Only names in the pack's event list are stored. No IP and no user-agent string: a device class and a
 // two-letter country only. Every field is clipped, so a client cannot store long text.
-export const MAX_BODY = 4000;
+import { readCapped } from './body.js';
+
+export const MAX_BODY = 4000; // bytes
 export const MAX_EVENTS = 20;
 
 const INSERT = 'INSERT INTO events (ts, vid, sid, ev, path, prev, detail, country, device, standalone) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
@@ -22,8 +24,8 @@ export function device(ua = '') {
 export async function recordEvents(request, env, { events }) {
   const db = env.ANALYTICS_DB;
   if (!db) return new Response(null, { status: 204 });
-  const body = await request.text();
-  if (body.length > MAX_BODY) return new Response(null, { status: 413 });
+  const body = await readCapped(request, MAX_BODY);
+  if (body === null) return new Response(null, { status: 413 });
   let list;
   try { list = JSON.parse(body); } catch { return new Response(null, { status: 400 }); }
   if (!Array.isArray(list)) list = [list];

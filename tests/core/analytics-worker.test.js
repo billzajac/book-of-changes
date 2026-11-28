@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { makeWorker } from '../../worker/index.js';
 import { device } from '../../worker/analytics.js';
 import { fakeD1 } from './helpers/fake-d1.js';
+import { chunked } from './helpers/stream.js';
 
 const SCHEMA = new URL('../../worker/analytics-schema.sql', import.meta.url);
 const URL_E = 'https://app.example/api/e';
@@ -46,7 +47,7 @@ test('one event without a list is stored too', async () => {
   assert.deepEqual(rows(e).map((x) => [x.ev, x.path, x.vid]), [['view', '/h/1', 't']]);
 });
 
-test('a body over 4000 characters is 413; bad JSON is 400', async () => {
+test('a body over 4000 bytes is 413; bad JSON is 400', async () => {
   const e = env();
   const at = (n) => { const s = JSON.stringify({ ev: 'view', detail: '' }); return JSON.stringify({ ev: 'view', detail: 'a'.repeat(n - s.length) }); };
   assert.equal(at(4000).length, 4000);
@@ -54,6 +55,37 @@ test('a body over 4000 characters is 413; bad JSON is 400', async () => {
   assert.equal((await worker.fetch(post(at(4001)), e)).status, 413);
   assert.equal((await worker.fetch(post('{"ev": "view"'), e)).status, 400);
   assert.equal(rows(e).length, 1);
+});
+
+test('a body whose content-length is over the cap is refused before it is read', async () => {
+  const e = env();
+  const { body, seen } = chunked([new TextEncoder().encode(JSON.stringify({ ev: 'view' }))]);
+  const req = new Request(URL_E, { method: 'POST', headers: { 'content-length': '4001' }, body, duplex: 'half' });
+  assert.equal((await worker.fetch(req, e)).status, 413);
+  assert.equal(seen.pulled, 0);
+  assert.equal(rows(e).length, 0);
+});
+
+test('a chunked body over the cap is refused at the first chunk past it, and never read to its end', async () => {
+  const e = env();
+  const { body, seen } = chunked(Array.from({ length: 64 }, () => new Uint8Array(1024).fill(0x20))); // 64 KiB, sixteen times the cap
+  const req = new Request(URL_E, { method: 'POST', body, duplex: 'half' });
+  assert.equal(req.headers.get('content-length'), null);
+  assert.equal((await worker.fetch(req, e)).status, 413);
+  assert.equal(seen.pulled, 4, 'the 4th chunk passes 4000 bytes: no chunk after it is read');
+  assert.equal(seen.cancelled, true);
+  assert.equal(rows(e).length, 0);
+});
+
+test('a chunked body under the cap is stored, with a character split across chunks', async () => {
+  const e = env();
+  const bytes = new TextEncoder().encode(JSON.stringify({ ev: 'say', detail: '龍 lóng', vid: 't' }));
+  const cut = bytes.indexOf(0xE9) + 1; // after the first of 龍's three bytes (E9 BE 8D)
+  assert.ok(cut > 0);
+  const { body } = chunked([bytes.slice(0, cut), bytes.slice(cut)]);
+  const res = await makeWorker({ events: ['say'] }).fetch(new Request(URL_E, { method: 'POST', body, duplex: 'half' }), e);
+  assert.equal(res.status, 204);
+  assert.deepEqual(rows(e).map((x) => [x.ev, x.detail]), [['say', '龍 lóng']]);
 });
 
 test('at most 20 events per request', async () => {

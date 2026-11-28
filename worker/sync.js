@@ -7,6 +7,7 @@ import {
   generateRegistrationOptions, verifyRegistrationResponse,
   generateAuthenticationOptions, verifyAuthenticationResponse,
 } from '@simplewebauthn/server';
+import { readCapped } from './body.js';
 
 const DAY = 86400000;
 const SESSION_DAYS = 400;
@@ -76,34 +77,8 @@ async function takeChallenge(db, id, kind, now) {
   return row;
 }
 
-/**
- * The body as text, or null when it is over MAX_BODY bytes. It reads chunk by chunk and stops at the
- * first chunk past the cap, so a chunked upload with no content-length is never read to its end.
- */
-async function readCapped(request) {
-  if (!request.body) return '';
-  const reader = request.body.getReader();
-  const parts = [];
-  let size = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    size += value.byteLength;
-    if (size > MAX_BODY) {
-      await reader.cancel().catch(() => {});
-      return null;
-    }
-    parts.push(value);
-  }
-  const bytes = new Uint8Array(size);
-  let at = 0;
-  for (const p of parts) { bytes.set(p, at); at += p.byteLength; }
-  return new TextDecoder().decode(bytes);
-}
-
 async function readJson(request) {
-  if (Number(request.headers.get('content-length')) > MAX_BODY) return { tooLarge: true };
-  const text = await readCapped(request);
+  const text = await readCapped(request, MAX_BODY);
   if (text === null) return { tooLarge: true };
   try { return { body: JSON.parse(text) }; } catch { return { body: null }; }
 }

@@ -9,7 +9,7 @@ This app is the second text built on the engine of the Tao Te Ching app
 
 | Part | Where | Changes per text? |
 |---|---|---|
-| **Core** | `app/js/core/`, `app/css/core.css`, `app/sw.js`, `scripts/build-precache.mjs`, `scripts/check-core.mjs`, `scripts/core/`, `worker/index.js`, `worker/sync.js`, `worker/analytics.js`, `worker/*.sql`, `tests/core/` | No. Copy it as it is. |
+| **Core** | `app/js/core/`, `app/css/core.css`, `app/sw.js`, `scripts/build-precache.mjs`, `scripts/check-core.mjs`, `scripts/core/`, `worker/index.js`, `worker/sync.js`, `worker/analytics.js`, `worker/body.js`, `worker/*.sql`, `tests/core/` | No. Copy it as it is. |
 | **Text pack** | `app/js/text/`, `app/js/views/`, `app/js/app.js`, `app/css/app.css`, `app/data/`, `sources/`, `scripts/` (other), `worker/pack.js`, `wrangler.jsonc`, `tests/` (other), `docs/translation-style.md`, `docs/creation-brief.md` | Yes. |
 
 `node scripts/check-core.mjs` scans every core file in the table, and every

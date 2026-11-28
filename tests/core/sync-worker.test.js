@@ -7,6 +7,7 @@ import { makeWorker } from '../../worker/index.js';
 import { fakeD1 } from './helpers/fake-d1.js';
 import { J } from './helpers/journal.js';
 import { openLimits } from './helpers/limits.js';
+import { chunked } from './helpers/stream.js';
 
 const ORIGIN = 'https://app.example';
 const RP_ID = 'app.example';
@@ -350,16 +351,6 @@ test('an oversized body is refused from content-length before it is read', async
   const res = await handleApi(req, env, { lib: stubLib(), now: T0 });
   assert.equal(res.status, 413);
 });
-
-// A stream of 64 KiB chunks, as a chunked upload with no content-length sends it; it counts what was read.
-function chunked(chunks) {
-  const seen = { pulled: 0, cancelled: false };
-  const body = new ReadableStream({
-    pull(c) { if (seen.pulled === chunks.length) c.close(); else c.enqueue(chunks[seen.pulled++]); },
-    cancel() { seen.cancelled = true; },
-  });
-  return { body, seen };
-}
 
 test('a body with no content-length is read only up to the cap', async () => {
   const { env, signUp } = setup();

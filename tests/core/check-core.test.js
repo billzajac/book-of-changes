@@ -9,7 +9,7 @@ import { readApp } from '../../scripts/build-precache.mjs';
 const one = (path, src) => checkCore([{ path, src }], { app: 'changes' });
 
 test('the core paths are the documented ones', () => {
-  for (const p of ['app/js/core/ui.js', 'app/css/core.css', 'app/sw.js', 'worker/index.js', 'worker/sync.js', 'worker/analytics.js', 'worker/analytics-schema.sql',
+  for (const p of ['app/js/core/ui.js', 'app/css/core.css', 'app/sw.js', 'worker/index.js', 'worker/sync.js', 'worker/analytics.js', 'worker/body.js', 'worker/analytics-schema.sql',
     'scripts/check-core.mjs', 'scripts/build-precache.mjs', 'scripts/core/lib.mjs', 'scripts/core/report.sh', 'scripts/core/vendor.py', 'tests/core/helpers/fake-d1.js']) assert.ok(isCore(p), p);
   for (const p of ['worker/pack.js', 'app/js/text/pack.js', 'app/js/app.js', 'app/css/app.css', 'scripts/build-text.mjs', 'tests/journal.test.js', 'wrangler.jsonc']) assert.ok(!isCore(p), p);
 });
