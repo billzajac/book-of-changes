@@ -24,8 +24,16 @@ generated block of `sw.js`, so cache names start with it. Core tests in
 
 ## What the core gives you
 
-- `core/ui.js`: `h()` (text only through `textContent`), `fill()` (skips null), toasts, the update banner, `keepAboveKeyboard()`.
-- `core/router.js`: `startRouter(routes)` and `registerServiceWorker()`.
+- `core/ui.js`: `h()` (text only through `textContent`), `fill()` (skips null), toasts, the update banner, `keepAboveKeyboard()`,
+  `scrollSoon(find)`. A view that scrolls to a part of its page calls `scrollSoon()` after its last await: its
+  timer runs after the router puts the page in and scrolls to the top, and any reader input first (touch,
+  wheel, key) cancels it for good.
+- `core/router.js`: `startRouter(routes)` and `registerServiceWorker()`. On a first visit the worker takes
+  control only after its install. When the visit used search (`searchUsed()` in `core/search.js`), the page
+  then fetches every search file (`searchFiles()`: model and index; `lazyToWarm()`) once more through the
+  worker, which caches them; a download still under way counts. A later `controllerchange` (an update's
+  Refresh) reloads only the tab that tapped Refresh (`onControllerChange()`). Other tabs show "A new version
+  is ready. Reload when you are done." (`offerReload()` in `core/ui.js`); with text in a box, Reload asks first.
 - `core/sheet.js`: the bottom sheet with a back stack, breadcrumbs, browser-history steps, pull-down and swipe-back. Pass a `key`; opening a key that is already open does not nest (the sheet blinks and says so), and a key deeper in the trail jumps back to it.
 - `core/markup.js` + `core/notes.js`: `[[visible text|noteId]]` marks, tappable Han characters with occurrence glosses, note and character sheets. Configure with `configureNotes({ kindLabel, getLexicon, charLinks, charHead })`; `charHead(c, entry)` returns a node for the character sheet, right under the big character (this app: the pronunciation buttons), or null.
 - `core/journal.js`: `makeJournal({ app, isUnit })`: entries, draws, tombstones, a merge that every device agrees on, export and import, `putBack()` (the Undo of `remove()`, stamped after the tombstone), and the parts sync uses (`syncCore`, `sameCore`, `snapshot`, `wipeLocal`).
@@ -58,7 +66,11 @@ generated block of `sw.js`, so cache names start with it. Core tests in
   (409 `account-changed`): tabs share one sign-in. A delete also names the `rev` of the server copy that
   the browser's storage holds: the Worker deletes, in one batch, only while the copy still has that rev
   (else 409 `changed`), and it refuses a body that is empty, not JSON, or has no numeric `rev` (400) or is
-  over the cap (413). A login gets a session only when a moving passkey counter goes up.
+  over the cap (413). A login gets a session only when a moving passkey counter goes up; a counter-0 login
+  only while the stored counter is still 0 (one atomic UPDATE). Only `POST /api/auth/logout` and a delete
+  that worked clear the cookie: a late 401 must not end a newer session. Only `GET /api/session` (the
+  check at start) slides the session and sends a new cookie; a sync or delete answer sets no cookie, so a
+  late one cannot bring back a cookie that a logout ended.
   The pack supplies: `text/identity.js` (`PACK`, `isUnit`, `sanitizeDraw`, `journalStore`, with no DOM, so
   the Worker can import it); `SYNC` in `worker/pack.js` (`rpName`, `accountLabel`, and `cookie`, which must
   start with `__Host-`); a D1 database bound as `SYNC_DB` (schema `worker/sync-schema.sql`); the vars
@@ -76,23 +88,75 @@ generated block of `sw.js`, so cache names start with it. Core tests in
   sign-in to another account asks first. `signOut({ clearLocal, account })` signs out of the account the
   page showed; a late answer never signs out an account that another tab signed in to since. With
   `clearLocal` it removes the journal only when the server holds all that this browser holds and the empty
-  journal could be saved, then marks the wipe so other tabs hear of it. Both run one at a time across tabs
-  under a Web Lock (`locks`, the pack passes `navigator.locks`); ordinary saves are not under it.
+  journal could be saved, then marks the wipe so other tabs hear of it. Before the wipe it writes the
+  `WIPING` marker (`<app>.sync.wiping`, `<ts>.<id>`): one string, written once and read back exactly
+  (storage full: it stops). It waits 300 ms, writes the marker again (a new time), and syncs and checks
+  again. After the wait and right before it saves the empty journal, the marker must still be its own and
+  fresh (under 10 s old); if not, it stops ("The removal took too long"). The marker goes on every path.
+  Every journal, draft, and kept-copy write in every tab goes through one gate, `syncer.guardWrite(write)`:
+  the pack's saves (`makeSave()`), draft writers (`gateDrafts()`), `adopt()`, `pull()`, and the save before
+  a DELETE. Only the wipe steps of the removing tab do not. Under a fresh marker (any tab's, also this
+  tab's own) the write waits in a queue, `onDefer()` tells the reader once, and the queue tries again every
+  500 ms. When the marker is gone, the queued writes run in order on the journal as it is then. A queued
+  write keeps its account and the `WIPED` value of its time (`syncer.stamp()`). An editor (a journal box,
+  a cast, an Undo) takes `syncer.stamp()` when it opens and passes it, `state.change(mutate, stamp)`; that
+  stamp is checked at once too. One check, `refuses()`: another account is signed in now, and the journal
+  was removed meanwhile or the stamp has an account. Then the write is not made: it resolves false, the text
+  stays on screen, and `onRefused()` tells the reader. A stamp from signed out is still saved after a sign-in
+  without a removal (that journal stayed on this device). Every other write is made. While the queue holds a write,
+  `onPending(true)`: the pack adds a `beforeunload` handler, so the browser asks before the tab closes.
+  A sync answer is not queued: under another tab's fresh marker `once()` drops it.
+  Each tab keeps the `WIPED` value it handled and the account its journal was loaded for. Before a write,
+  and before `once()` builds its body, `revive()` reloads the journal when either changed, and runs
+  the wipe news (`onWipedElsewhere`) for a wipe: memory from before a wipe, or from another account, never
+  goes up. Every load from storage goes through `syncer.reloadJournal()`, which also notes the account; the
+  pack calls it on the journal's `storage` event. On `pageshow` from the back-forward cache the pack calls
+  only `syncer.revive()`: memory may hold an entry that storage refused, kept for Export. `adopt()` and
+  `check()` count storage too, not only memory, when they decide whether the browser holds a journal.
+  Remove and delete run one at a time
+  across tabs under a Web Lock (`locks`, the pack passes `navigator.locks`); the lock cannot be lost while
+  the tab lives. A browser without Web Locks cannot remove or delete ("This browser cannot do this safely");
+  a sync and a plain sign-out still work. While a logout is out, `<app>.sync.logging-out` holds its marker,
+  and no other tab sends a logout; while a DELETE is out, `<app>.sync.deleting` holds its time. A sign-in or sign-up never waits
+  before the passkey prompt (a wait can use up the reader's tap on a phone): `syncer.beforePrompt()` only
+  starts this tab's pending logout. Right before `/verify`, `syncer.beforeSignIn()` waits for that logout,
+  for another tab's logout (no second request meanwhile), sends a logout that is still pending, and waits
+  while a DELETE runs (all of it within 30 s: one timer races every wait). A late answer from another tab
+  can still sign this tab out (a cookie race): the reader signs in again, and no journal text is lost.
+  `syncer.busy()` is true while a sign-out or a delete runs in this tab (`idle()` resolves after).
+  `makeSave({ journal, state, gate, storage, onFail, onSaved })` gives the pack's `change(mutate)`, which
+  goes through the gate and resolves true when saved. A `mutate` that returns false or null changed
+  nothing: no save, and `change` resolves false (the page shows no success). A failed save (storage full)
+  keeps the change in memory, for Export.
   `makeSetJournal({ journal, state, storage, onFail })` is the `setJournal` for a page that keeps its journal
   in `state.journal`. `makeSyncUi({ syncer, journal, drawWords })` gives
   `syncCard()` (offered after a draw until the reader turns sync on or says "Not now"),
   `syncSection(render, { more })` (status, Sign out, and a "More" box for the page's own controls; an open
   confirm closes when the account changes, also in another tab, and a sign-in change calls `render()` for
-  the whole page; the Remove confirm names a kept journal with its counts, in `drawWords`), and
-  `onSyncNews(root, render)`.
-  `keptJournal()` restores the journal that "Use only this account's journal" kept aside. The pack
-  supplies, in `app.js`: `makeSyncer({ app, journal, fetch, storage, getJournal, setJournal, snapshot,
-  wipe, locks, onChange })`, where `setJournal` returns false when it could not save and `onChange` dispatches
-  `SYNC_EVENT`; a rebuild of the page (fire `hashchange`) after a wipe, through `onChange` (`wiped`) here
-  and `syncer.onWipedElsewhere(fn)` for the other tabs. Before the rebuild, `discardDrafts()`
-  (`core/drafts.js`) stops every open draft editor without a save; each editor writes its draft through a
-  `draftWriter()`. Only the tab that ran the wipe removes storage (`wipe`); the rebuild never does. `syncer.syncNow()`
-  after each good save (in `persist()`); and `syncer.check()` at start, with `visibilitychange` (keepalive
+  the whole page; the Remove confirm names a kept journal with its counts, in `drawWords`; "Sync now", like
+  the openers, is disabled while a sign-out or a delete runs, also in a section built again meanwhile, and
+  while its own request runs), and
+  `onSyncNews(root, render, { journalKey })` (with `journalKey`, a save in another tab re-renders too; never
+  over typed text, an open confirm, or a passkey ceremony, whose box is `aria-busy`; a re-render held back by
+  a ceremony runs when it ends, also when the reader cancels; its listeners go at the next `hashchange`).
+  A sign-in shows the error that `adopt()` threw.
+  `keptJournal()` restores the journal that "Use only this account's journal" kept aside. It acts only on
+  the copy the reader saw: when its save runs and the stored text differs, it stops with "The kept journal
+  changed in another tab. Look again." It removes the copy only while it is still that text. `restore()`
+  resolves `{ ok, message }`. The pack supplies, in `app.js`: `makeSyncer({ app, journal, fetch, storage,
+  getJournal, setJournal, reload, snapshot, wipe, locks, onChange, onDefer, onRefused, onPending })` (and
+  `gateDrafts((w) => syncer.guardWrite(w), () => syncer.generation())`), where `setJournal` returns false when it could not save and
+  `onChange` dispatches `SYNC_EVENT`. After a wipe (`onChange` with `wiped` here, `syncer.onWipedElsewhere(fn)`
+  for the other tabs), `afterWipeDrafts()` (`core/drafts.js`) keeps every editor with text and stops the
+  others; with no text on screen, the pack builds the page again (fire `hashchange`). With text, it does not,
+  and says "Your unsaved text is still here; Save keeps it." Each editor writes its draft through a
+  `draftWriter({ load, save, text })`. The last writer wins, with two rules: a writer from before the
+  latest wipe writes nothing until the reader types again; `saved(text)` clears the draft only while it
+  still holds that text. `save` returns false when storage refused it; the writer then tries the same text
+  again at its next write. A save never rebuilds a page while another text box there holds typed text:
+  it updates only the saved item. Only the tab
+  that ran the wipe removes storage (`wipe`); the rebuild never does. `syncer.syncNow()`
+  after each good save (`onSaved` of `makeSave()`); and `syncer.check()` at start, with `visibilitychange` (keepalive
   when hidden) and `online` triggers. In its views: `syncCard()` after a draw, `syncSection()` and a
   restore box (in its own words) on the Journal page, and `onSyncNews()` on every page that lists the
   journal.
@@ -152,9 +216,11 @@ generated block of `sw.js`, so cache names start with it. Core tests in
   of the largest unit) and its times in `data/listen.json`. `runListen(argv, cfg)` records (`--estimate`
   prints the cost at list price and calls no API; `--list N` shows the forced readings; `--drop N` removes a
   recording). It checks the whole command line before it reads, writes, or sends anything (an unknown
-  argument or a mix of modes exits 2), holds `.listen.lock` beside the app folder while it records or
-  drops (one run at a time; a lock under 5 s old counts as held, a stale one is taken over safely, and a run
-  removes only its own lock), and writes no take that the check below would refuse. `listenCheckMain(argv, cfg)` checks each recording against its text and readings (in
+  argument or a mix of modes exits 2), holds the folder `.listen.lock.d` beside the app folder while it
+  records or drops (one run at a time: mkdir is atomic; the folder holds an `owner` file with the pid, the
+  start time, and a token; a run that finds the folder stops, prints the owner, and says to remove the
+  folder by hand when no run is active; nothing takes a lock over; a run removes only its own lock), and
+  writes no take that the check below would refuse. `listenCheckMain(argv, cfg)` checks each recording against its text and readings (in
   `npm run check`; with `--all`, every unit needs one). `readingsMain(argv, cfg)` lists the places that need
   a reading decision, with the gloss of each place, and seeds a readings file from another text's file.
   The pack supplies `scripts/listen-config.mjs`: `units`, `who(n)` (the unit's name in messages),

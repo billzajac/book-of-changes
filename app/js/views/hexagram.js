@@ -1,5 +1,5 @@
 // One hexagram: the figure and its images, judgment, Great Image, six lines, Listen, translators, lenses, questions, journal.
-import { h, fill, fmtDate, keepAboveKeyboard, toast } from '../core/ui.js';
+import { h, fill, fmtDate, keepAboveKeyboard, toast, scrollSoon } from '../core/ui.js';
 import { rich, hanify } from '../core/notes.js';
 import { openSheet } from '../core/sheet.js';
 import { track } from '../core/track.js';
@@ -11,7 +11,7 @@ import { bitsOf, trigramsOf, TRIGRAMS, opposite, inverse, nuclear, parseLabel, P
 import { figure, hexFigure, picto } from '../text/figure.js';
 import { journalStore } from '../text/pack.js';
 import { LENS, expectedChars, expectedWords } from '../text/sections.js';
-import { state } from '../app.js';
+import { state, syncer } from '../app.js';
 
 export async function hexagramView(n, drawId, line = null) {
   if (!(n >= 1 && n <= 64)) return h('p', { text: 'There are 64 hexagrams.' });
@@ -99,9 +99,8 @@ export async function hexagramView(n, drawId, line = null) {
   const jbox = journalBox(n, draw);
   if (r?.questions?.length) root.append(questionSection(r.questions, jbox));
   root.append(jbox.el);
-  // A search result for a line (#/h/N?l=P). The timer starts after the last await above, so it runs after
-  // the router has put the page in the document and scrolled to the top.
-  if (line) setTimeout(() => { if (root.isConnected) root.querySelector(`#line-${line}`)?.scrollIntoView({ block: 'start' }); }, 0);
+  // A search result for a line (#/h/N?l=P), after the last await above (scrollSoon).
+  if (line) scrollSoon(() => (root.isConnected ? root.querySelector(`#line-${line}`) : null));
   return root;
 }
 
@@ -214,8 +213,8 @@ function questionSection(qs, jbox) {
       h('button', { class: 'btn quiet small', type: 'button', text: 'Write about this', onclick: () => jbox.answer(q) }))));
 }
 
-// The draft writer of the journal box on screen. Leaving the page ends it; "Remove it from this browser"
-// ends it without a save (discardDrafts in app.js), so an input that arrives late writes nothing back.
+// The draft writer of the journal box on screen. Leaving the page releases it (a write still waiting runs
+// first). After "Remove it from this browser", a box with typed text keeps it (afterWipeDrafts in app.js).
 let current = null;
 addEventListener('hashchange', () => { current?.release(); current = null; });
 
@@ -223,20 +222,31 @@ function journalBox(n, draw) {
   const ta = keepAboveKeyboard(h('textarea', { id: `journal-${n}`, rows: 5, placeholder: 'What arises?', 'aria-label': 'Journal entry' }));
   ta.value = journalStore.loadDraft(n);
   let q = null;
+  const stamp = syncer.stamp(); // the box belongs to the account it opened under: a save under another is refused
   const qLine = h('p', { class: 'muted small', hidden: true });
   current?.release();
-  const writer = draftWriter(() => journalStore.saveDraft(n, ta.value));
+  const writer = draftWriter({ load: () => journalStore.loadDraft(n), save: (v) => journalStore.saveDraft(n, v), text: () => ta.value });
   current = writer;
   ta.addEventListener('input', () => writer.schedule());
   const list = h('ul', { class: 'entries' });
   const drawList = () => fill(list, state.journal.entries.filter((e) => e.unit === n).reverse().map((e) => h('li', {},
     h('p', { class: 'muted small', text: `${fmtDate(e.createdAt)}${e.q ? ` · ${e.q.claim}` : ''}` }), h('p', { class: 'entry-text', text: e.text }))));
   drawList();
-  const save = () => {
-    const text = ta.value.trim();
-    if (!text) return;
-    journalStore.addEntry(state.journal, { unit: n, text, drawId: draw?.id, q });
-    if (state.persist()) { ta.value = ''; journalStore.saveDraft(n, ''); q = null; qLine.hidden = true; drawList(); toast('Saved to your journal.'); track('journal-save', n); }
+  let saving = false;
+  const save = async () => {
+    const raw = ta.value;
+    const text = raw.trim();
+    if (!text || saving) return;
+    // The save may wait while another tab removes the journal: the text stays in the box meanwhile, and a
+    // second tap adds nothing. Not saved (storage full): it stays in memory, for Export, and in the box.
+    saving = true;
+    const question = q;
+    let ok = false;
+    try { ok = await state.change((j) => { journalStore.addEntry(j, { unit: n, text, drawId: draw?.id, q: question }); }, stamp); } finally { saving = false; }
+    if (!ok) return;
+    if (ta.value === raw) { ta.value = ''; q = null; qLine.hidden = true; } // the reader may have typed more meanwhile
+    writer.saved(raw);
+    drawList(); toast('Saved to your journal.'); track('journal-save', n);
   };
   const el = h('section', { class: 'journal-box' }, h('h2', { text: 'Journal' }), qLine, ta,
     h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', text: 'Save', onclick: save }), h('a', { class: 'muted small', href: '#/journal', text: 'All entries' })), list);

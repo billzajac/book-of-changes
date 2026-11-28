@@ -216,6 +216,14 @@ async function forgetCached(paths) {
   } catch { /* no CacheStorage here (or blocked): the fetch with cache 'reload' still asks the server */ }
 }
 
+/** The search files that load on first use (never precached): the index pair, then the model pair. */
+export const searchFiles = ({ model = MODEL, modelDir = 'model/', indexDir = 'data/search/' } = {}) =>
+  [`${indexDir}index.json`, `${indexDir}vecs.bin`, `${modelDir}${model}.json`, `${modelDir}${model}.bin`];
+
+let used = false;
+/** True once this page started to load a search file (the router warms them for the offline copy). */
+export const searchUsed = () => used;
+
 /**
  * The browser side: fetch the index (index.json + vecs.bin) and the model (.json + .bin) from this site.
  * Each loads once; a failed load is forgotten, so the next call tries again (for example, back online).
@@ -227,12 +235,14 @@ export function makeSearchData({ model = MODEL, modelDir = 'model/', indexDir = 
     if (!r.ok) throw new Error(`${path}: ${r.status}`);
     return r[as]();
   });
-  const files = [`${indexDir}index.json`, `${indexDir}vecs.bin`];
+  const [ixJson, ixBin, modelJson, modelBin] = searchFiles({ model, modelDir, indexDir });
+  const files = [ixJson, ixBin];
   const loadPair = (init) => Promise.all([get(files[0], 'json', init), get(files[1], 'arrayBuffer', init)]).then(([ix, buf]) => loadIndex(ix, buf));
   let indexP = null;
   let modelP = null;
   return {
     fetchIndex() {
+      used = true;
       indexP ||= loadPair()
         .catch(async (e) => {
           if (e?.code !== 'index-mismatch') throw e;
@@ -243,7 +253,8 @@ export function makeSearchData({ model = MODEL, modelDir = 'model/', indexDir = 
       return indexP;
     },
     fetchModel() {
-      modelP ||= Promise.all([get(`${modelDir}${model}.json`, 'json'), get(`${modelDir}${model}.bin`, 'arrayBuffer')])
+      used = true;
+      modelP ||= Promise.all([get(modelJson, 'json'), get(modelBin, 'arrayBuffer')])
         .then(([meta, buf]) => loadModel(meta, buf))
         .catch((e) => { modelP = null; throw e; });
       return modelP;

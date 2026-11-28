@@ -44,7 +44,8 @@ export async function journalView() {
       j.draws.length ? h('div', { class: 'casts' }, h('h2', { text: 'Casts' }), h('ul', {}, [...j.draws].reverse().map((d) => castItem(d, text, render)))) : null);
   };
   render();
-  syncUi.onSyncNews(root, render, { onlyWhenChanged: true }); // a status-only sync must not close an open confirm box
+  // A status-only sync must not close an open confirm box. A save in another tab re-renders the page.
+  syncUi.onSyncNews(root, render, { onlyWhenChanged: true, journalKey: journalStore.KEY });
   return root;
 }
 
@@ -54,22 +55,28 @@ function restoreBox(render) {
   if (!kept) return null;
   const what = [kept.entries ? plural(kept.entries, 'entry', 'entries') : null, kept.draws ? plural(kept.draws, 'cast', 'casts') : null].filter(Boolean).join(', ');
   return h('p', { class: 'sync-warn' }, `This browser kept the journal it held before you chose “Use only this account’s journal” (${what}). `,
-    h('button', { class: 'btn quiet', type: 'button', text: 'Restore it (merge)', onclick: () => {
-      if (kept.restore()) toast('Restored and merged.');
+    h('button', { class: 'btn quiet', type: 'button', text: 'Restore it (merge)', onclick: async () => {
+      const r = await kept.restore();
+      if (r.message) { toast(r.message, { warn: true }); render(); return; } // the kept copy changed: show it as it is now
+      if (!r.ok) return;
+      toast('Restored and merged.');
       render();
     } }));
 }
 
-function removeEntry(id, render) {
+// Each action below changes the page only when its save worked (state.change resolves true); otherwise the
+// page stays as it was, and the save's own message says why. A save may wait while another tab removes the
+// journal.
+async function removeEntry(id, render) {
   const entry = state.journal.entries.find((e) => e.id === id);
   if (!entry) return;
   const copy = { ...entry };
-  journalStore.remove(state.journal, id);
-  state.persist(); render();
+  const stamp = syncer.stamp(); // Undo puts the copy back only under the account it came from
+  if (!(await state.change((j) => { journalStore.remove(j, id); }))) return;
+  render();
   // Undo: put the entry back stamped after its tombstone, so it also wins on a device whose clock is behind.
-  toast('Entry removed.', { action: 'Undo', onAction: () => {
-    journalStore.putBack(state.journal, copy);
-    state.persist(); render();
+  toast('Entry removed.', { action: 'Undo', onAction: async () => {
+    if (await state.change((j) => { journalStore.putBack(j, copy); }, stamp)) render();
   }, ms: 6000 });
 }
 
@@ -86,9 +93,8 @@ function castItem(d, text, render) {
     const keep = h('button', { class: 'btn quiet small', type: 'button', text: 'Keep', onclick: () => { view(); li.querySelector('.link-btn')?.focus(); } });
     fill(li, h('div', { class: 'confirm', role: 'alertdialog', 'aria-label': 'Remove a cast' },
       h('span', { text: 'Remove this cast from the history?' }),
-      h('button', { class: 'btn primary small', type: 'button', text: 'Remove', onclick: () => {
-        journalStore.remove(state.journal, d.id);
-        state.persist(); render();
+      h('button', { class: 'btn primary small', type: 'button', text: 'Remove', onclick: async () => {
+        if (await state.change((j) => { journalStore.remove(j, d.id); })) render();
       } }),
       keep));
     keep.focus();
@@ -103,17 +109,17 @@ async function importFile(file, render) {
   try {
     const r = journalStore.validate(JSON.parse(await f.text()));
     if (!r.ok) { toast(r.reason, { warn: true }); return; }
-    state.journal = journalStore.merge(state.journal, r.journal);
-    state.persist(); render();
+    if (!(await state.change((j) => journalStore.merge(j, r.journal)))) return;
+    render();
     toast('Imported and merged.');
     track('journal-import');
   } catch { toast('That file could not be read as a journal.', { warn: true }); } finally { file.value = ''; }
 }
 
 function exportIt() {
-  state.journal.lastExportAt = new Date().toISOString();
-  state.persist();
-  const url = URL.createObjectURL(new Blob([journalStore.toExport(state.journal)], { type: 'application/json' }));
+  const at = new Date().toISOString();
+  state.change((j) => { j.lastExportAt = at; }); // may wait for a removal in another tab; the file goes now
+  const url = URL.createObjectURL(new Blob([journalStore.toExport({ ...state.journal, lastExportAt: at })], { type: 'application/json' }));
   const a = h('a', { href: url, download: journalStore.exportFilename() });
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);

@@ -5,9 +5,11 @@ import { available, signIn, signUp, SYNC_EVENT } from './sync.js';
 import { track } from './track.js';
 
 const PRIVACY = 'Sync is optional. When it is on, your journal is stored on our server so your other devices can get it. It is not end-to-end encrypted. “Delete synced copy” removes it; database backups expire within 30 days.';
-// The reader is in the middle of something: typed text or an open confirm box. (A file input holds nothing typed.)
-const BUSY = 'textarea, input:not([type="file"]), .confirm';
+// The reader is in the middle of something: typed text, an open confirm box, or a passkey ceremony (a box
+// marked aria-busy). (A file input holds nothing typed.)
+const BUSY = 'textarea, input:not([type="file"]), .confirm, [aria-busy="true"]';
 
+const KEPT_CHANGED = 'The kept journal changed in another tab. Look again.';
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 function ago(ms) {
@@ -42,6 +44,7 @@ function switchPrompt(box) {
  */
 export function makeSyncUi({ syncer, journal = null, drawWords = ['draw', 'draws'], storage = globalThis.localStorage }) {
   const { DISMISSED, LAST } = syncer.keys;
+  const held = new Set(); // re-renders that a passkey ceremony held back (onSyncNews): they run when it ends
   const dismissed = () => { try { return storage.getItem(DISMISSED) === '1'; } catch { return false; } };
   const syncedHereBefore = () => { try { return !!storage.getItem(LAST); } catch { return false; } };
 
@@ -58,10 +61,18 @@ export function makeSyncUi({ syncer, journal = null, drawWords = ['draw', 'draws
     const onSwitch = () => switchPrompt(box);
     const busy = (on) => { for (const b of row.querySelectorAll('button')) b.disabled = on; };
     const done = () => { toast('Sync is on.'); after(); };
+    // While the ceremony runs, the box is aria-busy: no sync news or save in another tab re-renders the page
+    // under it (onSyncNews), and this section is not built again (syncSection). A re-render held back
+    // meanwhile runs when it ends. An error (adopt() may throw) comes back as the message.
     const attempt = async (fn) => {
       busy(true);
+      box.setAttribute('aria-busy', 'true');
       msg.textContent = '';
-      try { return await fn(); } catch (e) { msg.textContent = e?.message || String(e); return { ok: false }; } finally { busy(false); }
+      try { return await fn(); } catch (e) { return { ok: false, message: e?.message || String(e) }; } finally {
+        busy(false);
+        box.removeAttribute('aria-busy');
+        for (const f of [...held]) { held.delete(f); f(); }
+      }
     };
     const signInBtn = (primary) => h('button', { class: primary ? 'btn primary' : 'btn', type: 'button', text: 'Sign in with passkey', onclick: async () => {
       const r = await attempt(() => signIn(syncer, { onSwitch }));
@@ -114,13 +125,13 @@ export function makeSyncUi({ syncer, journal = null, drawWords = ['draw', 'draws
     const shown = r?.account ?? null; // the account this section shows: its confirm boxes act on it only
     // Only while on the page: built off the page, the new section would take `more` out of the live one.
     const refresh = () => { if (box.isConnected) box.replaceWith(syncSection(render, { more, moreOpen: !!box.querySelector('details.more')?.open })); };
-    const stop = () => { removeEventListener(SYNC_EVENT, onNews); removeEventListener('storage', onStorage); };
+    const stop = () => { removeEventListener(SYNC_EVENT, onNews); removeEventListener('storage', onStorage); removeEventListener('hashchange', stop); };
     const onNews = () => {
       if (!box.isConnected) { stop(); return; }
       const changed = (syncer.record()?.account ?? null) !== shown;
-      // An open confirm waits for the reader, unless the account changed (here or in another tab): then its
-      // words and its action are about an account this browser has left.
-      if (box.querySelector('.confirm') && !changed) return;
+      // An open confirm or a passkey ceremony waits for the reader, unless the account changed (here or in
+      // another tab): then its words and its action are about an account this browser has left.
+      if ((box.querySelector('.confirm') || box.getAttribute('aria-busy') === 'true') && !changed) return;
       stop();
       // A sign-in or sign-out changes more than this section (the page's Export button and note, say):
       // build the whole page again. A render that does not rebuild this section leaves it to refresh().
@@ -130,6 +141,7 @@ export function makeSyncUi({ syncer, journal = null, drawWords = ['draw', 'draws
     const onStorage = (e) => { if (e.key === syncer.keys.REC) onNews(); }; // another tab signed in or out
     addEventListener(SYNC_EVENT, onNews);
     addEventListener('storage', onStorage);
+    addEventListener('hashchange', stop); // the page leaves
 
     if (!r) {
       if (!available()) {
@@ -149,21 +161,22 @@ export function makeSyncUi({ syncer, journal = null, drawWords = ['draw', 'draws
     const status = r.error === 'too-large'
       ? h('p', { class: 'sync-warn', text: 'The journal is too large to sync. Export keeps a full copy.' })
       : h('p', { class: 'muted small', text: `Sync is on · ${r.label} · ${r.at ? `synced ${ago(r.at)}` : 'not synced yet'}` });
-    // While a sign-out or a delete runs, its confirm buttons and the openers stay disabled: a second tap must
-    // not start another, and no new confirm opens.
-    let busy = false;
+    // While a sign-out or a delete runs, its confirm buttons, the openers, and "Sync now" stay disabled: a
+    // second tap must not start another, and no new confirm opens. The syncer holds that state (busy()), so a
+    // section built again meanwhile starts disabled too.
+    const busy = () => !!syncer.busy?.();
     const openers = [];
-    const running = (on) => {
-      busy = on;
-      for (const b of [...area.querySelectorAll('button'), ...openers]) b.disabled = on;
-    };
+    const running = (on) => { for (const b of [...area.querySelectorAll('button'), ...openers]) b.disabled = on; };
     // The reader may have left the page while the request ran: then render() would build a page that is not
     // shown, with window listeners that nothing removes.
     const renderIfShown = () => { if (box.isConnected) render(); };
+    // A message in this section, or a toast when the section was built again meanwhile.
+    const warn = (text) => { if (box.isConnected) fill(area, h('p', { class: 'sync-warn', text })); else toast(text, { warn: true }); };
     const out = async (clearLocal) => {
-      if (busy) return;
+      if (busy()) return;
+      const run = syncer.signOut({ clearLocal, account: shown });
       running(true);
-      try { await syncer.signOut({ clearLocal, account: shown }); } catch (e) { running(false); fill(area, h('p', { class: 'sync-warn', text: e.message })); return; }
+      try { await run; } catch (e) { running(false); warn(e.message); return; }
       track('sync-off');
       toast(clearLocal ? 'Signed out. The journal is on the server, not in this browser.' : 'Signed out. The journal stays in this browser.');
       renderIfShown();
@@ -171,7 +184,7 @@ export function makeSyncUi({ syncer, journal = null, drawWords = ['draw', 'draws
     // A confirm box in `area`: focus goes to its first button (to Cancel with `focusCancel`, for one that cannot
     // be undone), and Cancel gives it back to the button that opened it.
     const ask = (opener, label, text, buttons, after = [], { focusCancel = false } = {}) => {
-      if (busy) return;
+      if (busy()) return;
       const cancel = h('button', { class: 'btn quiet', type: 'button', text: 'Cancel', onclick: () => { fill(area); opener.focus(); } });
       fill(area, h('div', { class: 'confirm', role: 'alertdialog', 'aria-label': label }, h('span', { text }), ...buttons, ...after, cancel));
       (focusCancel ? cancel : buttons[0]).focus();
@@ -193,41 +206,62 @@ export function makeSyncUi({ syncer, journal = null, drawWords = ['draw', 'draws
     const deleteBtn = h('button', { class: 'btn quiet', type: 'button', text: 'Delete synced copy', onclick: () => ask(deleteBtn, 'Delete synced copy',
       'Delete the synced copy from the server? This browser keeps its journal. Your other devices stop syncing.', [
         h('button', { class: 'btn danger', type: 'button', text: 'Delete synced copy', onclick: async () => {
-          if (busy) return;
+          if (busy()) return;
+          const run = syncer.deleteAccount({ account: shown });
           running(true);
           try {
-            await syncer.deleteAccount({ account: shown });
+            await run;
             track('sync-delete');
             toast(`Deleted. You can also remove the passkey “${r.label}” from your passwords app.`, { ms: 8000 });
             renderIfShown();
           } catch (e) { toast(e.message, { warn: true }); running(false); renderIfShown(); }
         } }),
       ], [], { focusCancel: true }) });
-    openers.push(signOutBtn, deleteBtn);
+    // "Sync now" waits too: a sync in the middle of a sign-out or a delete would change what it checks. It
+    // stays disabled while its own request runs.
+    const syncNowBtn = h('button', { class: 'btn', type: 'button', text: 'Sync now', onclick: async () => {
+      if (busy() || syncNowBtn.disabled) return;
+      syncNowBtn.disabled = true;
+      try { await syncer.syncNow(); } finally { syncNowBtn.disabled = false; }
+      refresh();
+    } });
+    openers.push(signOutBtn, deleteBtn, syncNowBtn);
+    if (busy()) { running(true); syncer.idle().then(refresh); } // built while this tab's sign-out or delete runs
     return fill(box,
       h('h2', { text: 'Sync' }),
       status,
       h('div', { class: 'row' }, signOutBtn),
       area,
       moreBox(
-        h('button', { class: 'btn', type: 'button', text: 'Sync now', onclick: async () => { await syncer.syncNow(); refresh(); } }),
+        syncNowBtn,
         ...more,
         deleteBtn));
   }
 
   /**
    * Re-render on sync news while `root` is on screen. Never while the reader is in
-   * the middle of something (typed text or a confirm box): the save or cancel that
-   * ends it re-renders anyway, from the merged journal.
+   * the middle of something (typed text, a confirm box, a passkey ceremony): the save or cancel that
+   * ends it re-renders anyway, from the merged journal. With `journalKey` (the pack's journal storage key),
+   * a save in another tab re-renders too, by the same rule. The page's own storage listener (in app.js)
+   * reloads the journal first: it was added before any page. A re-render held back by a passkey ceremony
+   * runs when the ceremony ends, also when the reader cancels it.
    */
-  function onSyncNews(root, render, { onlyWhenChanged = false } = {}) {
-    const handler = (e) => {
-      if (!root.isConnected) { removeEventListener(SYNC_EVENT, handler); return; }
-      if (onlyWhenChanged && !e.detail?.changed && !e.detail?.signedOut) return;
+  function onSyncNews(root, render, { onlyWhenChanged = false, journalKey = null } = {}) {
+    const stop = () => { held.delete(maybe); removeEventListener(SYNC_EVENT, handler); removeEventListener('storage', onStorage); removeEventListener('hashchange', stop); };
+    const maybe = () => {
+      if (!root.isConnected) { stop(); return; }
+      if (root.querySelector('[aria-busy="true"]')) { held.add(maybe); return; }
       if (root.querySelector(BUSY)) return;
       render();
     };
+    const handler = (e) => {
+      if (onlyWhenChanged && !e.detail?.changed && !e.detail?.signedOut) { if (!root.isConnected) stop(); return; }
+      maybe();
+    };
+    const onStorage = (e) => { if (journalKey && e.key === journalKey) maybe(); };
     addEventListener(SYNC_EVENT, handler);
+    if (journalKey) addEventListener('storage', onStorage);
+    addEventListener('hashchange', stop); // the page leaves (or is built again): its listeners go now
   }
 
   return { syncCard, syncSection, onSyncNews };
@@ -235,23 +269,35 @@ export function makeSyncUi({ syncer, journal = null, drawWords = ['draw', 'draws
 
 /**
  * The journal that "Use only this account's journal" kept aside on this device, or null (also when it is empty).
- * restore() merges it into the current journal and saves (state.persist()); only then is the copy removed.
- * @param {{ journal: object, state: { journal: object, persist(): boolean }, storage?: Storage }} o
- * @returns {{ entries: number, draws: number, restore(): boolean } | null}
+ * restore() merges it into the current journal and saves (state.change), then removes the copy. It acts only
+ * on the copy the reader saw (its text when this was built): the save may wait for a removal in some tab, so it
+ * reads the copy again when it runs, and stops when the text differs (a removal deleted it, or another tab
+ * kept a newer one). It removes the copy only while it is still that text. Resolves { ok, message }.
+ * @param {{ journal: object, state: { journal: object, change(mutate: (j: object) => object | false | void): Promise<boolean> }, storage?: Storage }} o
+ * @returns {{ entries: number, draws: number, restore(): Promise<{ ok: boolean, message?: string }> } | null}
  */
 export function keptJournal({ journal, state, storage = globalThis.localStorage }) {
-  let snap;
-  try { snap = journal.validate(JSON.parse(storage.getItem(journal.SNAPSHOT_KEY) || 'null')); } catch { return null; }
-  if (!snap.ok) return null;
-  if (!snap.journal.entries.length && !snap.journal.draws.length) return null; // an empty journal: nothing to restore
+  const text = () => { try { return storage.getItem(journal.SNAPSHOT_KEY); } catch { return null; } };
+  const seen = text();
+  let snap = null;
+  try {
+    const v = journal.validate(JSON.parse(seen || 'null'));
+    if (v.ok && (v.journal.entries.length || v.journal.draws.length)) snap = v.journal; // empty: nothing to restore
+  } catch { /* not a journal */ }
+  if (!snap) return null;
   return {
-    entries: snap.journal.entries.length,
-    draws: snap.journal.draws.length,
-    restore() {
-      state.journal = journal.merge(state.journal, snap.journal);
-      if (!state.persist()) return false;
-      try { storage.removeItem(journal.SNAPSHOT_KEY); } catch { /* the copy stays; restoring it again changes nothing */ }
-      return true;
+    entries: snap.entries.length,
+    draws: snap.draws.length,
+    async restore() {
+      let changed = false;
+      const ok = await state.change((j) => {
+        if (text() !== seen) { changed = true; return false; }
+        return journal.merge(j, snap);
+      });
+      if (changed) return { ok: false, message: KEPT_CHANGED };
+      if (!ok) return { ok: false };
+      try { if (text() === seen) storage.removeItem(journal.SNAPSHOT_KEY); } catch { /* the copy stays; restoring it again changes nothing */ }
+      return { ok: true };
     },
   };
 }

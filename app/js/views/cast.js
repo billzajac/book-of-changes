@@ -8,7 +8,7 @@ import { figure, castFigure, hexFigure, picto } from '../text/figure.js';
 import { getText, getIndex } from '../text/data.js';
 import { journalStore } from '../text/pack.js';
 import { track } from '../core/track.js';
-import { state, syncUi } from '../app.js';
+import { state, syncer, syncUi } from '../app.js';
 
 const METHOD_KEY = 'changes.method';
 const VALUE_WORD = { 6: 'old open (six): moving', 7: 'young firm (seven)', 8: 'young open (eight)', 9: 'old firm (nine): moving' };
@@ -91,6 +91,7 @@ const VB_W = 360, VB_H = 190;
 
 async function run(root, method, text) {
   const myRun = ++activeRun;
+  const stamp = syncer.stamp(); // the cast belongs to the account it began under (guardWrite)
   const cast = castHexagram(method);
   let skip = reducedMotion();
   const wait = (ms) => (skip ? Promise.resolve() : new Promise((r) => setTimeout(r, ms)));
@@ -122,8 +123,10 @@ async function run(root, method, text) {
   if (!alive()) return;
 
   const r = readCast(values);
-  const d = journalStore.recordDraw(state.journal, { unit: r.primary, values, method, relating: r.relating, moving: r.moving });
-  state.persist();
+  // The cast is made now (its id goes into the page's links); its save may wait while another tab removes the
+  // journal, and then it lands on the journal as it is.
+  const d = journalStore.recordDraw({ draws: [] }, { unit: r.primary, values, method, relating: r.relating, moving: r.moving });
+  state.change((j) => { j.draws.push(d); }, stamp);
   track('cast', `${method} ${r.primary}`);
   skipBtn.remove();
   await reveal(stage, field, build, status, r, values, text, d, wait);

@@ -1,11 +1,11 @@
 // The sync client (core/sync.js) with a fake server and storage, and the kept-journal restore (core/sync-ui.js).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { makeSyncer, syncKeys, makeSetJournal } from '../../app/js/core/sync.js';
+import { makeSyncer, syncKeys, makeSetJournal, makeSave, signIn, signUp } from '../../app/js/core/sync.js';
 import { keptJournal } from '../../app/js/core/sync-ui.js';
 import { J } from './helpers/journal.js';
 
-const { REC, LAST, PENDING_LOGOUT, WIPED } = syncKeys('test');
+const { REC, LAST, PENDING_LOGOUT, WIPED, WIPING, DELETING, LOGGING_OUT } = syncKeys('test');
 
 function memStorage() {
   const m = new Map();
@@ -15,8 +15,15 @@ function memStorage() {
 const T = (s) => `2026-11-25T10:00:${String(s).padStart(2, '0')}.000Z`;
 const reply = (status, body) => ({ ok: status >= 200 && status < 300, status, json: async () => body });
 
+function fakeLocks() {
+  let tail = Promise.resolve();
+  return { request(name, fn) { const run = tail.then(() => fn()); tail = run.catch(() => {}); return run; } };
+}
+
+const settle = () => new Promise((r) => setImmediate(r));
+
 /** A fake server that merges like the real one; `hold` lets a test hold a response. */
-function harness({ signedIn = true } = {}) {
+function harness({ signedIn = true, sleep = async () => {}, now = () => 1000, locks = fakeLocks(), ...more } = {}) {
   const storage = memStorage();
   if (signedIn) { // as adopt() leaves a signed-in browser
     storage.setItem(REC, JSON.stringify({ account: 'u1', label: 'L', at: null }));
@@ -47,10 +54,13 @@ function harness({ signedIn = true } = {}) {
     throw new Error(`unexpected ${path}`);
   };
   const snaps = [];
+  let defers = 0;
   const s = makeSyncer({
     app: 'test', journal: J,
-    fetch: (...a) => h.fetch(...a), storage, now: () => 1000,
+    fetch: (...a) => h.fetch(...a), storage, now, sleep, locks,
     getJournal: () => journal,
+    reload: () => { journal = J.load(storage); },
+    onDefer: () => { defers++; },
     // As app.js does: a merge result goes into memory even when storage is full; a replace that cannot be
     // saved changes nothing.
     setJournal: (j, { replace = false } = {}) => {
@@ -61,10 +71,12 @@ function harness({ signedIn = true } = {}) {
       return true;
     },
     snapshot: (j) => { snaps.push(j); return true; }, onChange: (e) => events.push(e),
+    ...more,
   });
   const h = {
     s, storage, sent, events, snaps, fetch, deletes,
     get rev() { return rev; },
+    get defers() { return defers; },
     get journal() { return journal; }, set journal(j) { journal = j; },
     get server() { return server; }, set server(j) { server = j; },
     hold(p) { hold = p; },
@@ -74,7 +86,10 @@ function harness({ signedIn = true } = {}) {
 }
 
 test('sync keys are kept under the app prefix', () => {
-  assert.deepEqual(syncKeys('test'), { REC: 'test.sync', LAST: 'test.sync.last', DISMISSED: 'test.sync.dismissed', PENDING_LOGOUT: 'test.sync.logout', WIPED: 'test.sync.wiped' });
+  assert.deepEqual(syncKeys('test'), {
+    REC: 'test.sync', LAST: 'test.sync.last', DISMISSED: 'test.sync.dismissed', PENDING_LOGOUT: 'test.sync.logout', WIPED: 'test.sync.wiped',
+    WIPING: 'test.sync.wiping', DELETING: 'test.sync.deleting', LOGGING_OUT: 'test.sync.logging-out',
+  });
   assert.deepEqual(harness().s.keys, syncKeys('test'));
 });
 
@@ -236,7 +251,7 @@ test('signOut syncs first, can clear local; deleteAccount keeps local', async ()
   const h = harness();
   J.addEntry(h.journal, { unit: 1, text: 'a' }, T(1));
   await h.s.signOut({ clearLocal: true });
-  assert.equal(h.sent.length, 1);
+  assert.equal(h.sent.length, 2, 'a sync, then one more under the wiping marker');
   assert.equal(h.journal.entries.length, 0);
   assert.equal(h.storage.getItem(REC), null);
 
@@ -273,7 +288,7 @@ test('remove-from-browser refuses when the server did not confirm', async () => 
 test('remove-from-browser wipes snapshot and drafts after a confirmed sync', async () => {
   const h = harness();
   let wiped = false;
-  const s = makeSyncer({ app: 'test', journal: J, fetch: (...a) => h.fetch(...a), storage: h.storage, getJournal: () => h.journal, setJournal: (j) => { h.journal = j; }, wipe: () => { wiped = true; } });
+  const s = makeSyncer({ locks: fakeLocks(), app: 'test', journal: J, fetch: (...a) => h.fetch(...a), storage: h.storage, getJournal: () => h.journal, setJournal: (j) => { h.journal = j; }, wipe: () => { wiped = true; } });
   J.addEntry(h.journal, { unit: 1, text: 'a' }, T(1));
   await s.signOut({ clearLocal: true });
   assert.equal(wiped, true);
@@ -335,7 +350,13 @@ test('an answer that arrives after sign-out is dropped', async () => {
 async function replacedBrowser() {
   const storage = memStorage();
   storage.setItem(LAST, 'someone-else');
-  const state = { journal: J.empty(), persist: () => J.save(state.journal, storage).ok };
+  const state = { journal: J.empty() };
+  state.change = async (mutate) => { // as makeSave: false or null changed nothing
+    const next = mutate(state.journal);
+    if (next === false || next === null) return false;
+    if (next) state.journal = next;
+    return J.save(state.journal, storage).ok;
+  };
   J.addEntry(state.journal, { unit: 1, text: 'their journal' }, T(1));
   J.recordDraw(state.journal, { unit: 2 }, T(2));
   const s = makeSyncer({
@@ -353,7 +374,7 @@ test('after a replace, restore merges the kept journal back and removes the copy
   assert.deepEqual([state.journal.entries.length, state.journal.draws.length], [0, 0]);
   const kept = keptJournal({ journal: J, state, storage });
   assert.deepEqual([kept.entries, kept.draws], [1, 1]);
-  assert.equal(kept.restore(), true);
+  assert.deepEqual(await kept.restore(), { ok: true });
   assert.deepEqual(state.journal.entries.map((e) => e.text), ['their journal']);
   assert.equal(state.journal.draws.length, 1);
   assert.equal(J.load(storage).entries[0].text, 'their journal');
@@ -361,10 +382,19 @@ test('after a replace, restore merges the kept journal back and removes the copy
   assert.equal(keptJournal({ journal: J, state, storage }), null);
 });
 
+test('restore reads the kept copy when its save runs: after a wipe removed it, nothing comes back', async () => {
+  const { storage, state } = await replacedBrowser();
+  const kept = keptJournal({ journal: J, state, storage });
+  const change = state.change;
+  state.change = (mutate) => { storage.removeItem('test.journal.snapshot'); return change(mutate); }; // the wipe ran while the save waited
+  assert.equal((await kept.restore()).ok, false);
+  assert.deepEqual(state.journal.entries, [], 'the removed copy did not come back');
+});
+
 test('restore keeps the copy when the save fails; nothing kept means no restore', async () => {
   const { storage, state } = await replacedBrowser();
-  state.persist = () => false;
-  assert.equal(keptJournal({ journal: J, state, storage }).restore(), false);
+  state.change = async () => false;
+  assert.deepEqual(await keptJournal({ journal: J, state, storage }).restore(), { ok: false });
   assert.ok(storage.getItem('test.journal.snapshot'));
   assert.equal(keptJournal({ journal: J, state, storage: memStorage() }), null);
   const broken = memStorage();
@@ -398,7 +428,7 @@ test('delete stops when this browser cannot save what the final sync brought dow
   J.addEntry(other, { unit: 2, text: 'only on the server' }, T(2));
   h.server = other;
   const paths = [];
-  const s = makeSyncer({
+  const s = makeSyncer({ locks: fakeLocks(),
     app: 'test', journal: J, storage: h.storage, now: () => 1000,
     fetch: async (p, i) => { paths.push(p); return h.fetch(p, i); },
     getJournal: () => h.journal, setJournal: () => false, // storage full
@@ -516,6 +546,7 @@ test('onWipedElsewhere runs when another tab marks a wipe, and for nothing else'
   tab.dispatchEvent(storageEvent('test.journal.v1', '{}'));
   tab.dispatchEvent(storageEvent(REC, null));
   assert.equal(runs, 0);
+  h.storage.setItem(WIPED, '1000.x'); // the storage event comes after the value is stored
   tab.dispatchEvent(storageEvent(WIPED, '1000.x'));
   assert.equal(runs, 1);
 });
@@ -525,12 +556,14 @@ test('"Remove it from this browser" removes nothing when another tab saved what 
   J.addEntry(h.journal, { unit: 1, text: 'synced' }, T(1));
   J.save(h.journal, h.storage);
   let wiped = false;
+  let saved = false;
   const inner = h.fetch;
-  const s = makeSyncer({
-    app: 'test', journal: J, storage: h.storage, now: () => 1000,
+  const s = makeSyncer({ locks: fakeLocks(),
+    app: 'test', journal: J, storage: h.storage, now: () => 1000, sleep: async () => {},
     fetch: async (p, i) => {
       const res = await inner(p, i);
-      if (p === '/api/journal/sync') { // the server answered; then another tab saves a new entry
+      if (p === '/api/journal/sync' && !saved) { // the server answered; then another tab saves a new entry
+        saved = true;
         const there = J.load(h.storage);
         J.addEntry(there, { unit: 2, text: 'saved in another tab' }, T(3));
         J.save(there, h.storage);
@@ -611,11 +644,6 @@ test('delete sends the rev of the confirmed answer; 409 changed says something n
 // ---- F3, F4: one account operation at a time across tabs; each is pinned to the account the page showed ----
 
 /** A stand-in for navigator.locks: one holder at a time, in order. */
-function fakeLocks() {
-  let tail = Promise.resolve();
-  return { request(name, fn) { const run = tail.then(() => fn()); tail = run.catch(() => {}); return run; } };
-}
-
 test('a delete in one tab and remove-from-browser in another never both run: one copy stays', async () => {
   const h = harness();
   J.addEntry(h.journal, { unit: 1, text: 'the only words' }, T(1));
@@ -642,7 +670,7 @@ test('a delete in one tab and remove-from-browser in another never both run: one
   assert.deepEqual(J.load(h.storage).entries.map((e) => e.text), ['the only words'], 'this browser keeps the journal');
 });
 
-test('the lock wraps signOut and deleteAccount under the app\'s name; without locks they still run', async () => {
+test('the lock wraps signOut and deleteAccount under the app\'s name', async () => {
   const names = [];
   const h = harness();
   const locks = { request: (name, fn) => { names.push(name); return fn(); } };
@@ -706,7 +734,7 @@ test('remove-from-browser changes nothing when this browser cannot save the empt
   await h.s.syncNow();
   h.setSaves(false); // the empty journal cannot be saved
   let wiped = false;
-  const s = makeSyncer({
+  const s = makeSyncer({ locks: fakeLocks(),
     app: 'test', journal: J, fetch: (...a) => h.fetch(...a), storage: h.storage, now: () => 1000,
     getJournal: () => h.journal, setJournal: (j, o) => (o?.replace ? false : (h.journal = j, true)), wipe: () => { wiped = true; },
   });
@@ -817,4 +845,772 @@ test('remove-from-browser says a journal too large to sync is too large, not "Co
     /^Error: The journal is too large to sync, so it stays in this browser\. Export keeps a full copy\.$/);
   assert.equal(h.journal.entries.length, 1);
   assert.ok(h.storage.getItem(REC));
+});
+
+// ---- R1: the wiping marker. While a FRESH marker exists, no other writer saves. ----
+
+test('wiping() is true only while a fresh marker exists (under 10 s old)', () => {
+  let t = 50000;
+  const storage = memStorage();
+  const s = makeSyncer({ app: 'test', journal: J, fetch: async () => reply(500, {}), storage, now: () => t, getJournal: () => J.empty(), setJournal: () => true });
+  assert.equal(s.wiping(), false);
+  storage.setItem(WIPING, `${t}.abc`);
+  assert.equal(s.wiping(), true, 'fresh');
+  t += 9999;
+  assert.equal(s.wiping(), true, 'still fresh');
+  t += 2;
+  assert.equal(s.wiping(), false, 'stale: a crashed tab does not block forever');
+  storage.setItem(WIPING, 'junk');
+  assert.equal(s.wiping(), false);
+});
+
+test('a sync answer during another tab\'s fresh marker is not merged or saved', async () => {
+  const h = harness();
+  const other = J.empty();
+  J.addEntry(other, { unit: 2, text: 'on the server' }, T(2));
+  h.server = other;
+  h.storage.setItem(WIPING, '1000.other');
+  assert.equal(await h.s.syncNow(), false);
+  assert.deepEqual(h.journal.entries, [], 'nothing merged');
+  assert.equal(J.load(h.storage).entries.length, 0, 'nothing saved');
+  h.storage.removeItem(WIPING);
+  assert.equal(await h.s.syncNow(), true);
+  assert.equal(h.journal.entries.length, 1);
+});
+
+test('remove-from-browser writes the marker, waits, syncs again, then removes the marker', async () => {
+  const seen = [];
+  const h = harness({ sleep: async (ms) => { seen.push([ms, h.storage.getItem(WIPING)]); } });
+  J.addEntry(h.journal, { unit: 1, text: 'a' }, T(1));
+  J.save(h.journal, h.storage);
+  const paths = [];
+  const inner = h.fetch;
+  h.fetch = async (p, i) => { paths.push([p, !!h.storage.getItem(WIPING)]); return inner(p, i); };
+  await h.s.signOut({ clearLocal: true, account: 'u1' });
+  const wait = seen.find(([ms]) => ms === 300);
+  assert.ok(wait, 'a 300 ms wait');
+  assert.match(wait[1], /^1000\.\w+$/, 'the marker is there during the wait');
+  assert.deepEqual(paths, [['/api/journal/sync', false], ['/api/journal/sync', true], ['/api/auth/logout', false]],
+    'one sync before the marker, one under it; the marker is gone before the logout');
+  assert.equal(h.storage.getItem(WIPING), null);
+  assert.equal(J.load(h.storage).entries.length, 0, 'wiped');
+});
+
+test('a save that another tab made before the marker is caught by the second sync and check; the marker goes', async () => {
+  const h = harness({
+    sleep: async (ms) => {
+      if (ms !== 300) return;
+      // Another tab's save passed its check before the marker and lands now.
+      const there = J.load(h.storage);
+      J.addEntry(there, { unit: 9, text: 'just saved in tab 2' }, T(9));
+      J.save(there, h.storage);
+    },
+  });
+  J.addEntry(h.journal, { unit: 1, text: 'a' }, T(1));
+  J.save(h.journal, h.storage);
+  await assert.rejects(h.s.signOut({ clearLocal: true, account: 'u1' }), /Something new was saved in another tab/);
+  assert.equal(h.storage.getItem(WIPING), null, 'the marker is removed on failure');
+  assert.deepEqual(J.load(h.storage).entries.map((e) => e.text).sort(), ['a', 'just saved in tab 2']);
+  assert.equal(JSON.parse(h.storage.getItem(REC)).account, 'u1', 'still signed in');
+});
+
+test('the marker is removed when the second sync fails', async () => {
+  const h = harness({ sleep: async (ms) => { if (ms === 300) h.fetch = async () => { throw new Error('offline'); }; } });
+  J.addEntry(h.journal, { unit: 1, text: 'a' }, T(1));
+  J.save(h.journal, h.storage);
+  await assert.rejects(h.s.signOut({ clearLocal: true, account: 'u1' }), /Could not reach the server/);
+  assert.equal(h.storage.getItem(WIPING), null);
+  assert.equal(J.load(h.storage).entries.length, 1);
+});
+
+// ---- B2: the answer arrived but this browser could not save it ----
+
+test('remove-from-browser says "could not save" (not "could not reach") when the answer came but the save failed', async () => {
+  const h = harness();
+  const other = J.empty();
+  J.addEntry(other, { unit: 2, text: 'from another device' }, T(2));
+  h.server = other;
+  J.addEntry(h.journal, { unit: 1, text: 'a' }, T(1));
+  J.save(h.journal, h.storage);
+  h.setSaves(false);
+  await assert.rejects(h.s.signOut({ clearLocal: true, account: 'u1' }),
+    /^Error: This browser could not save the synced copy, so the journal stays in this browser\. Free some storage, or Export first\.$/);
+  assert.equal(h.storage.getItem(WIPING), null);
+});
+
+// ---- R3: a late logout or DELETE answer must not end a newer session ----
+
+test('deleteAccount holds the deleting marker while the DELETE is out, and removes it after (also on failure)', async () => {
+  const h = harness();
+  const seen = [];
+  const inner = h.fetch;
+  h.fetch = async (p, i) => { if (p === '/api/account') seen.push(h.storage.getItem(DELETING)); return inner(p, i); };
+  await h.s.deleteAccount({ account: 'u1' });
+  assert.deepEqual(seen, ['1000']);
+  assert.equal(h.storage.getItem(DELETING), null);
+  const g = harness();
+  const inner2 = g.fetch;
+  g.fetch = async (p, i) => { if (p === '/api/account') throw new Error('offline'); return inner2(p, i); };
+  await assert.rejects(g.s.deleteAccount({ account: 'u1' }));
+  assert.equal(g.storage.getItem(DELETING), null);
+});
+
+test('beforeSignIn finishes a pending logout, and waits while a fresh deleting marker exists', async () => {
+  let t = 1000;
+  const sleeps = [];
+  const storage = memStorage();
+  const paths = [];
+  const fetch = async (p) => { paths.push(p); return reply(200, { ok: true }); };
+  const s = makeSyncer({
+    app: 'test', journal: J, fetch, storage, now: () => t, getJournal: () => J.empty(), setJournal: () => true,
+    sleep: (ms) => (ms === 30000 ? new Promise(() => {}) : (async () => { sleeps.push(ms); t += ms; if (sleeps.length === 3) storage.removeItem(DELETING); })()),
+  });
+  storage.setItem(PENDING_LOGOUT, '1');
+  storage.setItem(DELETING, String(t));
+  await s.beforeSignIn();
+  assert.deepEqual(paths, ['/api/auth/logout'], 'the pending logout ran first');
+  assert.equal(storage.getItem(PENDING_LOGOUT), null);
+  assert.deepEqual(sleeps, [200, 200, 200], 'polled until the delete ended');
+  // A deleting marker that never goes: wait at most 30 s.
+  sleeps.length = 0;
+  storage.setItem(DELETING, String(t));
+  const s2 = makeSyncer({ app: 'test', journal: J, fetch, storage, now: () => t, getJournal: () => J.empty(), setJournal: () => true, sleep: (ms) => (ms === 30000 ? new Promise(() => {}) : (async () => { sleeps.push(ms); t += ms; })()) });
+  await s2.beforeSignIn();
+  assert.equal(sleeps.length, 150, '30 s of 200 ms polls');
+  // A stale marker (a crashed tab): no wait.
+  sleeps.length = 0;
+  storage.setItem(DELETING, String(t - 30001));
+  await s2.beforeSignIn();
+  assert.equal(sleeps.length, 0);
+});
+
+// ---- V2 / S3: a tab with old memory reloads first ----
+
+test('a sync after WIPED changed without a storage event reloads first, then merges into the emptied journal; this tab\'s own wipe counts as handled', async () => {
+  const h = harness();
+  let runs = 0;
+  h.s.onWipedElsewhere(() => { runs++; }, new EventTarget());
+  J.addEntry(h.journal, { unit: 1, text: 'removed in another tab' }, T(1)); // old memory: storage holds nothing
+  const other = J.empty();
+  J.addEntry(other, { unit: 2, text: 'on the server' }, T(2));
+  h.server = other;
+  h.storage.setItem(WIPED, '3000.y'); // before the request
+  assert.equal(await h.s.syncNow(), true);
+  assert.deepEqual(h.sent[0].journal.entries, [], 'the old memory did not go up');
+  assert.deepEqual(h.journal.entries.map((e) => e.text), ['on the server']);
+  assert.equal(runs, 1);
+  await h.s.signOut({ clearLocal: true, account: 'u1' });
+  await h.s.guardWrite(() => {});
+  assert.equal(runs, 1, 'own wipe: handled');
+});
+
+test('a marker that cannot be written (storage full) stops the removal before anything changes', async () => {
+  const h = harness();
+  J.addEntry(h.journal, { unit: 1, text: 'a' }, T(1));
+  J.save(h.journal, h.storage);
+  const set = h.storage.setItem;
+  h.storage.setItem = (k, v) => { if (k === WIPING) throw new Error('QuotaExceededError'); return set(k, v); };
+  await assert.rejects(h.s.signOut({ clearLocal: true, account: 'u1' }),
+    /^Error: This browser could not prepare the removal, so nothing changed\.$/);
+  assert.equal(J.load(h.storage).entries.length, 1);
+  assert.equal(JSON.parse(h.storage.getItem(REC)).account, 'u1');
+});
+
+test('the marker is written again (new time, same id) before the second sync', async () => {
+  let t = 1000;
+  const marks = [];
+  const h = harness({ now: () => t, sleep: async (ms) => { if (ms === 300) t += 300; } });
+  const inner = h.fetch;
+  h.fetch = async (p, i) => { if (p === '/api/journal/sync') { marks.push(h.storage.getItem(WIPING)); t += 5000; } return inner(p, i); };
+  J.addEntry(h.journal, { unit: 1, text: 'a' }, T(1));
+  J.save(h.journal, h.storage);
+  await h.s.signOut({ clearLocal: true, account: 'u1' });
+  assert.equal(marks[0], null, 'no marker during the first sync');
+  const [ts, id] = marks[1].split('.');
+  assert.equal(Number(ts), 1000 + 5000 + 300, 'written again after the wait: fresh for the second sync');
+  assert.ok(id);
+  assert.equal(J.load(h.storage).entries.length, 0);
+});
+
+test('a marker gone stale or taken by another tab at the destructive write stops the removal ("Try again")', async () => {
+  for (const what of ['stale', 'taken']) {
+    let t = 1000;
+    let n = 0;
+    const h = harness({ now: () => t });
+    const inner = h.fetch;
+    h.fetch = async (p, i) => {
+      if (p === '/api/journal/sync' && ++n === 2) {
+        if (what === 'stale') t += 10001; // a slow second sync
+        else h.storage.setItem(WIPING, `${t}.othertab`);
+      }
+      return inner(p, i);
+    };
+    J.addEntry(h.journal, { unit: 1, text: 'a' }, T(1));
+    J.save(h.journal, h.storage);
+    await assert.rejects(h.s.signOut({ clearLocal: true, account: 'u1' }), /Try again\.$/, what);
+    assert.equal(J.load(h.storage).entries.length, 1, `${what}: nothing removed`);
+    if (what === 'taken') assert.equal(h.storage.getItem(WIPING), `${t}.othertab`, 'the other tab\'s marker stays');
+    else assert.equal(h.storage.getItem(WIPING), null);
+  }
+});
+
+// ---- V5: cookie ordering ----
+
+test('logout holds the logging-out marker while its request is out, and removes it after (also offline)', async () => {
+  for (const offline of [false, true]) {
+    const h = harness();
+    const seen = [];
+    h.fetch = async (p) => { if (p === '/api/auth/logout') { seen.push(h.storage.getItem(LOGGING_OUT)); if (offline) throw new Error('offline'); } return reply(200, { ok: true }); };
+    await h.s.signOut({ account: 'u1' });
+    assert.match(seen[0], /^1000\.\w+$/);
+    assert.equal(h.storage.getItem(LOGGING_OUT), null);
+  }
+});
+
+test('beforeSignIn waits while another tab\'s logging-out marker is fresh, and sends no second logout', async () => {
+  let t = 1000;
+  const storage = memStorage();
+  const paths = [];
+  let polls = 0;
+  const fetch = async (p) => { paths.push(p); return reply(200, { ok: true }); };
+  const s = makeSyncer({
+    app: 'test', journal: J, fetch, storage, now: () => t, getJournal: () => J.empty(), setJournal: () => true,
+    sleep: (ms) => (ms === 30000 ? new Promise(() => {}) : (async () => { assert.equal(ms, 200); t += ms; if (++polls === 4) { storage.removeItem(LOGGING_OUT); storage.removeItem(PENDING_LOGOUT); } })()),
+  });
+  storage.setItem(PENDING_LOGOUT, '1');
+  storage.setItem(LOGGING_OUT, `${t}.tab2`);
+  await s.beforeSignIn();
+  assert.equal(polls, 4, 'waited until the other tab\'s answer came');
+  assert.deepEqual(paths, [], 'the other tab\'s logout worked: no duplicate');
+  // Its logout failed (pending stays): send it now that no tab is sending one.
+  storage.setItem(PENDING_LOGOUT, '1');
+  storage.setItem(LOGGING_OUT, `${t}.tab2`);
+  polls = 0;
+  const s2 = makeSyncer({
+    app: 'test', journal: J, fetch, storage, now: () => t, getJournal: () => J.empty(), setJournal: () => true,
+    sleep: (ms) => (ms === 30000 ? new Promise(() => {}) : (async () => { t += ms; if (++polls === 2) storage.removeItem(LOGGING_OUT); })()),
+  });
+  await s2.beforeSignIn();
+  assert.deepEqual(paths, ['/api/auth/logout']);
+  // A marker that never goes: at most 30 s.
+  polls = 0;
+  storage.setItem(LOGGING_OUT, `${t}.stuck`);
+  const s3 = makeSyncer({ app: 'test', journal: J, fetch, storage, now: () => t, getJournal: () => J.empty(), setJournal: () => true, sleep: (ms) => (ms === 30000 ? new Promise(() => {}) : (async () => { polls++; t += ms; })()) });
+  await s3.beforeSignIn();
+  assert.equal(polls, 150);
+});
+
+test('beforePrompt never waits: it starts this tab\'s pending logout and returns at once', async () => {
+  const storage = memStorage();
+  let release;
+  const paths = [];
+  const fetch = async (p) => { paths.push(p); await new Promise((r) => { release = r; }); return reply(200, { ok: true }); };
+  const sleeps = [];
+  const s = makeSyncer({ app: 'test', journal: J, fetch, storage, getJournal: () => J.empty(), setJournal: () => true, sleep: (ms) => { sleeps.push(ms); return new Promise(() => {}); } });
+  storage.setItem(PENDING_LOGOUT, '1');
+  assert.equal(s.beforePrompt(), undefined, 'returns at once, not a promise to wait on');
+  assert.deepEqual(sleeps, [], 'no wait before the prompt');
+  assert.deepEqual(paths, ['/api/auth/logout']);
+  s.beforePrompt();
+  assert.equal(paths.length, 1, 'no duplicate while ours is out');
+  const after = s.beforeSignIn(); // before /verify: wait for our own logout
+  let done = false;
+  after.then(() => { done = true; });
+  await new Promise((r) => setImmediate(r));
+  assert.equal(done, false, 'waits for its answer');
+  release();
+  await after;
+  assert.equal(storage.getItem(PENDING_LOGOUT), null);
+  assert.equal(paths.length, 1);
+  // Another tab's logout is out: beforePrompt sends none.
+  storage.setItem(PENDING_LOGOUT, '1');
+  storage.setItem(LOGGING_OUT, `${Date.now()}.tab2`);
+  s.beforePrompt();
+  assert.equal(paths.length, 1);
+});
+
+// ---- V8: the syncer knows when it is busy ----
+
+test('busy() is true while a sign-out or a delete runs in this tab; idle() resolves after', async () => {
+  const h = harness();
+  assert.equal(h.s.busy(), false);
+  const p = h.s.signOut({ account: 'u1' });
+  assert.equal(h.s.busy(), true);
+  let idle = false;
+  h.s.idle().then(() => { idle = true; });
+  await p;
+  await new Promise((r) => setImmediate(r));
+  assert.equal(h.s.busy(), false);
+  assert.ok(idle);
+  const g = harness();
+  g.fetch = async () => { throw new Error('offline'); };
+  await assert.rejects(g.s.deleteAccount({ account: 'u1' }));
+  assert.equal(g.s.busy(), false, 'also after a failure');
+});
+
+// ---- V5b: no wait before the passkey prompt; the wait comes right before /verify ----
+
+test('signIn and signUp wait only after the passkey prompt, right before /verify', async () => {
+  const saved = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  const order = [];
+  const buf = new Uint8Array([1, 2]).buffer;
+  const cred = {
+    id: 'c', rawId: buf, type: 'public-key',
+    response: { clientDataJSON: buf, attestationObject: buf, authenticatorData: buf, signature: buf, userHandle: null },
+  };
+  Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { credentials: {
+    get: async () => { order.push('prompt'); return cred; },
+    create: async () => { order.push('prompt'); return cred; },
+  } } });
+  try {
+    const syncer = {
+      beforePrompt: () => { order.push('beforePrompt'); },
+      beforeSignIn: async () => { order.push('beforeSignIn'); },
+      adopt: async () => true,
+      api: async (method, path) => {
+        order.push(path.split('/').pop());
+        const options = { challenge: 'AQI', user: { id: 'AQI' } };
+        return { ok: true, json: async () => ({ options, challengeId: 'x', account: { id: 'u1', label: 'L' } }) };
+      },
+    };
+    for (const fn of [signIn, signUp]) {
+      order.length = 0;
+      assert.equal((await fn(syncer)).ok, true);
+      assert.deepEqual(order, ['beforePrompt', 'options', 'prompt', 'beforeSignIn', 'verify'], fn.name);
+    }
+  } finally {
+    if (saved) Object.defineProperty(globalThis, 'navigator', saved); else delete globalThis.navigator;
+  }
+});
+
+// ---- V6: a refused save undoes only its own change ----
+
+// ---- v3 S1: Web Locks only ----
+
+test('without Web Locks, "Remove it from this browser" and "Delete synced copy" refuse; sync and a plain sign-out still work', async () => {
+  const h = harness({ locks: null });
+  J.addEntry(h.journal, { unit: 1, text: 'a' }, T(1));
+  J.save(h.journal, h.storage);
+  const NO = /^Error: This browser cannot do this safely\. Export your journal, then clear this site's data in the browser settings\.$/;
+  await assert.rejects(h.s.signOut({ clearLocal: true, account: 'u1' }), NO);
+  await assert.rejects(h.s.deleteAccount({ account: 'u1' }), NO);
+  assert.deepEqual([h.deletes.length, h.sent.length, J.load(h.storage).entries.length], [0, 0, 1], 'nothing sent, nothing removed');
+  assert.equal(h.storage.getItem(WIPING), null);
+  assert.equal(await h.s.syncNow(), true);
+  await h.s.signOut({ account: 'u1' });
+  assert.equal(h.storage.getItem(REC), null);
+  assert.equal(J.load(h.storage).entries.length, 1);
+});
+
+// ---- v3 S2: the marker defers every other write; it does not refuse ----
+
+test('the marker is one string, written once and read back exactly (a clock that moves at each call still works)', async () => {
+  let t = 1000;
+  const h = harness({ now: () => t++ });
+  J.addEntry(h.journal, { unit: 1, text: 'a' }, T(1));
+  J.save(h.journal, h.storage);
+  await h.s.signOut({ clearLocal: true, account: 'u1' });
+  assert.equal(J.load(h.storage).entries.length, 0, 'removed');
+});
+
+test('a 300 ms wait that took over 10 s (a frozen tab) stops the removal: no second marker, no second sync', async () => {
+  let t = 1000;
+  const h = harness({ now: () => t, sleep: async (ms) => { if (ms === 300) t += 10001; } });
+  J.addEntry(h.journal, { unit: 1, text: 'a' }, T(1));
+  J.save(h.journal, h.storage);
+  await assert.rejects(h.s.signOut({ clearLocal: true, account: 'u1' }),
+    /^Error: The removal took too long, so the journal stays in this browser\. Try again\.$/);
+  assert.equal(h.sent.length, 1, 'only the first sync');
+  assert.equal(h.storage.getItem(WIPING), null);
+  assert.equal(J.load(h.storage).entries.length, 1);
+});
+
+test('guardWrite runs a write at once with no marker; under a fresh marker it queues the write, says so once, and runs the queue in order when the marker goes', async () => {
+  const sleeps = [];
+  const h = harness({ sleep: async (ms) => { sleeps.push(ms); if (sleeps.length === 3) h.storage.removeItem(WIPING); } });
+  const order = [];
+  assert.equal(await h.s.guardWrite(() => { order.push('now'); return 1; }), 1);
+  h.storage.setItem(WIPING, '1000.e4other'); // the time is the text before the first '.': fresh
+  const a = h.s.guardWrite(() => { order.push('a'); return 'A'; });
+  const b = h.s.guardWrite(() => { order.push('b'); return 'B'; });
+  assert.deepEqual(order, ['now'], 'nothing written under the marker');
+  assert.equal(h.defers, 1, 'told once');
+  assert.deepEqual(await Promise.all([a, b]), ['A', 'B']);
+  assert.deepEqual(order, ['now', 'a', 'b']);
+  assert.deepEqual(sleeps, [500, 500, 500], 'retried every 500 ms');
+  h.storage.setItem(WIPING, '-9000.old'); // stale: a crashed tab
+  assert.equal(await h.s.guardWrite(() => 'stale marker: at once'), 'stale marker: at once');
+  assert.equal(h.defers, 1);
+});
+
+test('guardWrite: WIPED changed since this tab handled it: the journal is reloaded and the wipe news runs, then the write goes on', async () => {
+  const h = harness();
+  let news = 0;
+  h.s.onWipedElsewhere(() => { news++; }, new EventTarget());
+  J.addEntry(h.journal, { unit: 1, text: 'removed in another tab' }, T(1)); // old memory
+  h.storage.setItem(WIPED, '2000.x'); // its storage event has not arrived yet
+  const seen = await h.s.guardWrite(() => h.journal.entries.length);
+  assert.equal(seen, 0, 'the write sees the reloaded (emptied) journal');
+  assert.equal(news, 1);
+  await h.s.guardWrite(() => {});
+  assert.equal(news, 1, 'once per wipe');
+});
+
+test('a save in another tab during the removal waits, then lands on the emptied journal: nothing typed is lost, nothing removed comes back', async () => {
+  let pending = null;
+  let tab2save = null;
+  const h = harness({
+    sleep: async (ms) => {
+      if (ms !== 300) return;
+      pending = tab2save.change((j) => { J.addEntry(j, { unit: 7, text: 'typed in tab 2' }, T(7)); }); // tab 2 saves under the marker
+    },
+  });
+  J.addEntry(h.journal, { unit: 1, text: 'synced, then removed' }, T(1));
+  J.save(h.journal, h.storage);
+  const state2 = { journal: J.load(h.storage) };
+  let news2 = 0;
+  const tab2 = makeSyncer({
+    app: 'test', journal: J, fetch: async () => { throw new Error('offline'); }, storage: h.storage, now: () => 1000, locks: fakeLocks(),
+    getJournal: () => state2.journal, setJournal: () => true, reload: () => { state2.journal = J.load(h.storage); },
+    sleep: () => settle(),
+  });
+  tab2.onWipedElsewhere(() => { news2++; }, new EventTarget());
+  tab2save = makeSave({ journal: J, state: state2, storage: h.storage, gate: (w) => tab2.guardWrite(w) });
+  await h.s.signOut({ clearLocal: true, account: 'u1' });
+  assert.ok(pending, 'tab 2 saved during the marker');
+  assert.equal(await pending, true);
+  assert.deepEqual(J.load(h.storage).entries.map((e) => e.text), ['typed in tab 2']);
+  assert.deepEqual(state2.journal.entries.map((e) => e.text), ['typed in tab 2']);
+  assert.equal(news2, 1, 'tab 2 heard of the wipe before its write ran');
+});
+
+test('the removing tab\'s own writes wait too; its own second sync still merges', async () => {
+  const order = [];
+  let own = null;
+  const h = harness({
+    sleep: (ms) => {
+      if (ms === 300) own = h.s.guardWrite(() => { order.push('own write'); });
+      return ms === 500 ? settle() : Promise.resolve();
+    },
+  });
+  const other = J.empty();
+  J.addEntry(other, { unit: 3, text: 'from another device' }, T(3));
+  h.server = other;
+  J.addEntry(h.journal, { unit: 1, text: 'a' }, T(1));
+  J.save(h.journal, h.storage);
+  const inner = h.fetch;
+  h.fetch = async (p, i) => { if (p === '/api/auth/logout') order.push('logout'); return inner(p, i); };
+  await h.s.signOut({ clearLocal: true, account: 'u1' });
+  await own;
+  assert.deepEqual(order, ['logout', 'own write'], 'the own write waited for the whole removal');
+});
+
+// ---- v3 S3: stale memory never goes up ----
+
+for (const how of ['WIPED changed', 'the account changed']) {
+  test(`a tab with old memory sends storage's journal, not its memory, when ${how}`, async () => {
+    const h = harness();
+    J.addEntry(h.journal, { unit: 1, text: 'private to u1' }, T(1)); // this tab's memory, loaded for u1
+    const there = J.empty();
+    J.addEntry(there, { unit: 2, text: 'what storage holds for u2' }, T(2));
+    J.save(there, h.storage);
+    if (how === 'WIPED changed') h.storage.setItem(WIPED, '5000.z');
+    h.storage.setItem(REC, JSON.stringify({ account: 'u2', label: 'L2', at: null })); // another tab signed in to u2
+    await h.s.syncNow();
+    assert.equal(h.sent[0].account, 'u2');
+    assert.deepEqual(h.sent[0].journal.entries.map((e) => e.text), ['what storage holds for u2']);
+  });
+}
+
+test('adopt during a removal waits for it, then signs in', async () => {
+  let polls = 0;
+  const h = harness({ signedIn: false, sleep: async (ms) => { if (ms === 500 && ++polls === 2) h.storage.removeItem(WIPING); } });
+  h.storage.setItem(WIPING, '1000.other');
+  const p = h.s.adopt({ id: 'u1', label: 'L' });
+  assert.equal(h.storage.getItem(REC), null, 'nothing written under the marker');
+  assert.equal(await p, true);
+  assert.equal(JSON.parse(h.storage.getItem(REC)).account, 'u1');
+  assert.equal(h.storage.getItem(LAST), 'u1');
+});
+
+test('"Use only this account\'s journal" keeps the journal as it is after the prompt (a save in another tab meanwhile is kept aside too)', async () => {
+  const h = harness({ signedIn: false });
+  h.storage.setItem(LAST, 'u0');
+  J.addEntry(h.journal, { unit: 1, text: 'old' }, T(1));
+  J.save(h.journal, h.storage);
+  await h.s.adopt({ id: 'u1', label: 'L' }, { onSwitch: async () => {
+    const there = J.load(h.storage);
+    J.addEntry(there, { unit: 2, text: 'saved in tab 2 during the prompt' }, T(2));
+    J.save(there, h.storage);
+    return 'replace';
+  } });
+  assert.deepEqual(h.snaps[0].entries.map((e) => e.text).sort(), ['old', 'saved in tab 2 during the prompt']);
+  assert.deepEqual(h.sent[0].journal.entries, [], 'nothing of u0 goes up to u1');
+});
+
+// ---- v3 S6: logout ordering ----
+
+test('check sends no logout while another tab\'s logout is out; the sign-out stays pending', async () => {
+  const h = harness({ signedIn: false });
+  h.storage.setItem(LAST, 'u0');
+  J.addEntry(h.journal, { unit: 1, text: 'u0 words' }, T(1));
+  h.storage.setItem(LOGGING_OUT, '1000.tab2');
+  const paths = [];
+  h.fetch = async (p) => { paths.push(p); return p === '/api/session' ? reply(200, { account: { id: 'u1', label: 'L' } }) : reply(200, { ok: true }); };
+  await h.s.check();
+  assert.deepEqual(paths, ['/api/session'], 'no second logout');
+  assert.equal(h.storage.getItem(PENDING_LOGOUT), '1');
+  assert.equal(h.storage.getItem(REC), null);
+});
+
+test('beforeSignIn ends within 30 s, also when this tab\'s own logout request never answers', async () => {
+  let fire;
+  const storage = memStorage();
+  const s = makeSyncer({
+    app: 'test', journal: J, fetch: () => new Promise(() => {}), storage, getJournal: () => J.empty(), setJournal: () => true,
+    sleep: (ms) => (ms === 30000 ? new Promise((r) => { fire = r; }) : Promise.resolve()),
+  });
+  storage.setItem(PENDING_LOGOUT, '1');
+  s.beforePrompt(); // our logout starts, and stalls
+  let done = false;
+  const p = s.beforeSignIn().then(() => { done = true; });
+  await settle();
+  assert.equal(done, false, 'waits for its answer');
+  fire(); // 30 s
+  await p;
+  assert.ok(done);
+});
+
+// ---- v3: makeSave goes through the gate ----
+
+test('makeSave: a change runs through the gate; a deferred change applies to the journal as it is when it runs; a failed save keeps it in memory', async () => {
+  const storage = memStorage();
+  const state = { journal: J.empty() };
+  let hold = false;
+  const queue = [];
+  const gate = (w) => (hold ? new Promise((r) => queue.push(() => r(w()))) : Promise.resolve(w()));
+  const said = [];
+  const { change } = makeSave({ journal: J, state, storage, gate, onFail: () => said.push('fail'), onSaved: () => said.push('saved') });
+  hold = true;
+  const p = change((j) => { J.addEntry(j, { unit: 2, text: 'typed during the removal' }, T(2)); });
+  assert.equal(state.journal.entries.length, 0, 'not applied yet');
+  state.journal = J.empty(); // the wipe news reloaded the journal meanwhile
+  hold = false;
+  queue.shift()();
+  assert.equal(await p, true);
+  assert.deepEqual(J.load(storage).entries.map((e) => e.text), ['typed during the removal']);
+  const set = storage.setItem;
+  storage.setItem = () => { throw new Error('QuotaExceededError'); };
+  assert.equal(await change((j) => { J.addEntry(j, { unit: 4, text: 'storage full' }, T(4)); }), false);
+  assert.ok(state.journal.entries.some((e) => e.text === 'storage full'), 'kept in memory, for Export');
+  storage.setItem = set;
+  assert.equal(await change(), true);
+  assert.equal(J.load(storage).entries.length, 2);
+  assert.deepEqual(said, ['saved', 'fail', 'saved']);
+});
+
+// ---- v4 ----
+
+test('A1: a journal loaded from storage (storage event) records its account; a later switch back reloads before the body', async () => {
+  const h = harness(); // loaded for u1
+  const forU2 = J.empty();
+  J.addEntry(forU2, { unit: 2, text: 'u2 only' }, T(2));
+  J.save(forU2, h.storage);
+  h.storage.setItem(REC, JSON.stringify({ account: 'u2', label: 'L2', at: null })); // another tab: u2, replace
+  h.s.reloadJournal(); // the journal storage event in this tab
+  assert.deepEqual(h.journal.entries.map((e) => e.text), ['u2 only']);
+  const forU1 = J.empty();
+  J.addEntry(forU1, { unit: 1, text: 'u1 only' }, T(1));
+  J.save(forU1, h.storage); // another tab: back to u1, replace (its storage event has not arrived here)
+  h.storage.setItem(REC, JSON.stringify({ account: 'u1', label: 'L', at: null }));
+  await h.s.syncNow();
+  assert.equal(h.sent[0].account, 'u1');
+  assert.deepEqual(h.sent[0].journal.entries.map((e) => e.text), ['u1 only'], 'never u2\'s journal as u1');
+});
+
+test('A2: adopt asks when storage holds another account\'s journal, also when this tab\'s memory is empty', async () => {
+  const h = harness({ signedIn: false });
+  h.storage.setItem(LAST, 'u0');
+  const there = J.empty();
+  J.addEntry(there, { unit: 1, text: 'saved in tab 2' }, T(1));
+  J.save(there, h.storage); // this tab's memory is still empty
+  let asked = 0;
+  await h.s.adopt({ id: 'u1', label: 'L' }, { onSwitch: async () => { asked++; return 'replace'; } });
+  assert.equal(asked, 1);
+  assert.deepEqual(h.snaps[0].entries.map((e) => e.text), ['saved in tab 2']);
+  assert.deepEqual(h.sent[0].journal.entries, []);
+});
+
+test('A2: check signs out (does not adopt) when storage holds another account\'s journal and memory is empty', async () => {
+  const h = harness({ signedIn: false });
+  h.storage.setItem(LAST, 'u0');
+  const there = J.empty();
+  J.addEntry(there, { unit: 1, text: 'u0 words' }, T(1));
+  J.save(there, h.storage);
+  h.fetch = async (p) => (p === '/api/session' ? reply(200, { account: { id: 'u1', label: 'L' } }) : reply(200, { ok: true }));
+  await h.s.check();
+  assert.equal(h.storage.getItem(REC), null);
+});
+
+test('A3: a queued write is not applied when WIPED changed and another account signed in meanwhile; the reader is told', async () => {
+  let refused = 0;
+  const h = harness({ sleep: async () => {
+    h.storage.removeItem(WIPING);
+    h.storage.setItem(WIPED, '9000.w'); // the removal ran
+    h.storage.setItem(REC, JSON.stringify({ account: 'u2', label: 'B', at: null })); // then u2 signed in here
+  }, onRefused: () => { refused++; } });
+  h.storage.setItem(WIPING, '1000.other');
+  let ran = false;
+  const r = await h.s.guardWrite(() => { ran = true; return true; });
+  assert.equal(ran, false, 'not applied: it would go to u2');
+  assert.equal(r, false);
+  assert.equal(refused, 1);
+});
+
+test('A3: a queued write is applied after a wipe when no other account signed in (signed out, or the same one)', async () => {
+  for (const after of [null, 'u1']) {
+    const h = harness({ sleep: async () => {
+      h.storage.removeItem(WIPING);
+      h.storage.setItem(WIPED, '9000.w');
+      if (after) h.storage.setItem(REC, JSON.stringify({ account: after, label: 'L', at: null }));
+      else h.storage.removeItem(REC);
+    } });
+    h.storage.setItem(WIPING, '1000.other');
+    assert.equal(await h.s.guardWrite(() => 'applied'), 'applied', String(after));
+  }
+});
+
+test('A4: onPending is true while a write waits in the queue, false when the queue drains', async () => {
+  const calls = [];
+  let h;
+  h = harness({ sleep: async () => { calls.push('sleep'); h.storage.removeItem(WIPING); }, onPending: (on) => calls.push(on) });
+  h.storage.setItem(WIPING, '1000.other');
+  const a = h.s.guardWrite(() => 'a');
+  const b = h.s.guardWrite(() => 'b');
+  assert.equal(calls[0], true);
+  assert.ok(!calls.includes(false), 'still waiting');
+  await Promise.all([a, b]);
+  assert.deepEqual(calls, [true, 'sleep', false]);
+});
+
+test('A6: makeSave: a change that returns false or null changed nothing: no save, resolves false', async () => {
+  const storage = memStorage();
+  const state = { journal: J.empty() };
+  const said = [];
+  const { change } = makeSave({ journal: J, state, storage, gate: (w) => Promise.resolve(w()), onSaved: () => said.push('saved') });
+  assert.equal(await change(() => false), false);
+  assert.equal(await change(() => null), false);
+  assert.deepEqual(said, []);
+  assert.equal(storage.getItem(J.KEY), null, 'nothing written');
+});
+
+test('A10: restore stops when the kept copy changed since the reader saw it; nothing merged, nothing deleted', async () => {
+  const { storage, state } = await replacedBrowser();
+  const kept = keptJournal({ journal: J, state, storage });
+  const other = J.empty();
+  J.addEntry(other, { unit: 9, text: 'kept by a newer replace in tab 2' }, T(9));
+  J.snapshot(other, storage);
+  const r = await kept.restore();
+  assert.equal(r.ok, false);
+  assert.equal(r.message, 'The kept journal changed in another tab. Look again.');
+  assert.deepEqual(state.journal.entries, []);
+  assert.ok(storage.getItem('test.journal.snapshot').includes('kept by a newer replace'), 'the newer copy stays');
+});
+
+test('A10: restore deletes the kept copy only while it is still the one it merged', async () => {
+  const { storage, state } = await replacedBrowser();
+  const kept = keptJournal({ journal: J, state, storage });
+  const change = state.change;
+  const other = J.empty();
+  J.addEntry(other, { unit: 9, text: 'newer copy' }, T(9));
+  state.change = async (mutate) => { const ok = await change(mutate); J.snapshot(other, storage); return ok; }; // tab 2: Replace, after the merge
+  const r = await kept.restore();
+  assert.equal(r.ok, true);
+  assert.deepEqual(state.journal.entries.map((e) => e.text), ['their journal']);
+  assert.ok(storage.getItem('test.journal.snapshot').includes('newer copy'), 'not deleted');
+});
+
+// ---- v5: an editor belongs to the account it opened under (syncer.stamp) ----
+
+/** A page on the harness: makeSave through the gate, with the stamp passed on (as app.js does). */
+function page(h) {
+  const state = { get journal() { return h.journal; }, set journal(j) { h.journal = j; } };
+  const synced = [];
+  const { change } = makeSave({ journal: J, state, storage: h.storage, gate: (w, stamp) => h.s.guardWrite(w, stamp), onSaved: () => synced.push(h.s.syncNow()) });
+  return { change, synced };
+}
+const signIn2 = (h) => { h.storage.setItem(REC, JSON.stringify({ account: 'u2', label: 'B', at: null })); h.storage.setItem(LAST, 'u2'); };
+const texts = (j) => j.entries.map((e) => e.text);
+
+test('v5: stamp() is the signed-in account and the WIPED value now', () => {
+  const h = harness();
+  h.storage.setItem(WIPED, '5.w');
+  assert.deepEqual(h.s.stamp(), { account: 'u1', gen: '5.w' });
+  assert.deepEqual(harness({ signedIn: false }).s.stamp(), { account: null, gen: null });
+});
+
+test('v5 (1): an editor stamped u1; another tab replace-adopts u2 (no wipe); Save is refused: nothing written, nothing synced', async () => {
+  let refused = 0;
+  const h = harness({ onRefused: () => { refused++; } });
+  const p = page(h);
+  const stamp = h.s.stamp();
+  J.save(J.empty(), h.storage); // the other tab: "Use only this account's journal" emptied it, then u2 is recorded
+  signIn2(h);
+  const ok = await p.change((j) => { J.addEntry(j, { unit: 1, text: 'u1 text' }, T(1)); }, stamp);
+  assert.equal(ok, false);
+  assert.equal(refused, 1);
+  assert.deepEqual(texts(J.load(h.storage)), []);
+  assert.deepEqual(texts(h.journal), []);
+  assert.deepEqual(p.synced, [], 'no sync after a refused save');
+  await h.s.syncNow();
+  assert.ok(!JSON.stringify(h.sent).includes('u1 text'), 'u1 text never goes to u2');
+});
+
+test('v5 (2): an editor stamped u1; a wipe, then u2 signs in; Save in the kept box is refused', async () => {
+  let refused = 0;
+  const h = harness({ onRefused: () => { refused++; } });
+  const p = page(h);
+  const stamp = h.s.stamp();
+  J.save(J.empty(), h.storage);
+  h.storage.setItem(WIPED, '9000.w');
+  signIn2(h);
+  assert.equal(await p.change((j) => { J.addEntry(j, { unit: 1, text: 'u1 text' }, T(1)); }, stamp), false);
+  assert.equal(refused, 1);
+  assert.deepEqual(texts(J.load(h.storage)), []);
+});
+
+test('v5 (3): an editor stamped u1; a wipe, nobody signed in; Save makes a new entry', async () => {
+  const h = harness();
+  const p = page(h);
+  const stamp = h.s.stamp();
+  J.save(J.empty(), h.storage);
+  h.storage.setItem(WIPED, '9000.w');
+  h.storage.removeItem(REC);
+  assert.equal(await p.change((j) => { J.addEntry(j, { unit: 1, text: 'mine' }, T(1)); }, stamp), true);
+  assert.deepEqual(texts(J.load(h.storage)), ['mine']);
+});
+
+test('v5 (4): an editor stamped signed out; u2 signs in without a wipe (merge or replace); Save is made (decided: refusing is too strict)', async () => {
+  const h = harness({ signedIn: false });
+  const p = page(h);
+  const stamp = h.s.stamp();
+  signIn2(h);
+  assert.equal(await p.change((j) => { J.addEntry(j, { unit: 1, text: 'typed signed out' }, T(1)); }, stamp), true);
+  assert.deepEqual(texts(J.load(h.storage)), ['typed signed out']);
+});
+
+test('v5: a queued write uses the same check: stamped u1, u2 signs in during the wait without a wipe: refused', async () => {
+  let refused = 0;
+  const h = harness({ sleep: async () => { h.storage.removeItem(WIPING); signIn2(h); }, onRefused: () => { refused++; } });
+  h.storage.setItem(WIPING, '1000.other');
+  let ran = false;
+  assert.equal(await h.s.guardWrite(() => { ran = true; return true; }, h.s.stamp()), false);
+  assert.equal(ran, false);
+  assert.equal(refused, 1);
+});
+
+test('v5: a write without a stamp at once is made as before', async () => {
+  const h = harness();
+  signIn2(h);
+  assert.equal(await h.s.guardWrite(() => 'made'), 'made');
 });

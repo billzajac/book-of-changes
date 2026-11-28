@@ -42,6 +42,22 @@ export function showUpdate(onRefresh) {
   fill(el, 'Update ready. ', h('button', { type: 'button', text: 'Refresh', onclick: () => { el.remove(); onRefresh(); } }));
 }
 
+/**
+ * Another tab took the new version: offer a reload; never reload under the reader. When a text box on the
+ * page holds text, ask first.
+ */
+export function offerReload(reload) {
+  let el = document.getElementById('update');
+  if (!el) { el = h('div', { id: 'update', role: 'status' }); document.body.append(el); }
+  const typed = () => [...document.body.querySelectorAll('textarea')].some((t) => t.value.trim());
+  const ask = () => fill(el, 'A box on this page holds text. Reload anyway? ',
+    h('button', { type: 'button', text: 'Reload', onclick: reload }),
+    h('button', { type: 'button', text: 'Not now', onclick: offer }));
+  const offer = () => fill(el, 'A new version is ready. Reload when you are done. ',
+    h('button', { type: 'button', text: 'Reload', onclick: () => (typed() ? ask() : reload()) }));
+  offer();
+}
+
 let toastTimer;
 export function toast(msg, { action, onAction, warn = false, ms = 3500 } = {}) {
   const t = document.getElementById('toast');
@@ -52,6 +68,19 @@ export function toast(msg, { action, onAction, warn = false, ms = 3500 } = {}) {
   t.hidden = false;
   clearTimeout(toastTimer);
   if (ms) toastTimer = setTimeout(() => { t.hidden = true; }, ms);
+}
+
+/**
+ * Scroll the element that find() returns to the top of the screen, in a timer: it runs after the router has
+ * put the page in and scrolled to the top (call it after the view's last await). Any reader input first
+ * (touch, wheel, key) cancels it for good: the page never jumps away from where the reader went.
+ * @param {() => (Element | null | undefined)} find
+ */
+export function scrollSoon(find) {
+  const inputs = ['touchstart', 'wheel', 'keydown'];
+  const done = () => { clearTimeout(timer); for (const e of inputs) removeEventListener(e, done, true); };
+  const timer = setTimeout(() => { done(); find()?.scrollIntoView({ block: 'start' }); }, 0);
+  for (const e of inputs) addEventListener(e, done, { capture: true, passive: true });
 }
 
 export const pad2 = (n) => String(n).padStart(2, '0');

@@ -1,5 +1,5 @@
 // About: the book's origins and history, why use this site, the translation's approach, the two layers of the book, the term table, the translators.
-import { h } from '../core/ui.js';
+import { h, scrollSoon } from '../core/ui.js';
 import { getTranslators } from '../text/data.js';
 import { openTranslator } from './hexagram.js';
 import { castingWalkthrough } from './how.js';
@@ -86,6 +86,7 @@ export async function aboutView(sectionId) {
     h('section', {}, h('h2', { text: 'What this site counts' }),
       h('p', { text: 'To learn which parts of the site people use, the site counts page visits and a few actions (a cast, a search, a Listen play, sync turned on), with a random ID kept in your browser and the route you came from. It does not record your journal, the words you search for, your IP address, or anything that names you. If your browser sends “Do Not Track” or Global Privacy Control, nothing is counted.' })),
   );
-  if (sectionId) queueMicrotask(() => root.querySelector(`#${CSS.escape(sectionId)}`)?.scrollIntoView());
+  // After the router put the page in and scrolled to the top; reader input first cancels it.
+  if (sectionId) scrollSoon(() => (root.isConnected ? root.querySelector(`#${CSS.escape(sectionId)}`) : null));
   return root;
 }

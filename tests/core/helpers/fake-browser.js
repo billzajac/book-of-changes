@@ -1,7 +1,7 @@
 // A small stand-in for the browser, so a page built with core/ui.js runs in Node: a document of elements and
 // text nodes (attributes, classList, listeners, focus, replaceWith), location.hash, history.replaceState, and
 // timers that run only when the test calls tick(ms). No layout and no CSS; querySelector takes simple selectors
-// only (tag, .class, [attr], [attr="v"], comma lists). restore() puts the real globals back.
+// only (tag, .class, [attr], [attr="v"], one :not(), comma lists). restore() puts the real globals back.
 
 class FakeNode {
   constructor() { this.parentNode = null; this.childNodes = []; }
@@ -43,9 +43,11 @@ class FakeNode {
   }
 }
 
-/** True when el matches one of the simple selectors in a comma list: tag, .class, [attr], [attr="v"]. */
+/** True when el matches one of the simple selectors in a comma list: tag, .class, [attr], [attr="v"], and one :not(...) of those. */
 function matches(el, selector) {
   return selector.split(',').some((part) => {
+    const not = /^(.*):not\((.*)\)\s*$/.exec(part);
+    if (not) return matches(el, not[1]) && !matches(el, not[2]);
     const m = /^\s*([a-z][\w-]*)?((?:\.[\w-]+)*)((?:\[[\w-]+(?:="[^"]*")?\])*)\s*$/i.exec(part);
     if (!m) throw new Error(`fake-browser: selector not supported: ${part}`);
     const [, tag, classes, attrs] = m;

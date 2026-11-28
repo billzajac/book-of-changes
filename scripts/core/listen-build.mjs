@@ -4,8 +4,8 @@
 // Speech-to-Text hears the words to time them. The pack's CLI calls runListen(process.argv, cfg).
 // Every Google request uses the pack's gcloud configuration and names the project it bills; there is no default.
 // The whole command line is checked before anything is read, written, or sent; a recording or a drop holds the
-// lock file .listen.lock beside the app folder, so two runs never write the manifest at once.
-import { readFileSync, writeFileSync, renameSync, readdirSync, unlinkSync, existsSync, mkdirSync, statSync, linkSync } from 'node:fs';
+// lock folder .listen.lock.d beside the app folder, so two runs never write the manifest at once.
+import { readFileSync, writeFileSync, renameSync, readdirSync, unlinkSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import { createHash, randomBytes } from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -479,60 +479,26 @@ export function parseArgs(args) {
   return { mode: has('--estimate') ? 'estimate' : 'record', en: has('--en'), all: has('--all'), nums };
 }
 
-const alive = (pid) => {
-  if (!Number.isInteger(pid) || pid <= 0) return false;
-  try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } // EPERM: it runs, as another user
-};
-
-const FRESH_MS = 5000; // a lock file this new may belong to a run that has not written its pid yet
-
 /**
- * One recording or drop at a time: a lock file next to the app folder (outside it, so it is never deployed),
- * holding the pid and a random token of this run. A lock whose process is gone is taken over. Returns a
- * release function, or null while another run holds it. A lock file under 5 s old counts as held, also when
- * it is empty: its run may be between create and write.
- * Takeover of a stale lock: a run renames it to a name of its own, reads it again, and goes on only when it
- * still holds the dead pid it read; then it creates the new lock with 'wx'. This is not fully safe when runs
- * race. The rename acts on the path, not on the file that was read. So a slow run can move aside the new lock
- * of a faster run, and while it gives that lock back, a third run can create its own: two runs then hold a
- * lock. The window is narrow. This is a local tool, and one run at a time is expected; the lock only stops
- * the common mistake of a second run. release() removes the lock only while it still holds this run's pid
- * and token.
+ * One recording or drop at a time. The lock is the folder `<file>.d` next to the app folder (outside it, so it
+ * is never deployed). mkdir is atomic: only one run can make the folder. The run then writes its pid, its start
+ * time, and a random token into `owner` in the folder. A run that finds the folder refuses (returns null). No run
+ * takes a lock over: a run that crashed leaves the folder, and the reader removes it by hand. release() removes
+ * the folder only while `owner` still holds this run's token.
  */
 export function takeLock(file) {
-  const mine = `${process.pid}\n${randomBytes(8).toString('hex')}\n`;
-  const create = () => {
-    writeFileSync(file, mine, { flag: 'wx' });
-    return () => {
-      let now = null;
-      try { now = readFileSync(file, 'utf8'); } catch { return; } // gone already
-      if (now === mine) { try { unlinkSync(file); } catch { /* gone already */ } }
-    };
+  const dir = `${file}.d`;
+  const owner = join(dir, 'owner');
+  const mine = `${process.pid}\n${new Date().toISOString()}\n${randomBytes(8).toString('hex')}\n`;
+  try { mkdirSync(dir); } catch (e) { if (e.code === 'EEXIST') return null; throw e; }
+  writeFileSync(owner, mine);
+  return () => {
+    try { if (readFileSync(owner, 'utf8') !== mine) return; } catch { return; } // gone, or not ours
+    rmSync(dir, { recursive: true, force: true });
   };
-  for (let tries = 0; tries < 3; tries++) {
-    try { return create(); } catch (e) { if (e.code !== 'EEXIST') throw e; }
-    let text, age;
-    try { text = readFileSync(file, 'utf8'); age = Date.now() - statSync(file).mtimeMs; } catch { continue; } // released meanwhile: try again
-    if (age < FRESH_MS) return null; // new, perhaps still empty: its run is starting
-    const pid = Number(text.split('\n')[0].trim());
-    if (text.trim() && alive(pid)) return null;
-    // Stale: move it aside under a name of our own, then check that it is still the stale lock we read.
-    const aside = `${file}.stale.${process.pid}.${randomBytes(4).toString('hex')}`;
-    try { renameSync(file, aside); } catch { continue; } // another run moved it first: try again
-    let moved = null;
-    try { moved = readFileSync(aside, 'utf8'); } catch { /* the name is ours: it cannot go */ }
-    if (moved !== text) {
-      // We moved a lock that another run made after our read. Give it back (link fails when a lock is there).
-      try { linkSync(aside, file); } catch { /* a newer lock is in place */ }
-      try { unlinkSync(aside); } catch { /* ignore */ }
-      return null;
-    }
-    try { unlinkSync(aside); } catch { /* ignore */ }
-  }
-  return null;
 }
 const lockOf = (paths) => join(dirname(paths.app), '.listen.lock');
-const heldBy = (file) => { try { return readFileSync(file, 'utf8').split('\n')[0].trim() || '?'; } catch { return '?'; } };
+const heldBy = (file) => { try { return readFileSync(join(`${file}.d`, 'owner'), 'utf8').trim().split('\n').slice(0, 2).join(', started ') || '?'; } catch { return '?'; } };
 
 /**
  * The recording command. argv: [--en] [N... | --all] | [--en] --estimate [N... | --all] | [--en] --drop N |
@@ -555,7 +521,10 @@ export async function runListen(argv, cfg) {
 
   const lock = lockOf(paths);
   const release = cmd.mode === 'out' ? () => {} : takeLock(lock);
-  if (!release) { console.error(`another recording run (pid ${heldBy(lock)}) holds ${lock}; wait for it to end`); return 1; }
+  if (!release) {
+    console.error(`another recording run (pid ${heldBy(lock)}) holds ${lock}.d; wait for it to end. If no recording run is active, remove ${lock}.d by hand.`);
+    return 1;
+  }
   try {
     if (cmd.mode === 'drop') return drop(cmd.n, key, paths, cfg);
     return await recordAll(cmd.mode === 'out' ? [cmd.n] : unitList(cmd, paths, cfg, key), { cmd, key, cfg, paths, gcloud, deps });

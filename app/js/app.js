@@ -2,9 +2,9 @@
 import { toast } from './core/ui.js';
 import { startRouter, registerServiceWorker } from './core/router.js';
 import { trackView } from './core/track.js';
-import { makeSyncer, makeSetJournal, available as passkeysAvailable, SYNC_EVENT } from './core/sync.js';
+import { makeSyncer, makeSetJournal, makeSave, available as passkeysAvailable, SYNC_EVENT } from './core/sync.js';
 import { makeSyncUi } from './core/sync-ui.js';
-import { discardDrafts } from './core/drafts.js';
+import { gateDrafts, afterWipeDrafts } from './core/drafts.js';
 import { PACK, journalStore } from './text/pack.js';
 import { castView } from './views/cast.js';
 import { hexagramView } from './views/hexagram.js';
@@ -15,19 +15,18 @@ import { aboutView } from './views/about.js';
 import { howView } from './views/how.js';
 import { searchView } from './views/search.js';
 
+/**
+ * The journal in memory. change(mutate) changes it and saves (makeSave in core/sync.js); it resolves false when
+ * nothing was saved. An editor passes the syncer.stamp() of the time it opened: a save under another account
+ * is refused (guardWrite). While "Remove it from this browser" runs in some tab, the change waits, and then runs on
+ * the journal as it is (the caller keeps its text on screen meanwhile).
+ */
 export const state = {
   journal: journalStore.load(),
-  persist() {
-    // Merge with storage first: another tab may have saved since this tab loaded.
-    state.journal = journalStore.merge(state.journal, journalStore.load());
-    const r = journalStore.save(state.journal);
-    if (!r.ok) toast(`Could not save: ${r.error}. Export your journal now.`, { warn: true, ms: 8000 });
-    else { askPersistentStorage(); syncer.syncNow(); }
-    return r.ok;
-  },
+  change: (mutate, stamp) => saver.change(mutate, stamp),
 };
 
-// Optional passkey sync. A sync saves straight to storage (not persist), so it never triggers itself.
+// Optional passkey sync. A sync saves straight to storage (not state.change), so it never triggers itself.
 const lsProxy = {
   getItem: (k) => localStorage.getItem(k),
   setItem: (k, v) => localStorage.setItem(k, v),
@@ -44,32 +43,47 @@ export const syncer = makeSyncer({
     journal: journalStore, state, storage: lsProxy,
     onFail: (error) => toast(`Could not save: ${error}. Export your journal now.`, { warn: true, ms: 8000 }),
   }),
+  reload: () => { state.journal = journalStore.load(); },
   snapshot: (j) => journalStore.snapshot(j),
   // "Remove it from this browser" also removes the kept copy and unsent drafts. Only the tab that runs it calls this.
   wipe: () => journalStore.wipeLocal(),
-  locks: navigator.locks, // one sign-out or delete at a time across tabs
+  locks: navigator.locks, // one sign-out or delete at a time across tabs (without them, no remove or delete)
   onChange: (detail) => {
     if (detail.expired) toast('Signed out of sync. Sign in again on the Journal page.', { warn: true, ms: 6000 });
-    if (detail.wiped) afterWipe();
+    if (detail.wiped) afterWipe({ here: true });
     dispatchEvent(new CustomEvent(SYNC_EVENT, { detail }));
   },
+  onDefer: () => toast('Another tab is removing the journal from this browser. This will be saved when it is done.', { warn: true, ms: 8000 }),
+  onRefused: () => toast('Not saved: another account is signed in here now. Copy your text if you need it.', { warn: true, ms: 12000 }),
+  // A write waits in the queue: closing or reloading the tab now would lose it, so the browser asks first.
+  onPending: (waiting) => { if (waiting) addEventListener('beforeunload', holdUnload); else removeEventListener('beforeunload', holdUnload); },
 });
+// Every journal save and draft write goes through the syncer's gate: it waits while a removal runs.
+const saver = makeSave({
+  journal: journalStore, state, storage: lsProxy, gate: (write, stamp) => syncer.guardWrite(write, stamp),
+  onFail: (error) => toast(`Could not save: ${error}. Export your journal now.`, { warn: true, ms: 8000 }),
+  onSaved: () => { askPersistentStorage(); syncer.syncNow(); },
+});
+gateDrafts((write) => syncer.guardWrite(write), () => syncer.generation());
 export const syncUi = makeSyncUi({ syncer, journal: journalStore, drawWords: ['cast', 'casts'] });
 
 /**
- * "Remove it from this browser", in this tab or another: build the page again from the emptied journal, so no
- * entry or unsaved draft stays on screen. First every open draft editor is discarded without a save (its timers
- * stop), so no open text box writes a draft back; then the journal is read again; then the router builds the
- * page (the hashchange event also stops a playing Listen row). Storage is never removed here: only the tab that
- * ran the wipe removes it (the syncer calls `wipe`). A late WIPED event (a frozen tab that wakes up) so cannot
- * delete a draft or a kept copy made after the wipe.
+ * "Remove it from this browser", in this tab or another. The journal in memory is already the emptied one
+ * (the syncer reloaded it). An editor with typed text keeps it, and the page is not built again: Save keeps
+ * the text. With no typed text, the router builds the page again, so no removed entry stays on screen (the
+ * hashchange event also stops a playing Listen row). Storage is never removed here: only the tab that ran
+ * the wipe removes it (the syncer calls `wipe`).
  */
-function afterWipe() {
-  discardDrafts();
-  state.journal = journalStore.load();
+function afterWipe({ here = false } = {}) {
+  if (afterWipeDrafts()) {
+    if (!here) toast('The journal was removed from this browser in another tab. Your unsaved text is still here; Save keeps it.', { warn: true, ms: 10000 });
+    return;
+  }
   dispatchEvent(new HashChangeEvent('hashchange'));
 }
-syncer.onWipedElsewhere(afterWipe);
+syncer.onWipedElsewhere(() => afterWipe());
+
+function holdUnload(e) { e.preventDefault(); e.returnValue = ''; }
 
 let asked = false;
 function askPersistentStorage() {
@@ -78,7 +92,11 @@ function askPersistentStorage() {
   navigator.storage.persisted().then((p) => p || navigator.storage.persist()).catch(() => {});
 }
 
-addEventListener('storage', (e) => { if (e.key === journalStore.KEY) state.journal = journalStore.load(); });
+// Every load of the journal from storage goes through the syncer: it notes the account the journal is for.
+addEventListener('storage', (e) => { if (e.key === journalStore.KEY) syncer.reloadJournal(); });
+// Back from the back-forward cache: storage events were missed. Reload only when WIPED or the account changed
+// (revive): memory may hold an entry that storage refused, kept for Export.
+addEventListener('pageshow', (e) => { if (e.persisted) syncer.revive(); });
 
 const safeDecode = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
 

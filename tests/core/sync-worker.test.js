@@ -532,3 +532,62 @@ test('a delete body must be JSON under the cap with a numeric rev: empty or bad 
   assert.deepEqual([r.status, r.body], [413, { error: 'too-large' }]);
   assert.equal(users(), 1, 'nothing was deleted');
 });
+
+// ---- R3: only a logout and a delete that worked clear the cookie ----
+
+test('a 401 from sync, session, or delete never clears the cookie; logout and a good delete do', async () => {
+  const { call, signUp, sync, setNow } = setup();
+  const a = await signUp('cred-r3');
+  setNow(T0 + 401 * DAY); // the session expired
+  const answers = [
+    await sync(J.empty(), a),
+    await call('DELETE', '/api/account', { account: a.id, rev: 0 }, { cookie: a.token }),
+    await call('GET', '/api/session', undefined, { cookie: a.token }),
+    await call('POST', '/api/journal/sync', { account: a.id, journal: J.empty() }, { cookie: 'no-such-token' }),
+  ];
+  assert.deepEqual(answers.map((r) => r.status), [401, 401, 200, 401]);
+  for (const r of answers) assert.equal(r.headers.get('set-cookie'), null, 'no set-cookie');
+  setNow(T0);
+  const b = await signUp('cred-r3b');
+  const bad = await call('DELETE', '/api/account', { account: b.id, rev: 99 }, { cookie: b.token }); // 409: nothing deleted
+  assert.equal(bad.status, 409);
+  assert.equal(bad.headers.get('set-cookie'), null);
+  const out = await call('POST', '/api/auth/logout', {}, { cookie: b.token });
+  assert.ok(out.headers.get('set-cookie').includes('Max-Age=0'));
+});
+
+test('the daily cookie refresh comes only on GET /api/session; a sync answer never sets a cookie or uses up the refresh', async () => {
+  const { call, sync, signUp, setNow } = setup();
+  const a = await signUp('cred-v5');
+  setNow(T0 + 2 * DAY); // due for the daily refresh
+  const wrong = await sync(J.empty(), a, 'someone-else'); // 409 account-changed
+  assert.equal(wrong.status, 409);
+  assert.equal(wrong.headers.get('set-cookie'), null);
+  const ok = await sync(J.empty(), a);
+  assert.equal(ok.status, 200);
+  assert.equal(ok.headers.get('set-cookie'), null, 'a late sync answer must not bring back an old cookie');
+  const s = await call('GET', '/api/session', undefined, { cookie: a.token });
+  assert.ok(s.headers.get('set-cookie').includes('__Host-test_s='), 'the startup check still slides the session');
+});
+
+// ---- R4: a counter-0 login gets a session only while the stored counter is still 0 ----
+
+test('a counter-0 login whose stored counter rose meanwhile (to 5) starts no session', async () => {
+  const { call, signUp, lib, env, tokenOf } = setup();
+  const { id } = await signUp('cred-z');
+  const verify = lib.verifyAuthenticationResponse;
+  // The check read counter 0; another login raises it to 5 before this one writes.
+  lib.verifyAuthenticationResponse = async (o) => {
+    const r = await verify(o);
+    env.SYNC_DB.raw.prepare('UPDATE credentials SET counter = 5 WHERE id = ?').run('cred-z');
+    return r;
+  };
+  lib.nextCounter = 0;
+  const sessions = () => env.SYNC_DB.raw.prepare('SELECT COUNT(*) AS n FROM sessions').get().n;
+  const before = sessions();
+  const o = await call('POST', '/api/auth/login/options', {});
+  const r = await call('POST', '/api/auth/login/verify', { challengeId: o.body.challengeId, response: { id: 'cred-z', ok: true, challenge: o.body.options.challenge, response: { userHandle: id } } });
+  assert.deepEqual([r.status, r.body, tokenOf(r)], [400, { error: 'verify' }, undefined]);
+  assert.equal(sessions(), before);
+  assert.equal(env.SYNC_DB.raw.prepare('SELECT counter FROM credentials WHERE id = ?').get('cred-z').counter, 5);
+});

@@ -19,6 +19,20 @@ function windowEvents() {
   };
 }
 
+/** As the real syncer does: busy() is true while a signOut or a deleteAccount runs; idle() resolves after. */
+function withOps(syncer) {
+  let ops = 0;
+  const waiters = [];
+  const wrap = (fn) => (...a) => {
+    ops++;
+    return Promise.resolve(fn(...a)).finally(() => { if (--ops === 0) for (const r of waiters.splice(0)) r(); });
+  };
+  return {
+    ...syncer, signOut: wrap(syncer.signOut), deleteAccount: wrap(syncer.deleteAccount),
+    busy: () => ops > 0, idle: () => (ops ? new Promise((r) => waiters.push(r)) : Promise.resolve()),
+  };
+}
+
 /**
  * The Sync section of a browser signed in to account u1, in the fake document. `over` replaces syncer methods;
  * makeMore() builds the page's own controls. setRecord() changes what record() returns (as another tab would).
@@ -28,12 +42,12 @@ function signedInSection(over = {}, { makeMore = () => [], render = () => {}, ui
   const more = makeMore();
   const w = windowEvents();
   let rec = { account: 'u1', label: 'Phone', at: null };
-  const syncer = {
+  const syncer = withOps({
     keys: { DISMISSED: 'x.dismissed', LAST: 'x.last', REC: 'x.sync' },
     record: () => rec,
     signOut: async () => {}, deleteAccount: async () => {}, syncNow: async () => true,
     ...over,
-  };
+  });
   const box = makeSyncUi({ syncer, ...ui }).syncSection(render, { more });
   b.document.body.append(h('div', { id: 'toast', hidden: true }), box); // toast(): the page's message line
   const live = () => elements(b.document.body).find((e) => e.getAttribute('class') === 'sync-box'); // the section on the page now
@@ -128,7 +142,7 @@ function memStorage() {
 
 test('an empty kept journal is nothing to restore', () => {
   const storage = memStorage();
-  const state = { journal: J.empty(), persist: () => true };
+  const state = { journal: J.empty(), change: async () => true };
   J.snapshot(J.empty(), storage);
   assert.ok(storage.getItem(J.SNAPSHOT_KEY), 'the copy is there');
   assert.equal(keptJournal({ journal: J, state, storage }), null);
@@ -280,4 +294,213 @@ test('the sync card and the Sync section read and write the storage they were gi
     if (nav) Object.defineProperty(globalThis, 'navigator', nav);
     if (saved[2] === undefined) delete globalThis.window;
   }
+});
+
+// ---- B3: "Sync now" waits too while a sign-out or a delete runs ----
+
+test('"Sync now" is disabled while a sign-out or a delete runs, and starts no sync', async () => {
+  for (const op of ['signOut', 'deleteAccount']) {
+    let release;
+    let syncs = 0;
+    const t = signedInSection({ [op]: () => new Promise((r) => { release = r; }), syncNow: async () => { syncs++; return true; } });
+    try {
+      if (op === 'signOut') {
+        t.button('Sign out').click();
+        elements(t.dialog()).find((e) => e.tagName === 'BUTTON' && e.textContent === 'Keep it here').click();
+      } else {
+        t.button('Delete synced copy').click();
+        elements(t.dialog()).find((e) => e.tagName === 'BUTTON' && e.textContent === 'Delete synced copy').click();
+      }
+      const now = t.button('Sync now');
+      assert.ok(now.disabled, `Sync now is disabled during ${op}`);
+      now.click(); // the fake document fires a click even on a disabled button
+      await settle();
+      assert.equal(syncs, 0, 'no sync started');
+      release();
+      await settle();
+    } finally { t.restore(); }
+  }
+});
+
+// ---- B4: another tab saved the journal: the page re-renders, unless the reader is in the middle of something ----
+
+test('onSyncNews with journalKey re-renders on another tab\'s journal save; never over an open confirm or typed text', () => {
+  const b = fakeBrowser({ hash: '#/journal' });
+  const w = windowEvents();
+  try {
+    let renders = 0;
+    const root = h('section', {});
+    b.document.body.append(root);
+    const ui = makeSyncUi({ syncer: { keys: { DISMISSED: 'x.dismissed', LAST: 'x.last', REC: 'x.sync' }, record: () => null } });
+    ui.onSyncNews(root, () => { renders++; }, { onlyWhenChanged: true, journalKey: 'x.journal' });
+    w.fire('storage', { key: 'x.other' });
+    assert.equal(renders, 0, 'another key: nothing');
+    w.fire('storage', { key: 'x.journal' });
+    assert.equal(renders, 1, 'the journal changed in another tab');
+    const box = h('div', { class: 'confirm' });
+    root.append(box);
+    w.fire('storage', { key: 'x.journal' });
+    assert.equal(renders, 1, 'an open confirm box stays');
+    box.remove();
+    const ta = h('textarea', {});
+    root.append(ta);
+    w.fire('storage', { key: 'x.journal' });
+    assert.equal(renders, 1, 'typed text stays');
+    ta.remove();
+    root.remove();
+    w.fire('storage', { key: 'x.journal' });
+    assert.equal(renders, 1, 'off the page: nothing');
+  } finally { b.restore(); w.restore(); }
+});
+
+// ---- V8: the busy state lives in the syncer; no re-render during a ceremony; listeners go with the page ----
+
+test('a section built again while a sign-out runs keeps its buttons disabled, and enables them when it ends', async () => {
+  let release;
+  const t = signedInSection({ signOut: () => new Promise((r) => { release = r; }) });
+  try {
+    t.button('Sign out').click();
+    elements(t.dialog()).find((e) => e.tagName === 'BUTTON' && e.textContent === 'Keep it here').click();
+    t.setRecord({ account: 'u2', label: 'Laptop', at: null }); // another tab signed in to another account
+    t.w.fire('storage', { key: 'x.sync' }); // so the section is built again during the sign-out
+    assert.notEqual(t.live(), t.box, 'built again');
+    for (const text of ['Sign out', 'Sync now', 'Delete synced copy']) assert.ok(t.button(text).disabled, `${text} stays disabled`);
+    release();
+    await settle(); await settle();
+    for (const text of ['Sign out', 'Sync now', 'Delete synced copy']) assert.ok(!t.button(text).disabled, `${text} enabled after`);
+  } finally { t.restore(); }
+});
+
+test('onSyncNews does not re-render during a passkey ceremony, and stops listening when the page leaves', () => {
+  const b = fakeBrowser({ hash: '#/journal' });
+  const w = windowEvents();
+  try {
+    let renders = 0;
+    const root = h('section', {});
+    b.document.body.append(root);
+    const ui = makeSyncUi({ syncer: { keys: { DISMISSED: 'x.dismissed', LAST: 'x.last', REC: 'x.sync' }, record: () => null } });
+    ui.onSyncNews(root, () => { renders++; }, { onlyWhenChanged: true, journalKey: 'x.journal' });
+    const box = h('div', { 'aria-busy': 'true' }); // a sign-in or sign-up runs in this box
+    root.append(box);
+    w.fire('storage', { key: 'x.journal' });
+    w.fire(SYNC_EVENT, { detail: { changed: true } });
+    assert.equal(renders, 0, 'no re-render under a ceremony');
+    box.remove();
+    w.fire('storage', { key: 'x.journal' });
+    assert.equal(renders, 1);
+    w.fire('hashchange');
+    w.fire('storage', { key: 'x.journal' });
+    w.fire(SYNC_EVENT, { detail: { changed: true } });
+    assert.equal(renders, 1, 'the page left: its listeners are gone');
+  } finally { b.restore(); w.restore(); }
+});
+
+test('a sign-in marks its box busy while the ceremony runs', async () => {
+  const b = fakeBrowser({ hash: '#/journal' });
+  const w = windowEvents();
+  const savedWin = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  const savedNav = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  let answer;
+  Object.defineProperty(globalThis, 'window', { configurable: true, value: { PublicKeyCredential: {}, isSecureContext: true } });
+  Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { credentials: {
+    create: async () => null, get: () => new Promise((r) => { answer = r; }),
+  } } });
+  try {
+    const syncer = withOps({
+      keys: { DISMISSED: 'x.dismissed', LAST: 'x.last', REC: 'x.sync' }, record: () => null,
+      api: async () => ({ ok: true, json: async () => ({ options: { challenge: 'AQI' }, challengeId: 'c' }) }),
+    });
+    const storage = { getItem: (k) => (k === 'x.last' ? 'u1' : null), setItem() {}, removeItem() {} }; // synced here before
+    const box = makeSyncUi({ syncer, storage }).syncSection(() => {});
+    b.document.body.append(box);
+    elements(box).find((e) => e.tagName === 'BUTTON' && e.textContent === 'Sign in with passkey').click();
+    await settle();
+    assert.equal(box.getAttribute('aria-busy'), 'true', 'busy while the passkey sheet is open');
+    answer(null); // the reader closed the sheet
+    await settle(); await settle();
+    assert.equal(box.getAttribute('aria-busy'), null);
+  } finally {
+    if (savedWin) Object.defineProperty(globalThis, 'window', savedWin); else delete globalThis.window;
+    if (savedNav) Object.defineProperty(globalThis, 'navigator', savedNav); else delete globalThis.navigator;
+    b.restore(); w.restore();
+  }
+});
+
+// ---- v3 S8 ----
+
+/** A browser with passkeys, in the fake document; navigator.credentials.get answers through t.answer(). */
+function passkeyBrowser() {
+  const b = fakeBrowser({ hash: '#/journal' });
+  const w = windowEvents();
+  const savedWin = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  const savedNav = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  const t = { b, w, answer: null };
+  Object.defineProperty(globalThis, 'window', { configurable: true, value: { PublicKeyCredential: {}, isSecureContext: true } });
+  Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { credentials: {
+    create: async () => null, get: () => new Promise((r) => { t.answer = r; }),
+  } } });
+  t.restore = () => {
+    if (savedWin) Object.defineProperty(globalThis, 'window', savedWin); else delete globalThis.window;
+    if (savedNav) Object.defineProperty(globalThis, 'navigator', savedNav); else delete globalThis.navigator;
+    b.restore(); w.restore();
+  };
+  return t;
+}
+const signedBefore = { getItem: (k) => (k === 'x.last' ? 'u1' : null), setItem() {}, removeItem() {} };
+const buf = new Uint8Array([1, 2]).buffer;
+const cred = { id: 'c', rawId: buf, type: 'public-key', response: { clientDataJSON: buf, authenticatorData: buf, signature: buf, userHandle: null } };
+
+test('a sign-in shows the error that adopt() threw, not "No passkey was chosen"', async () => {
+  const t = passkeyBrowser();
+  try {
+    const syncer = withOps({
+      keys: { DISMISSED: 'x.dismissed', LAST: 'x.last', REC: 'x.sync' }, record: () => null,
+      api: async () => ({ ok: true, json: async () => ({ options: { challenge: 'AQI' }, challengeId: 'c', account: { id: 'u1', label: 'L' } }) }),
+      adopt: async () => { throw new Error('Could not keep a copy of this browser’s journal (storage full). Export it first.'); },
+    });
+    const box = makeSyncUi({ syncer, storage: signedBefore }).syncSection(() => {});
+    t.b.document.body.append(box);
+    elements(box).find((e) => e.tagName === 'BUTTON' && e.textContent === 'Sign in with passkey').click();
+    await settle();
+    t.answer(cred);
+    for (let i = 0; i < 5; i++) await settle();
+    const msg = elements(box).find((e) => e.getAttribute('aria-live') === 'polite');
+    assert.equal(msg.textContent, 'Could not keep a copy of this browser’s journal (storage full). Export it first.');
+  } finally { t.restore(); }
+});
+
+test('"Sync now" is disabled during its own request', async () => {
+  let release;
+  const t = signedInSection({ syncNow: () => new Promise((r) => { release = r; }) });
+  try {
+    t.button('Sync now').click();
+    assert.ok(t.button('Sync now').disabled, 'disabled while the request runs');
+    release(true);
+    await settle(); await settle();
+    assert.ok(!t.button('Sync now').disabled, 'enabled after');
+  } finally { t.restore(); }
+});
+
+test('a canceled passkey prompt re-renders the Journal page when another tab saved meanwhile', async () => {
+  const t = passkeyBrowser();
+  try {
+    let renders = 0;
+    const syncer = withOps({
+      keys: { DISMISSED: 'x.dismissed', LAST: 'x.last', REC: 'x.sync' }, record: () => null,
+      api: async () => ({ ok: true, json: async () => ({ options: { challenge: 'AQI' }, challengeId: 'c' }) }),
+    });
+    const ui = makeSyncUi({ syncer, storage: signedBefore });
+    const root = h('section', {});
+    const box = ui.syncSection(() => { renders++; });
+    root.append(box);
+    t.b.document.body.append(root);
+    ui.onSyncNews(root, () => { renders++; }, { onlyWhenChanged: true, journalKey: 'x.journal' });
+    elements(box).find((e) => e.tagName === 'BUTTON' && e.textContent === 'Sign in with passkey').click();
+    await settle();
+    t.w.fire('storage', { key: 'x.journal' }); // another tab saved during the prompt
+    assert.equal(renders, 0, 'not under the prompt');
+    t.answer(null); // the reader closed the sheet
+    for (let i = 0; i < 5; i++) await settle();
+    assert.equal(renders, 1, 'the skipped change shows now');
+  } finally { t.restore(); }
 });

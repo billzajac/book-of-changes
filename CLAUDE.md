@@ -32,6 +32,8 @@ node scripts/dev/drive.mjs <url> <outdir> '<steps json>'   # headless Chrome at 
 
 Run `npm test` and `npm run check` before you say a change is done. Run
 `npm run build` after any change under `app/` or `app/data/hexagrams/`.
+After a deploy, only the tab that taps Refresh reloads; other open tabs
+offer a Reload button and ask first when a text box holds text.
 
 ## Layout
 
@@ -96,9 +98,29 @@ Run `npm test` and `npm run check` before you say a change is done. Run
   Sync section on the Journal page). Removals sync as tombstones (entries and
   casts). "Delete synced copy" sends `{ account, rev }` and deletes only while
   the server copy still has that rev; "Remove it from this browser" and the
-  delete run one at a time across tabs (Web Lock). After a wipe, open draft
-  editors are discarded (`core/drafts.js`); a draft writer goes through
-  `draftWriter()`. The session cookie is
+  delete run one at a time across tabs under a Web Lock. A browser without
+  Web Locks cannot remove or delete (sync and a plain sign-out still work).
+  While the remove runs, a fresh `changes.sync.wiping` marker makes every
+  other write wait (`syncer.guardWrite()`): a save, a draft, a cast, a
+  sign-in. The write runs when the marker is gone, on the journal as it is
+  then, so nothing typed is lost and nothing removed comes back. When the
+  journal was removed and another account signed in meanwhile, a waiting
+  write is not made: the text stays on screen and a toast says so. An
+  editor (journal box, cast, Undo) passes the `syncer.stamp()` of the time
+  it opened; the same check refuses its save under another account. While a
+  write waits, the browser asks before the tab closes. A sync
+  answer in another tab is dropped. Before a write or an upload, a tab
+  reloads its journal when WIPED or the account changed (`revive()`; also on
+  `pageshow` from the back-forward cache, which reloads only then). Every
+  load from storage notes its account (`syncer.reloadJournal()`). After a
+  wipe, an editor with typed text keeps it (`core/drafts.js`); its draft
+  writes again when the reader types. For drafts, the last writer wins.
+  Restore of the kept journal stops when that copy changed in another tab. A sign-in never waits before the
+  passkey prompt; right before `/verify` it waits for a logout or DELETE
+  that is out (`beforeSignIn()`, 30 s at most). Only a logout and a delete
+  that worked clear the cookie; only `GET /api/session` sends a refreshed
+  one. A late answer from another tab can still sign this tab out: sign in
+  again; no journal text is lost. The session cookie is
   `__Host-changes_s`. Never log or echo journal text. Rate-limit namespace ids
   4201–4204 belong to this app on the Cloudflare account (4204 is
   `EVENTS_LIMIT`, analytics); without a sync rate-limit binding the sync
@@ -157,7 +179,9 @@ Run `npm test` and `npm run check` before you say a change is done. Run
   scripts/list-readings.mjs` lists the open places; a recording is refused
   while one is open. Run `npm run audio -- --estimate --all` before a large run;
   stop and ask Billy when it is over US$10. A recording or `--drop` run holds
-  `.listen.lock` (repo root, git-ignored): one run at a time; a bad command
+  the folder `.listen.lock.d` (repo root, git-ignored, made with mkdir): one
+  run at a time. Nothing takes a lock over: after a crash, the next run
+  prints the owner; remove the folder by hand; a bad command
   line exits 2 before any file or API is touched. Recordings: `app/audio/listen/`,
   times in `app/data/listen.json`. The hexagram page shows a Chinese and an
   English Listen row after the lines. A row shows only when the page's

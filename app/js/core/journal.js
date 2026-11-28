@@ -168,7 +168,8 @@ export function makeJournal({ app, isUnit, sanitizeDraw = null }) {
     const p = (x) => String(x).padStart(2, '0');
     return `${app}-journal-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}.json`;
   }
-  const saveDraft = (n, text, storage = ls()) => { try { if (text) storage.setItem(DRAFT(n), text); else storage.removeItem(DRAFT(n)); } catch { /* best effort */ } };
+  /** Save or (empty text) remove a draft. False when storage refused it (full). */
+  const saveDraft = (n, text, storage = ls()) => { try { if (text) storage.setItem(DRAFT(n), text); else storage.removeItem(DRAFT(n)); return true; } catch { return false; } };
   const loadDraft = (n, storage = ls()) => { try { return storage.getItem(DRAFT(n)) || ''; } catch { return ''; } };
 
   return {
