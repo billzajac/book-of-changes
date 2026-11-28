@@ -171,7 +171,13 @@ button.crumb { text-decoration: underline dotted var(--ink-3); text-underline-of
 .listen-row { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; margin: .75rem 0 0; }
 .listen-row .filters { margin: 0; align-items: center; }
 .listen-row .listen-btn { min-width: 11.5em; } /* fits "Listen in Chinese", so Pause and Resume do not move the speed buttons */
-.listen-row.active { position: sticky; bottom: env(safe-area-inset-bottom, 0px); background: var(--paper); z-index: 4; padding-block: .4rem; }
+/* Sticky at the very bottom, its padding over the home indicator, so no page text shows under it on an iPhone.
+   One line at 390 px: while active the button reads only Pause or Resume, so it needs less width. */
+.listen-row.active {
+  position: sticky; bottom: 0; background: var(--paper); z-index: 4; border-top: 1px solid var(--rule);
+  padding-top: .4rem; padding-bottom: calc(.4rem + env(safe-area-inset-bottom, 0px));
+}
+.listen-row.active .listen-btn { min-width: 7em; }
 .listen-row .listen-speed { color: var(--ink-2); margin-inline-end: .15rem; }
 .listen-row .listen-error { flex-basis: 100%; margin: 0; color: var(--ink-2); }
 /* Empty: out of the flow but still in the accessibility tree, so the status change is announced. */
