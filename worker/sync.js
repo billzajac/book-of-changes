@@ -302,7 +302,7 @@ export function makeSyncApi({ journal, rpName, accountLabel, cookie: cookieName,
       }
       if (!user) return json({ error: 'signed-out' }, 401, { 'set-cookie': clearCookie });
       if (route === 'POST /api/journal/sync') return (await overLimit(env.SYNC_LIMIT, request, env)) || withCookie(await sync(request, db, user, now));
-      return await deleteAccount(request, db, user);
+      return (await overLimit(env.SYNC_LIMIT, request, env)) || await deleteAccount(request, db, user);
     } catch {
       return err(500, 'server'); // never echo the body: it may hold journal text
     }

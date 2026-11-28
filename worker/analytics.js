@@ -31,7 +31,8 @@ export async function recordEvents(request, env, { events }) {
   // The client sends nothing under DNT or GPC; a browser or tool may set only the header, so check it here too.
   if (request.headers.get('dnt') === '1' || request.headers.get('sec-gpc') === '1') return dropped();
   const origin = request.headers.get('origin');
-  if (origin && origin !== env.ORIGIN) return dropped(); // another site's page (no Origin: a same-site beacon)
+  // A page of this app always sends Origin (fetch and sendBeacon both do) or at least Sec-Fetch-Site.
+  if (origin ? origin !== env.ORIGIN : request.headers.get('sec-fetch-site') !== 'same-origin') return dropped();
   // Per-IP limit (the IP is used for counting only, never stored). Without the binding the events are stored:
   // analytics fails open, unlike sync, because a lost limit costs only junk rows, never a journal.
   if (env.EVENTS_LIMIT?.limit) {

@@ -12,7 +12,7 @@ const worker = makeWorker({ events: ['view', 'cast'] });
 const env = () => ({ ANALYTICS_DB: fakeD1(SCHEMA), ASSETS: { fetch: async () => new Response('asset') } });
 const rows = (e) => e.ANALYTICS_DB.raw.prepare('SELECT * FROM events ORDER BY id').all();
 function post(body, { ua, country, headers = {} } = {}) {
-  const req = new Request(URL_E, { method: 'POST', body: typeof body === 'string' ? body : JSON.stringify(body), headers: { ...(ua ? { 'user-agent': ua } : {}), ...headers } });
+  const req = new Request(URL_E, { method: 'POST', body: typeof body === 'string' ? body : JSON.stringify(body), headers: { 'sec-fetch-site': 'same-origin', ...(ua ? { 'user-agent': ua } : {}), ...headers } });
   if (country) Object.defineProperty(req, 'cf', { value: { country } });
   return req;
 }
@@ -60,7 +60,7 @@ test('a body over 4000 bytes is 413; bad JSON is 400', async () => {
 test('a body whose content-length is over the cap is refused before it is read', async () => {
   const e = env();
   const { body, seen } = chunked([new TextEncoder().encode(JSON.stringify({ ev: 'view' }))]);
-  const req = new Request(URL_E, { method: 'POST', headers: { 'content-length': '4001' }, body, duplex: 'half' });
+  const req = new Request(URL_E, { method: 'POST', headers: { 'content-length': '4001', 'sec-fetch-site': 'same-origin' }, body, duplex: 'half' });
   assert.equal((await worker.fetch(req, e)).status, 413);
   assert.equal(seen.pulled, 0);
   assert.equal(rows(e).length, 0);
@@ -69,7 +69,7 @@ test('a body whose content-length is over the cap is refused before it is read',
 test('a chunked body over the cap is refused at the first chunk past it, and never read to its end', async () => {
   const e = env();
   const { body, seen } = chunked(Array.from({ length: 64 }, () => new Uint8Array(1024).fill(0x20))); // 64 KiB, sixteen times the cap
-  const req = new Request(URL_E, { method: 'POST', body, duplex: 'half' });
+  const req = new Request(URL_E, { method: 'POST', body, duplex: 'half', headers: { 'sec-fetch-site': 'same-origin' } });
   assert.equal(req.headers.get('content-length'), null);
   assert.equal((await worker.fetch(req, e)).status, 413);
   assert.equal(seen.pulled, 4, 'the 4th chunk passes 4000 bytes: no chunk after it is read');
@@ -83,7 +83,7 @@ test('a chunked body under the cap is stored, with a character split across chun
   const cut = bytes.indexOf(0xE9) + 1; // after the first of 龍's three bytes (E9 BE 8D)
   assert.ok(cut > 0);
   const { body } = chunked([bytes.slice(0, cut), bytes.slice(cut)]);
-  const res = await makeWorker({ events: ['say'] }).fetch(new Request(URL_E, { method: 'POST', body, duplex: 'half' }), e);
+  const res = await makeWorker({ events: ['say'] }).fetch(new Request(URL_E, { method: 'POST', body, duplex: 'half', headers: { 'sec-fetch-site': 'same-origin' } }), e);
   assert.equal(res.status, 204);
   assert.deepEqual(rows(e).map((x) => [x.ev, x.detail]), [['say', '龍 lóng']]);
 });
@@ -175,4 +175,16 @@ test('over the rate limit, events are dropped (204), counted per client IP; with
   const open = env(); // no binding: analytics fails open (unlike sync)
   await worker.fetch(post({ ev: 'view' }), open);
   assert.equal(rows(open).length, 1);
+});
+
+test('a request with neither Origin nor Sec-Fetch-Site: same-origin is dropped (a script, not this app)', async () => {
+  const e = { ...env(), ORIGIN: 'https://app.example' };
+  for (const headers of [{}, { 'sec-fetch-site': 'cross-site' }]) {
+    const res = await worker.fetch(new Request(URL_E, { method: 'POST', body: JSON.stringify({ ev: 'view', path: '/' }), headers }), e);
+    assert.equal(res.status, 204);
+  }
+  assert.deepEqual(rows(e), []);
+  const ok = await worker.fetch(new Request(URL_E, { method: 'POST', body: JSON.stringify({ ev: 'view', path: '/' }), headers: { origin: 'https://app.example' } }), e);
+  assert.equal(ok.status, 204);
+  assert.equal(rows(e).length, 1);
 });
