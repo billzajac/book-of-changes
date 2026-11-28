@@ -3,6 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { configureTrack } from '../../app/js/core/track.js';
+import { fakeBrowser } from './helpers/fake-browser.js';
 
 // audio.js imports ui.js, which only touches the DOM when called; stub nothing.
 const { candidates, SOUND_EVENT } = await import('../../app/js/core/audio.js');
@@ -135,4 +136,116 @@ test('say counts the character and the reading, and nothing else', async () => {
     restore();
     configureTrack({ app: 'test', env: { dnt: '1' } }); // off again for any later test
   }
+});
+
+/**
+ * Like harness(), with an Audio whose play() stays pending until the test settles it, and that rejects with
+ * AbortError when pause() comes first (as browsers do). log: 'play:<src>', 'pause', 'speak:<text>', 'cancel'.
+ */
+async function pendingHarness({ abortOnPause = true } = {}) {
+  const saved = ['fetch', 'Audio', 'dispatchEvent', 'addEventListener', 'speechSynthesis', 'SpeechSynthesisUtterance']
+    .map((k) => [k, Object.getOwnPropertyDescriptor(globalThis, k)]);
+  const log = [];
+  const audios = [];
+  const spoken = [];
+  globalThis.fetch = async () => list(['dao4', 'de2']);
+  globalThis.Audio = class {
+    constructor(src) { this.src = src; audios.push(this); }
+    play() {
+      log.push(`play:${this.src}`);
+      return new Promise((resolve, reject) => { this.settle = resolve; this.abort = reject; });
+    }
+    pause() {
+      log.push('pause');
+      if (abortOnPause) this.abort?.(Object.assign(new Error('The play() request was interrupted by a call to pause().'), { name: 'AbortError' }));
+    }
+  };
+  Object.defineProperty(globalThis, 'speechSynthesis', {
+    value: { cancel() { log.push('cancel'); }, getVoices: () => [], speak(u) { log.push(`speak:${u.text}`); spoken.push(u); } }, configurable: true, writable: true,
+  });
+  globalThis.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
+  const et = new EventTarget();
+  Object.defineProperty(globalThis, 'dispatchEvent', { value: et.dispatchEvent.bind(et), configurable: true, writable: true });
+  Object.defineProperty(globalThis, 'addEventListener', { value: et.addEventListener.bind(et), configurable: true, writable: true });
+  const mod = await import(`../../app/js/core/audio.js?t=${++n}`);
+  const restore = () => { for (const [k, d] of saved) { if (d) Object.defineProperty(globalThis, k, d); else delete globalThis[k]; } };
+  return { mod, log, audios, spoken, restore };
+}
+const turn = () => new Promise((r) => setImmediate(r));
+
+test('a second tap while the first play is pending: the first is cancelled, never spoken by the device voice', async () => {
+  const t = await pendingHarness();
+  try {
+    const first = t.mod.say('dào', '道');
+    await turn(); // the first recording is starting
+    const second = t.mod.say('dé', '德');
+    await turn();
+    assert.equal(await first, false, 'the interrupted say plays nothing');
+    t.audios[1].settle();
+    assert.equal(await second, true);
+    assert.ok(!t.log.some((l) => l.startsWith('speak:')), t.log.join(' '));
+    assert.deepEqual(t.log.filter((l) => l.startsWith('play:')), ['play:audio/dao4.mp3', 'play:audio/de2.mp3']);
+  } finally { t.restore(); }
+});
+
+test('a new say stops the device voice of the say before it', async () => {
+  const t = await pendingHarness();
+  try {
+    await t.mod.say('lǜ', '律'); // no recording: the device voice
+    t.log.length = 0;
+    const p = t.mod.say('dào', '道');
+    await turn();
+    assert.deepEqual(t.log, ['cancel', 'play:audio/dao4.mp3'], 'the old speech is cancelled before the recording starts');
+    t.audios[0].settle();
+    await p;
+  } finally { t.restore(); }
+});
+
+test('sayButton ends its "playing" mark on the sound it started, not on an older one', async () => {
+  const t = await pendingHarness();
+  const b = fakeBrowser();
+  try {
+    const one = t.mod.sayButton('dào', '道');
+    const two = t.mod.sayButton('lǜ', '律'); // no recording: the device voice
+    one.click();
+    await turn();
+    t.audios[0].settle();
+    await turn();
+    const a = t.audios[0];
+    assert.equal(typeof a.onended, 'function');
+    two.click();
+    await turn();
+    const u = t.spoken.at(-1);
+    assert.ok(two.classList.contains('playing'));
+    a.onended(); // the old recording ends: that is the first button's sound
+    assert.deepEqual([one.classList.contains('playing'), two.classList.contains('playing')], [false, true]);
+    u.onend(); // the device voice ends
+    assert.equal(two.classList.contains('playing'), false);
+  } finally { b.restore(); t.restore(); }
+});
+
+test('an older say whose play fails after a newer say started does not speak its character', async () => {
+  const t = await pendingHarness({ abortOnPause: false });
+  try {
+    const first = t.mod.say('dào', '道');
+    await turn();
+    const second = t.mod.say('dé', '德');
+    await turn();
+    t.audios[0].abort(Object.assign(new Error('no supported source'), { name: 'NotSupportedError' })); // the old one fails late
+    assert.equal(await first, false);
+    t.audios[1].settle();
+    assert.equal(await second, true);
+    assert.ok(!t.log.some((l) => l.startsWith('speak:')), t.log.join(' '));
+  } finally { t.restore(); }
+});
+
+test('a play interrupted with no newer say (AbortError) is over: no device voice', async () => {
+  const t = await pendingHarness();
+  try {
+    const p = t.mod.say('dào', '道');
+    await turn();
+    t.audios[0].abort(Object.assign(new Error('The play() request was interrupted by a new load request.'), { name: 'AbortError' }));
+    assert.equal(await p, false);
+    assert.ok(!t.log.some((l) => l.startsWith('speak:')), t.log.join(' '));
+  } finally { t.restore(); }
 });
