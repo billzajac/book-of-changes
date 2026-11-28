@@ -21,11 +21,14 @@ export async function journalView() {
       byDay.get(day).push(e);
     }
     const file = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, onchange: () => importFile(file, render) });
+    const exportBtn = h('button', { class: 'btn quiet', type: 'button', text: 'Export', onclick: exportIt });
+    const local = !syncer.record(); // sync is off: the export is the only copy, so Export stays in view (About says to export often)
     fill(root,
       h('h1', { text: 'Journal' }),
-      syncer.record() ? null : h('p', { class: 'muted small', text: 'The journal lives in this browser. Export it now and then, or turn on sync. Import merges a file with what is here; nothing is lost.' }),
+      local ? h('p', { class: 'muted small', text: 'The journal lives in this browser. Export it now and then, or turn on sync. Import merges a file with what is here; nothing is lost.' }) : null,
+      local ? h('div', { class: 'row' }, exportBtn) : null,
       syncUi.syncSection(render, { more: [
-        h('button', { class: 'btn quiet', type: 'button', text: 'Export', onclick: exportIt }),
+        local ? null : exportBtn,
         h('button', { class: 'btn quiet', type: 'button', text: 'Import', onclick: () => file.click() }),
         file,
       ] }),
@@ -48,11 +51,11 @@ export async function journalView() {
   return root;
 }
 
-/** The journal that "Use only this account's journal" kept aside here, with a button to merge it back. */
+/** The journal that "Use only this account's journal" kept aside here, with a button to merge it back (none when it is empty: keptJournal). */
 function restoreBox(render) {
   const kept = keptJournal({ journal: journalStore, state });
   if (!kept) return null;
-  const what = [kept.entries ? plural(kept.entries, 'entry', 'entries') : null, kept.draws ? plural(kept.draws, 'cast', 'casts') : null].filter(Boolean).join(', ') || 'empty';
+  const what = [kept.entries ? plural(kept.entries, 'entry', 'entries') : null, kept.draws ? plural(kept.draws, 'cast', 'casts') : null].filter(Boolean).join(', ');
   return h('p', { class: 'sync-warn' }, `This browser kept the journal it held before you chose “Use only this account’s journal” (${what}). `,
     h('button', { class: 'btn quiet', type: 'button', text: 'Restore it (merge)', onclick: () => {
       if (kept.restore()) toast('Restored and merged.');
