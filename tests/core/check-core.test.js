@@ -2,7 +2,10 @@
 // This file is exempt from the word rules: it must spell out the words it tests for.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { checkCore, isCore, repoFiles } from '../../scripts/check-core.mjs';
 import { readApp } from '../../scripts/build-precache.mjs';
 
@@ -59,10 +62,25 @@ test('innerHTML anywhere under app/js fails', () => {
   assert.equal(one('app/js/views/x.js', 'el.innerHTML = s;').length, 1);
 });
 
+test('repoFiles scans every core file and every pack page script, and nothing else', () => {
+  // A made-up pack, so the test holds for any text: its views and text code are not core, and still scanned.
+  const dir = mkdtempSync(join(tmpdir(), 'core-'));
+  const files = {
+    'app/js/core/a.js': '', 'app/js/views/page.js': 'el.innerHTML = s;', 'app/js/text/pack.js': '', 'app/js/app.js': '', 'app/sw.js': '',
+    'app/css/core.css': '', 'app/css/app.css': '', 'worker/index.js': '', 'worker/pack.js': '', 'scripts/core/a.mjs': '', 'scripts/build-x.mjs': '',
+    'tests/core/a.test.js': '', 'tests/x.test.js': '', 'app/js/node_modules/p/index.js': 'el.innerHTML = s;', 'app/js/.hidden.js': '',
+  };
+  for (const [f, src] of Object.entries(files)) { mkdirSync(dirname(join(dir, f)), { recursive: true }); writeFileSync(join(dir, f), src); }
+  const scanned = repoFiles(pathToFileURL(`${dir}/`));
+  assert.deepEqual(scanned.map((f) => f.path).sort(),
+    ['app/css/core.css', 'app/js/app.js', 'app/js/core/a.js', 'app/js/text/pack.js', 'app/js/views/page.js', 'app/sw.js', 'scripts/core/a.mjs', 'tests/core/a.test.js', 'worker/index.js']);
+  assert.deepEqual(checkCore(scanned, { app: 'myapp' }), ['app/js/views/page.js: uses innerHTML'], 'a pack page is checked for innerHTML');
+});
+
 test('the repository passes', () => {
   const root = new URL('../../', import.meta.url);
   const app = readApp(readFileSync(new URL('app/index.html', root), 'utf8'));
   const files = repoFiles(root);
-  for (const p of ['app/sw.js', 'app/js/core/journal.js', 'app/js/views/cast.js', 'scripts/check-core.mjs', 'tests/core/check-core.test.js']) assert.ok(files.some((f) => f.path === p), `scans ${p}`);
+  for (const p of ['app/sw.js', 'app/js/core/journal.js', 'app/js/app.js', 'scripts/check-core.mjs', 'tests/core/check-core.test.js']) assert.ok(files.some((f) => f.path === p), `scans ${p}`);
   assert.deepEqual(checkCore(files, { app }), []);
 });
