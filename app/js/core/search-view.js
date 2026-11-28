@@ -4,7 +4,7 @@
 // (makeSearchData() from search.js).
 import { h, fill } from './ui.js';
 import { rank } from './search.js';
-import { track } from './track.js';
+import { track as coreTrack } from './track.js';
 
 /**
  * The results worth showing: within 60 % of the top score and over a floor of 0.12. The cutoff is relative
@@ -17,9 +17,11 @@ export function visibleResults(ranked) {
 
 /**
  * filters: [[key, label, document types | null]], the first one selected; suggest: string[];
- * renderResult(doc) → li.result; data: { fetchIndex(), fetchModel() }.
+ * renderResult(doc) → li.result; data: { fetchIndex(), fetchModel() }; track: the analytics call (default
+ * core/track.js; tests pass their own). The page sends track('search', filter) 1.5 s after the last search:
+ * the filter key only, never the words.
  */
-export function searchPage({ initial = '', intro, suggest = [], filters, renderResult, data }) {
+export function searchPage({ initial = '', intro, suggest = [], filters, renderResult, data, track = coreTrack }) {
   let filter = filters[0][0];
   let index = null;
   let model = null;
