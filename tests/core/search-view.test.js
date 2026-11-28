@@ -117,3 +117,86 @@ test('an index whose vectors do not fit shows the could-not-load message', async
     assert.equal(status.textContent, 'The search index could not load. If you are offline, open Search once while online.');
   } finally { b.restore(); }
 });
+
+/** A model of one token ('grief'), the shape loadModel() gives: enough for the page to count its results. */
+const TINY = loadModel({ dim: 2, rows: 1, tokens: ['grief'], unk: null }, new ArrayBuffer(5));
+
+/** The search page with the three-doc index; the model arrives when the test calls loadModel(). */
+async function countingPage() {
+  const b = fakeBrowser({ hash: '#/search' });
+  const calls = [];
+  let loadModel;
+  const page = searchPage({
+    filters: FILTERS, renderResult: (d) => h('li', { class: 'result', text: d.title }),
+    data: { fetchIndex: async () => INDEX, fetchModel: () => new Promise((r) => { loadModel = r; }) },
+    track: (...args) => calls.push(args),
+  });
+  b.document.body.append(page);
+  await settle();
+  b.tick(0); // the index has arrived
+  const input = elements(page).find((e) => e.tagName === 'INPUT');
+  const status = elements(page).find((e) => e.getAttribute('role') === 'status');
+  const results = () => elements(page).filter((e) => e.getAttribute('class') === 'result').map((e) => e.textContent);
+  const search = (q) => { input.value = q; input.dispatchEvent({ type: 'keydown', key: 'Enter' }); };
+  const type = (q) => { input.value = q; input.dispatchEvent({ type: 'input' }); b.tick(160); };
+  return { b, page, calls, input, status, results, search, type, loadModel: async (m) => { loadModel(m); await settle(); b.tick(0); } };
+}
+
+test('a search is counted once, even when the model arrives after it and the results run again', async () => {
+  const t = await countingPage();
+  try {
+    t.search('grief');
+    t.b.tick(1500);
+    assert.deepEqual(t.calls, [['search', 'all']]);
+    await t.loadModel(TINY); // a slow model load: the page runs the search again with it
+    t.b.tick(3000);
+    t.search('grief'); // the same search again
+    t.b.tick(3000);
+    assert.deepEqual(t.calls, [['search', 'all']], 'still one');
+    t.search('rain');
+    t.b.tick(1500);
+    assert.deepEqual(t.calls, [['search', 'all'], ['search', 'all']], 'a new query counts');
+  } finally { t.b.restore(); }
+});
+
+test('a search the reader leaves before the count goes out is not counted (under the next page either)', async () => {
+  const t = await countingPage();
+  try {
+    t.search('grief');
+    t.b.tick(1000);
+    t.b.location.hash = '#/h/1';
+    t.b.tick(1000);
+    assert.deepEqual(t.calls, []);
+  } finally { t.b.restore(); }
+});
+
+test('clearing the box cancels the count and empties the live count', async () => {
+  const t = await countingPage();
+  try {
+    await t.loadModel(TINY);
+    t.search('grief');
+    assert.equal(t.status.textContent, '2 results');
+    t.type('');
+    assert.deepEqual(t.results(), []);
+    assert.equal(t.status.textContent, '', 'no "2 results" over an empty list');
+    t.b.tick(3000);
+    assert.deepEqual(t.calls, [], 'the cleared search is not counted');
+  } finally { t.b.restore(); }
+});
+
+test('a page opened with a query (Back to the results) is not counted again', async () => {
+  const b = fakeBrowser({ hash: '#/search?q=grief' });
+  try {
+    const calls = [];
+    const page = searchPage({
+      initial: 'grief', filters: FILTERS, renderResult: (d) => h('li', { class: 'result', text: d.title }),
+      data: { fetchIndex: async () => INDEX, fetchModel: async () => TINY }, track: (...args) => calls.push(args),
+    });
+    b.document.body.append(page);
+    await settle();
+    b.tick(0); // the index and the model arrive: the results show
+    assert.equal(elements(page).filter((e) => e.getAttribute('class') === 'result').length, 2);
+    b.tick(3000);
+    assert.deepEqual(calls, []);
+  } finally { b.restore(); }
+});

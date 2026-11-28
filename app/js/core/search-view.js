@@ -25,8 +25,10 @@ export function visibleResults(ranked, { meaning = true } = {}) {
 /**
  * filters: [[key, label, document types | null]], the first one selected; suggest: string[];
  * renderResult(doc) → li.result; data: { fetchIndex(), fetchModel() }; track: the analytics call (default
- * core/track.js; tests pass their own). The page sends track('search', filter) 1.5 s after the last search:
- * the filter key only, never the words.
+ * core/track.js; tests pass their own). The page sends track('search', filter) 1.5 s after the last search
+ * the reader made: the filter key only, never the words. A search runs again when the index or the model
+ * arrives; that is not a new search. A search left (cleared, or another page) before the 1.5 s is not
+ * counted, and the same search (query and filter) is counted once.
  */
 export function searchPage({ initial = '', intro, suggest = [], filters, renderResult, data, track = coreTrack }) {
   let filter = filters[0][0];
@@ -35,6 +37,7 @@ export function searchPage({ initial = '', intro, suggest = [], filters, renderR
   const failed = { index: false, model: false }; // a load failed: keep saying so when the other one arrives
   let timer;
   let searchTimer;
+  let counted = null; // the last search sent: its filter and query (kept here only, never sent)
   const input = h('input', {
     type: 'search', id: 'q', enterkeyhint: 'search', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false',
     placeholder: 'An idea, a feeling, a name…', 'aria-label': 'Search by idea or word',
@@ -43,7 +46,7 @@ export function searchPage({ initial = '', intro, suggest = [], filters, renderR
   const status = h('p', { class: 'muted small search-status', role: 'status', 'aria-live': 'polite' });
   const pills = h('div', { class: 'filters', role: 'group', 'aria-label': 'Show' });
   const results = h('ol', { class: 'results' });
-  const tryRow = h('p', { class: 'suggest' }, 'Try: ', suggest.map((s) => h('button', { class: 'pill', type: 'button', text: s, onclick: () => { input.value = s; run(); } })));
+  const tryRow = h('p', { class: 'suggest' }, 'Try: ', suggest.map((s) => h('button', { class: 'pill', type: 'button', text: s, onclick: () => { input.value = s; search(); } })));
 
   const setStatus = () => {
     if (failed.index) status.textContent = 'The search index could not load. If you are offline, open Search once while online.';
@@ -52,14 +55,14 @@ export function searchPage({ initial = '', intro, suggest = [], filters, renderR
     else if (!model) status.textContent = 'Loading meaning search (about 4 MB, once; then it works offline). Showing word matches for now.';
     else status.textContent = '';
   };
+  const onSearch = () => location.hash.startsWith('#/search');
   const run = () => {
-    if (!input.isConnected || !location.hash.startsWith('#/search')) return; // the reader has left Search
+    if (!input.isConnected || !onSearch()) return; // the reader has left Search
     const q = input.value.trim();
     history.replaceState(null, '', q ? `#/search?q=${encodeURIComponent(q)}` : '#/search');
     tryRow.hidden = !!q;
-    if (!q || !index) { fill(results); return; }
-    clearTimeout(searchTimer);
-    searchTimer = setTimeout(() => track('search', filter), 1500); // that a search happened, and the filter; never the words
+    if (!q) { fill(results); setStatus(); return; } // no "2 results" over an empty list
+    if (!index) { fill(results); return; }
     const types = filters.find(([k]) => k === filter)[2];
     const ranked = rank(model, q, index, { limit: 40, filter: types ? (d) => types.includes(index.docs[d].type) : null });
     const shown = visibleResults(ranked, { meaning: knowsAWord(model, q) });
@@ -67,12 +70,26 @@ export function searchPage({ initial = '', intro, suggest = [], filters, renderR
     if (!shown.length) results.append(h('li', { class: 'muted', text: 'Nothing close. Try other words, or fewer.' }));
     if (model) status.textContent = shown.length ? `${shown.length} result${shown.length === 1 ? '' : 's'}` : 'No close matches.';
   };
+  /** Count a search the reader made, 1.5 s after the last one: that a search happened, and the filter; never the words. */
+  const count = () => {
+    clearTimeout(searchTimer);
+    const q = input.value.trim();
+    if (!q) return; // cleared: nothing to count
+    const key = `${filter}\u0001${q}`;
+    const f = filter;
+    searchTimer = setTimeout(() => {
+      if (!input.isConnected || !onSearch() || key === counted) return; // left Search, or the same search again
+      counted = key;
+      track('search', f);
+    }, 1500);
+  };
+  const search = () => { run(); count(); };
   const drawPills = () => fill(pills, ...filters.map(([k, label]) => h('button', {
-    type: 'button', class: 'pill', 'aria-pressed': String(filter === k), text: label, onclick: () => { filter = k; drawPills(); run(); },
+    type: 'button', class: 'pill', 'aria-pressed': String(filter === k), text: label, onclick: () => { filter = k; drawPills(); search(); },
   })));
   drawPills();
-  input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 160); });
-  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { clearTimeout(timer); run(); input.blur(); } });
+  input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 160); });
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { clearTimeout(timer); search(); input.blur(); } });
 
   setStatus();
   // setTimeout: when the files are already loaded, these resolve before the router puts the page in the document.
@@ -86,6 +103,6 @@ export function searchPage({ initial = '', intro, suggest = [], filters, renderR
   return h('section', { class: 'search' },
     h('h1', { text: 'Search' }),
     intro ? h('p', { class: 'muted', text: intro }) : null,
-    h('form', { class: 'search-box', role: 'search', onsubmit: (e) => { e.preventDefault(); run(); input.blur(); } }, input),
+    h('form', { class: 'search-box', role: 'search', onsubmit: (e) => { e.preventDefault(); search(); input.blur(); } }, input),
     pills, status, tryRow, results);
 }
