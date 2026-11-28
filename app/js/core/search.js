@@ -175,16 +175,30 @@ export function rank(model, query, { vecs, dim, texts, titles, names }, { limit 
 }
 
 /**
+ * A short hash of the bytes of an ArrayBuffer (FNV-1a, 32 bits, 8 hex digits): index.json names the vecs.bin it
+ * was built with (vecsHash). Not a security hash: it tells two builds apart, with no async call.
+ */
+export function bytesHash(buf) {
+  const b = new Uint8Array(buf);
+  let x = 0x811c9dc5;
+  for (let i = 0; i < b.length; i++) x = Math.imul(x ^ b[i], 0x01000193) >>> 0;
+  return x.toString(16).padStart(8, '0');
+}
+
+const mismatch = (message) => Object.assign(new Error(`search index: ${message}`), { code: 'index-mismatch' });
+
+/**
  * The index as rank() reads it, from index.json and the ArrayBuffer of vecs.bin. titles are folded like the
- * query keywords; names[d] is the word form of the title and of each name in docs[d].names. Throws when
- * vecs.bin does not hold count x dim values: the two files come from different builds (one of them cached),
- * and the page then says that the index could not load.
+ * query keywords; names[d] is the word form of the title and of each name in docs[d].names. Throws (code
+ * 'index-mismatch') when vecs.bin does not hold count x dim values or does not hash to the vecsHash that
+ * index.json names: the two files come from different builds (one of them cached), and a pair of the same
+ * size would score each doc on another doc's vector.
  */
 export function loadIndex(ix, buf) {
   const vecs = new Int8Array(buf);
-  if (vecs.length !== ix.count * ix.dim) {
-    throw new Error(`search index: vecs.bin holds ${vecs.length} values; index.json needs ${ix.count} x ${ix.dim}`);
-  }
+  if (vecs.length !== ix.count * ix.dim) throw mismatch(`vecs.bin holds ${vecs.length} values; index.json needs ${ix.count} x ${ix.dim}`);
+  const got = bytesHash(buf);
+  if (got !== ix.vecsHash) throw mismatch(`vecs.bin hashes to ${got}; index.json names ${ix.vecsHash ?? 'no hash'}`);
   return {
     docs: ix.docs, dim: ix.dim, vecs, texts: ix.text,
     titles: ix.docs.map((d) => foldCase(d.title)),
@@ -192,21 +206,39 @@ export function loadIndex(ix, buf) {
   };
 }
 
+/** Delete these files from every cache of this site (sw.js keeps the search files in one of them). */
+async function forgetCached(paths) {
+  try {
+    for (const name of await caches.keys()) {
+      const c = await caches.open(name);
+      for (const p of paths) await c.delete(p);
+    }
+  } catch { /* no CacheStorage here (or blocked): the fetch with cache 'reload' still asks the server */ }
+}
+
 /**
  * The browser side: fetch the index (index.json + vecs.bin) and the model (.json + .bin) from this site.
  * Each loads once; a failed load is forgotten, so the next call tries again (for example, back online).
+ * When the two index files do not pair (loadIndex), forget(paths) drops both from the cache and both are
+ * fetched once more from the server; only a second mismatch is an error.
  */
-export function makeSearchData({ model = MODEL, modelDir = 'model/', indexDir = 'data/search/', fetchFn = (...a) => fetch(...a) } = {}) {
-  const get = (path, as) => fetchFn(path).then((r) => {
+export function makeSearchData({ model = MODEL, modelDir = 'model/', indexDir = 'data/search/', fetchFn = (...a) => fetch(...a), forget = forgetCached } = {}) {
+  const get = (path, as, init) => fetchFn(path, init).then((r) => {
     if (!r.ok) throw new Error(`${path}: ${r.status}`);
     return r[as]();
   });
+  const files = [`${indexDir}index.json`, `${indexDir}vecs.bin`];
+  const loadPair = (init) => Promise.all([get(files[0], 'json', init), get(files[1], 'arrayBuffer', init)]).then(([ix, buf]) => loadIndex(ix, buf));
   let indexP = null;
   let modelP = null;
   return {
     fetchIndex() {
-      indexP ||= Promise.all([get(`${indexDir}index.json`, 'json'), get(`${indexDir}vecs.bin`, 'arrayBuffer')])
-        .then(([ix, buf]) => loadIndex(ix, buf))
+      indexP ||= loadPair()
+        .catch(async (e) => {
+          if (e?.code !== 'index-mismatch') throw e;
+          await forget(files);
+          return loadPair({ cache: 'reload' });
+        })
         .catch((e) => { indexP = null; throw e; });
       return indexP;
     },

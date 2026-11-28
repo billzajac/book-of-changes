@@ -1,11 +1,11 @@
 // Write the search index that app/js/core/search.js loads in the browser. (Core script.)
 // The pack builds its documents; writeIndex() embeds each with the same code that embeds a query and
-// writes <out>/index.json (the documents without their bodies, plus the keyword text) and <out>/vecs.bin
-// (int8, count x dim).
+// writes <out>/index.json (the documents without their bodies, the keyword text, and vecsHash, the hash of
+// vecs.bin) and <out>/vecs.bin (int8, count x dim).
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { isAbsolute } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { MODEL, loadModel, embed, toInt8 } from '../../app/js/core/search.js';
+import { MODEL, loadModel, embed, toInt8, bytesHash } from '../../app/js/core/search.js';
 
 /** [[text|id]] marks become their text; runs of white space become one space. */
 export const plain = (s) => String(s || '').replace(/\[\[([^|\]]*)\|[^\]]*\]\]/g, '$1').replace(/\s+/g, ' ').trim();
@@ -38,8 +38,9 @@ export function writeIndex({ docs, root, model = MODEL, out = 'app/data/search/'
   rows.forEach((r, i) => { const v = embed(m, r.text); if (v) vecs.set(toInt8(v), i * m.dim); });
   const dir = dirUrl(out, root);
   mkdirSync(dir, { recursive: true });
+  // vecsHash: the page refuses a vecs.bin of another build (one of the two files cached), even one of the same size.
   writeFileSync(new URL('index.json', dir), JSON.stringify({
-    model, dim: m.dim, count: rows.length,
+    model, dim: m.dim, count: rows.length, vecsHash: bytesHash(vecs.buffer),
     docs: rows.map(({ type, key, title, snippet, units, names }) => ({ type, key, title, snippet, units, ...(names.length ? { names } : {}) })),
     text: rows.map((r) => fold(r.text)),
   }));

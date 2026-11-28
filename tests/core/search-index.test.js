@@ -5,7 +5,7 @@ import { readFileSync, mkdtempSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { plain, snip, fold, writeIndex } from '../../scripts/core/search-index.mjs';
-import { loadModel, embed, toInt8 } from '../../app/js/core/search.js';
+import { loadModel, embed, toInt8, loadIndex } from '../../app/js/core/search.js';
 
 const root = new URL('../../', import.meta.url);
 const meta = JSON.parse(readFileSync(new URL('app/model/potion-r29k-256-q4.json', root), 'utf8'));
@@ -48,6 +48,17 @@ test('writeIndex writes one vector per doc', () => {
   const row = (i) => [...new Int8Array(vecs.buffer, vecs.byteOffset + i * ix.dim, ix.dim)];
   assert.deepEqual(row(0), [...toInt8(embed(model, 'Water wears stone. Soft water wears away the hard stone.'))]);
   assert.deepEqual(row(2), [...toInt8(embed(model, 'Café. A place to sit.'))]);
+});
+
+test('index.json names its vecs.bin by hash: the page takes the pair, and refuses one changed byte', () => {
+  const out = mkdtempSync(join(tmpdir(), 'search-index-'));
+  writeIndex({ docs: [{ type: 'page', key: 1, title: 'Water', body: 'Soft water.', units: [1] }, { type: 'page', key: 2, title: 'Stone', body: 'Hard stone.', units: [2] }], root, out });
+  const ix = JSON.parse(readFileSync(join(out, 'index.json'), 'utf8'));
+  assert.match(ix.vecsHash, /^[0-9a-f]{8}$/);
+  const bytes = new Uint8Array(readFileSync(join(out, 'vecs.bin')));
+  assert.equal(loadIndex(ix, bytes.buffer).vecs.length, 2 * ix.dim);
+  bytes[ix.dim + 3] ^= 1; // the next build's vectors, same size
+  assert.throws(() => loadIndex(ix, bytes.buffer), (e) => e.code === 'index-mismatch');
 });
 
 test('writeIndex keeps the names a doc answers to, and writes none for a doc without them', () => {

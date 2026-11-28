@@ -2,13 +2,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { tokenize, loadModel, embed, keywords, rank, toInt8, makeSearchData, loadIndex, knowsAWord } from '../../app/js/core/search.js';
+import { tokenize, loadModel, embed, keywords, rank, toInt8, makeSearchData, loadIndex, knowsAWord, bytesHash } from '../../app/js/core/search.js';
 
 const root = new URL('../../', import.meta.url);
 const metaText = readFileSync(new URL('app/model/potion-r29k-256-q4.json', root), 'utf8');
 const bin = readFileSync(new URL('app/model/potion-r29k-256-q4.bin', root));
 const binBuf = () => bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.byteLength);
 const model = loadModel(JSON.parse(metaText), binBuf());
+/** An index as the build writes it: it names the hash of the vecs.bin it was built with. */
+const paired = (ix, buf) => ({ ...ix, vecsHash: bytesHash(buf) });
 
 test('tokenizer matches the reference WordPiece tokenizer (fixture from HF tokenizers)', () => {
   const fx = JSON.parse(readFileSync(new URL('tests/core/fixtures/wordpiece.json', root)));
@@ -66,7 +68,7 @@ test('rank: a doc that the whole query names goes first; the other scores do not
   const ix = { dim: model.dim, count: rows.length, docs: rows.map(([title, , names]) => ({ title, ...(names ? { names } : {}) })), text: rows.map(([t, b]) => `${t}. ${b}`.toLowerCase()) };
   const vecs = new Int8Array(rows.length * model.dim);
   ix.text.forEach((t, i) => vecs.set(toInt8(embed(model, t)), i * model.dim));
-  const idx = loadIndex(ix, vecs.buffer);
+  const idx = loadIndex(paired(ix, vecs.buffer), vecs.buffer);
   const scoresOnly = { ...idx, names: undefined }; // the same index with no exact names: scores alone
   const first = (q, o, at = idx) => rank(model, q, at, o)[0][0];
 
@@ -100,7 +102,7 @@ test('rank marks each result exact (a query word in it, or its name) or meaning 
   const dim = model.dim;
   const vecs = new Int8Array(texts.length * dim);
   texts.forEach((t, i) => vecs.set(toInt8(embed(model, t)), i * dim));
-  const idx = loadIndex({ dim, count: 3, docs: [{ title: 'The well' }, { title: 'Stone' }, { title: 'Spring', names: ['Source'] }], text: texts }, vecs.buffer);
+  const idx = loadIndex(paired({ dim, count: 3, docs: [{ title: 'The well' }, { title: 'Stone' }, { title: 'Spring', names: ['Source'] }], text: texts }, vecs.buffer), vecs.buffer);
   const exact = (q) => Object.fromEntries(rank(model, q, idx).map(([d, , e]) => [d, e]));
   assert.deepEqual(exact('well'), { 0: true, 1: false, 2: false });
   assert.deepEqual(exact('source'), { 0: false, 1: false, 2: true }); // a name, not in the text
@@ -115,7 +117,7 @@ test('knowsAWord: a word of the query (not a stop word) is one whole token of th
 });
 
 test('loadIndex: the index as rank() reads it, with titles and names folded', () => {
-  const idx = loadIndex({ dim: 2, count: 2, docs: [{ title: 'Café Night', names: ['Café', 'NIGHT  owl!'] }, { title: '18 蠱 · Decay' }], text: ['cafe night. a', 'x'] },
+  const idx = loadIndex({ dim: 2, count: 2, docs: [{ title: 'Café Night', names: ['Café', 'NIGHT  owl!'] }, { title: '18 蠱 · Decay' }], text: ['cafe night. a', 'x'], vecsHash: '15fa0829' },
     new Int8Array([1, -2, 3, -4]).buffer);
   assert.deepEqual(idx.titles, ['cafe night', '18 蠱 · decay']);
   // The word forms a whole query must equal to put the doc first: the title, then each name.
@@ -125,10 +127,25 @@ test('loadIndex: the index as rank() reads it, with titles and names folded', ()
 });
 
 test('loadIndex refuses vectors that do not fit the index (count x dim)', () => {
-  const ix = { dim: 2, count: 2, docs: [{ title: 'a' }, { title: 'b' }], text: ['a', 'b'] };
+  const ix = { dim: 2, count: 2, docs: [{ title: 'a' }, { title: 'b' }], text: ['a', 'b'], vecsHash: bytesHash(new Int8Array(4).buffer) };
   assert.equal(loadIndex(ix, new Int8Array(4).buffer).vecs.length, 4);
   for (const n of [3, 6, 0]) assert.throws(() => loadIndex(ix, new Int8Array(n).buffer), /vecs\.bin holds \d+ values; index\.json needs 2 x 2/, `${n} values`);
   assert.throws(() => loadIndex({ ...ix, count: undefined }, new Int8Array(4).buffer), /index\.json needs/, 'an index with no count');
+});
+
+test('bytesHash is FNV-1a over the bytes, as 8 hex digits', () => {
+  assert.equal(bytesHash(new Int8Array([1, -2, 3, -4]).buffer), '15fa0829'); // the bytes 01 fe 03 fc
+  assert.equal(bytesHash(new Int8Array([1, -2, 3, -5]).buffer), '16fa09bc');
+  assert.equal(bytesHash(new ArrayBuffer(0)), '811c9dc5');
+});
+
+test('loadIndex refuses vectors of the same size from another build, and an index that names no hash', () => {
+  const ix = { dim: 2, count: 2, docs: [{ title: 'a' }, { title: 'b' }], text: ['a', 'b'], vecsHash: '15fa0829' };
+  assert.deepEqual([...loadIndex(ix, new Int8Array([1, -2, 3, -4]).buffer).vecs], [1, -2, 3, -4]);
+  // Same count and dim, other numbers: each doc would be scored on another doc's vector.
+  assert.throws(() => loadIndex(ix, new Int8Array([3, -4, 1, -2]).buffer), (e) => e.code === 'index-mismatch' && /vecs\.bin hashes to \w{8}; index\.json names 15fa0829/.test(e.message));
+  assert.throws(() => loadIndex({ ...ix, vecsHash: undefined }, new Int8Array([1, -2, 3, -4]).buffer), (e) => e.code === 'index-mismatch');
+  assert.throws(() => loadIndex(ix, new Int8Array(6).buffer), (e) => e.code === 'index-mismatch', 'a count mismatch is a mismatch too');
 });
 
 // A fetch that serves a fixed set of paths with real Response objects and records every request.
@@ -145,7 +162,7 @@ function fakeFetch(files, { failFirst = [] } = {}) {
 }
 
 const INDEX = {
-  model: 'potion-r29k-256-q4', dim: 2, count: 2,
+  model: 'potion-r29k-256-q4', dim: 2, count: 2, vecsHash: '15fa0829',
   docs: [{ type: 'page', key: 1, title: 'Café Night', snippet: 'a', units: [1] }, { type: 'note', key: [1, 'x'], title: 'MORNING', snippet: 'b', units: [1] }],
   text: ['cafe night. a', 'morning. b'],
 };
@@ -169,10 +186,47 @@ test('fetchIndex loads the index and the vectors once, with titles folded like t
 
 test('fetchIndex rejects an index whose vectors are from another build, and tries again on the next call', async () => {
   const f = fakeFetch({ ...indexFiles, 'data/search/vecs.bin': new Int8Array(6).buffer }); // three vectors for two docs
-  const data = makeSearchData({ fetchFn: f.fn });
+  const data = makeSearchData({ fetchFn: f.fn, forget: async () => {} });
   await assert.rejects(data.fetchIndex(), /vecs\.bin holds 6 values; index\.json needs 2 x 2/);
   await assert.rejects(data.fetchIndex(), /vecs\.bin/);
-  assert.equal(f.asked.length, 4, 'the failed load was not kept');
+  assert.equal(f.asked.length, 8, 'each call: both files, then both again; the failed load was not kept');
+});
+
+test('a mismatched pair (one file cached from another build) is dropped from the cache and fetched once more', async () => {
+  // The old index.json was cached; vecs.bin came from the next build: same size, other bytes.
+  const stale = { 'data/search/index.json': JSON.stringify({ ...INDEX, vecsHash: '16fa09bc' }), 'data/search/vecs.bin': new Int8Array([1, -2, 3, -4]).buffer };
+  const served = [stale, indexFiles];
+  const asked = [];
+  let round = 0;
+  const fetchFn = async (path, init) => {
+    asked.push([path, init?.cache ?? null]);
+    return new Response(served[Math.min(round, 1)][path]);
+  };
+  const forgot = [];
+  const data = makeSearchData({ fetchFn, forget: async (paths) => { forgot.push(paths); round++; } });
+  const ix = await data.fetchIndex();
+  assert.deepEqual([...ix.vecs], [1, -2, 3, -4]);
+  assert.deepEqual(forgot, [['data/search/index.json', 'data/search/vecs.bin']], 'both files leave the cache');
+  assert.deepEqual(asked.slice(2).sort(), [['data/search/index.json', 'reload'], ['data/search/vecs.bin', 'reload']], 'then both come from the network, once');
+  assert.equal(asked.length, 4);
+});
+
+test('when the second fetch does not pair either, fetchIndex rejects; the next call starts over', async () => {
+  const f = fakeFetch({ ...indexFiles, 'data/search/index.json': JSON.stringify({ ...INDEX, vecsHash: '16fa09bc' }) });
+  let forgets = 0;
+  const data = makeSearchData({ fetchFn: f.fn, forget: async () => { forgets++; } });
+  await assert.rejects(data.fetchIndex(), (e) => e.code === 'index-mismatch');
+  assert.deepEqual([forgets, f.asked.length], [1, 4], 'one retry, not a loop');
+  await assert.rejects(data.fetchIndex(), (e) => e.code === 'index-mismatch');
+  assert.deepEqual([forgets, f.asked.length], [2, 8]);
+});
+
+test('a load that fails for another reason (offline, 404) is not fetched twice', async () => {
+  const f = fakeFetch({ 'data/search/index.json': JSON.stringify(INDEX) }); // no vecs.bin: 404
+  let forgets = 0;
+  const data = makeSearchData({ fetchFn: f.fn, forget: async () => { forgets++; } });
+  await assert.rejects(data.fetchIndex(), /404/);
+  assert.deepEqual([forgets, f.asked.length], [0, 2]);
 });
 
 test('fetchModel reads the vendored model files and gives the same embeddings', async () => {

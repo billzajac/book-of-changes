@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { visibleResults, searchPage, MEANING_FLOOR } from '../../app/js/core/search-view.js';
-import { loadIndex, makeSearchData, loadModel, embed, toInt8 } from '../../app/js/core/search.js';
+import { loadIndex, makeSearchData, loadModel, embed, toInt8, bytesHash } from '../../app/js/core/search.js';
 import { readFileSync } from 'node:fs';
 import { h } from '../../app/js/core/ui.js';
 import { fakeBrowser, elements } from './helpers/fake-browser.js';
@@ -31,7 +31,7 @@ test('visibleResults: a meaning-only result needs a known word in the query and 
 
 // Three docs, two of them notes; no meaning model, so only exact words score.
 const INDEX = loadIndex({
-  dim: 2, count: 3, text: ['grief and loss', 'grief at the gate', 'rain'],
+  dim: 2, count: 3, text: ['grief and loss', 'grief at the gate', 'rain'], vecsHash: bytesHash(new Int8Array(6).buffer),
   docs: [{ type: 'note', key: 'a', title: 'Grief and loss', units: [1] }, { type: 'line', key: 'b', title: 'Grief at the gate', units: [2] },
     { type: 'note', key: 'c', title: 'Rain', units: [3] }],
 }, new Int8Array(6).buffer);
@@ -80,7 +80,7 @@ test('with no close match the live status says so, for screen readers too', asyn
   const texts = ['grief and loss', 'grief at the gate', 'static'];
   const vecs = new Int8Array(texts.length * model.dim);
   for (const [i, t] of ['grief and loss', 'grief at the gate', 'zzqxv'].entries()) vecs.set(toInt8(embed(model, t)), i * model.dim);
-  const index = loadIndex({ dim: model.dim, count: 3, text: texts, docs: texts.map((t, i) => ({ type: 'note', key: i, title: t, units: [1] })) }, vecs.buffer);
+  const index = loadIndex({ dim: model.dim, count: 3, text: texts, docs: texts.map((t, i) => ({ type: 'note', key: i, title: t, units: [1] })), vecsHash: bytesHash(vecs.buffer) }, vecs.buffer);
   const b = fakeBrowser({ hash: '#/search' });
   try {
     const page = searchPage({
@@ -108,7 +108,7 @@ test('an index whose vectors do not fit shows the could-not-load message', async
   try {
     const ix = { dim: 2, count: 2, docs: [{ type: 'note', key: 'a', title: 'a', units: [1] }, { type: 'note', key: 'b', title: 'b', units: [1] }], text: ['a', 'b'] };
     const files = { 'data/search/index.json': JSON.stringify(ix), 'data/search/vecs.bin': new Int8Array(2).buffer }; // one vector for two docs
-    const data = makeSearchData({ fetchFn: async (path) => new Response(files[path] ?? 'missing', { status: path in files ? 200 : 404 }) });
+    const data = makeSearchData({ fetchFn: async (path) => new Response(files[path] ?? 'missing', { status: path in files ? 200 : 404 }), forget: async () => {} });
     const page = searchPage({ filters: FILTERS, renderResult: (d) => h('li', { text: d.title }), data });
     b.document.body.append(page);
     for (let i = 0; i < 5; i++) await settle();
