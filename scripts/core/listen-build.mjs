@@ -3,6 +3,8 @@
 // character, so the voice itself gives each character's time. English: Chirp 3 HD reads markup (no marks), and
 // Speech-to-Text hears the words to time them. The pack's CLI calls runListen(process.argv, cfg).
 // Every Google request uses the pack's gcloud configuration and names the project it bills; there is no default.
+// The whole command line is checked before anything is read, written, or sent; a recording or a drop holds the
+// lock file .listen.lock beside the app folder, so two runs never write the manifest at once.
 import { readFileSync, writeFileSync, renameSync, readdirSync, unlinkSync, existsSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -82,7 +84,7 @@ function loadManifest(file) {
   return readJson(file);
 }
 
-/** One entry per line, in unit order, so a new recording changes one line of the diff. Written to a tmp file, then renamed. */
+/** One entry per line, in unit order, so a new recording changes one line of the diff. Written to this process's own tmp file, then renamed. */
 function saveManifest(file, m) {
   const block = (o) => {
     const keys = Object.keys(o ?? {}).sort((a, b) => a - b);
@@ -90,7 +92,7 @@ function saveManifest(file, m) {
   };
   const text = `{"v":${m.v},"voice":${JSON.stringify(m.voice)},"rate":${m.rate},"zh":{${block(m.zh)}},"en":{${block(m.en)}}}\n`;
   mkdirSync(dirname(file), { recursive: true });
-  const tmp = `${file}.tmp`;
+  const tmp = `${file}.${process.pid}.tmp`;
   writeFileSync(tmp, text);
   renameSync(tmp, file);
 }
@@ -119,9 +121,9 @@ export function withPrev(entry, stored, exists) {
   return { file, prev, ...rest };
 }
 
-/** Encode to <stem>.tmp.mp3, then rename to <stem>.<h8>.mp3 (h8: the MP3's own hash). The tmp file never stays behind. */
+/** Encode to <stem>.<pid>.tmp.mp3, then rename to <stem>.<h8>.mp3 (h8: the MP3's own hash). The tmp file never stays behind. */
 export function writeMp3(dir, stem, pcm, rate, encode) {
-  const tmp = join(dir, `${stem}.tmp.mp3`);
+  const tmp = join(dir, `${stem}.${process.pid}.tmp.mp3`);
   try {
     encode(pcm, rate, tmp);
     const name = `${stem}.${sha(readFileSync(tmp)).slice(0, 8)}.mp3`;
@@ -424,70 +426,144 @@ function listForced(cfg, n) {
   return 0;
 }
 
-/** A unit number after a flag, or null. */
-const numberAfter = (args, i) => (/^\d+$/.test(args[i + 1] ?? '') ? Number(args[i + 1]) : null);
-const usage = () => { console.error(USAGE); return 2; };
+const usage = (why) => { console.error(`${why}. ${USAGE}`); return 2; };
 const notUnits = (nums, cfg) => { console.error(`not a unit: ${nums.join(', ')} (the units are ${Math.min(...cfg.units)} to ${Math.max(...cfg.units)})`); return 2; };
+
+const FLAGS = ['--en', '--all', '--no-force', '--estimate'];
+const WITH_VALUE = ['--out', '--list', '--drop'];
+
+/**
+ * Read the whole command line into one mode, or { error }. Nothing runs before this, so a typo never starts a
+ * paid run and an estimate never deletes. Modes: list (--list N), drop ([--en] --drop N), out (--no-force
+ * --out <path> N, Chinese only), estimate ([--en] --estimate [N... | --all]), record ([--en] [N... | --all]).
+ */
+export function parseArgs(args) {
+  const flags = new Set();
+  const value = {};
+  const nums = [];
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (FLAGS.includes(a) || WITH_VALUE.includes(a)) {
+      if (flags.has(a)) return { error: `${a} is given twice` };
+      flags.add(a);
+      if (!WITH_VALUE.includes(a)) continue;
+      const v = args[++i];
+      if (a === '--out') {
+        if (!v || v.startsWith('--')) return { error: '--out needs a file path' };
+        value[a] = v;
+      } else {
+        if (!/^\d+$/.test(v ?? '')) return { error: `${a} needs a unit number` };
+        value[a] = Number(v);
+      }
+    } else if (/^\d+$/.test(a)) nums.push(Number(a));
+    else return { error: `unknown argument: ${a}` };
+  }
+  const has = (f) => flags.has(f);
+  const besides = (...allowed) => [...flags].filter((f) => !allowed.includes(f));
+  const not = (list) => (list.length ? ` (not with ${list.join(', ')})` : '');
+  if (has('--list')) {
+    if (besides('--list').length || nums.length) return { error: `--list takes one unit number and nothing else${not(besides('--list'))}` };
+    return { mode: 'list', n: value['--list'] };
+  }
+  if (has('--drop')) {
+    if (besides('--drop', '--en').length || nums.length) return { error: `--drop takes one unit number, and --en${not(besides('--drop', '--en'))}` };
+    return { mode: 'drop', en: has('--en'), n: value['--drop'] };
+  }
+  if (has('--out') || has('--no-force')) {
+    if (!(has('--out') && has('--no-force') && nums.length === 1 && besides('--out', '--no-force').length === 0)) {
+      return { error: '--no-force and --out go together, with exactly one unit number, Chinese only' };
+    }
+    return { mode: 'out', out: value['--out'], n: nums[0] };
+  }
+  if (has('--all') && nums.length) return { error: '--all or unit numbers, not both' };
+  return { mode: has('--estimate') ? 'estimate' : 'record', en: has('--en'), all: has('--all'), nums };
+}
+
+const alive = (pid) => {
+  if (!Number.isInteger(pid) || pid <= 0) return false;
+  try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } // EPERM: it runs, as another user
+};
+
+/**
+ * One recording or drop at a time: a lock file next to the app folder (outside it, so it is never deployed),
+ * holding the pid. A lock whose process is gone is taken over. Returns a release function, or null while
+ * another run holds it.
+ */
+function takeLock(file) {
+  for (let tries = 0; tries < 3; tries++) {
+    try {
+      writeFileSync(file, `${process.pid}\n`, { flag: 'wx' });
+      return () => { try { unlinkSync(file); } catch { /* gone already */ } };
+    } catch (e) {
+      if (e.code !== 'EEXIST') throw e;
+    }
+    let pid = null;
+    try { pid = Number(readFileSync(file, 'utf8').trim()); } catch { continue; } // released meanwhile: try again
+    if (alive(pid)) return null;
+    try { unlinkSync(file); } catch { /* another run took it over first */ }
+  }
+  return null;
+}
+const lockOf = (paths) => join(dirname(paths.app), '.listen.lock');
+const heldBy = (file) => { try { return readFileSync(file, 'utf8').trim(); } catch { return '?'; } };
 
 /**
  * The recording command. argv: [--en] [N... | --all] | [--en] --estimate [N... | --all] | [--en] --drop N |
  * --list N | --no-force --out <path> N. With no N and no --all it records again the units the manifest
- * names (those whose source changed). Returns the exit code. cfg: see docs/template.md.
+ * names (those whose source changed). Every argument is checked before anything is read, written, or sent.
+ * A recording or a drop holds the lock for the whole run. Returns the exit code. cfg: see docs/template.md.
  */
 export async function runListen(argv, cfg) {
   const gcloud = gcloudOf(cfg);
   const deps = { ...DEPS, ...cfg.deps };
   const paths = pathsOf(cfg);
-  const args = argv.slice(2);
-  const en = args.includes('--en');
-  const all = args.includes('--all');
-  const noForce = args.includes('--no-force');
-  const est = args.includes('--estimate');
-  const oi = args.indexOf('--out');
-  const out = oi >= 0 ? args[oi + 1] : null;
-  const li = args.indexOf('--list');
-  if (li >= 0) {
-    const n = numberAfter(args, li);
-    if (n == null || en) return usage();
-    if (!cfg.units.includes(n)) return notUnits([n], cfg);
-    return listForced(cfg, n);
-  }
-  const key = en ? 'en' : 'zh';
-  const di = args.indexOf('--drop');
-  if (di >= 0) {
-    const n = numberAfter(args, di);
-    if (n == null) return usage();
-    const m = loadManifest(paths.manifest);
-    const e = m[key]?.[n];
-    if (!e) { console.log(`${cfg.who(n)}: no ${key} entry in ${basename(cfg.manifest)}`); return 0; }
-    delete m[key][n];
-    saveManifest(paths.manifest, m);
-    for (const rel of [e.file, e.prev]) {
-      const f = rel && join(paths.app, rel);
-      if (f && existsSync(f)) unlinkSync(f);
-    }
-    console.log(`${cfg.who(n)}: ${key} dropped`);
-    return 0;
-  }
-  const skip = new Set(oi >= 0 ? [oi, oi + 1] : []);
-  const nums = args.filter((a, i) => !skip.has(i) && /^\d+$/.test(a)).map(Number);
-  if ((noForce || out) && !(noForce && out && nums.length === 1 && !en && !all && !est)) {
-    console.error('--no-force and --out go together, with exactly one unit number, Chinese only'); return 2;
-  }
-  if (all && nums.length) return usage();
+  const cmd = parseArgs(argv.slice(2));
+  if (cmd.error) return usage(cmd.error);
+  if (cmd.mode === 'list') return cfg.units.includes(cmd.n) ? listForced(cfg, cmd.n) : notUnits([cmd.n], cfg);
+  const nums = cmd.mode === 'out' ? [cmd.n] : (cmd.nums ?? []);
   const bad = nums.filter((n) => !cfg.units.includes(n));
   if (bad.length) return notUnits(bad, cfg);
+  const key = cmd.en ? 'en' : 'zh';
+  if (cmd.mode === 'estimate') { estimate(unitList(cmd, paths, cfg, key), cfg, { en: cmd.en }); return 0; }
 
+  const lock = lockOf(paths);
+  const release = cmd.mode === 'out' ? () => {} : takeLock(lock);
+  if (!release) { console.error(`another recording run (pid ${heldBy(lock)}) holds ${lock}; wait for it to end`); return 1; }
+  try {
+    if (cmd.mode === 'drop') return drop(cmd.n, key, paths, cfg);
+    return await recordAll(cmd.mode === 'out' ? [cmd.n] : unitList(cmd, paths, cfg, key), { cmd, key, cfg, paths, gcloud, deps });
+  } finally {
+    release();
+  }
+}
+
+/** The units to record or estimate: the numbers given, all (with English, for --en), or those the manifest names. */
+function unitList(cmd, paths, cfg, key) {
+  if (cmd.nums.length) return cmd.nums;
+  if (!cmd.all) return Object.keys(loadManifest(paths.manifest)[key] ?? {}).map(Number);
+  return cmd.en ? cfg.units.filter((n) => hasLines(cfg.sectionsOf(n))) : [...cfg.units];
+}
+
+/** --drop N: remove the entry of unit N in one language and its files. */
+function drop(n, key, paths, cfg) {
   const m = loadManifest(paths.manifest);
-  let list;
-  if (nums.length) list = nums;
-  else if (!all) list = Object.keys(m[key] ?? {}).map(Number);
-  else if (en) list = cfg.units.filter((n) => hasLines(cfg.sectionsOf(n)));
-  else list = [...cfg.units];
-  if (est) { estimate(list, cfg, { en }); return 0; }
+  const e = m[key]?.[n];
+  if (!e) { console.log(`${cfg.who(n)}: no ${key} entry in ${basename(cfg.manifest)}`); return 0; }
+  delete m[key][n];
+  saveManifest(paths.manifest, m);
+  for (const rel of [e.file, e.prev]) {
+    const f = rel && join(paths.app, rel);
+    if (f && existsSync(f)) unlinkSync(f);
+  }
+  console.log(`${cfg.who(n)}: ${key} dropped`);
+  return 0;
+}
 
+async function recordAll(list, { cmd, key, cfg, paths, gcloud, deps }) {
+  const noForce = cmd.mode === 'out';
+  const out = cmd.mode === 'out' ? cmd.out : null;
   let lang;
-  if (en) {
+  if (cmd.en) {
     lang = enLanguage(cfg);
   } else {
     const ctx = readContext(cfg);
@@ -495,6 +571,7 @@ export async function runListen(argv, cfg) {
     lang = zhLanguage(cfg, ctx, noForce);
   }
   const api = googleApi(gcloud, deps);
+  const m = loadManifest(paths.manifest);
   let code = 0;
   for (const n of list) {
     try {

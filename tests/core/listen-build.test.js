@@ -489,6 +489,8 @@ test('--en --all records only the units with English', async () => {
   } finally { t.done(); }
 });
 
+// ---- The command line: every argument checked before anything happens; one run at a time ----
+
 /** Every file under dir with its bytes, so a test can show that nothing changed. */
 function snapshot(dir) {
   const out = {};
@@ -496,6 +498,93 @@ function snapshot(dir) {
   walk(dir);
   return out;
 }
+
+const BAD_COMMANDS = [
+  ['--estimate', '--drop', '2'], // an estimate must never delete a recording
+  ['--drop', '2', '--estimate'],
+  ['--estmate', '--all'], // a typo must not start a paid run of every unit
+  ['--all', '--force'],
+  ['--estimate', '--no-force', '--out', 'x.mp3', '2'],
+  ['--drop', '2', '3'],
+  ['--drop', '2', '--all'],
+  ['--list', '2', '--all'],
+  ['--list', '2', '--drop', '2'],
+  ['2', 'two'],
+  ['--drop', '2', '--drop', '2'],
+  ['--out'],
+];
+test('a bad command line changes no file and calls no API: every argument is checked first', async () => {
+  const t = recordingApp();
+  try {
+    await capture(() => runListen(['node', 'x', '2'], t.cfg));
+    const calls = () => [t.calls.post.length, t.calls.token.length, t.calls.ffmpeg.length];
+    const before = { files: snapshot(t.dir), calls: calls() };
+    for (const args of BAD_COMMANDS) {
+      const { result, out } = await capture(() => runListen(['node', 'x', ...args], t.cfg));
+      assert.equal(result, 2, args.join(' '));
+      assert.equal(out.length, 1, `${args.join(' ')}: one line, the reason and the usage`);
+      assert.match(out[0], /Usage/, args.join(' '));
+    }
+    assert.deepEqual(snapshot(t.dir), before.files, 'no file changed');
+    assert.deepEqual(calls(), before.calls, 'no API call, no ffmpeg');
+  } finally { t.done(); }
+});
+
+test('the good command lines still work', async () => {
+  const t = recordingApp();
+  try {
+    for (const args of [['--estimate', '2'], ['--estimate', '--all'], ['--en', '--estimate', '2'], ['--list', '2']]) {
+      const { result } = await capture(() => runListen(['node', 'x', ...args], t.cfg));
+      assert.equal(result, 0, args.join(' '));
+    }
+    assert.equal(t.calls.post.length, 0);
+    assert.equal((await capture(() => runListen(['node', 'x', '2'], t.cfg))).result, 0);
+    assert.equal((await capture(() => runListen(['node', 'x', '--drop', '2'], t.cfg))).result, 0);
+  } finally { t.done(); }
+});
+
+test('a recording run refuses while another run holds the lock; a lock left by a run that died is taken over', async () => {
+  const t = recordingApp();
+  const lock = join(t.dir, '.listen.lock');
+  try {
+    writeFileSync(lock, `${process.pid}\n`); // a live process: this one stands in for the other run
+    const before = snapshot(t.app);
+    const held = await capture(() => runListen(['node', 'x', '2'], t.cfg));
+    assert.equal(held.result, 1);
+    assert.match(held.out.join('\n'), new RegExp(`pid ${process.pid}`));
+    assert.deepEqual(snapshot(t.app), before);
+    assert.equal(t.calls.post.length, 0);
+    assert.equal((await capture(() => runListen(['node', 'x', '--drop', '2'], t.cfg))).result, 1, '--drop waits too');
+    assert.ok(existsSync(lock), 'the other run\'s lock stays');
+    assert.equal((await capture(() => runListen(['node', 'x', '--estimate', '2'], t.cfg))).result, 0, 'an estimate writes nothing: no lock needed');
+
+    writeFileSync(lock, '2147483646\n'); // no such process
+    const { result, out } = await capture(() => runListen(['node', 'x', '2'], t.cfg));
+    assert.equal(result, 0, out.join('\n'));
+    assert.equal(existsSync(lock), false, 'the run removed its lock');
+  } finally { t.done(); }
+});
+
+test('the lock goes when a run fails, too', async () => {
+  const t = recordingApp();
+  t.cfg.deps.post = async () => { throw new Error('503: busy'); };
+  try {
+    assert.equal((await capture(() => runListen(['node', 'x', '2'], t.cfg))).result, 1);
+    assert.equal(existsSync(join(t.dir, '.listen.lock')), false);
+  } finally { t.done(); }
+});
+
+test("the manifest is written through this process's own temp file", async () => {
+  const t = recordingApp();
+  try {
+    mkdirSync(join(t.app, 'data'));
+    writeFileSync(join(t.app, 'data/listen.json.tmp'), 'half of another run\'s write');
+    assert.equal((await capture(() => runListen(['node', 'x', '2'], t.cfg))).result, 0);
+    assert.equal(readFileSync(join(t.app, 'data/listen.json.tmp'), 'utf8'), 'half of another run\'s write', 'not taken over');
+    assert.ok(JSON.parse(readFileSync(join(t.app, 'data/listen.json'), 'utf8')).zh['2']);
+    assert.deepEqual(readdirSync(join(t.app, 'data')).sort(), ['listen.json', 'listen.json.tmp']);
+  } finally { t.done(); }
+});
 
 // ---- A new take must pass the checker's timing rules before it replaces anything ----
 
