@@ -187,6 +187,11 @@ button.crumb { text-decoration: underline dotted var(--ink-3); text-underline-of
   .bar nav a { padding-left: .34rem; padding-right: .34rem; font-size: .92rem; letter-spacing: .02em; }
   .search-btn, .theme-btn { min-width: 38px; }
 }
+/* 320–352 px phones: the rule above needs 340 px, so the bar shrinks once more (at 320 px it fits with 5 px to spare). */
+@media (max-width: 22rem) {
+  .bar { gap: .15rem; padding-left: .4rem; padding-right: .3rem; }
+  .bar nav a { padding-left: .2rem; padding-right: .2rem; font-size: .86rem; letter-spacing: 0; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
