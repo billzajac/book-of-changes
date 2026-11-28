@@ -31,7 +31,7 @@ export function walkthroughPlayback({ render, connected, schedule = setTimeout, 
       index++;
       if (!last()) queue();
       show();
-    }, 5500);
+    }, 2500);
   }
 
   return {

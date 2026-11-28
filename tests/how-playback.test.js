@@ -6,15 +6,16 @@ import { walkthroughPlayback } from '../app/js/views/how-demo.js';
 function practice() {
   const history = [];
   const ticks = [];
+  const delays = [];
   const page = { attached: true };
   const controls = walkthroughPlayback({
     render: (step, index, playing) => history.push([step, index, playing]),
     connected: () => page.attached,
-    schedule: (tick) => { ticks.push(tick); return ticks.length; },
+    schedule: (tick, delay) => { ticks.push(tick); delays.push(delay); return ticks.length; },
     cancel: () => {},
   });
   controls.restart(['divide', 'count', 'carry']);
-  return { controls, history, ticks, page };
+  return { controls, history, ticks, delays, page };
 }
 
 test('manual Next pauses playback and advances exactly one step even if a stale tick arrives', () => {
@@ -43,7 +44,7 @@ test('pause and switching examples both invalidate an outstanding tick', () => {
 });
 
 test('repeated Play advances once per tick and stops at the final step', () => {
-  const { controls, history, ticks } = practice();
+  const { controls, history, ticks, delays } = practice();
   controls.play();
   controls.play();
   ticks[0]();
@@ -53,6 +54,7 @@ test('repeated Play advances once per tick and stops at the final step', () => {
   controls.next();
   assert.deepEqual(history.at(-1), ['carry', 2, false]);
   assert.equal(ticks.length, 2);
+  assert.deepEqual(delays, [2500, 2500]);
 });
 
 test('leaving the route while playing causes no further renders or ticks', () => {
