@@ -16,12 +16,14 @@
   ],
   // Passkeys are bound to this RP ID and origin. `.dev.vars` (not committed) overrides them for `npm run dev` on localhost.
   "vars": { "RP_ID": "yijing.tensor.group", "ORIGIN": "https://yijing.tensor.group" },
-  // Per-IP request limits for sync (the IP is used for counting only, never stored). Namespace ids are per
-  // Cloudflare account: no other Worker on the account may use 4201–4203 (the Tao app uses 4101–4103).
+  // Per-IP request limits for sync and analytics (the IP is used for counting only, never stored). Namespace
+  // ids are per Cloudflare account: no other Worker on the account may use 4201–4204 (the Tao app uses 4101–4103).
+  // Over EVENTS_LIMIT, analytics events are dropped silently.
   "ratelimits": [
     { "name": "AUTH_LIMIT", "namespace_id": "4201", "simple": { "limit": 20, "period": 60 } },
     { "name": "SYNC_LIMIT", "namespace_id": "4202", "simple": { "limit": 60, "period": 60 } },
-    { "name": "SIGNUP_LIMIT", "namespace_id": "4203", "simple": { "limit": 3, "period": 60 } }
+    { "name": "SIGNUP_LIMIT", "namespace_id": "4203", "simple": { "limit": 3, "period": 60 } },
+    { "name": "EVENTS_LIMIT", "namespace_id": "4204", "simple": { "limit": 60, "period": 60 } }
   ],
   "routes": [{ "pattern": "yijing.tensor.group", "custom_domain": true }],
   // Only that domain: passkeys fail on a *.workers.dev or preview origin, and such a copy of the site

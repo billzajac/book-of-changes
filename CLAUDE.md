@@ -80,7 +80,10 @@ Run `npm test` and `npm run check` before you say a change is done. Run
   schema `worker/analytics-schema.sql`). The client is `app/js/core/track.js`:
   route views plus a few named actions. It never sends typed text, journal
   content, IPs, or UA strings, and it is off under DNT/GPC and on any page
-  that is not https. Report: `scripts/analytics.sh [days] [--local]`. A new
+  that is not https. The Worker also stores nothing (204) for a request with
+  `DNT: 1` or `Sec-GPC: 1`, an `Origin` other than `ORIGIN`, or one over
+  `EVENTS_LIMIT` (60 a minute per IP; without that binding it stores:
+  analytics fails open). Report: `scripts/analytics.sh [days] [--local]`. A new
   event name goes into `EVENTS` in `worker/pack.js`; `tests/events.test.js`
   checks the pages against it.
 - **Sync** (optional, passkey): `worker/sync.js` (core) serves `/api/auth/*`,
@@ -93,8 +96,9 @@ Run `npm test` and `npm run check` before you say a change is done. Run
   Sync section on the Journal page). Removals sync as tombstones (entries and
   casts). The session cookie is
   `__Host-changes_s`. Never log or echo journal text. Rate-limit namespace ids
-  4201–4203 belong to this app on the Cloudflare account; without a rate-limit
-  binding its routes answer 503 (fail closed), except on localhost. `npm run dev` is the
+  4201–4204 belong to this app on the Cloudflare account (4204 is
+  `EVENTS_LIMIT`, analytics); without a sync rate-limit binding the sync
+  routes answer 503 (fail closed), except on localhost. `npm run dev` is the
   only way to test passkeys locally (`.dev.vars`: `RP_ID=localhost`,
   `ORIGIN=http://localhost:8787`).
 - **Search** (`#/search`, the magnifier in the header) runs in the browser:

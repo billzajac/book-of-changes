@@ -80,3 +80,14 @@ test('the Worker answers only on its own domain: no workers.dev or preview URLs'
   assert.deepEqual(cfg.routes, [{ pattern: 'yijing.tensor.group', custom_domain: true }]);
   assert.equal(cfg.vars.RP_ID, 'yijing.tensor.group');
 });
+
+test('every rate limit the Worker reads is bound, with a namespace id of this app (4201-4204), none shared', () => {
+  // EVENTS_LIMIT fails open (analytics), so a missing binding would never show as an error.
+  const cfg = readJsonc(new URL('../wrangler.jsonc', import.meta.url));
+  const byName = Object.fromEntries(cfg.ratelimits.map((r) => [r.name, r]));
+  for (const name of ['AUTH_LIMIT', 'SYNC_LIMIT', 'SIGNUP_LIMIT', 'EVENTS_LIMIT']) assert.ok(byName[name], name);
+  const ids = cfg.ratelimits.map((r) => Number(r.namespace_id));
+  assert.equal(new Set(ids).size, ids.length, 'no id is used twice');
+  for (const id of ids) assert.ok(id >= 4201 && id <= 4204, String(id));
+  assert.deepEqual(byName.EVENTS_LIMIT.simple, { limit: 60, period: 60 });
+});

@@ -11,8 +11,8 @@ const URL_E = 'https://app.example/api/e';
 const worker = makeWorker({ events: ['view', 'cast'] });
 const env = () => ({ ANALYTICS_DB: fakeD1(SCHEMA), ASSETS: { fetch: async () => new Response('asset') } });
 const rows = (e) => e.ANALYTICS_DB.raw.prepare('SELECT * FROM events ORDER BY id').all();
-function post(body, { ua, country } = {}) {
-  const req = new Request(URL_E, { method: 'POST', body: typeof body === 'string' ? body : JSON.stringify(body), headers: ua ? { 'user-agent': ua } : {} });
+function post(body, { ua, country, headers = {} } = {}) {
+  const req = new Request(URL_E, { method: 'POST', body: typeof body === 'string' ? body : JSON.stringify(body), headers: { ...(ua ? { 'user-agent': ua } : {}), ...headers } });
   if (country) Object.defineProperty(req, 'cf', { value: { country } });
   return req;
 }
@@ -137,4 +137,42 @@ test('other /api/ paths answer 404 JSON when sync is not configured', async () =
     assert.equal(res.headers.get('cache-control'), 'no-store');
     assert.deepEqual(await res.json(), { error: 'not-found' });
   }
+});
+
+test('a request that says Do Not Track or Global Privacy Control is answered 204, never read, never stored', async () => {
+  for (const headers of [{ dnt: '1' }, { 'sec-gpc': '1' }]) {
+    const e = env();
+    const { body, seen } = chunked([new TextEncoder().encode(JSON.stringify({ ev: 'view', path: '/h/1' }))]);
+    const res = await worker.fetch(new Request(URL_E, { method: 'POST', headers, body, duplex: 'half' }), e);
+    assert.equal(res.status, 204, JSON.stringify(headers));
+    assert.equal(seen.pulled, 0, 'the body is not read');
+    assert.equal(rows(e).length, 0);
+  }
+  const e = env();
+  await worker.fetch(post({ ev: 'view' }, { headers: { dnt: '0', 'sec-gpc': '0' } }), e);
+  assert.equal(rows(e).length, 1, 'a 0 is no opt-out');
+});
+
+test('an event from another site is dropped; one from the site, or with no Origin, is stored', async () => {
+  const e = { ...env(), ORIGIN: 'https://app.example' };
+  assert.equal((await worker.fetch(post({ ev: 'view', path: '/x' }, { headers: { origin: 'https://evil.example' } }), e)).status, 204);
+  assert.equal(rows(e).length, 0);
+  await worker.fetch(post({ ev: 'view', path: '/a' }, { headers: { origin: 'https://app.example' } }), e);
+  await worker.fetch(post({ ev: 'view', path: '/b' }), e);
+  assert.deepEqual(rows(e).map((x) => x.path), ['/a', '/b']);
+});
+
+test('over the rate limit, events are dropped (204), counted per client IP; with no limit binding they are stored', async () => {
+  const keys = [];
+  let allow = true;
+  const e = { ...env(), EVENTS_LIMIT: { limit: async ({ key }) => { keys.push(key); return { success: allow }; } } };
+  await worker.fetch(post({ ev: 'view', path: '/a' }, { headers: { 'cf-connecting-ip': '203.0.113.9' } }), e);
+  allow = false;
+  const res = await worker.fetch(post({ ev: 'view', path: '/b' }, { headers: { 'cf-connecting-ip': '203.0.113.9' } }), e);
+  assert.equal(res.status, 204);
+  assert.deepEqual(rows(e).map((x) => x.path), ['/a']);
+  assert.deepEqual(keys, ['203.0.113.9', '203.0.113.9']);
+  const open = env(); // no binding: analytics fails open (unlike sync)
+  await worker.fetch(post({ ev: 'view' }), open);
+  assert.equal(rows(open).length, 1);
 });
