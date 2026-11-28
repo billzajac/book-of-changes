@@ -22,6 +22,10 @@ scripts/analytics.sh 7 [--local]   # usage report from D1 (last 7 days)
 npm run sources      # refetch and reparse sources (rarely)
 scripts/subset-fonts.sh             # after content changes (needs fonttools)
 python3 -I scripts/core/vendor-audio.py   # syllable recordings for new lexicon readings (downloads from GitHub)
+npm run audio -- --estimate --all   # Listen: what recording all 64 costs (no API call); see the Listen rule
+npm run audio -- N                  # Listen: record hexagram N with Google Cloud (gcloud configuration tao)
+node scripts/check-audio.mjs [--all]   # check the recordings (part of npm run check); --all: every hexagram needs one
+node scripts/list-readings.mjs [--all] # the places that need a reading decision (TSV, with the gloss of each place)
 node scripts/dev/drive.mjs <url> <outdir> '<steps json>'   # headless Chrome at 390 px
 ```
 
@@ -38,7 +42,7 @@ Run `npm test` and `npm run check` before you say a change is done. Run
   relations, `readCast`), `cast.js` (yarrow and coins), `figure.js` (SVG
   figures, trigram pictograms, Shao Yong circle), `data.js`, `identity.js`
   (`PACK` and `journalStore`, no DOM: the Worker imports it too), `sections.js`
-  (the reflection lenses), `search.js` (the search page's words), `pack.js`.
+  (the reflection lenses; what Listen reads, and its pauses), `search.js` (the search page's words), `pack.js`.
 - `app/js/views/` one module per page: cast, hexagram, browse, trigrams,
   journal, about, how, search.
 - `app/data/hexagrams/NN.json` one file per hexagram (shape in
@@ -118,4 +122,22 @@ Run `npm test` and `npm run check` before you say a change is done. Run
   sends `app:sound` before a sound starts. The character sheet shows one button
   per reading (`charHead` in `text/pack.js`). `sw.js` caches the syllables on
   first use; they are never precached.
+- **Listen** (recordings): made once with Google Cloud and committed, so a build
+  or a deploy needs no Google access. Always use the gcloud configuration `tao`
+  (project `tao-of-power`, the same as the Tao app), never the default one.
+  `scripts/listen-config.mjs` sets both, and every request sends
+  `x-goog-user-project: tao-of-power`; the core scripts refuse to run without
+  them. Chinese voice: `cmn-CN-Wavenet-B`, rate 0.8, a `<mark>` before each
+  character. It reads the judgment, the image, then each line's label and text
+  (`listenSegments` in `text/sections.js`), with 700 ms after each section and
+  line and 250 ms after a label. A character with more than one reading needs a
+  decision in `scripts/audio-readings.json` (`chars` for every place, an `at`
+  entry `"N:seg:k": { ch, py, ctx }` for a place that differs, `extra` for a
+  reading the lexicon lacks, with `why`; `engine` is 一 and 不). `node
+  scripts/list-readings.mjs` lists the open places; a recording is refused
+  while one is open. Run `npm run audio -- --estimate --all` before a large run;
+  stop and ask Billy when it is over US$10. Recordings: `app/audio/listen/`,
+  times in `app/data/listen.json`. `node scripts/check-audio.mjs` fails when a
+  text or a reading changed after its recording: record it again
+  (`npm run audio -- N`) or drop it (`npm run audio -- --drop N`).
 - **Template.** The list of future texts is in `docs/TODO.md` (Meditations is next).

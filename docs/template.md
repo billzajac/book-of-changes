@@ -102,6 +102,24 @@ generated block of `sw.js`, so cache names start with it. Core tests in
   `configureListen({ app, languages })`; the cells of each row in the order of the recording, checked with
   `sameSequence()` before a row is shown; and `data/listen.json` with its files in `app/audio/listen/`.
 
+- `scripts/core/listen-build.mjs` + `listen-ssml.mjs` + `listen-check.mjs` + `readings-audit.mjs`: the Listen
+  recordings. They are made once with Google Cloud and committed, so a build or a deploy needs no Google access.
+  Chinese: the WaveNet voice `cmn-CN-Wavenet-B` (rate 0.8) reads SSML with a `<mark>` before each character, so
+  the voice gives the time of each character. A character with more than one reading is read as the readings
+  file decides (`<phoneme>`), and a recording is refused while a place has no decision. Each unit gets one MP3
+  per language in `app/audio/listen/` (mono, 48 kbps, named `NN.zh.<h8>.mp3` by its own hash; `NN` has the
+  digits of the largest unit) and its times in `data/listen.json`. `runListen(argv, cfg)` records
+  (`--estimate` prints the cost at list price and calls no API; `--list N` shows the forced readings; `--drop N`
+  removes a recording). `listenCheckMain(argv, cfg)` checks each recording against its text and readings (in
+  `npm run check`; with `--all`, every unit needs one). `readingsMain(argv, cfg)` lists the places that need a
+  reading decision, with the gloss of each place, and seeds a readings file from another text's file. The pack
+  supplies `scripts/listen-config.mjs`: `units`, `who(n)` (the unit's name in messages), `segmentsOf(n)` (its
+  Chinese in reading order), `pauseAfter(seg)` (ms), the paths of the readings file, the lexicon, and the
+  manifest, and `gcloud: { configuration, project }`. There is no default configuration: the scripts throw
+  without one, and every request sends `x-goog-user-project`. The pack also supplies `glossOf(n, seg, k)`,
+  three small scripts (`build-audio.mjs` as `npm run audio`, `check-audio.mjs`, `list-readings.mjs`), and its
+  readings file (`scripts/audio-readings.json`: `chars`, `at`, `extra`, `engine`).
+
 ## What a text pack must provide
 
 1. **Sources.** Pinned, public-domain inputs and a script that fetches and
@@ -148,5 +166,5 @@ generated block of `sw.js`, so cache names start with it. Core tests in
 
 ## Still in the Tao app only (port when needed)
 
-The Listen recording pipeline (the player is in the core), art galleries, stroke-order brushwork, the
+The English Listen recordings (the player and the Chinese recordings are in the core), art galleries, stroke-order brushwork, the
 margin notes. Each is text-agnostic in principle; move it into `core/` when the second text needs it.
