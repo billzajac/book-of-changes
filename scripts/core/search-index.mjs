@@ -49,3 +49,22 @@ export function writeIndex({ docs, root, model = MODEL, out = 'app/data/search/'
   for (const r of rows) byType[r.type] = (byType[r.type] || 0) + 1;
   return { count: rows.length, byType };
 }
+
+/** The excerpt the Library shows for a document: its plain body, cut at 600 characters. */
+export const excerpt = (s) => snip(s, 600);
+
+/**
+ * A library search over many books reads two files next to the index: library.json (the book, the result
+ * labels, and each doc's link and context) and excerpts.json (each doc's body, cut). Both list the docs in the
+ * order of index.json and carry its vecsHash. Call it after writeIndex with the same docs.
+ * book: { id, title, origin }; labels: the label of each doc type; hrefOf(doc), contextOf(doc): strings.
+ */
+export function writeLibraryExport({ docs, root, book, labels, hrefOf, contextOf, out = 'app/data/search/' }) {
+  const dir = dirUrl(out, root);
+  const { vecsHash } = JSON.parse(readFileSync(new URL('index.json', dir), 'utf8'));
+  writeFileSync(new URL('library.json', dir), JSON.stringify({
+    v: 1, book, vecsHash, labels, docs: docs.map((d) => ({ href: hrefOf(d), context: contextOf(d) })),
+  }));
+  writeFileSync(new URL('excerpts.json', dir), JSON.stringify({ v: 1, vecsHash, excerpts: docs.map((d) => excerpt(d.body)) }));
+  return { count: docs.length };
+}

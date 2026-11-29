@@ -5,7 +5,7 @@ importScripts('js/core/sw-range.js'); // swRange: Range (206) answers for cached
 const APP = 'changes';
 const VERSION = 'daca6c7a080e';
 const MODEL_VERSION = 'a31ada72';
-const SEARCH_VERSION = '3aaf9d89';
+const SEARCH_VERSION = 'fc622057';
 const AUDIO_VERSION = '58ae80ee';
 const ART_VERSION = '0b7220f2';
 const FILES = [

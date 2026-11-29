@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const APP_DIR = fileURLToPath(new URL('../app/', import.meta.url));
 // Never precached: the service worker itself, the page (precached as './'), the dev phone frame, icon sources.
-const SKIP = [/^sw\.js$/, /^index\.html$/, /^phone\.(html|js)$/, /^icons\/src\//];
+const SKIP = [/^sw\.js$/, /^index\.html$/, /^phone\.(html|js)$/, /^icons\/src\//, /^_headers$/];
 // Cached on first use, never at install: the search model, the search index, audio, and large pictures (sw.js keeps a cache for each).
 export const LAZY = ['model/', 'data/search/', 'audio/', 'art/lazy/'];
 const MARKERS = /\/\/ <precache>[\s\S]*?\/\/ <\/precache>/;

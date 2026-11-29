@@ -4,8 +4,9 @@
 // writes app/data/search/.
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { plain, writeIndex } from './core/search-index.mjs';
+import { plain, writeIndex, writeLibraryExport } from './core/search-index.mjs';
 import { parseLabel } from '../app/js/text/hexagram.js';
+import { LABEL, resultHref } from '../app/js/text/search.js';
 import { LENS } from '../app/js/text/sections.js';
 
 /** Rendering lines as one line of text; '' marks a stanza break. */
@@ -71,5 +72,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const hexagrams = readdirSync(new URL('app/data/hexagrams/', root)).filter((f) => /^\d\d\.json$/.test(f)).sort().map((f) => read(`app/data/hexagrams/${f}`));
   const docs = hexagramDocs({ hexagrams, text: read('app/data/text.json'), translators: read('app/data/translators.json') });
   const { count, byType } = writeIndex({ docs, root });
+  // Library search: a doc with a page links to it, under its hexagram; a translator has no page, so it links to this book's search.
+  const context = new Map(read('app/data/text.json').map((t) => [t.n, `Hexagram ${t.n} ${t.name} · ${hexagrams.find((r) => r.n === t.n)?.name.en}`]));
+  writeLibraryExport({
+    docs, root, labels: LABEL,
+    book: { id: 'yijing', title: 'Yi Jing', origin: 'https://yijing.tensor.group' },
+    hrefOf: (d) => (d.units.length ? resultHref(d) : `#/search?q=${encodeURIComponent(d.title)}`),
+    contextOf: (d) => (d.units.length ? context.get(d.units[0]) : ''),
+  });
   console.log(`search: ${count} entries`, byType);
 }
