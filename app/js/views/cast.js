@@ -9,6 +9,8 @@ import { getText, getIndex } from '../text/data.js';
 import { journalStore } from '../text/pack.js';
 import { track } from '../core/track.js';
 import { state, syncer, syncUi } from '../app.js';
+import { brushMark } from '../core/brush.js';
+import { PAGE_BRUSH } from '../text/calligraphy.js';
 
 const METHOD_KEY = 'changes.method';
 const VALUE_WORD = { 6: 'old open (six): moving', 7: 'young firm (seven)', 8: 'young open (eight)', 9: 'old firm (nine): moving' };
@@ -48,6 +50,7 @@ export async function castView() {
     tabs,
     h('div', { class: 'row actions' }, h('button', { class: 'btn primary', type: 'button', text: 'Cast', onclick: () => run(root, method, text) })),
     h('p', { class: 'small how-link' }, h('a', { href: '#/how', class: 'muted', text: 'How does a cast work?' })),
+    brushMark(PAGE_BRUSH.cast, { cls: 'center' }),
     recent,
   );
   // A sync can bring casts from another device: refresh the list in place.

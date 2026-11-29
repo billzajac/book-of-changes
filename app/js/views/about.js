@@ -6,6 +6,9 @@ import { CREDITS } from '../text/story.js';
 import { openTranslator } from './hexagram.js';
 import { castingWalkthrough } from './how.js';
 import { trigramsContent } from './trigrams.js';
+import { brushMark } from '../core/brush.js';
+import { PAGE_BRUSH } from '../text/calligraphy.js';
+import { ART_CREDITS } from '../text/art.js';
 
 const ext = (text, href) => h('a', { href, text, target: '_blank', rel: 'noopener noreferrer' });
 
@@ -22,6 +25,7 @@ export async function aboutView(sectionId) {
   const [tr, index] = await Promise.all([getTranslators(), getIndex()]);
   const root = h('article', { class: 'about' },
     h('h1', { text: 'About the Book of Changes' }),
+    brushMark(PAGE_BRUSH.about),
     h('p', { class: 'lede', text: 'The Book of Changes is a book of moments. Each hexagram names a time, a configuration of forces already turning into the next. This rendering tries to keep it that way.' }),
     h('div', { class: 'story' }, ...storyCards(index)),
     h('section', { id: 'why' }, h('h2', { text: 'Why read it' }),
@@ -77,6 +81,10 @@ export async function aboutView(sectionId) {
           h('a', { href: 'https://commons.wikimedia.org/wiki/File:Guo_Xu_album_dated_1503_(1).jpg', text: 'Public-domain reproduction on Wikimedia Commons' }), '.'),
         h('li', {}, 'The other pictures on this page, all public domain, from Wikimedia Commons: ',
           CREDITS.map(([what, url], i) => [i ? '; ' : '', ext(what, url)]), '.'),
+        h('li', {}, 'The paintings of the trigrams and on the Journal page, public domain or CC0, from Wikimedia Commons: ',
+          ART_CREDITS.map(([what, url], i) => [i ? '; ' : '', ext(what, url)]), '.'),
+        h('li', {}, 'Brushwork: the stroke data that writes each character comes from ', ext('Make Me a Hanzi', 'https://github.com/skishore/makemeahanzi'),
+          ', derived from the Arphic PL KaitiM and UKai fonts (Arphic Public License; ', ext('license', 'data/strokes/ARPHICPL.TXT'), ').'),
         h('li', {}, 'The coin drawings take their design from the Tang dynasty’s Kaiyuan Tongbao. The face bears four characters around a square hole. Some reverses have a crescent. See François Louis, ',
           ext('“Chinese Coins”', 'https://www.iseas.edu.sg/wp-content/uploads/2016/05/11_louis3_224to227.pdf'), '.'),
         h('li', { text: 'Search: a trimmed copy of the Model2Vec potion-retrieval-32M static embedding model by MinishLab (MIT License), distilled from BAAI’s bge-base-en-v1.5 (MIT License). It runs entirely in your browser; nothing you type is sent anywhere.' }),

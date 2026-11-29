@@ -5,3 +5,4 @@ sources/raw
 .DS_Store
 .listen.lock
 .listen.lock.d
+app/data/.strokes-new/

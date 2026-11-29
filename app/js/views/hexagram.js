@@ -1,21 +1,24 @@
 // One hexagram: the figure and its images, judgment, Great Image, six lines, Listen, translators, lenses, questions, journal.
 import { h, fill, fmtDate, keepAboveKeyboard, toast, scrollSoon } from '../core/ui.js';
-import { rich, hanify } from '../core/notes.js';
+import { rich, hanify, openChar } from '../core/notes.js';
+import { brushPanel, whenSeen, writer, reducedMotion } from '../core/brush.js';
 import { openSheet } from '../core/sheet.js';
 import { track } from '../core/track.js';
 import { draftWriter } from '../core/drafts.js';
 import { listenRow, followPage, recordingFits } from '../core/listen.js';
 import { planLine, wrapWords, wordCell } from '../core/words.js';
-import { getHexagram, getText, getTranslators, getListen } from '../text/data.js';
+import { getHexagram, getText, getTranslators, getListen, getLexicon } from '../text/data.js';
 import { bitsOf, trigramsOf, TRIGRAMS, opposite, inverse, nuclear, parseLabel, POSITION } from '../text/hexagram.js';
 import { figure, hexFigure, picto } from '../text/figure.js';
 import { journalStore } from '../text/pack.js';
 import { LENS, expectedChars, expectedWords } from '../text/sections.js';
 import { state, syncer } from '../app.js';
+import { picture } from './picture.js';
+import { TRIGRAM_ART } from '../text/art.js';
 
 export async function hexagramView(n, drawId, line = null) {
   if (!(n >= 1 && n <= 64)) return h('p', { text: 'There are 64 hexagrams.' });
-  const [{ text: t, rich: r }, all, tr, listen] = await Promise.all([getHexagram(n), getText(), getTranslators(), getListen()]);
+  const [{ text: t, rich: r }, all, tr, listen, lex] = await Promise.all([getHexagram(n), getText(), getTranslators(), getListen(), getLexicon().catch(() => ({}))]);
   const draw = drawId ? state.journal.draws.find((d) => d.id === drawId) : null;
   const moving = draw?.unit === n ? draw.moving || [] : [];
   const ctx = { notes: r?.notes || {} };
@@ -36,8 +39,12 @@ export async function hexagramView(n, drawId, line = null) {
   // The two images.
   const triRow = (name, where) => h('div', { class: 'tri' }, picto(name, { size: 30 }),
     h('span', {}, h('b', { lang: 'zh-Hant', text: name }), ` ${TRIGRAMS[name].imageEn} `, h('span', { class: 'muted', text: `${where} · ${TRIGRAMS[name].attrEn}` })));
+  // Each trigram over its painting (text/art.js): above on the left, below on the right. A doubled trigram
+  // shows its painting once, with both rows under it.
+  const cols = tri.upper === tri.lower ? [[tri.upper, ['above', 'below']]] : [[tri.upper, ['above']], [tri.lower, ['below']]];
   root.append(h('section', { class: 'tris', 'aria-label': 'The two trigrams' },
-    triRow(tri.upper, 'above'), triRow(tri.lower, 'below'),
+    h('div', { class: `tri-cols${cols.length === 1 ? ' one' : ''}` }, cols.map(([name, wheres]) => h('div', { class: 'tri-col' },
+      picture(TRIGRAM_ART[name], { small: true }), wheres.map((w) => triRow(name, w))))),
     h('a', { class: 'small muted', href: '#/trigrams', text: 'The eight trigrams' })));
 
   // Relations: what it becomes, and its kin.
@@ -89,6 +96,8 @@ export async function hexagramView(n, drawId, line = null) {
   root.append(lines);
   // Below the text it reads: a playing row sticks to the screen bottom, which only moves it up.
   root.append(...listenRows(n, t, r, root, listen));
+  // The name by brush: outside every Listen block (no data-zh-seg, data-en-sec, .lc, or .rl in it).
+  root.append(namePlate(t.name, r, lex));
 
   if (r?.translators?.length) root.append(translatorsSection(r.translators, tr, ctx));
   if (r?.lenses) {
@@ -102,6 +111,50 @@ export async function hexagramView(n, drawId, line = null) {
   // A search result for a line (#/h/N?l=P), after the last await above (scrollSoon).
   if (line) scrollSoon(() => (root.isConnected ? root.querySelector(`#line-${line}`) : null));
   return root;
+}
+
+/**
+ * The hexagram's name written stroke by stroke, with each character's reading in this name, first sense, and
+ * parts. Built at once; the brush panels fill in when their stroke data loads, so the page never waits for it.
+ */
+function namePlate(name, r, lex) {
+  const chars = [...name];
+  // The name's own reading of each character, when the name's pinyin has one syllable per character.
+  const syl = (r?.name?.py || '').split(/\s+/).filter(Boolean);
+  const readingOf = (c) => (syl.length === chars.length ? syl[chars.indexOf(c)] : null);
+  const row = h('div', { class: `np-row${chars.length > 1 ? ' two' : ''}` });
+  const again = h('button', { class: 'btn quiet', type: 'button', text: 'Write it again', hidden: true });
+  const orderBtn = h('button', { class: 'btn quiet', type: 'button', 'aria-pressed': 'false', text: 'Stroke order', hidden: true });
+  const el = h('section', { class: 'name-plate', 'aria-labelledby': 'name-plate-h' },
+    h('h2', { id: 'name-plate-h' }, 'The name, by brush ', h('span', { class: 'zh-h', lang: 'zh-Hant', text: '卦名' })),
+    h('span', { class: 'chop', lang: 'zh-Hant', 'aria-hidden': 'true', text: '易' }),
+    row,
+    h('div', { class: 'controls' }, again, orderBtn),
+    r?.name?.en ? h('p', { class: 'np-en' }, h('span', { class: 'py', text: r.name.py }), ` ${r.name.en}`) : null,
+    h('ul', { class: 'np-chars' }, [...new Set(chars)].map((c) => {
+      const e = lex[c] || {};
+      const sense = e.senses?.[0] || e.def?.split(/[;,]/)[0];
+      const here = readingOf(c);
+      const py = here ? [here, ...(e.py || []).filter((x) => x !== here)] : (e.py || []);
+      return h('li', {},
+        h('p', {}, h('b', { class: 'np-zh', lang: 'zh-Hant', text: c }), ' ', h('span', { class: 'py', text: py.join(' · ') }), sense ? ` ${sense}` : null),
+        e.parts?.length ? h('p', { class: 'np-parts' }, e.parts.map((p) => h('span', { class: 'np-part' }, h('span', { lang: 'zh-Hant', text: p.c }), ` ${p.m}`))) : null,
+        h('button', { class: 'btn quiet', type: 'button', onclick: () => openChar(c, null, {}) }, 'More about ', h('span', { lang: 'zh-Hant', text: c })));
+    })));
+  Promise.all(chars.map((c) => brushPanel(c, { label: `${c}${readingOf(c) ? ` (${readingOf(c)})` : ''}, written with a brush` })
+    .catch(() => null))).then((panels) => {
+    panels = panels.filter(Boolean);
+    fill(row, panels.map((p) => p.el));
+    if (!panels.some((p) => p.hasStrokes)) return;
+    const writeAll = writer(panels);
+    let order = false;
+    again.onclick = writeAll;
+    orderBtn.onclick = () => { order = !order; for (const p of panels) p.showOrder(order); orderBtn.setAttribute('aria-pressed', String(order)); };
+    again.hidden = reducedMotion(); // under reduced motion the name is already written, all at once
+    orderBtn.hidden = false;
+    whenSeen(row, writeAll);
+  });
+  return el;
 }
 
 function section(title, zh, layer, ...kids) {

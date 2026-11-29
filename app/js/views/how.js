@@ -3,6 +3,8 @@ import { h, s } from '../core/ui.js';
 import { ODDS } from '../text/cast.js';
 import { figure } from '../text/figure.js';
 import { howDemo } from './how-demo.js';
+import { brushMark } from '../core/brush.js';
+import { PAGE_BRUSH } from '../text/calligraphy.js';
 
 function oddsChart() {
   const W = 320, rowH = 30, pad = 118;
@@ -21,9 +23,10 @@ function oddsChart() {
   return svg;
 }
 
-export function castingWalkthrough(headingTag) {
+export function castingWalkthrough(headingTag, mark = null) {
   return [
     h(headingTag, { text: 'How a cast works' }),
+    ...(mark ? [mark] : []),
     h('p', { class: 'intro', text: 'Follow a worked example with yarrow stalks or three coins. These practice casts stay out of your journal.' }),
     howDemo(),
   ];
@@ -31,7 +34,7 @@ export function castingWalkthrough(headingTag) {
 
 export function howView() {
   return h('article', { class: 'how' },
-    ...castingWalkthrough('h1'),
+    ...castingWalkthrough('h1', brushMark(PAGE_BRUSH.how)),
     h('section', {}, h('h2', { text: 'Fifty stalks, one set aside' }),
       h('p', {}, 'The method comes from the Great Commentary (繫辭上, ch. 9): ', h('span', { lang: 'zh-Hant', text: '大衍之數五十，其用四十有九' }), ', “the great expansion numbers fifty; forty-nine are used.” One stalk is laid aside before the cast and never counted. The app shows it at the edge of the field.'),
       h('ol', {},

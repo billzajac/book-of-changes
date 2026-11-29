@@ -6,12 +6,18 @@ import { getText } from '../text/data.js';
 import { castFigure, hexFigure } from '../text/figure.js';
 import { journalStore } from '../text/pack.js';
 import { state, syncer, syncUi } from '../app.js';
+import { brushMark } from '../core/brush.js';
+import { PAGE_BRUSH } from '../text/calligraphy.js';
+import { picture } from './picture.js';
+import { JOURNAL_ART } from '../text/art.js';
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 export async function journalView() {
   const text = await getText();
   const root = h('section', { class: 'journal' });
+  const mark = brushMark(PAGE_BRUSH.journal); // kept across renders: it writes once
+  const art = picture(JOURNAL_ART, { cls: 'journal-art' });
   const render = () => {
     const j = state.journal;
     const byDay = new Map();
@@ -25,6 +31,7 @@ export async function journalView() {
     const local = !syncer.record(); // sync is off: the export is the only copy, so Export stays in view (About says to export often)
     fill(root,
       h('h1', { text: 'Journal' }),
+      mark,
       local ? h('p', { class: 'muted small', text: 'The journal lives in this browser. Export it now and then, or turn on sync. Import merges a file with what is here; nothing is lost.' }) : null,
       local ? h('div', { class: 'row' }, exportBtn) : null,
       syncUi.syncSection(render, { more: [
@@ -41,7 +48,8 @@ export async function journalView() {
           h('p', { class: 'entry-text', text: e.text }),
           h('p', { class: 'row' }, h('span', { class: 'muted small', text: fmtDate(e.createdAt) }),
             h('button', { class: 'link-btn small', type: 'button', text: 'Remove', onclick: () => removeEntry(e.id, render) })))))),
-      j.draws.length ? h('div', { class: 'casts' }, h('h2', { text: 'Casts' }), h('ul', {}, [...j.draws].reverse().map((d) => castItem(d, text, render)))) : null);
+      j.draws.length ? h('div', { class: 'casts' }, h('h2', { text: 'Casts' }), h('ul', {}, [...j.draws].reverse().map((d) => castItem(d, text, render)))) : null,
+      art);
   };
   render();
   // A status-only sync must not close an open confirm box. A save in another tab re-renders the page.

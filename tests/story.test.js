@@ -2,7 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { binaryOf, NAMES, YI_STEPS, WHEN, TIMELINE, PEOPLE, CREDITS } from '../app/js/text/story.js';
-import { bitsOf } from '../app/js/text/hexagram.js';
+import { bitsOf, TRIGRAM_ORDER } from '../app/js/text/hexagram.js';
+import { TRIGRAM_ART, JOURNAL_ART, ART_CREDITS } from '../app/js/text/art.js';
 
 test('binaryOf reads as Leibniz did: the bottom line is the highest place', () => {
   assert.deepEqual(binaryOf([1, 0, 1, 0, 1, 0]), { bits: '101010', value: 42 });
@@ -61,10 +62,22 @@ test('every picture exists, has the size the page says, alt text, and a caption'
 });
 
 test('every picture in art/lazy/ is used, and each picture source has a credit', () => {
-  const used = new Set([...TIMELINE.map((t) => t.photo?.src), ...PEOPLE.flatMap((p) => [p.photo?.src, p.face])].filter(Boolean));
+  const used = new Set([...TIMELINE.map((t) => t.photo?.src), ...PEOPLE.flatMap((p) => [p.photo?.src, p.face]),
+    ...Object.values(TRIGRAM_ART).flatMap((a) => [a.src, a.sm]), JOURNAL_ART.src].filter(Boolean));
   for (const f of readdirSync(new URL('../app/art/lazy/', import.meta.url))) assert.ok(used.has(`art/lazy/${f}`), f);
   assert.ok(CREDITS.every(([what, url]) => what && url.startsWith('https://commons.wikimedia.org/wiki/File:')));
   // The Fu Xi painting is credited on its own line in Sources (it is also on the Cast page).
   const sources = new Set([...TIMELINE.map((t) => t.photo), ...PEOPLE.map((p) => p.photo)].filter((p) => p && p.src !== 'art/fuxi-guo-xu.jpg').map((p) => p.source));
   assert.deepEqual(new Set(CREDITS.map(([, url]) => url)), sources);
+});
+
+test('each trigram has a painting of the stated size, with alt text and a Commons credit', () => {
+  assert.deepEqual(Object.keys(TRIGRAM_ART).sort(), [...TRIGRAM_ORDER].sort());
+  for (const a of [...Object.values(TRIGRAM_ART), JOURNAL_ART]) {
+    assert.deepEqual(jpegSize(readFileSync(new URL(`../app/${a.src}`, import.meta.url))), { w: a.w, h: a.h }, a.src);
+    if (a.sm) assert.deepEqual(jpegSize(readFileSync(new URL(`../app/${a.sm}`, import.meta.url))), { w: 480, h: 360 }, a.sm);
+    assert.ok(a.alt && a.title && a.artist && a.date, a.src);
+    assert.ok(a.source.startsWith('https://commons.wikimedia.org/wiki/File:'), a.src);
+  }
+  assert.equal(ART_CREDITS.length, 9);
 });

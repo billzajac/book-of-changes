@@ -1,0 +1,2 @@
+Each <hex>.json file here: Extracted from Make Me a Hanzi graphics.txt on 2026-11-28: one character, stroke outlines unchanged, stroke medians rounded to whole numbers. Arphic Public License: ARPHICPL.TXT in this folder.
+Made by scripts/build-strokes.mjs in this app's repository. Source: https://github.com/skishore/makemeahanzi

@@ -203,3 +203,32 @@ button.crumb { text-decoration: underline dotted var(--ink-3); text-underline-of
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Calligraphy (core/brush.js): a character written on a practice grid (米字格) of faint seal-red lines. */
+.brush { display: block; position: relative; width: min(64vw, 240px); aspect-ratio: 1; margin: 0 auto;
+  background:
+    linear-gradient(color-mix(in srgb, var(--seal) 30%, transparent), color-mix(in srgb, var(--seal) 30%, transparent)) center / 1px 100% no-repeat,
+    linear-gradient(color-mix(in srgb, var(--seal) 30%, transparent), color-mix(in srgb, var(--seal) 30%, transparent)) center / 100% 1px no-repeat;
+  border: 1.5px solid color-mix(in srgb, var(--seal) 55%, transparent); }
+.brush::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(45deg, transparent calc(50% - .5px), color-mix(in srgb, var(--seal) 18%, transparent) 50%, transparent calc(50% + .5px)),
+    linear-gradient(-45deg, transparent calc(50% - .5px), color-mix(in srgb, var(--seal) 18%, transparent) 50%, transparent calc(50% + .5px)); }
+.brush.small { width: 5.25rem; margin: 0; }
+.brush-svg { width: 100%; height: 100%; display: block; position: relative; z-index: 1; }
+.brush-guide path { fill: color-mix(in srgb, var(--ink) 7%, transparent); }
+.brush-stroke { fill: none; stroke: var(--ink); stroke-width: 138; stroke-linecap: round; stroke-linejoin: round; }
+.brush-order { display: none; }
+.show-order .brush-order { display: inline; }
+.brush-order circle { fill: var(--seal); opacity: .9; }
+.brush-order text { fill: var(--seal-ink); font: 600 40px var(--serif); }
+.brush-fallback { display: grid; place-items: center; height: 100%; font: 400 min(44vw, 10rem)/1 var(--brush); position: relative; z-index: 1; }
+.brush.small .brush-fallback { font-size: 3.6rem; }
+
+/* A page's characters: small grids beside their readings. */
+.brush-mark { display: flex; align-items: center; gap: .9rem; margin: .8rem 0 1.2rem; }
+.brush-mark-art { flex: none; display: flex; gap: .4rem; min-width: 5.25rem; min-height: 5.25rem; }
+.brush-mark-btn { display: flex; gap: .4rem; padding: 0; border: 0; background: var(--paper); cursor: pointer; border-radius: 2px; }
+.brush-mark figcaption { display: grid; gap: .3rem; font-size: .95rem; line-height: 1.35; color: var(--ink-2); }
+.bm-zh { font-family: var(--brush); font-size: 1.25rem; color: var(--ink); }
+.bm-py { color: var(--seal); letter-spacing: .04em; }

@@ -3,6 +3,10 @@
 import { h, s, fill } from '../core/ui.js';
 import { TRIGRAMS, TRIGRAM_ORDER, TRIGRAM_LINES, FAMILY_CLAUSES, familyLine } from '../text/hexagram.js';
 import { figure, triFigure, picto } from '../text/figure.js';
+import { brushMark } from '../core/brush.js';
+import { PAGE_BRUSH } from '../text/calligraphy.js';
+import { picture } from './picture.js';
+import { TRIGRAM_ART } from '../text/art.js';
 
 const DIR_ANGLE = { S: 0, SW: 45, W: 90, NW: 135, N: 180, NE: 225, E: 270, SE: 315 };
 // The order a screen reader hears the octagon in: from south, the way the Earlier Heaven sequence runs.
@@ -169,7 +173,7 @@ function household(sub) {
   ];
 }
 
-/** The trigrams content under a heading of the given level ('h1' on its own page, 'h2' inside About). */
+/** The trigrams content under a heading of the given level ('h1' on its own page, 'h2' inside About, without the paintings). */
 export function trigramsContent(level = 'h1') {
   const sub = `h${Number(level.slice(1)) + 1}`;
   return [
@@ -177,7 +181,7 @@ export function trigramsContent(level = 'h1') {
     h('p', { class: 'intro', text: 'Three lines, firm or open: eight figures. Each hexagram is one of them over another. The names, images, qualities, and family roles here come from the 說卦 (Discussion of the Trigrams), one of the Ten Wings.' }),
     h('ul', { class: 'tri-cards' }, TRIGRAM_ORDER.map((name) => {
       const t = TRIGRAMS[name];
-      return h('li', {}, h('div', { class: 'tri-top' }, triFigure(name, { size: 52 }), picto(name, { size: 48 })),
+      return h('li', {}, level === 'h1' ? picture(TRIGRAM_ART[name], { small: true }) : null, h('div', { class: 'tri-top' }, triFigure(name, { size: 52 }), picto(name, { size: 48 })),
         h('p', {}, h('b', { lang: 'zh-Hant', class: 'tri-zh', text: name }), ` ${t.py}`),
         h('p', {}, h('span', { lang: 'zh-Hant', text: t.image }), ` ${t.imageEn} · `, h('span', { lang: 'zh-Hant', text: t.attr }), ` ${t.attrEn}`),
         h('p', { class: 'muted small', text: `${t.family} · ${t.season}` }));
@@ -188,5 +192,6 @@ export function trigramsContent(level = 'h1') {
 }
 
 export function trigramsView() {
-  return h('section', { class: 'trigrams' }, ...trigramsContent('h1'));
+  const [head, ...rest] = trigramsContent('h1');
+  return h('section', { class: 'trigrams' }, head, brushMark(PAGE_BRUSH.trigrams), ...rest);
 }

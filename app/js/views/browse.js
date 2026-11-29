@@ -3,6 +3,8 @@ import { h, s, fill } from '../core/ui.js';
 import { getText, getIndex } from '../text/data.js';
 import { bitsOf, numberOf, TRIGRAMS, TRIGRAM_ORDER, TRIGRAM_LINES } from '../text/hexagram.js';
 import { figure, hexFigure, picto, fuxiAngle } from '../text/figure.js';
+import { brushMark } from '../core/brush.js';
+import { PAGE_BRUSH } from '../text/calligraphy.js';
 
 const VIEWS = { sequence: 'Sequence', grid: 'Trigram grid', circle: 'Circle' };
 
@@ -12,6 +14,7 @@ export async function browseView(v = 'sequence') {
   const body = h('div', {});
   const root = h('section', { class: 'browse' },
     h('h1', { text: 'The sixty-four' }),
+    brushMark(PAGE_BRUSH.browse),
     h('nav', { class: 'seg', 'aria-label': 'Arrangement' }, Object.entries(VIEWS).map(([k, label]) =>
       h('a', { href: `#/browse?v=${k}`, class: k === v ? 'on' : null, 'aria-current': k === v ? 'page' : null, text: label }))),
     body);

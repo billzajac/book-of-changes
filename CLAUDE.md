@@ -39,18 +39,28 @@ offer a Reload button and ask first when a text box holds text.
 
 - `app/js/core/` is text-agnostic (router, `h()`, sheet, notes, journal,
   theme, analytics client, sync client and UI, search engine and page,
-  pronunciation, Listen player). `scripts/check-core.mjs` enforces it. Do not
+  pronunciation, Listen player, brush calligraphy in `brush.js`). `scripts/check-core.mjs` enforces it. Do not
   import pack code there.
 - `app/js/text/` is the I Ching pack: `hexagram.js` (trigrams, King Wen table,
   relations, `readCast`), `cast.js` (yarrow and coins), `figure.js` (SVG
   figures, trigram pictograms, Shao Yong circle), `data.js`, `identity.js`
   (`PACK` and `journalStore`, no DOM: the Worker imports it too), `sections.js`
-  (the reflection lenses; what Listen reads, its pauses, and the cells it lights), `search.js` (the search page's words), `story.js` (the About page's story cards), `pack.js`.
+  (the reflection lenses; what Listen reads, its pauses, and the cells it lights), `search.js` (the search page's words), `story.js` (the About page's story cards),
+  `calligraphy.js` (the character each page writes with a brush: new to this app,
+  not the Tao app's, except 易), `art.js` (a painting per trigram and one for the
+  Journal, with credits), `pack.js`.
 - `app/js/views/` one module per page: cast, hexagram, browse, trigrams,
-  journal, about (its story cards in `about-story.js`), how, search.
+  journal, about (its story cards in `about-story.js`), how, search;
+  `picture.js` (a painting that opens larger in the sheet).
+- Brushwork: `scripts/build-strokes.mjs` (part of `npm run build`) writes
+  `app/data/strokes/<hex>.json` for every hexagram name character and each page
+  character, from Make Me a Hanzi `sources/raw/hanzi/graphics.txt` (git-ignored;
+  copy it from the Tao app). The licence (`sources/hanzi/`) ships beside the data.
+  遯 and 姤 have no stroke data; the brush font draws them.
 - `app/art/` pictures. `app/art/lazy/` is never precached: the service worker
   caches each picture on first view, in a cache named by the folder's hash.
-  Only public-domain pictures, each credited under Sources on the About page.
+  Only public-domain pictures (a museum's CC0 photo of a public-domain work counts),
+  each credited under Sources on the About page.
 - `app/data/hexagrams/NN.json` one file per hexagram (shape in
   `docs/creation-brief.md`). `text.json`, `lexicon.json`, `index.json` are generated.
 - `app/data/translators.json` translator profiles; `docs/translators.md` is generated from it and the hexagram files.
