@@ -78,7 +78,7 @@ function yiCard() {
 function whenCard() {
   return card('時', 'Why and when', 'When people open it',
     h('ul', { class: 'when-grid' }, WHEN.map((w) => h('li', {}, zh(w.zh, 'when-zh'), h('span', { text: w.text })))),
-    h('p', { class: 'small muted', text: 'It does not predict. It names the kind of time you are in and shows how that time is changing. Ask one clear question, cast once, and read slowly.' }));
+    h('p', { class: 'small muted', text: 'This app uses the book to help you think about a question. Each hexagram describes a situation and how it may change. Ask one clear question, cast once, and read slowly.' }));
 }
 
 function timelineCard() {
@@ -120,7 +120,7 @@ function figureCard() {
   const slot = (label) => h('span', { class: 'slot' }, h('b', { text: '2' }), h('span', { text: label }));
   return card('卦', 'The figure', 'What a hexagram is',
     linked(h('p', { text: 'A hexagram is a figure of six lines, built from the bottom up. “Hexa” is Greek for six. Each of the sixty-four names a kind of time: Waiting, Open Passage, Cutting Through. The lower three lines are the inner trigram, the upper three the outer.' })),
-    linked(h('p', {}, h('b', { text: 'Why cast one: ' }), 'a cast picks one of these times for your question. The lines that move show which way it is already changing, and they turn it into a second hexagram: what the moment becomes.')),
+    linked(h('p', {}, h('b', { text: 'Why cast one: ' }), 'a cast picks one of these times for your question. If any lines move, read the words for those lines first: they show which way the time is changing, and the changed lines make a second hexagram, what the moment becomes. If no lines move, read the first hexagram on its own.')),
     h('p', { text: 'Each line is one of two kinds, firm or open. So there are' }),
     h('p', { class: 'slots', role: 'img', 'aria-label': '2 × 2 × 2 × 2 × 2 × 2 = 64' },
       ['6', '5', '4', '3', '2', '1'].map((l, i) => [i ? h('span', { class: 'times', text: '×' }) : null, slot(l)]),

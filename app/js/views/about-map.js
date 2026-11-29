@@ -84,7 +84,7 @@ const FLOW = [
   { k: 'Cast', text: 'Ask one clear question. Build six lines from the bottom up, with 49 yarrow stalks or three coins. Each line comes out as 6, 7, 8, or 9.', link: () => h('a', { class: 'ref', href: '#/', text: 'Cast a hexagram' }) },
   { k: 'The moment', text: 'The six lines make a hexagram: a kind of time, the one your question is in. 7 is a firm line and 8 an open line; 9 is firm and 6 is open.', link: () => h('a', { class: 'ref', href: '#/h/1', text: 'An example: hexagram 1' }) },
   { k: 'Its moving lines', text: 'A 9 or a 6 is an old line. It has gone as far as it can go, so it turns. These lines speak most to your question.', link: () => whyLink('moving') },
-  { k: 'What it becomes', text: 'Turn each moving line into its other kind, and you get a second hexagram: what the moment becomes. With no moving line, the moment stays as it is.', link: () => whyLink('becomes') },
+  { k: 'What it becomes', text: 'Turn each moving line into its other kind, and you get a second hexagram: what the moment becomes. If no lines move, the cast gives you one hexagram to read.', link: () => whyLink('becomes') },
 ];
 
 function castFlow() {
