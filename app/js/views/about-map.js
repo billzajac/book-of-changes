@@ -7,6 +7,7 @@ import { TRIGRAM_LINES } from '../text/hexagram.js';
 import { GROW_STEPS, allFigures } from '../text/story.js';
 import { passageHref } from '../text/refs.js';
 import { whyLink } from '../text/explain.js';
+import { onSwipe } from '../core/swipe.js';
 
 const zh = (text, cls = null) => h('span', { lang: 'zh-Hant', class: cls, text });
 const pathOf = (hash) => (String(hash || '#/').split('?')[0] || '#/');
@@ -63,8 +64,9 @@ function growDiagram() {
     next.disabled = at === GROW_STEPS.length - 1;
   };
   go(0);
-  return h('div', { class: 'grow' }, box, cap,
-    h('div', { class: 'grow-nav' }, back, h('span', { class: 'dots', 'aria-hidden': 'true' }, dots), next));
+  return onSwipe(h('div', { class: 'grow' }, box, cap,
+    h('div', { class: 'grow-nav' }, back, h('span', { class: 'dots', 'aria-hidden': 'true' }, dots), next)),
+  { left: () => go(at + 1), right: () => go(at - 1) });
 }
 
 const QUOTE_ZH = '易有太極，是生兩儀，兩儀生四象，四象生八卦';
@@ -114,7 +116,7 @@ export function bigPictureSection() {
   return h('section', { id: 'big-picture', class: 'chapter big-picture' },
     chapterKicker(1, 'The big picture'),
     h('h2', { text: 'The book in one picture' }),
-    h('p', { text: 'The whole book grows from one choice: a line is firm or open. Tap Next to watch the figures grow.' }),
+    h('p', { text: 'The whole book grows from one choice: a line is firm or open. Tap Next, or swipe, to watch the figures grow.' }),
     growDiagram(),
     quote(),
     ...castFlow(),

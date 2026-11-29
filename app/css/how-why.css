@@ -35,3 +35,4 @@ table.paths th { font-weight: 600; color: var(--ink-2); }
 .moment-out { margin-top: .6rem; }
 .moment-out p { margin: .3rem 0; }
 .moment-out .moment-note { color: var(--ink-2); font-size: .9rem; }
+table.old-young td:first-child { white-space: normal; }

@@ -59,6 +59,18 @@ export const EXPLAIN = {
     ],
     more: MOMENT,
   },
+  'old-young': {
+    title: 'Why 6 and 9 are old',
+    body: [
+      'Count a small change as 3 and a large one as 2. A line is the sum of three changes: 6, 7, 8, or 9.',
+      'A 9 is three small changes (3 + 3 + 3). A 6 is three large changes (2 + 2 + 2). Only these two come when all three changes go the same way.',
+      'A 7 or an 8 is mixed. A mixed line holds. A pure line has gone as far as its kind can go, so it turns into the other kind.',
+      'As binary: small is 1, large is 0. The value is 6 plus the number of 1s. An odd number of 1s gives a firm line. Three equal bits (111 or 000) give an old line.',
+      'The book names every line by 九 or 六, as in 初九 and 六二. The Great Commentary (繫辭上, chapter 9) counts 乾 at 216 stalks, 6 × 36, and 坤 at 144, 6 × 24.',
+      'The 3 and the 2 match 說卦, chapter 1: 參天兩地而倚數, “three for heaven, two for earth, and the numbers rest on them.”',
+    ],
+    more: { href: '#/how?s=lines', text: 'Old and young lines' },
+  },
   moving: {
     title: 'Moving lines',
     body: [

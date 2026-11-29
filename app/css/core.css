@@ -232,3 +232,6 @@ button.crumb { text-decoration: underline dotted var(--ink-3); text-underline-of
 .brush-mark figcaption { display: grid; gap: .3rem; font-size: .95rem; line-height: 1.35; color: var(--ink-2); }
 .bm-zh { font-family: var(--brush); font-size: 1.25rem; color: var(--ink); }
 .bm-py { color: var(--seal); letter-spacing: .04em; }
+
+/* core/swipe.js: a box that steps on a sideways swipe; vertical moves still scroll the page. */
+.swipe { touch-action: pan-y; }

@@ -141,3 +141,16 @@ test('the walkthrough captions count the set-aside and end on both readings', (t
     assert.ok(view.querySelectorAll('.demo-sum').length === 2, 'both readings are drawn');
   });
 });
+
+test('old and young: the value is 6 plus the small changes, firm when that number is odd, old when all three agree', () => {
+  for (const p of PATHS) {
+    const smalls = p.counts.filter((c) => c === 3).length;
+    assert.equal(p.value, 6 + smalls, p.asides.join(','));
+    assert.equal(p.counts.reduce((a, b) => a + b, 0), p.value);
+    const firm = p.value % 2 === 1;
+    assert.equal(firm, smalls % 2 === 1, 'firm is the XOR of the three bits');
+    assert.equal(p.value === 6 || p.value === 9, smalls === 0 || smalls === 3, 'old when all three agree');
+  }
+  assert.equal(216, 6 * 9 * 4); // 乾之策 (繫辭上 9): six lines of 36 stalks
+  assert.equal(144, 6 * 6 * 4); // 坤之策: six lines of 24
+});

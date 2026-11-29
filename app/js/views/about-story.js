@@ -6,6 +6,7 @@ import { h, s, fill } from '../core/ui.js';
 import { NAMES, YI_STEPS, WHEN, TIMELINE, PEOPLE } from '../text/story.js';
 import { linkNamesIn, linkRefsIn } from '../text/refs.js';
 import { sectionLink } from './about-map.js';
+import { onSwipe } from '../core/swipe.js';
 
 /** Text with its names and hexagram references linked (first mention of each, within this text). */
 const linked = (el) => linkRefsIn(linkNamesIn(el, new Set()));
@@ -58,17 +59,19 @@ function yiFigure(draw) {
 
 function yiCard() {
   let at = -1;
-  const text = h('p', { class: 'yi-text', 'aria-live': 'polite' }, h('b', { text: 'Tap the character.' }), ' See what the old dictionary and the commentators say it draws.');
+  const text = h('p', { class: 'yi-text', 'aria-live': 'polite' }, h('b', { text: 'Tap the character, or swipe.' }), ' See what the old dictionary and the commentators say it draws.');
   const dots = YI_STEPS.map(() => h('span', { class: 'dot' }));
-  const glyph = h('button', { type: 'button', class: 'yi-glyph', 'aria-label': 'The character 易: show the next reading', onclick: () => {
-    at = (at + 1) % YI_STEPS.length;
+  const show = (i) => {
+    at = (i + YI_STEPS.length) % YI_STEPS.length;
     const step = YI_STEPS[at];
     fill(glyph, yiFigure(step.draw));
     fill(text, h('b', { text: `${step.title}.` }), ' ', linked(h('span', { text: step.text })));
-    dots.forEach((d, i) => d.setAttribute('class', i === at ? 'dot on' : 'dot'));
-  } }, zh('易'));
+    dots.forEach((d, j) => d.setAttribute('class', j === at ? 'dot on' : 'dot'));
+  };
+  const glyph = h('button', { type: 'button', class: 'yi-glyph', 'aria-label': 'The character 易: show the next reading', onclick: () => show(at + 1) }, zh('易'));
   return card('易', 'The word', 'One character, three readings',
-    h('div', { class: 'yi' }, glyph, h('div', {}, text, h('div', { class: 'dots', 'aria-hidden': 'true' }, dots))));
+    onSwipe(h('div', { class: 'yi' }, glyph, h('div', {}, text, h('div', { class: 'dots', 'aria-hidden': 'true' }, dots))),
+      { left: () => show(at + 1), right: () => show(at < 0 ? -1 : at - 1) }));
 }
 
 function whenCard() {

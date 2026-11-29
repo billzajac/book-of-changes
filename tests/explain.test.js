@@ -11,14 +11,14 @@ import { rich, configureNotes } from '../app/js/core/notes.js';
 import { linkRefs, setHexNames } from '../app/js/text/refs.js';
 import { fakeBrowser, elements } from './core/helpers/fake-browser.js';
 
-const KEYS = ['binary', 'opposite', 'inverse', 'nuclear', 'becomes', 'moving', 'family', 'yarrow-why', 'odds', 'trigrams', 'big-picture'];
+const KEYS = ['binary', 'opposite', 'inverse', 'nuclear', 'becomes', 'moving', 'family', 'yarrow-why', 'odds', 'trigrams', 'big-picture', 'old-young'];
 
 test('every key is there, in exactly one file', () => {
   for (const k of KEYS) assert.ok(EXPLAIN[k], k);
   const all = [...Object.keys(HOW), ...Object.keys(ABOUT), ...Object.keys(PAGES)];
   assert.equal(new Set(all).size, all.length, 'a key in two files');
   assert.deepEqual(Object.keys(EXPLAIN).sort(), [...all].sort());
-  for (const k of ['yarrow-why', 'odds', 'becomes', 'moving']) assert.ok(HOW[k], `How owns ${k}`);
+  for (const k of ['yarrow-why', 'odds', 'becomes', 'moving', 'old-young']) assert.ok(HOW[k], `How owns ${k}`);
   for (const k of ['big-picture', 'binary', 'opposite', 'inverse', 'nuclear', 'trigrams']) assert.ok(ABOUT[k], `About owns ${k}`);
   assert.ok(PAGES.family, 'the pages own family');
 });
