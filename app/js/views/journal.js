@@ -28,10 +28,13 @@ export async function journalView() {
     }
     const file = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, onchange: () => importFile(file, render) });
     const exportBtn = h('button', { class: 'btn quiet', type: 'button', text: 'Export', onclick: exportIt });
+    // Wang Xizhi at the water: a wide band at the top once the page holds writing, the whole painting while it is empty.
+    art.classList.toggle('band', j.entries.length > 0 || j.draws.length > 0);
     const local = !syncer.record(); // sync is off: the export is the only copy, so Export stays in view (About says to export often)
     fill(root,
       h('h1', { text: 'Journal' }),
       mark,
+      art,
       local ? h('p', { class: 'muted small', text: 'The journal lives in this browser. Export it now and then, or turn on sync. Import merges a file with what is here; nothing is lost.' }) : null,
       local ? h('div', { class: 'row' }, exportBtn) : null,
       syncUi.syncSection(render, { more: [
@@ -48,8 +51,7 @@ export async function journalView() {
           h('p', { class: 'entry-text', text: e.text }),
           h('p', { class: 'row' }, h('span', { class: 'muted small', text: fmtDate(e.createdAt) }),
             h('button', { class: 'link-btn small', type: 'button', text: 'Remove', onclick: () => removeEntry(e.id, render) })))))),
-      j.draws.length ? h('div', { class: 'casts' }, h('h2', { text: 'Casts' }), h('ul', {}, [...j.draws].reverse().map((d) => castItem(d, text, render)))) : null,
-      art);
+      j.draws.length ? h('div', { class: 'casts' }, h('h2', { text: 'Casts' }), h('ul', {}, [...j.draws].reverse().map((d) => castItem(d, text, render)))) : null);
   };
   render();
   // A status-only sync must not close an open confirm box. A save in another tab re-renders the page.

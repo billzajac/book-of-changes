@@ -446,7 +446,9 @@ h3 { font-size: 1.1rem; margin: 1.2rem 0 .4rem; }
 .tri-cols:not(.one) .tri { font-size: .95rem; line-height: 1.35; }
 .tri-cards .pic { margin: -.8rem -.8rem .5rem; }
 .tri-cards .pic img { border-radius: 8px 8px 0 0; aspect-ratio: 4 / 3; object-fit: cover; }
-.journal-art { width: min(72%, 300px); margin: 2.5rem auto 0; }
+.journal-art { width: min(72%, 300px); margin: 0 auto 1.4rem; }
+.journal-art.band { width: auto; }
+.journal-art.band img { aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 58%; } /* the scholar in the pavilion, the geese on the water */
 
 /* "why?" buttons, reference links, the explain sheet, the map strip */
 .why { appearance: none; background: transparent; border: 1px solid var(--rule); color: var(--indigo); font: inherit; font-size: .8rem; line-height: 1; padding: .22rem .6rem; min-height: 26px; border-radius: 999px; cursor: pointer; vertical-align: middle; margin-inline: .25rem; position: relative; }
