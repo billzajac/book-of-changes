@@ -69,9 +69,10 @@ function yiCard() {
     dots.forEach((d, j) => d.setAttribute('class', j === at ? 'dot on' : 'dot'));
   };
   const glyph = h('button', { type: 'button', class: 'yi-glyph', 'aria-label': 'The character 易: show the next reading', onclick: () => show(at + 1) }, zh('易'));
-  return card('易', 'The word', 'One character, three readings',
-    onSwipe(h('div', { class: 'yi' }, glyph, h('div', {}, text, h('div', { class: 'dots', 'aria-hidden': 'true' }, dots))),
-      { left: () => show(at + 1), right: () => show(at < 0 ? -1 : at - 1) }));
+  // The whole card takes the swipe, not only the character and its text.
+  return onSwipe(card('易', 'The word', 'One character, three readings',
+    h('div', { class: 'yi' }, glyph, h('div', {}, text, h('div', { class: 'dots', 'aria-hidden': 'true' }, dots)))),
+  { left: () => show(at + 1), right: () => show(at < 0 ? -1 : at - 1) });
 }
 
 function whenCard() {
