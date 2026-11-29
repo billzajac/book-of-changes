@@ -54,7 +54,6 @@ export async function castView() {
     h('div', { class: 'row actions' }, h('button', { class: 'btn primary', type: 'button', text: 'Cast', onclick: () => run(root, method, text) })),
     h('p', { class: 'small how-link' }, h('a', { href: '#/how', class: 'muted', text: 'How does a cast work?' })),
     h('p', { class: 'small how-link' }, 'New here? ', h('a', { href: '#/about?s=big-picture', class: 'ref', text: 'The book in one picture' })),
-    h('p', { class: 'small muted how-link' }, 'One book in ', h('a', { href: 'https://library.tensor.group/', class: 'muted', rel: 'noopener noreferrer', text: 'the Tensor Group Library' }), '.'),
     brushMark(PAGE_BRUSH.cast, { cls: 'center' }),
     recent,
   );
