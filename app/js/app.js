@@ -1,7 +1,9 @@
 // Entry: app state, optional passkey sync, and routes for the Book of Changes.
 import { toast, scrollSoon } from './core/ui.js';
 import { startRouter, registerServiceWorker } from './core/router.js';
-import { trackView } from './core/track.js';
+import { trackView, track } from './core/track.js';
+import { mountShareMenu } from './core/share-menu.js';
+import { h } from './core/ui.js';
 import { makeSyncer, makeSetJournal, makeSave, available as passkeysAvailable, SYNC_EVENT } from './core/sync.js';
 import { makeSyncUi } from './core/sync-ui.js';
 import { gateDrafts, afterWipeDrafts } from './core/drafts.js';
@@ -120,6 +122,19 @@ const ROUTES = [
 ];
 startRouter(ROUTES);
 trackView(location.hash, ROUTES);
+// The Share button at the top right: Share this page, and Add to Home Screen (share-menu.js, as in the Library).
+mountShareMenu(document.getElementById('share-slot'), {
+  url: () => { // a shared link drops the private cast id (#/h/12?d=…)
+    const u = new URL(location.href);
+    const [path, query = ''] = u.hash.split('?');
+    const q = new URLSearchParams(query);
+    q.delete('d');
+    u.hash = q.size ? `${path}?${q}` : path;
+    return !path || path === '#/' ? `${u.origin}${u.pathname}` : u.href;
+  },
+  after: () => h('p', { text: 'The icon opens the Yi Jing full screen, and it works offline. It keeps its own journal: turn on sync on the Journal page to share it with your other devices.' }),
+  onEvent: (name, detail) => track(name, detail),
+});
 addEventListener('hashchange', () => trackView(location.hash, ROUTES));
 
 if (passkeysAvailable() || syncer.record()) {

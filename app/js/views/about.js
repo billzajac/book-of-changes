@@ -46,8 +46,11 @@ export async function aboutView(sectionId) {
     h('p', { class: 'subtitle', text: 'Book of Changes · 易經' }),
     brushMark(PAGE_BRUSH.about),
     h('p', { class: 'lede', text: 'The Yi Jing, the Book of Changes, is a book of moments. Each hexagram names a time, a configuration of forces already turning into the next. This rendering tries to keep it that way.' }),
-    h('p', {}, 'This app is one book in ', ext('the Library', 'https://library.tensor.group/'), ', beside the ', ext('Tao Te Jing', 'https://tao.tensor.group/'),
-      '. ', ext('The Atlas', 'https://library.tensor.group/atlas/?text=yi'), ' shows how and why the book was written as it is: a map, the powers of each age, its characters from the oldest carved forms to the brush, its readers, and the art.'),
+    h('section', { id: 'library' }, h('h2', { text: 'Part of the Tensor Group Library' }),
+      h('p', {}, 'This app is one book in ', ext('the Tensor Group Library', 'https://library.tensor.group/'),
+        ': old texts, read slowly. Each text gets a small app of its own, built the same way: the source language first, a new English translation made from it, and the depth one tap away. Each one is a website, with nothing to install and no account.'),
+      h('p', {}, 'The ', ext('Tao Te Jing', 'https://tao.tensor.group/'), ' is open beside this one. Meditations by Marcus Aurelius comes next. ',
+        ext('The Atlas', 'https://library.tensor.group/atlas/?text=yi'), ' shows how and why the books were written as they are: a map, the powers of each age, the characters from the oldest carved forms to the brush, the readers, and the art.')),
     h('nav', { class: 'about-toc', 'aria-label': 'Contents' }, h('p', { class: 'toc-k', text: 'Contents' }),
       h('ol', {}, CHAPTERS.map(([id, title]) => h('li', {}, sectionLink(id, title))))),
     bigPictureSection(),
@@ -134,7 +137,7 @@ export async function aboutView(sectionId) {
     h('section', {}, h('h2', { text: 'Sync with a passkey (optional)' }),
       h('p', { text: 'On the Journal page you can turn on sync with a passkey: no email, no password. Then your phone and computer share one journal, including the cast history. When sync is on, your journal is stored on our server so your other devices can get it. It is not end-to-end encrypted. “Delete synced copy” removes it; database backups expire within 30 days. Export still works and keeps a copy that does not depend on the server.' })),
     h('section', {}, h('h2', { text: 'What this site counts' }),
-      h('p', { text: 'To learn which parts of the site people use, the site counts page visits and a few actions (a cast, a search, a Listen play, sync turned on), with a random ID kept in your browser and the route you came from. It does not record your journal, the words you search for, your IP address, or anything that names you. If your browser sends “Do Not Track” or Global Privacy Control, nothing is counted.' }))),
+      h('p', { text: 'To learn which parts of the site people use, the site counts page visits and a few actions (a cast, a search, a Listen play, a share, Add to Home Screen, sync turned on), with a random ID kept in your browser and the route you came from. It does not record your journal, the words you search for, your IP address, or anything that names you. If your browser sends “Do Not Track” or Global Privacy Control, nothing is counted.' }))),
   );
   const seen = new Set();
   linkNamesIn(root, seen);

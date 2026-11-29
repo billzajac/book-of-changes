@@ -22,5 +22,5 @@ test('every event the client sends is allowed by the Worker', () => {
 
 test('the event list is the documented one', () => {
   assert.equal(new Set(EVENTS).size, EVENTS.length, 'no duplicates');
-  assert.deepEqual([...EVENTS].sort(), ['cast', 'journal-export', 'journal-import', 'journal-save', 'listen', 'say', 'search', 'sync-delete', 'sync-off', 'sync-on', 'sync-signin', 'view']);
+  assert.deepEqual([...EVENTS].sort(), ['cast', 'install', 'journal-export', 'journal-import', 'journal-save', 'listen', 'say', 'search', 'share', 'sync-delete', 'sync-off', 'sync-on', 'sync-signin', 'view']);
 });
