@@ -50,6 +50,8 @@ h3 { font-size: 1.1rem; margin: 1.2rem 0 .4rem; }
 /* Home and cast */
 .cast .home-head { max-width: 26rem; margin: 0 auto; text-align: center; }
 .cast .home-head h1 { margin: 0; font-size: clamp(1.6rem, 7vw, 2.1rem); }
+.subtitle { margin: .1rem 0 0; color: var(--ink-2); font-size: 1.1rem; letter-spacing: .02em; }
+.about .subtitle { margin-bottom: .6rem; }
 .cast .intro { margin: .4rem 0 0; line-height: 1.4; text-wrap: balance; }
 .intro { color: var(--ink-2); font-size: 1.05rem; }
 .home-art { margin: 1rem auto 0; text-align: center; }

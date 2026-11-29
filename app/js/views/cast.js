@@ -44,7 +44,8 @@ export async function castView() {
   const recent = h('div', { class: 'recent-box' }, recentList(text, idx));
   fill(root,
     h('header', { class: 'home-head' },
-      h('h1', {}, 'Book of Changes ', h('span', { class: 'zh', lang: 'zh-Hant', text: '易經' })),
+      h('h1', {}, 'Yi Jing ', h('span', { class: 'zh', lang: 'zh-Hant', text: '易經' })),
+      h('p', { class: 'subtitle', text: 'Book of Changes' }),
       h('p', { class: 'intro' }, 'Cast a hexagram and read how its moving lines change it. ',
         h('a', { href: '#/about', text: 'About the book' }))),
     homeArt(),

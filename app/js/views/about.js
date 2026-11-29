@@ -42,9 +42,10 @@ export async function aboutView(sectionId) {
   const cards = h('div', { class: 'story' }, ...storyCards());
   const cardsSlot = h('div');
   const root = h('article', { class: 'about' },
-    h('h1', { text: 'About the Book of Changes' }),
+    h('h1', { text: 'About the Yi Jing' }),
+    h('p', { class: 'subtitle', text: 'Book of Changes · 易經' }),
     brushMark(PAGE_BRUSH.about),
-    h('p', { class: 'lede', text: 'The Book of Changes is a book of moments. Each hexagram names a time, a configuration of forces already turning into the next. This rendering tries to keep it that way.' }),
+    h('p', { class: 'lede', text: 'The Yi Jing, the Book of Changes, is a book of moments. Each hexagram names a time, a configuration of forces already turning into the next. This rendering tries to keep it that way.' }),
     h('nav', { class: 'about-toc', 'aria-label': 'Contents' }, h('p', { class: 'toc-k', text: 'Contents' }),
       h('ol', {}, CHAPTERS.map(([id, title]) => h('li', {}, sectionLink(id, title))))),
     bigPictureSection(),
