@@ -2,6 +2,7 @@
 // Stroke data: Make Me a Hanzi (Arphic Public License; data/strokes/ARPHICPL.TXT), 1024-unit em box, y up.
 // The text's build writes data/strokes/<hex code point>.json for the characters it asks for.
 import { h, s } from './ui.js';
+import { openChar } from './notes.js';
 
 let uid = 0;
 const cache = new Map();
@@ -140,13 +141,15 @@ export function whenSeen(el, fn, threshold = 0.6) {
 /**
  * Page calligraphy: one or more characters, each brushed in a small grid beside its reading and meaning.
  * items: [{ c, py, en }]. The characters write themselves, one after another, when first seen; a tap writes
- * them again (a plain picture under reduced motion or without stroke data). Returns a figure at once; the
- * panels fill in when their stroke data loads.
+ * them again (a plain picture under reduced motion or without stroke data). A tap on a caption opens that
+ * character's sheet (core/notes.js openChar). Returns a figure at once; the panels fill in when their stroke data loads.
  */
 export function brushMark(items, { cls = '' } = {}) {
   const holder = h('span', { class: 'brush-mark-art' });
-  const cap = h('figcaption', {}, items.map((i) => h('span', { class: 'bm-item' },
-    h('span', { class: 'bm-zh', lang: 'zh-Hant', text: i.c }), ' ', h('span', { class: 'bm-py', text: i.py }), ' ', h('span', { class: 'bm-en', text: i.en }))));
+  // Each caption opens its character's sheet: the senses, the parts, the Shuowen, the old forms.
+  const cap = h('figcaption', {}, items.map((i) => h('button', { type: 'button', class: 'bm-item', onclick: () => openChar(i.c) },
+    h('span', { class: 'bm-zh', lang: 'zh-Hant', text: i.c }), ' ', h('span', { class: 'bm-py', text: i.py }), ' ', h('span', { class: 'bm-en', text: i.en }),
+    h('span', { class: 'sr-only', text: ': open the character' }), h('span', { class: 'bm-more', 'aria-hidden': 'true', text: '›' }))));
   const fig = h('figure', { class: `brush-mark${cls ? ` ${cls}` : ''}` }, holder, cap);
   Promise.all(items.map((i) => brushPanel(i.c, { label: `${i.en}, written with a brush`, cls: 'small' }))).then((panels) => {
     const els = panels.map((p) => p.el);

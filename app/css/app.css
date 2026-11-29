@@ -258,15 +258,65 @@ h3 { font-size: 1.1rem; margin: 1.2rem 0 .4rem; }
 .seq-grid .n { font-size: .8rem; color: var(--ink-3); }
 .seq-grid .nm { font-size: 1.2rem; font-family: var(--brush); }
 .seq-grid .en { font-size: .78rem; line-height: 1.2; }
+/* The picker (views/picker.js): a card that names the pick, sticky under the header, and the figures it marks. */
+.readout {
+  position: sticky; top: calc(var(--tap) + .7rem + 1px); z-index: 5; display: flex; align-items: center; gap: .7rem;
+  min-height: 6rem; margin: .6rem 0 .4rem; padding: .5rem .8rem; border: 1px solid var(--rule); border-radius: 12px;
+  background: var(--paper); box-shadow: 0 4px 14px color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.readout-hint { margin: 0; font-size: .95rem; }
+.readout-words .readout-again { font-size: .8rem; margin-top: .1rem; }
+.readout-fig .fig rect { fill: var(--seal); }
+.readout-words { flex: 1; min-width: 0; }
+.readout-words p { margin: 0; }
+.readout-name { display: flex; align-items: baseline; gap: .45rem; flex-wrap: wrap; line-height: 1.25; }
+.readout-name .n { color: var(--seal); font-variant-numeric: tabular-nums; }
+.readout-name .zh { font-size: 1.35rem; color: var(--ink); }
+.readout-name .en { font-size: 1.05rem; }
+.readout-words .readout-tris { display: flex; align-items: center; gap: .35rem; flex-wrap: wrap; font-size: .9rem; margin-top: .15rem; }
+.readout-tris .tri { display: inline-flex; align-items: center; gap: .2rem; color: var(--ink-2); }
+.readout-open { align-self: stretch; display: inline-flex; align-items: center; padding: 0 .3rem; min-height: var(--tap); white-space: nowrap; color: var(--seal); text-decoration: none; font-size: 1rem; }
+.picker { touch-action: manipulation; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.picker .fig-in { display: inline-block; transform-box: fill-box; transform-origin: center; transition: transform .12s ease-out; }
+.picker .fig rect, .picker .fig-in rect { transition: fill .12s ease-out; }
+
 .tri-grid { border-collapse: collapse; margin: .6rem auto; }
-.tri-grid th { font-weight: 400; font-size: .85rem; padding: .3rem; }
+.tri-grid th { font-weight: 400; font-size: .85rem; padding: .3rem; transition: color .12s; }
 .tri-grid th span { display: block; }
-.tri-grid td a { display: grid; justify-items: center; gap: .15rem; padding: .35rem; text-decoration: none; font-size: .75rem; color: var(--ink-3); border-radius: 6px; }
-.tri-grid td a:hover { background: var(--wash); }
+.tri-grid th.on { color: var(--seal); }
+.tri-grid th.on .picto { stroke: var(--seal); }
+.tri-grid td { padding: 0; transition: background-color .12s; }
+.tri-grid td.band { background: var(--wash); }
+.tri-grid td a { display: grid; justify-items: center; gap: .15rem; padding: .35rem; text-decoration: none; font-size: .75rem; color: var(--ink-3); border-radius: 8px; transition: transform .12s ease-out; }
+/* The scaled pick overlaps its neighbours: it takes no hits, so a tap there finds the cell under it. */
+.tri-grid td.on a { pointer-events: none; transform: scale(1.22); background: var(--paper); box-shadow: 0 0 0 1.5px var(--seal), 0 3px 10px color-mix(in srgb, var(--ink) 18%, transparent); color: var(--seal); position: relative; z-index: 1; }
+.tri-grid td.on rect { fill: var(--seal); }
+.tri-grid td.on .num { font-weight: 600; }
+.bubble {
+  position: fixed; left: 0; top: 0; z-index: 20; display: none; width: 76px; height: 88px; pointer-events: none;
+  flex-direction: column; align-items: center; justify-content: center; gap: .3rem;
+  background: var(--paper); border: 1.5px solid var(--seal); border-radius: 14px; box-shadow: 0 8px 22px color-mix(in srgb, var(--ink) 22%, transparent);
+  color: var(--seal); font-weight: 600;
+}
+.bubble.show { display: flex; }
+.bubble rect { fill: var(--seal); }
+
 .fuxi { width: 100%; max-width: 30rem; display: block; margin: 0 auto; }
 .fuxi .ring { fill: none; stroke: var(--rule); }
 .fuxi rect { fill: var(--ink); }
-.fuxi a:hover rect, .fuxi a:focus rect { fill: var(--seal); }
+.fuxi .taiji { transition: opacity .2s; }
+.fuxi.has-on .taiji { opacity: .12; }
+.fuxi .pointer { stroke: var(--seal); stroke-width: 1.2; stroke-linecap: round; opacity: 0; transition: opacity .15s; }
+.fuxi.has-on .pointer { opacity: .7; }
+.fuxi a.on .fig-in { transform: translateY(-17px) scale(1.45); } /* outward, past the ring */
+.fuxi a.on rect, .fuxi a:focus-visible rect { fill: var(--seal); }
+.fuxi .centre-disc { fill: var(--paper); stroke: var(--seal); stroke-width: 1.2; cursor: pointer; }
+.fuxi .centre .fig rect { fill: var(--seal); }
+.fuxi .centre-n { fill: var(--seal); font-size: 15px; font-weight: 600; text-anchor: middle; }
+@media (hover: hover) { .tri-grid td a:hover { background: var(--wash); } }
+@media (prefers-reduced-motion: reduce) {
+  .picker .fig-in, .picker rect, .tri-grid td, .tri-grid td a, .tri-grid th, .fuxi .taiji, .fuxi .pointer { transition: none; }
+}
 .taiji-a { fill: var(--ink); } .taiji-b { fill: var(--paper-2); stroke: var(--ink); stroke-width: 1; }
 
 /* Trigrams */

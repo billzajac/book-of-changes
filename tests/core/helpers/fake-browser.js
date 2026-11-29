@@ -2,7 +2,7 @@
 // text nodes (attributes, classList, listeners, focus, replaceWith), location.hash, history.replaceState, and
 // timers that run only when the test calls tick(ms). No layout and no CSS: getBoundingClientRect() returns an
 // element's `rect` (a test sets it; all zeros by default), and scrollBy() only records its call in `scrolls`.
-// querySelector takes simple selectors only (tag, .class, [attr], [attr="v"], one :not(), comma lists).
+// querySelector and closest take simple selectors only (tag, .class, [attr], [attr="v"], one :not(), comma lists).
 // restore() puts the real globals back.
 
 class FakeNode {
@@ -101,6 +101,7 @@ class FakeElement extends FakeNode {
   }
   querySelectorAll(selector) { return elements(this).slice(1).filter((e) => matches(e, selector)); }
   querySelector(selector) { return this.querySelectorAll(selector)[0] ?? null; }
+  closest(selector) { for (let n = this; n instanceof FakeElement; n = n.parentNode) if (matches(n, selector)) return n; return null; }
   addEventListener(type, fn) { this.listeners.set(type, [...(this.listeners.get(type) ?? []), fn]); }
   removeEventListener(type, fn) { this.listeners.set(type, (this.listeners.get(type) ?? []).filter((f) => f !== fn)); }
   /** ev: a plain object with a type (and key, for a key event); preventDefault() is added. */

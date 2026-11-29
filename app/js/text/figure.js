@@ -65,3 +65,10 @@ export function fuxiAngle(bits) {
   const step = 360 / 64;
   return v >= 32 ? 360 - (63 - v + 0.5) * step : (31 - v + 0.5) * step;
 }
+
+/** The inverse of fuxiAngle: the bits of the figure whose slot holds this angle (degrees, 0 = top, clockwise). */
+export function fuxiBitsAt(deg) {
+  const k = Math.floor((((deg % 360) + 360) % 360) / (360 / 64)); // slot 0–63, clockwise from the top
+  const v = k >= 32 ? k : 31 - k;
+  return Array.from({ length: 6 }, (_, i) => (v >> (5 - i)) & 1);
+}
