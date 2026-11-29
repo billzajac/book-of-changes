@@ -6,6 +6,7 @@ import { figure, hexFigure, picto, fuxiAngle, fuxiBitsAt } from '../text/figure.
 import { attachPicker, readout } from './picker.js';
 import { brushMark } from '../core/brush.js';
 import { PAGE_BRUSH } from '../text/calligraphy.js';
+import { openTrigram } from './trigrams.js';
 
 const VIEWS = { sequence: 'Sequence', grid: 'Trigram grid', circle: 'Circle' };
 
@@ -47,17 +48,20 @@ function grid(text, idx) {
   const card = readout(text, idx);
   const links = new Map(), cells = new Map(), at_ = [];
   const colHead = [], rowHead = [], rows = [];
+  // Each header is a button that opens its trigram's drawer.
+  const triBtn = (t, side) => h('button', { type: 'button', class: 'tri-head', 'aria-label': `${t} ${TRIGRAMS[t].py}, ${TRIGRAMS[t].imageEn}, ${side} trigram: more about it`, onclick: () => openTrigram(t) },
+    picto(t, { size: 24 }), h('span', { lang: 'zh-Hant', text: t }));
   const head = h('tr', {}, h('th', { scope: 'col' }, h('span', { class: 'sr-only', text: 'Lower trigram / upper trigram' })),
-    TRIGRAM_ORDER.map((u, c) => (colHead[c] = h('th', { scope: 'col' }, picto(u, { size: 22 }), h('span', { lang: 'zh-Hant', text: u })))));
+    TRIGRAM_ORDER.map((u, c) => (colHead[c] = h('th', { scope: 'col' }, triBtn(u, 'upper')))));
   const tb = h('tbody');
   TRIGRAM_ORDER.forEach((lo, r) => {
-    rowHead[r] = h('th', { scope: 'row' }, picto(lo, { size: 22 }), h('span', { lang: 'zh-Hant', text: lo }));
+    rowHead[r] = h('th', { scope: 'row' }, triBtn(lo, 'lower'));
     rows[r] = h('tr', {}, rowHead[r]);
     at_[r] = [];
     TRIGRAM_ORDER.forEach((up, c) => {
       const n = numberOf([...TRIGRAM_LINES[lo], ...TRIGRAM_LINES[up]]);
       const a = h('a', { href: `#/h/${n}`, 'data-n': n, 'aria-label': label(text, idx, n) },
-        h('span', { class: 'fig-in' }, hexFigure(n, { size: 24 })), h('span', { class: 'num', text: n }));
+        h('span', { class: 'fig-in' }, hexFigure(n, { size: 30 })), h('span', { class: 'num', text: n }));
       const td = h('td', { 'data-n': n }, a);
       links.set(n, a); cells.set(n, { td, r, c }); at_[r][c] = n;
       rows[r].append(td);
@@ -104,7 +108,7 @@ function grid(text, idx) {
     return at_[r + dr]?.[c + dc] ?? null;
   };
   attachPicker(t, { at, show, links, move });
-  return h('div', {}, h('p', { class: 'muted small', text: 'Rows: the lower trigram. Columns: the upper. Every figure is one image over another.' }),
+  return h('div', {}, h('p', { class: 'muted small', text: 'Rows: the lower trigram. Columns: the upper. Every figure is one image over another. Tap a trigram to read about it.' }),
     card.el, h('div', { class: 'scroll-x' }, t), bubble);
 }
 

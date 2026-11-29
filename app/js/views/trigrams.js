@@ -10,7 +10,9 @@ import { TRIGRAM_ART } from '../text/art.js';
 import { whyLink } from '../text/explain.js';
 import { strokeCount } from '../text/explain-pages.js';
 import { linkNamesIn, linkRefsIn } from '../text/refs.js';
-import { hanText } from '../core/notes.js';
+import { hanText, openChar } from '../core/notes.js';
+import { openSheet } from '../core/sheet.js';
+import { getLexicon } from '../text/data.js';
 
 const DIR_ANGLE = { S: 0, SW: 45, W: 90, NW: 135, N: 180, NE: 225, E: 270, SE: 315 };
 // The order a screen reader hears the octagon in: from south, the way the Earlier Heaven sequence runs.
@@ -202,6 +204,37 @@ export function trigramsContent(level = 'h1') {
     ...diagrams(),
     ...household(sub),
   ];
+}
+
+/** A drawer for one trigram: its lines and picture, name, image, quality, family, season, places, and its character. */
+export async function openTrigram(name) {
+  const t = TRIGRAMS[name];
+  const lex = await getLexicon().catch(() => ({}));
+  const e = lex[name] || {};
+  const dir = (d) => DIR_WORDS.find(([k]) => k === d)?.[1] || d;
+  openSheet({
+    key: `trigram:${name}`,
+    kind: 'Trigram',
+    title: `${name}  ${t.py} · ${t.imageEn}`,
+    build: () => {
+      const dl = h('dl', {});
+      const row = (label, ...node) => dl.append(h('dt', { text: label }), h('dd', {}, ...node));
+      row('Lines', TRIGRAM_LINES[name].map((b) => (b ? 'firm' : 'open')).join(', '), ' (from the bottom up)');
+      row('Image', hanText(t.image), ` ${t.imageEn}`);
+      row('Quality', hanText(t.attr), ` ${t.attrEn}`);
+      row('In the family', t.family);
+      row('Season', t.season);
+      row('Place on the compass', `Earlier Heaven: ${dir(t.earlier)}. Later Heaven: ${dir(t.later)}.`);
+      const sense = e.senses?.[0] || e.def?.split(/;/)[0];
+      row('The character', h('span', { lang: 'zh-Hant', class: 'zh-quote', text: name }), ` ${t.py}`, sense ? `: ${sense}` : '');
+      return h('div', { class: 'tri-sheet' },
+        h('div', { class: 'tri-top' }, triFigure(name, { size: 64 }), picto(name, { size: 56 })),
+        dl,
+        h('p', { class: 'row' },
+          h('button', { class: 'btn quiet', type: 'button', onclick: () => openChar(name) }, 'More about\u00a0', h('span', { lang: 'zh-Hant', text: name })),
+          h('a', { class: 'btn quiet', href: '#/trigrams', text: 'All eight trigrams' })));
+    },
+  });
 }
 
 export function trigramsView() {

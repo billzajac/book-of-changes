@@ -280,14 +280,18 @@ h3 { font-size: 1.1rem; margin: 1.2rem 0 .4rem; }
 .picker .fig-in { display: inline-block; transform-box: fill-box; transform-origin: center; transition: transform .12s ease-out; }
 .picker .fig rect, .picker .fig-in rect { transition: fill .12s ease-out; }
 
-.tri-grid { border-collapse: collapse; margin: .6rem auto; }
-.tri-grid th { font-weight: 400; font-size: .85rem; padding: .3rem; transition: color .12s; }
-.tri-grid th span { display: block; }
+.tri-grid { border-collapse: collapse; margin: .6rem auto; width: 100%; max-width: 34rem; table-layout: fixed; }
+.tri-grid thead th:first-child { width: 2.6rem; }
+.tri-grid th { font-weight: 400; font-size: .95rem; padding: 0; transition: color .12s; }
+.tri-head { appearance: none; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; width: 100%; min-height: var(--tap);
+  display: grid; justify-items: center; align-content: center; gap: .1rem; padding: .25rem 0; border-radius: 8px; }
+.tri-head span { text-decoration: underline dotted var(--rule); text-underline-offset: .25em; }
+.tri-head:active { background: var(--wash); }
 .tri-grid th.on { color: var(--seal); }
 .tri-grid th.on .picto { stroke: var(--seal); }
 .tri-grid td { padding: 0; transition: background-color .12s; }
 .tri-grid td.band { background: var(--wash); }
-.tri-grid td a { display: grid; justify-items: center; gap: .15rem; padding: .35rem; text-decoration: none; font-size: .75rem; color: var(--ink-3); border-radius: 8px; transition: transform .12s ease-out; }
+.tri-grid td a { display: grid; justify-items: center; gap: .15rem; padding: .4rem 0 .3rem; text-decoration: none; font-size: .8rem; color: var(--ink-3); border-radius: 8px; transition: transform .12s ease-out; }
 /* The scaled pick overlaps its neighbours: it takes no hits, so a tap there finds the cell under it. */
 .tri-grid td.on a { pointer-events: none; transform: scale(1.22); background: var(--paper); box-shadow: 0 0 0 1.5px var(--seal), 0 3px 10px color-mix(in srgb, var(--ink) 18%, transparent); color: var(--seal); position: relative; z-index: 1; }
 .tri-grid td.on rect { fill: var(--seal); }

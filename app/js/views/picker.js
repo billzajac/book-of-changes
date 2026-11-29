@@ -60,6 +60,7 @@ export function attachPicker(root, { at, show, links, move }) {
   const mine = (list) => [...list].find((t) => t.identifier === press?.id);
   root.addEventListener('touchstart', (e) => {
     if (press || e.touches.length > 1) { cancel(); return; }
+    if (e.target.closest?.('button')) return; // a button in the picker (a trigram header) answers its own tap
     const t = e.changedTouches[0];
     const n = at(t.clientX, t.clientY, false) ?? null;
     // Nothing is drawn yet: most presses here start a scroll. A tap draws on release; a hold draws at the timer.
