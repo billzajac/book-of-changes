@@ -49,7 +49,7 @@ export async function castView() {
       h('p', { class: 'intro' }, 'Cast a hexagram and read how its moving lines change it. ',
         h('a', { href: '#/about', text: 'About the book' }))),
     homeArt(),
-    h('p', { class: 'lede', text: 'Settle. Hold a question, or only the day.' }),
+    h('p', { class: 'lede', text: 'Settle. Bring a question or an idea, or only the day.' }),
     tabs,
     h('div', { class: 'row actions' }, h('button', { class: 'btn primary', type: 'button', text: 'Cast', onclick: () => run(root, method, text) })),
     h('p', { class: 'small how-link' }, h('a', { href: '#/how', class: 'muted', text: 'How does a cast work?' })),
