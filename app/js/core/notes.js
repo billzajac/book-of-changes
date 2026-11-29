@@ -65,6 +65,10 @@ export function hanify(text, ctx = {}, { inert = false, gloss = null } = {}) {
   return frag;
 }
 
+/** Chinese text in a span; each Han character is a button that opens its character sheet. */
+export const hanText = (text, cls = null, ctx = {}) => h('span', { lang: 'zh-Hant', class: cls },
+  [...text].map((c) => (isHan(c) ? h('button', { type: 'button', class: 'han', onclick: () => openChar(c, null, ctx) }, c) : c)));
+
 export function openNote(id, ctx) {
   const n = ctx.notes[id];
   openSheet({

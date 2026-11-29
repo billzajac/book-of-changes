@@ -9,8 +9,8 @@ import { figure } from '../text/figure.js';
 import { binaryOf, bitsOfValue, notBits, reverseBits, xorBits, nuclearBits, castValues } from '../text/story.js';
 import { whyLink } from '../text/explain.js';
 import { chapterKicker } from './about-map.js';
+import { hanText } from '../core/notes.js';
 
-const zh = (text, cls = null) => h('span', { lang: 'zh-Hant', class: cls, text });
 const str = (bits) => bits.join('');
 
 /** Six line buttons (bottom → top) that flip the line they show. Returns { el, draw(bits) }. */
@@ -37,7 +37,7 @@ export function binarySection(index) {
   const row = (key, name, han, op) => {
     const r = { fig: h('div', { class: 'op-fig' }), calc: h('p', { class: 'op-calc' }), link: h('p', { class: 'op-link' }), extra: h('p', { class: 'small muted op-extra' }) };
     r.el = h('li', { class: `op-row op-${key}` },
-      h('div', { class: 'op-hd' }, h('b', {}, `${name} `, zh(han)), h('span', { class: 'op-k', text: op }), whyLink(key)),
+      h('div', { class: 'op-hd' }, h('b', {}, `${name} `, hanText(han)), h('span', { class: 'op-k', text: op }), whyLink(key)),
       h('div', { class: 'op-body' }, r.fig, h('div', {}, r.calc, r.link, r.extra)));
     return r;
   };
@@ -64,7 +64,7 @@ export function binarySection(index) {
     fill(out.link, hexLink(n, index));
     live.textContent = `Hexagram ${n}, ${index?.[n]?.en || ''}. Binary ${b.bits}, ${b.value}.`;
     const t = trigramsOf(n);
-    fill(out.tri, `Lower trigram: bits 1–3, ${str(x.slice(0, 3))} `, zh(t.lower), `. Upper trigram: bits 4–6, ${str(x.slice(3))} `, zh(t.upper), '.');
+    fill(out.tri, `Lower trigram: bits 1–3, ${str(x.slice(0, 3))} `, hanText(t.lower), `. Upper trigram: bits 4–6, ${str(x.slice(3))} `, hanText(t.upper), '.');
 
     const opp = opposite(n);
     const inv = inverse(n);

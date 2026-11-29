@@ -8,8 +8,8 @@ import { GROW_STEPS, allFigures } from '../text/story.js';
 import { passageHref } from '../text/refs.js';
 import { whyLink } from '../text/explain.js';
 import { onSwipe } from '../core/swipe.js';
+import { hanText } from '../core/notes.js';
 
-const zh = (text, cls = null) => h('span', { lang: 'zh-Hant', class: cls, text });
 const pathOf = (hash) => (String(hash || '#/').split('?')[0] || '#/');
 
 /**
@@ -44,7 +44,7 @@ function stage(step) {
     figure(b, { size }),
     h('span', { class: 'grow-bits', text: b.join('') }),
     k === 1 ? h('span', { class: 'small muted', text: b[0] ? 'firm' : 'open' }) : null,
-    k === 3 ? zh(triName(b), 'grow-zh') : null)));
+    k === 3 ? hanText(triName(b), 'grow-zh') : null)));
 }
 
 function growDiagram() {
@@ -58,7 +58,7 @@ function growDiagram() {
     at = Math.max(0, Math.min(GROW_STEPS.length - 1, i));
     const st = GROW_STEPS[at];
     fill(box, stage(st));
-    fill(cap, h('p', { class: 'grow-title' }, zh(st.zh, 'grow-han'), ' ', h('b', { text: st.title })), h('p', { text: st.text }));
+    fill(cap, h('p', { class: 'grow-title' }, hanText(st.zh, 'grow-han'), ' ', h('b', { text: st.title })), h('p', { text: st.text }));
     dots.forEach((d, j) => d.setAttribute('class', j === at ? 'dot on' : 'dot'));
     back.disabled = at === 0;
     next.disabled = at === GROW_STEPS.length - 1;
@@ -90,7 +90,7 @@ const FLOW = [
 function castFlow() {
   const zuo = h('div', { class: 'bp-example' },
     h('div', { class: 'bp-figs', 'aria-hidden': 'true' }, hexFigure(20, { size: 40, moving: [4] }), h('span', { class: 'bp-arrow', text: '→' }), hexFigure(12, { size: 40 })),
-    h('p', { class: 'small' }, 'The Zuozhuan reports a cast written ', zh('遇觀之否'), ': “met 觀 going to 否”. Line 4 of hexagram 20 moved, so the cast went to hexagram 12. ', zh('之'), ' is a verb here: “to go to”.'));
+    h('p', { class: 'small' }, 'The Zuozhuan reports a cast written ', hanText('遇觀之否'), ': “met 觀 going to 否”. Line 4 of hexagram 20 moved, so the cast went to hexagram 12. ', hanText('之'), ' is a verb here: “to go to”.'));
   return [
     h('h3', { text: 'What a cast does' }),
     h('ol', { class: 'bp-flow' }, FLOW.map((f, i) => h('li', {},

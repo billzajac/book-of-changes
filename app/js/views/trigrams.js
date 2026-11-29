@@ -10,6 +10,7 @@ import { TRIGRAM_ART } from '../text/art.js';
 import { whyLink } from '../text/explain.js';
 import { strokeCount } from '../text/explain-pages.js';
 import { linkNamesIn, linkRefsIn } from '../text/refs.js';
+import { hanText } from '../core/notes.js';
 
 const DIR_ANGLE = { S: 0, SW: 45, W: 90, NW: 135, N: 180, NE: 225, E: 270, SE: 315 };
 // The order a screen reader hears the octagon in: from south, the way the Earlier Heaven sequence runs.
@@ -189,13 +190,13 @@ function household(sub) {
 export function trigramsContent(level = 'h1') {
   const sub = `h${Number(level.slice(1)) + 1}`;
   return [
-    h(level, {}, 'The eight trigrams ', h('span', { class: 'zh', lang: 'zh-Hant', text: '八卦' })),
+    h(level, {}, 'The eight trigrams ', hanText('八卦', 'zh')),
     h('p', { class: 'intro', text: 'Three lines, firm or open: eight figures. Each hexagram is one of them over another. The names, images, qualities, and family roles here come from the 說卦 (Discussion of the Trigrams), one of the Ten Wings.' }),
     h('ul', { class: 'tri-cards' }, TRIGRAM_ORDER.map((name) => {
       const t = TRIGRAMS[name];
       return h('li', {}, level === 'h1' ? picture(TRIGRAM_ART[name], { small: true }) : null, h('div', { class: 'tri-top' }, triFigure(name, { size: 52 }), picto(name, { size: 48 })),
-        h('p', {}, h('b', { lang: 'zh-Hant', class: 'tri-zh', text: name }), ` ${t.py}`),
-        h('p', {}, h('span', { lang: 'zh-Hant', text: t.image }), ` ${t.imageEn} · `, h('span', { lang: 'zh-Hant', text: t.attr }), ` ${t.attrEn}`),
+        h('p', {}, h('b', {}, hanText(name, 'tri-zh')), ` ${t.py}`),
+        h('p', {}, hanText(t.image), ` ${t.imageEn} · `, hanText(t.attr), ` ${t.attrEn}`),
         h('p', { class: 'muted small', text: `${t.family} · ${t.season}` }));
     })),
     ...diagrams(),
