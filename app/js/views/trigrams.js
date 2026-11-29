@@ -7,6 +7,9 @@ import { brushMark } from '../core/brush.js';
 import { PAGE_BRUSH } from '../text/calligraphy.js';
 import { picture } from './picture.js';
 import { TRIGRAM_ART } from '../text/art.js';
+import { whyLink } from '../text/explain.js';
+import { strokeCount } from '../text/explain-pages.js';
+import { linkNamesIn, linkRefsIn } from '../text/refs.js';
 
 const DIR_ANGLE = { S: 0, SW: 45, W: 90, NW: 135, N: 180, NE: 225, E: 270, SE: 315 };
 // The order a screen reader hears the octagon in: from south, the way the Earlier Heaven sequence runs.
@@ -98,6 +101,13 @@ function diagrams() {
 
 const PLACE = ['bottom', 'middle', 'top'];
 
+// "1 + 2 + 2 = 5 strokes: odd, a son", read from the bottom line up.
+function strokes(name) {
+  const { parts, total, odd } = strokeCount(name);
+  return h('p', { class: 'hh-strokes small' }, h('b', { text: `${parts.join(' + ')} = ${total} strokes` }),
+    `: ${odd ? 'odd' : 'even'}, ${/son/.test(TRIGRAMS[name].family) ? 'a son' : 'a daughter'}. One way to count it. `, whyLink('family', 'why a family?'));
+}
+
 // Mark one line of a figure: the .hi color and an outline around the line, so color is not the only cue.
 function markLine(svg, pos) {
   svg.querySelectorAll('.hi').forEach((g) => g.classList.remove('hi'));
@@ -147,7 +157,8 @@ function household(sub) {
     fill(caption,
       h('p', { class: 'hh-quote', lang: 'zh-Hant', text: c.zh }),
       h('p', { text: c.en }),
-      h('p', { class: 'small', text: `One ${one} line, of ${parent}’s kind, among ${rest} lines of ${other}’s kind. It is in the ${PLACE[pos - 1]} place.` }));
+      h('p', { class: 'small', text: `One ${one} line, of ${parent}’s kind, among ${rest} lines of ${other}’s kind. It is in the ${PLACE[pos - 1]} place.` }),
+      strokes(name));
   };
   const row = (label, names) => h('div', { class: 'hh-row', role: 'group', 'aria-label': label },
     h('span', { class: 'hh-row-label', text: label }),
@@ -170,6 +181,7 @@ function household(sub) {
     h('p', { text: `${FAMILY_CLAUSES.parents.en} The six children follow in the same chapter (說卦 ch. 10). Tap a child to see the one line that names it. Tap the father or the mother to step through the three children that carry its line.` }),
     box,
     h('p', { text: 'A son has the open lines of 坤 with one firm line; a daughter has the firm lines of 乾 with one open line. In the figures, the first seeking matches the bottom place, the second the middle, the third the top. So the role comes from which line differs and where it sits. It is a rule of structure: “eldest son” names a place in the figure, not a temperament.' }),
+    h('p', { class: 'small' }, 'Why is it a family at all? ', whyLink('family', 'why a family?')),
   ];
 }
 
@@ -193,5 +205,8 @@ export function trigramsContent(level = 'h1') {
 
 export function trigramsView() {
   const [head, ...rest] = trigramsContent('h1');
-  return h('section', { class: 'trigrams' }, head, brushMark(PAGE_BRUSH.trigrams), ...rest);
+  const view = h('section', { class: 'trigrams' }, head, brushMark(PAGE_BRUSH.trigrams), ...rest);
+  linkRefsIn(view); // page names ("the Journal page")
+  linkNamesIn(view); // the first mention of a person or a work
+  return view;
 }

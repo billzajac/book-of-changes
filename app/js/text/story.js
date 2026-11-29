@@ -54,7 +54,7 @@ export const TIMELINE = [
   { year: 1180, when: '12th c.', book: 'Zhu Xi: a book of divination first', world: 'The Third Crusade, 1189',
     more: 'He read it as a book for casting before a book of philosophy, and wrote down how to cast with yarrow.' },
   { year: 1701, when: '1701', book: 'Bouvet sends Leibniz a diagram of the hexagrams', world: 'Peter the Great founds St Petersburg, 1703',
-    more: 'It reached Leibniz in 1703. He saw in it the binary numbers he had worked out: firm = 1, open = 0. Try it in the last card.',
+    more: 'It reached Leibniz in 1703. He saw in it the binary numbers he had worked out: firm = 1, open = 0. Try it under Binary and logic.',
     photo: { src: 'art/lazy/bouvet-leibniz.jpg', source: 'https://commons.wikimedia.org/wiki/File:Diagram_of_I_Ching_hexagrams_owned_by_Gottfried_Wilhelm_Leibniz,_1701.jpg', w: 1000, h: 961, alt: 'The sixty-four hexagrams in a circle around a square, with Arabic numerals added', caption: 'The diagram Bouvet sent, with the numbers Leibniz wrote on it. Leibniz Library, Hannover.' } },
   { year: 1882, when: '1882', book: 'James Legge’s English translation', world: 'Edison’s first power station opens in New York',
     more: 'A Scottish missionary and Oxford’s first professor of Chinese. The notes on this site quote his version.' },
@@ -107,4 +107,32 @@ export const CREDITS = [
  * So 坤 = 0, 剝 (only the top line firm) = 1, 復 (only the bottom line firm) = 32, 乾 = 63, as in fuxiAngle (figure.js). */
 export function binaryOf(bits) {
   return { bits: bits.join(''), value: bits.reduce((v, b) => v * 2 + b, 0) };
+}
+
+// The relations as operations on six bits (bottom → top). The page shows these; tests/binary.test.js checks
+// each one against opposite, inverse, nuclear, and readCast in hexagram.js for all 64 figures.
+/** binaryOf's value → six bits (bottom → top): 0 → 坤, 63 → 乾. */
+export const bitsOfValue = (v) => [5, 4, 3, 2, 1, 0].map((k) => (v >> k) & 1);
+/** 錯 opposite: NOT every bit. */
+export const notBits = (bits) => bits.map((b) => 1 - b);
+/** 綜 inverse: the six bits in reverse order. */
+export const reverseBits = (bits) => [...bits].reverse();
+/** 之 becomes: XOR with the moving-line mask (1 = the line moves). */
+export const xorBits = (bits, mask) => bits.map((b, i) => b ^ mask[i]);
+/** 互 nuclear: bits 2, 3, 4 below and 3, 4, 5 above (two windows of three that overlap). */
+export const nuclearBits = (bits) => [...bits.slice(1, 4), ...bits.slice(2, 5)];
+/** Bits and a moving mask → cast values 6–9 (a moving firm line is 9, a moving open line 6). */
+export const castValues = (bits, mask) => bits.map((b, i) => (mask[i] ? (b ? 9 : 6) : (b ? 7 : 8)));
+
+/** The big picture, one step per tap: lines → kinds of figure (繫辭上 第十一章: 兩儀 → 四象 → 八卦; then two trigrams stacked). */
+export const GROW_STEPS = [
+  { lines: 1, zh: '兩儀', title: 'One line: two forms', text: 'A line is firm or open. Write firm as 1 and open as 0.' },
+  { lines: 2, zh: '四象', title: 'Two lines: four images', text: 'Put a second line on top. Each line is still firm or open, so there are 2 × 2 = 4 figures.' },
+  { lines: 3, zh: '八卦', title: 'Three lines: eight trigrams', text: 'A third line gives 2 × 2 × 2 = 8 figures: the trigrams. Each has a name and an image, such as sky, earth, thunder, and wind.' },
+  { lines: 6, zh: '六十四卦', title: 'Two trigrams: sixty-four hexagrams', text: 'Put one trigram on top of another: 8 × 8 = 64 hexagrams. That is the same as six lines: 2⁶ = 64. Each one names a kind of time.' },
+];
+
+/** Every figure of k lines (bottom → top), in binary order from all open to all firm. */
+export function allFigures(k) {
+  return Array.from({ length: 2 ** k }, (_, v) => Array.from({ length: k }, (_, i) => (v >> (k - 1 - i)) & 1));
 }

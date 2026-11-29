@@ -1,8 +1,14 @@
 // The About page's story cards: the names, the character 易, when people cast, the timeline, the people,
-// and what a hexagram is (with Leibniz's binary reading). Content is in text/story.js.
+// and what a hexagram is (its binary reading is in about-binary.js). Content is in text/story.js.
+// Names and hexagram references are linked here: each closed row with its own first mentions (it may be the
+// only one a reader opens), and text that a tap puts in when it goes in.
 import { h, s, fill } from '../core/ui.js';
-import { numberOf } from '../text/hexagram.js';
-import { NAMES, YI_STEPS, WHEN, TIMELINE, PEOPLE, binaryOf } from '../text/story.js';
+import { NAMES, YI_STEPS, WHEN, TIMELINE, PEOPLE } from '../text/story.js';
+import { linkNamesIn, linkRefsIn } from '../text/refs.js';
+import { sectionLink } from './about-map.js';
+
+/** Text with its names and hexagram references linked (first mention of each, within this text). */
+const linked = (el) => linkRefsIn(linkNamesIn(el, new Set()));
 
 const zh = (text, cls = null) => h('span', { lang: 'zh-Hant', class: cls, text });
 
@@ -27,7 +33,7 @@ function namesCard() {
     n.label, n.zh ? [' ', zh(n.zh)] : null));
   const pick = (i) => {
     chips.forEach((c, j) => c.setAttribute('aria-pressed', String(i === j)));
-    text.textContent = NAMES[i].text;
+    fill(text, linked(h('span', { text: NAMES[i].text })));
   };
   pick(0);
   return h('section', { class: 'story-card story-hero' },
@@ -53,13 +59,13 @@ function yiFigure(draw) {
 function yiCard() {
   let at = -1;
   const text = h('p', { class: 'yi-text', 'aria-live': 'polite' }, h('b', { text: 'Tap the character.' }), ' See what the old dictionary and the commentators say it draws.');
-  const dots = YI_STEPS.map(() => h('i'));
+  const dots = YI_STEPS.map(() => h('span', { class: 'dot' }));
   const glyph = h('button', { type: 'button', class: 'yi-glyph', 'aria-label': 'The character 易: show the next reading', onclick: () => {
     at = (at + 1) % YI_STEPS.length;
     const step = YI_STEPS[at];
     fill(glyph, yiFigure(step.draw));
-    fill(text, h('b', { text: `${step.title}.` }), ' ', step.text);
-    dots.forEach((d, i) => d.setAttribute('class', i === at ? 'on' : ''));
+    fill(text, h('b', { text: `${step.title}.` }), ' ', linked(h('span', { text: step.text })));
+    dots.forEach((d, i) => d.setAttribute('class', i === at ? 'dot on' : 'dot'));
   } }, zh('易'));
   return card('易', 'The word', 'One character, three readings',
     h('div', { class: 'yi' }, glyph, h('div', {}, text, h('div', { class: 'dots', 'aria-hidden': 'true' }, dots))));
@@ -73,7 +79,7 @@ function whenCard() {
 
 function timelineCard() {
   const rows = TIMELINE.map((t) => {
-    const more = h('div', { class: 'tl-more', hidden: true }, h('p', { text: t.more }), t.photo ? picture(t.photo) : null);
+    const more = h('div', { class: 'tl-more', hidden: true }, linked(h('p', { text: t.more })), t.photo ? picture(t.photo) : null);
     const row = h('button', { type: 'button', class: 'tl-row', 'aria-expanded': 'false', onclick: () => {
       const open = row.getAttribute('aria-expanded') !== 'true';
       row.setAttribute('aria-expanded', String(open));
@@ -92,7 +98,7 @@ function timelineCard() {
 
 function peopleCard() {
   const people = PEOPLE.map((p) => {
-    const story = h('div', { class: 'person-story', hidden: true }, p.photo ? picture(p.photo) : null, h('p', { text: p.story }));
+    const story = h('div', { class: 'person-story', hidden: true }, p.photo ? picture(p.photo) : null, linked(h('p', { text: p.story })));
     const btn = h('button', { type: 'button', class: 'person', 'aria-expanded': 'false', onclick: () => {
       const open = btn.getAttribute('aria-expanded') !== 'true';
       btn.setAttribute('aria-expanded', String(open));
@@ -106,40 +112,22 @@ function peopleCard() {
     h('p', { class: 'small muted', text: 'Tap a person for their story.' }));
 }
 
-function figureCard(index) {
-  const bits = [1, 0, 1, 0, 1, 0];
-  const out = { bits: h('p', { class: 'lz-bits' }), value: h('p', { class: 'lz-value' }), link: h('a', { class: 'lz-link' }) };
-  const lines = bits.map((_, i) => h('button', { type: 'button', class: 'lz-line', onclick: () => { bits[i] ^= 1; draw(); } }, h('i'), h('i')));
-  const draw = () => {
-    lines.forEach((l, i) => {
-      l.setAttribute('class', `lz-line ${bits[i] ? 'firm' : 'open'}`);
-      l.setAttribute('aria-label', `Line ${i + 1}: ${bits[i] ? 'firm, 1' : 'open, 0'}. Tap to change it.`);
-    });
-    const b = binaryOf(bits);
-    const n = numberOf(bits);
-    out.bits.textContent = b.bits;
-    out.value.textContent = `= ${b.value}`;
-    out.link.setAttribute('href', `#/h/${n}`);
-    out.link.textContent = `${n}. ${index?.[n]?.en || 'Hexagram'}`;
-  };
-  draw();
+function figureCard() {
   const slot = (label) => h('span', { class: 'slot' }, h('b', { text: '2' }), h('span', { text: label }));
   return card('卦', 'The figure', 'What a hexagram is',
-    h('p', { text: 'A hexagram is a figure of six lines, built from the bottom up. “Hexa” is Greek for six. Each of the sixty-four names a kind of time: Waiting, Open Passage, Cutting Through. The lower three lines are the inner trigram, the upper three the outer.' }),
-    h('p', {}, h('b', { text: 'Why cast one: ' }), 'a cast picks one of these times for your question. The lines that move show which way it is already changing, and they turn it into a second hexagram: what the moment becomes.'),
+    linked(h('p', { text: 'A hexagram is a figure of six lines, built from the bottom up. “Hexa” is Greek for six. Each of the sixty-four names a kind of time: Waiting, Open Passage, Cutting Through. The lower three lines are the inner trigram, the upper three the outer.' })),
+    linked(h('p', {}, h('b', { text: 'Why cast one: ' }), 'a cast picks one of these times for your question. The lines that move show which way it is already changing, and they turn it into a second hexagram: what the moment becomes.')),
     h('p', { text: 'Each line is one of two kinds, firm or open. So there are' }),
     h('p', { class: 'slots', role: 'img', 'aria-label': '2 × 2 × 2 × 2 × 2 × 2 = 64' },
       ['6', '5', '4', '3', '2', '1'].map((l, i) => [i ? h('span', { class: 'times', text: '×' }) : null, slot(l)]),
       h('span', { class: 'eq', text: '= 64' })),
-    h('p', { text: 'In 1703 Leibniz saw the same thing as binary numbers: firm = 1, open = 0, read from the bottom line up. Tap a line to change it.' }),
-    h('div', { class: 'lz' },
-      h('div', { class: 'lz-fig', role: 'group', 'aria-label': 'Six lines, bottom to top' }, lines),
-      h('div', { class: 'lz-out', 'aria-live': 'polite', 'aria-atomic': 'true' }, out.bits, out.value, out.link)),
+    linked(h('p', {}, 'In 1703 Leibniz saw the same thing as binary numbers: firm = 1, open = 0, read from the bottom line up. ',
+      sectionLink('binary', 'Try it: binary and logic', { class: 'ref' }), '.')),
     h('p', { class: 'small muted', text: 'A cast also says whether each line moves. Then each line is one of four (6, 7, 8, 9), and a cast has 4⁶ = 4,096 possible results.' }),
     h('p', { class: 'story-cta' }, h('a', { class: 'btn primary', href: '#/', text: 'Cast a hexagram' })));
 }
 
-/** The six story cards, in order. index: index.json (hexagram names), or null. */
-export function storyCards(index) {
-  return [namesCard(), yiCard(), whenCard(), timelineCard(), peopleCard(), figureCard(index)];
+/** The six story cards, in order. */
+export function storyCards() {
+  return [namesCard(), yiCard(), whenCard(), timelineCard(), peopleCard(), figureCard()];
 }

@@ -10,7 +10,7 @@ each one before building.
 |---|---|---|---|---|---|
 | 1 | **Book of Five Rings** (五輪書, Miyamoto Musashi, 1645) | Classical Japanese | Japanese text (PD); no PD English we trust: render new | 5 scrolls (Earth, Water, Fire, Wind, Void) → short sections | Modern translations (Harris 1974, Cleary, Wilson) are copyrighted |
 | 2 | **The Art of War** (孫子兵法) | Classical Chinese | Chinese text (PD); Lionel Giles 1910 (PD) | 13 chapters → ~400 short sayings | Shares the Tao app's Chinese tooling (lexicon, Shuowen, strokes) |
-| 3 | **The Upanishads** | Sanskrit | Sanskrit (PD); Max Müller, SBE 1 & 15 (1879/1884, PD) | the principal Upanishads → verses | Needs Devanagari + IAST tooling in place of Han tooling |
+| 3 | **The Upanishads** (Billy asked again, 2026-11-29) | Sanskrit | Sanskrit (PD); Max Müller, SBE 1 & 15 (1879/1884, PD) | the principal Upanishads → verses | Needs Devanagari + IAST tooling in place of Han tooling |
 | 4 | **The Diamond Sutra** (Vajracchedikā) | Sanskrit; Chinese (Kumārajīva, 402 CE) | Sanskrit + Kumārajīva Chinese (PD); Max Müller SBE 49 (1894, PD) | 32 sections | Two source languages: show both |
 | 5 | **The Heart Sutra** | Sanskrit; Chinese (Xuanzang) | Sanskrit + Chinese (PD); Müller SBE 49 (PD) | very short: draw a phrase, or pair it with the Diamond Sutra in one app | Too short for its own draw; maybe a "sutra" app with both |
 | 6 | **Popol Vuh** | Kʼicheʼ Maya (Ximénez manuscript, c. 1701) | Kʼicheʼ text (PD); Brasseur 1861 French (PD); Spence 1908 English summary (PD) | episodes of the creation and Hero Twins story | Indigenous text: consult Kʼicheʼ scholarship and voices; Tedlock 1985/1996 and Christenson 2003 are copyrighted |
@@ -22,6 +22,8 @@ each one before building.
 | 11 | **The Platform Sutra of the Sixth Patriarch** (六祖壇經, Huineng) | Classical / early vernacular Chinese | Dunhuang manuscript (c. 780, the earliest; PD) and the Zongbao edition (1291, PD); no PD English we trust: render new | the sections of the sermon, the verse contest, the dialogues | Billy wants the history in the app: the life story is largely legend, shaped by Shenhui's campaign for the "Southern school"; some doubt the person, most doubt the biography. Show the layers (Dunhuang vs later editions), and still give the teaching its full weight. Shares the Chinese tooling. |
 
 | 12 | **Meditations** (Τὰ εἰς ἑαυτόν, Marcus Aurelius) — **NEXT** (Billy, 2026-11-27) | Koine / Attic Greek | Greek text (PD; e.g. Leopold's Teubner/Oxford text, check edition); George Long 1862 (PD); Casaubon 1634 (PD) | 12 books, ~490 sections | Draw with an ancient Greco-Roman randomizer (see below). Stoic "providence or atoms" (e.g. 4.3, 9.39) is the natural first note on chance. Needs Greek tooling: polytonic font, LSJ-style lexicon (PD: Liddell–Scott 1889 Intermediate), morphology. |
+
+| 13 | **The Rubaiyat of Omar Khayyam** (رباعیات, Omar Khayyam, 1048–1131; Billy, 2026-11-29) | Persian | Persian quatrains (PD; the Bodleian manuscript of 1460, Ouseley 140, is the one FitzGerald used); Edward FitzGerald 1859 and later editions (PD); E. H. Whinfield 1882/1883 (PD, with the Persian) | the quatrains (rubāʿī) → one quatrain | Which quatrains are really Khayyam's is disputed: most are later. Show the layers, as with the Platform Sutra. FitzGerald is a free re-making, not a translation. Needs Persian (Arabic-script, right-to-left) tooling. Khayyam was also a mathematician and astronomer (cubic equations, the Jalali calendar): a good story card. |
 
 ### Ancient Greek and Roman randomizers (for Meditations; verify each before use)
 

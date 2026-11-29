@@ -20,5 +20,5 @@ export function picture(a, { small = false, cls = '' } = {}) {
     small && a.sm ? img(a.sm, 480, 360) : img(a.src, a.w, a.h), h('span', { class: 'sr-only', text: ' (opens larger)' }));
   return small
     ? h('div', { class: `pic small${cls ? ` ${cls}` : ''}` }, btn)
-    : h('figure', { class: `pic${cls ? ` ${cls}` : ''}` }, btn, h('figcaption', {}, h('i', { text: a.title }), ` · ${credit(a)}`));
+    : h('figure', { class: `pic${cls ? ` ${cls}` : ''}` }, btn, h('figcaption', {}, h('span', { class: 'work', text: `“${a.title}”` }), ` · ${credit(a)}`));
 }

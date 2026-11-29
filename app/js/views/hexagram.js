@@ -15,10 +15,13 @@ import { LENS, expectedChars, expectedWords } from '../text/sections.js';
 import { state, syncer } from '../app.js';
 import { picture } from './picture.js';
 import { TRIGRAM_ART } from '../text/art.js';
+import { whyLink } from '../text/explain.js';
+import { linkRefs, namesReady } from '../text/refs.js';
+import { mapStrip } from './map-strip.js';
 
 export async function hexagramView(n, drawId, line = null) {
   if (!(n >= 1 && n <= 64)) return h('p', { text: 'There are 64 hexagrams.' });
-  const [{ text: t, rich: r }, all, tr, listen, lex] = await Promise.all([getHexagram(n), getText(), getTranslators(), getListen(), getLexicon().catch(() => ({}))]);
+  const [{ text: t, rich: r }, all, tr, listen, lex] = await Promise.all([getHexagram(n), getText(), getTranslators(), getListen(), getLexicon().catch(() => ({})), namesReady]); // names first: a bare "復 (24)" links only once they are set
   const draw = drawId ? state.journal.draws.find((d) => d.id === drawId) : null;
   const moving = draw?.unit === n ? draw.moving || [] : [];
   const ctx = { notes: r?.notes || {} };
@@ -34,6 +37,10 @@ export async function hexagramView(n, drawId, line = null) {
       h('h1', {}, h('span', { class: 'zh-name', lang: 'zh-Hant' }, hanify(t.name, ctx)), ' ', h('span', { class: 'py', text: r?.name.py || '' })),
       r ? h('p', { class: 'en-name', text: r.name.en }) : null,
       r ? h('p', { class: 'title', text: r.title }) : null)));
+  // The thread across the pages: step 2 (the moment), or step 4 on the figure a cast became (the cast page and
+  // the journal link it with ?d=).
+  const becameFrom = draw?.relating === n && draw.unit !== n ? draw.unit : null;
+  root.append(becameFrom ? mapStrip('becomes', { from: becameFrom, to: n }) : mapStrip('moment', { from: n, to: draw?.unit === n ? draw.relating : null }));
   if (r?.moment) root.append(h('p', { class: 'moment', text: r.moment }));
 
   // The two images.
@@ -45,15 +52,19 @@ export async function hexagramView(n, drawId, line = null) {
   root.append(h('section', { class: 'tris', 'aria-label': 'The two trigrams' },
     h('div', { class: `tri-cols${cols.length === 1 ? ' one' : ''}` }, cols.map(([name, wheres]) => h('div', { class: 'tri-col' },
       picture(TRIGRAM_ART[name], { small: true }), wheres.map((w) => triRow(name, w))))),
-    h('a', { class: 'small muted', href: '#/trigrams', text: 'The eight trigrams' })));
+    h('p', { class: 'small muted tris-links' }, h('a', { href: '#/trigrams', text: 'The eight trigrams' }), whyLink('trigrams', 'why two?'))));
 
   // Relations: what it becomes, and its kin.
-  const rel = (label, zh, k, extra) => h('a', { class: `rel${extra ? ' becomes' : ''}`, href: `#/h/${k}` },
-    hexFigure(k, { size: 30 }), h('span', {}, h('span', { class: 'rel-label' }, label, ' ', h('span', { lang: 'zh-Hant', class: 'muted', text: zh })), h('span', { lang: 'zh-Hant', text: `${k} ${all[k - 1].name}` })));
+  // Each relation is its link and, under it, the operation that makes it with a "why?" (the figure's six lines as bits:
+  // firm 1, open 0). The button sits beside the link, never inside it.
+  const rel = (label, zh, k, extra, op, why) => h('div', { class: 'rel-item' },
+    h('a', { class: `rel${extra ? ' becomes' : ''}`, href: `#/h/${k}` },
+      hexFigure(k, { size: 30 }), h('span', {}, h('span', { class: 'rel-label' }, label, ' ', h('span', { lang: 'zh-Hant', class: 'muted', text: zh })), h('span', { lang: 'zh-Hant', text: `${k} ${all[k - 1].name}` }))),
+    h('span', { class: 'rel-op' }, h('span', { class: 'op', text: op }), whyLink(why)));
   const rels = h('nav', { class: 'rels', 'aria-label': 'Related hexagrams' });
-  if (draw?.relating && draw.unit === n) rels.append(rel('Becomes', '之', draw.relating, true));
-  rels.append(rel('Nuclear', '互', nuclear(n)), rel('Opposite', '錯', opposite(n)));
-  if (inverse(n) !== n) rels.append(rel('Inverse', '綜', inverse(n)));
+  if (draw?.relating && draw.unit === n) rels.append(rel('Becomes', '之', draw.relating, true, 'XOR', 'becomes'));
+  rels.append(rel('Nuclear', '互', nuclear(n), false, 'middle lines', 'nuclear'), rel('Opposite', '錯', opposite(n), false, 'NOT', 'opposite'));
+  if (inverse(n) !== n) rels.append(rel('Inverse', '綜', inverse(n), false, 'reverse', 'inverse'));
   rels.append(h('span', { class: 'seq' },
     n > 1 ? h('a', { href: `#/h/${n - 1}`, text: `‹ ${n - 1}` }) : null,
     n < 64 ? h('a', { href: `#/h/${n + 1}`, text: `${n + 1} ›` }) : null));
@@ -61,7 +72,9 @@ export async function hexagramView(n, drawId, line = null) {
 
   if (draw && draw.unit === n) {
     root.append(h('p', { class: 'cast-note' }, `Cast ${fmtDate(draw.at)} by ${draw.method === 'coins' ? 'three coins' : 'yarrow stalks'}. `,
-      moving.length ? `Moving lines: ${moving.map((p) => POSITION[p - 1]).join(', ')}. They are marked below.` : 'No line moves.'));
+      moving.length ? `Moving lines: ${moving.map((p) => POSITION[p - 1]).join(', ')}. They are marked below.` : 'No line moves.', ' ', whyLink('moving', 'why do lines move?')));
+  } else if (draw?.relating === n) {
+    root.append(h('p', { class: 'cast-note' }, `Cast ${fmtDate(draw.at)}: hexagram ${draw.unit} became this one, as its moving lines turned. `, whyLink('becomes', 'why?')));
   }
   if (!r) root.append(h('p', { class: 'pending' }, 'Our rendering of this hexagram is still being written. The Chinese and Legge’s 1882 version are below.'));
 
@@ -76,7 +89,7 @@ export async function hexagramView(n, drawId, line = null) {
 
   // Lines, bottom to top.
   const lines = h('section', { class: 'lines', 'aria-label': 'The lines' }, h('h2', {}, 'The lines ', h('span', { class: 'zh-h', lang: 'zh-Hant', text: '爻辭' })),
-    h('p', { class: 'muted small', text: 'Read from the bottom up: the first line is the beginning of the moment, the top line its end.' }));
+    h('p', { class: 'muted small' }, 'Read ', h('a', { class: 'ref', href: '#/about?s=big-picture', text: 'from the bottom up' }), ': the first line is the beginning of the moment, the top line its end.'));
   t.lines.forEach((ln, i) => {
     const { pos, firm } = parseLabel(ln.label);
     const rl = r?.lines?.[i];
@@ -90,7 +103,7 @@ export async function hexagramView(n, drawId, line = null) {
           ' ', h('span', { class: 'muted', text: where }), isMoving ? h('span', { class: 'badge', text: 'moving' }) : null),
         zhBlock(ln.zh, rl?.gloss, ctx, 3 + 2 * i),
         renderBlock(rl?.rendering, ctx, 2 + i),
-        rl?.comment ? h('p', { class: 'comment' }, rich(rl.comment, ctx)) : null,
+        rl?.comment ? h('p', { class: 'comment' }, rich(rl.comment, ctx, { refs: true })) : null,
         leggeBlock(t.legge.lines[i], t.legge.ocr))));
   });
   root.append(lines);
@@ -102,7 +115,7 @@ export async function hexagramView(n, drawId, line = null) {
   if (r?.translators?.length) root.append(translatorsSection(r.translators, tr, ctx));
   if (r?.lenses) {
     const box = h('section', { class: 'lenses' }, h('h2', { text: 'Reflections' }));
-    for (const k of Object.keys(LENS)) if (r.lenses[k]) box.append(h('div', { class: 'lens' }, h('h3', { text: LENS[k] }), rich(r.lenses[k], ctx, { block: true })));
+    for (const k of Object.keys(LENS)) if (r.lenses[k]) box.append(h('div', { class: 'lens' }, h('h3', { text: LENS[k] }), rich(r.lenses[k], ctx, { block: true, refs: true })));
     root.append(box);
   }
   const jbox = journalBox(n, draw);
@@ -241,7 +254,7 @@ function translatorsSection(list, tr, ctx) {
       h('button', { type: 'button', class: 'tr-who', onclick: () => openTranslator(e.who, tr) }, p ? `${p.name.split(',')[0]} (${p.year})` : e.who),
       school ? h('span', { class: 'chip', text: school.name }) : null,
       h('p', { class: 'tr-on', lang: 'zh-Hant' }, hanify(e.on, ctx)),
-      rich(e.body, ctx, { block: true })));
+      rich(e.body, ctx, { block: true, refs: true })));
   }
   return box;
 }
@@ -252,7 +265,7 @@ export function openTranslator(id, tr) {
   openSheet({
     key: `tr:${id}`, kind: 'Translator', title: `${p.name}, ${p.year}`,
     build: () => h('div', {},
-      h('p', {}, h('i', { text: p.work })),
+      h('p', { class: 'work', text: `“${p.work}”` }),
       tr.schools[p.school] ? h('p', {}, h('b', { text: `${tr.schools[p.school].name}. ` }), tr.schools[p.school].short) : null,
       h('p', { text: p.frame }), p.story ? h('p', { text: p.story }) : null,
       h('p', {}, h('b', { text: 'What it sees. ' }), p.sees), h('p', {}, h('b', { text: 'What it hides. ' }), p.hides),
@@ -262,7 +275,7 @@ export function openTranslator(id, tr) {
 
 function questionSection(qs, jbox) {
   return h('section', { class: 'questions' }, h('h2', { text: 'Sit with it' }),
-    qs.map((q) => h('div', { class: 'q' }, h('p', { class: 'claim', text: q.claim }), h('ul', {}, q.prompts.map((p) => h('li', { text: p }))),
+    qs.map((q) => h('div', { class: 'q' }, h('p', { class: 'claim', text: q.claim }), h('ul', {}, q.prompts.map((p) => h('li', {}, linkRefs(p)))),
       h('button', { class: 'btn quiet small', type: 'button', text: 'Write about this', onclick: () => jbox.answer(q) }))));
 }
 

@@ -1,5 +1,5 @@
 // Entry: app state, optional passkey sync, and routes for the Book of Changes.
-import { toast } from './core/ui.js';
+import { toast, scrollSoon } from './core/ui.js';
 import { startRouter, registerServiceWorker } from './core/router.js';
 import { trackView } from './core/track.js';
 import { makeSyncer, makeSetJournal, makeSave, available as passkeysAvailable, SYNC_EVENT } from './core/sync.js';
@@ -111,7 +111,12 @@ const ROUTES = [
   [/^#\/trigrams$/, () => trigramsView(), 'browse'],
   [/^#\/journal$/, () => journalView(), 'journal'],
   [/^#\/about(?:\?s=([\w-]+))?$/, (m) => aboutView(m[1]), 'about'],
-  [/^#\/how$/, () => howView(), 'about'],
+  // ?s= a section to scroll to, as on About (a "Read more" from a why? sheet).
+  [/^#\/how(?:\?s=([\w-]+))?$/, async (m) => {
+    const node = await howView(m[1]);
+    if (m[1]) scrollSoon(() => (node.isConnected ? node.querySelector(`#${CSS.escape(m[1])}`) : null));
+    return node;
+  }, 'about'],
 ];
 startRouter(ROUTES);
 trackView(location.hash, ROUTES);

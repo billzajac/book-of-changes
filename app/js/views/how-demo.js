@@ -58,7 +58,7 @@ export function walkthroughPlayback({ render, connected, schedule = setTimeout, 
 }
 
 // A counted heap has a gap after each group of four and lifts its final remainder.
-function heap(label, count, kept = null) {
+export function heap(label, count, kept = null) {
   const strokes = [];
   let x = 3;
   for (let i = 0; i < count; i++) {
@@ -81,11 +81,15 @@ function stalks(...items) {
 }
 
 function result(line, arithmetic) {
+  const sums = [arithmetic].flat();
   return h('div', { class: 'demo-result' },
-    h('span', { class: 'demo-sum', text: arithmetic }),
+    ...sums.map((text) => h('span', { class: 'demo-sum', text })),
     castFigure([line.value], { size: 88, label: `Line ${line.value}, ${LINE[line.value]}` }),
     h('span', { text: LINE[line.value] }));
 }
+
+// A set-aside of 5 (first change) or 4 (later change) is small and counts 3; 9 or 8 is large and counts 2.
+const small = (ch) => ch.aside <= 5;
 
 function yarrowSteps(line) {
   const start = line.changes[0].left + line.changes[0].right;
@@ -104,13 +108,14 @@ function yarrowSteps(line) {
         draw: () => stalks(heap('Left heap', ch.left), heap('Right heap', right), held()) },
       { caption: `${change} Count each heap in fours, keeping its last group of one to four. Keep ${ch.remL} from the left and ${ch.remR} from the right.`,
         draw: () => stalks(heap('Left heap', ch.left, ch.remL), heap('Right heap', right, ch.remR), held()) },
-      { caption: `${change} Set aside ${ch.hung} + ${ch.remL} + ${ch.remR} = ${ch.aside} stalks. ${ch.rest} remain${i < 2 ? ' for the next change' : ' after the third change'}.`,
+      { caption: `${change} Set aside ${ch.hung} + ${ch.remL} + ${ch.remR} = ${ch.aside} stalks: a ${small(ch) ? 'small' : 'large'} set-aside, counted as ${small(ch) ? 3 : 2}. ${ch.rest} remain${i < 2 ? ' for the next change' : ' after the third change'}.`,
         draw: () => stalks(heap('Set aside this change', ch.aside), heap('Remaining stalks', ch.rest)) },
     );
   });
   const sum = `${line.changes.at(-1).rest} ÷ 4 = ${line.value}`;
-  steps.push({ caption: `Divide the remaining stalks by four. ${sum}. The line is ${LINE[line.value]}.`,
-    draw: () => result(line, sum) });
+  const shortcut = `${line.changes.map((ch) => (small(ch) ? 3 : 2)).join(' + ')} = ${line.value}`;
+  steps.push({ caption: `Divide the remaining stalks by four. ${sum}. Or add the three counts: ${shortcut}. Both give ${line.value}. The line is ${LINE[line.value]}.`,
+    draw: () => result(line, [sum, shortcut]) });
   return steps;
 }
 

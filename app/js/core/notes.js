@@ -1,21 +1,31 @@
 // Marked text → tappable phrases and characters; note and character sheets. (Core.)
 // The text pack configures note-kind labels, the lexicon loader, character links, and charHead(c, entry):
 // a node shown right under the big character (this app: a play button per Mandarin reading), or null.
+// linkRefs(text, plain): the pack's reference links (a node or fragment; plain(t) renders the other text), or null.
+// It applies in note sheets (body and Sources), character sheets (Here, Senses, Parts, Shuowen, Story), and in
+// rich(…, { refs: true }). rich() leaves it off by default: a rendering's cells belong to Listen.
 import { h } from './ui.js';
 import { parseMarked, isHan } from './markup.js';
 import { openSheet } from './sheet.js';
 
-let CFG = { kindLabel: {}, getLexicon: async () => ({}), charLinks: () => [], extraCharRows: null, charHead: null };
+let CFG = { kindLabel: {}, getLexicon: async () => ({}), charLinks: () => [], extraCharRows: null, charHead: null, linkRefs: null };
 export function configureNotes(cfg) { CFG = { ...CFG, ...cfg }; }
 
 /** Punctuation that must not start a line: glue it to the phrase before it. */
 const CLOSING_PUNCT = /^[.,;:!?…’”)\]»。，；：！？、」』）]+/;
 
+/** Plain text with the pack's reference links (when it gave linkRefs); other text through plain(t). */
+export function linkText(text, plain = (t) => document.createTextNode(t)) {
+  return CFG.linkRefs ? CFG.linkRefs(String(text ?? ''), plain) : plain(String(text ?? ''));
+}
+
 /**
  * Render a string with [[text|id]] marks and inline Han characters.
- * ctx = { notes: {id: note} }
+ * ctx = { notes: {id: note} }. refs: also link references in the plain text (CFG.linkRefs). Never pass it for
+ * text whose cells Listen counts or lights.
  */
-export function rich(str, ctx = {}, { block = false } = {}) {
+export function rich(str, ctx = {}, { block = false, refs = false } = {}) {
+  const plain = refs ? (t) => linkText(t, (x) => hanify(x, ctx)) : (t) => hanify(t, ctx);
   const frag = document.createDocumentFragment();
   const segs = parseMarked(str || '');
   for (let i = 0; i < segs.length; i++) {
@@ -25,7 +35,7 @@ export function rich(str, ctx = {}, { block = false } = {}) {
       const next = segs[i + 1];
       const punct = next && !next.note ? next.text.match(CLOSING_PUNCT)?.[0] : null;
       if (punct) { segs[i + 1] = { ...next, text: next.text.slice(punct.length) }; frag.append(h('span', { class: 'glue' }, btn, punct)); } else frag.append(btn);
-    } else if (seg.text) frag.append(hanify(seg.text, ctx));
+    } else if (seg.text) frag.append(plain(seg.text));
   }
   return block ? h('p', {}, frag) : frag;
 }
@@ -63,8 +73,8 @@ export function openNote(id, ctx) {
     title: n.title,
     build: () => {
       const box = h('div', {});
-      for (const para of String(n.body).split(/\n{2,}/)) box.append(rich(para, ctx, { block: true }));
-      if (n.src?.length) box.append(h('p', { class: 'src' }, 'Sources: ', n.src.join('; ')));
+      for (const para of String(n.body).split(/\n{2,}/)) box.append(rich(para, ctx, { block: true, refs: true }));
+      if (n.src?.length) box.append(h('p', { class: 'src' }, 'Sources: ', linkText(n.src.join('; '))));
       return box;
     },
   });
@@ -84,12 +94,12 @@ export async function openChar(c, occurrence, ctx = {}) {
       if (head) box.append(head);
       const dl = h('dl', {});
       const row = (label, node) => { if (node) dl.append(h('dt', { text: label }), h('dd', {}, node)); };
-      if (occurrence) row('Here', rich(occurrence, ctx));
-      if (e.senses?.length) row('Senses', h('span', { text: e.senses.join('; ') }));
+      if (occurrence) row('Here', rich(occurrence, ctx, { refs: true }));
+      if (e.senses?.length) row('Senses', h('span', {}, linkText(e.senses.join('; '))));
       if (e.def) row('Dictionary (Unihan)', h('span', { text: e.def }));
-      if (e.parts?.length) row('Parts', h('span', {}, e.parts.map((p, i) => [i ? ' + ' : '', h('span', { lang: 'zh-Hant', class: 'zh-quote', text: p.c }), ' ', p.m])));
-      if (e.shuowen) row('Shuowen Jiezi (c. 100 CE)', h('span', {}, h('span', { class: 'zh-quote', lang: 'zh-Hant', text: e.shuowen }), e.shuowenEn ? ` — ${e.shuowenEn}` : null));
-      if (e.story) row('Story', rich(e.story, ctx));
+      if (e.parts?.length) row('Parts', h('span', {}, e.parts.map((p, i) => [i ? ' + ' : '', h('span', { lang: 'zh-Hant', class: 'zh-quote', text: p.c }), ' ', linkText(p.m)])));
+      if (e.shuowen) row('Shuowen Jiezi (c. 100 CE)', h('span', {}, h('span', { class: 'zh-quote', lang: 'zh-Hant', text: e.shuowen }), e.shuowenEn ? [' — ', linkText(e.shuowenEn)] : null));
+      if (e.story) row('Story', rich(e.story, ctx, { refs: true }));
       CFG.extraCharRows?.(c, e, row);
       box.append(dl);
       box.append(h('div', { class: 'links' }, CFG.charLinks(c).map((l) => h('a', { href: l.href, target: '_blank', rel: 'noopener noreferrer', text: l.label }))));

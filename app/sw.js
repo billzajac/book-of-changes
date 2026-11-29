@@ -3,7 +3,7 @@
 importScripts('js/core/sw-range.js'); // swRange: Range (206) answers for cached audio, and the recordings to keep
 // <precache>
 const APP = 'changes';
-const VERSION = '394cd8560382';
+const VERSION = 'e701c2c60259';
 const MODEL_VERSION = 'a31ada72';
 const SEARCH_VERSION = '3aaf9d89';
 const AUDIO_VERSION = '58ae80ee';
@@ -11,8 +11,10 @@ const ART_VERSION = '0b7220f2';
 const FILES = [
  "./",
  "art/fuxi-guo-xu.jpg",
+ "css/about-map.css",
  "css/app.css",
  "css/core.css",
+ "css/how-why.css",
  "data/hexagrams/01.json",
  "data/hexagrams/02.json",
  "data/hexagrams/03.json",
@@ -161,7 +163,6 @@ const FILES = [
  "data/strokes/NOTICE.txt",
  "data/text.json",
  "data/translators.json",
- "fonts/ebgaramond-italic.woff2",
  "fonts/ebgaramond.woff2",
  "fonts/notoseriftc.woff2",
  "fonts/wenkaitc.woff2",
@@ -195,21 +196,30 @@ const FILES = [
  "js/text/cast.js",
  "js/text/coin.js",
  "js/text/data.js",
+ "js/text/explain-about.js",
+ "js/text/explain-how.js",
+ "js/text/explain-pages.js",
+ "js/text/explain.js",
  "js/text/figure.js",
  "js/text/hexagram.js",
  "js/text/identity.js",
  "js/text/pack.js",
+ "js/text/refs.js",
  "js/text/search.js",
  "js/text/sections.js",
  "js/text/story.js",
+ "js/views/about-binary.js",
+ "js/views/about-map.js",
  "js/views/about-story.js",
  "js/views/about.js",
  "js/views/browse.js",
  "js/views/cast.js",
  "js/views/hexagram.js",
  "js/views/how-demo.js",
+ "js/views/how-why.js",
  "js/views/how.js",
  "js/views/journal.js",
+ "js/views/map-strip.js",
  "js/views/picture.js",
  "js/views/search.js",
  "js/views/trigrams.js",

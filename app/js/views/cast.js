@@ -11,6 +11,8 @@ import { track } from '../core/track.js';
 import { state, syncer, syncUi } from '../app.js';
 import { brushMark } from '../core/brush.js';
 import { PAGE_BRUSH } from '../text/calligraphy.js';
+import { whyLink } from '../text/explain.js';
+import { mapStrip } from './map-strip.js';
 
 const METHOD_KEY = 'changes.method';
 const VALUE_WORD = { 6: 'old open (six): moving', 7: 'young firm (seven)', 8: 'young open (eight)', 9: 'old firm (nine): moving' };
@@ -50,6 +52,7 @@ export async function castView() {
     tabs,
     h('div', { class: 'row actions' }, h('button', { class: 'btn primary', type: 'button', text: 'Cast', onclick: () => run(root, method, text) })),
     h('p', { class: 'small how-link' }, h('a', { href: '#/how', class: 'muted', text: 'How does a cast work?' })),
+    h('p', { class: 'small how-link' }, 'New here? ', h('a', { href: '#/about?s=big-picture', class: 'ref', text: 'The book in one picture' })),
     brushMark(PAGE_BRUSH.cast, { cls: 'center' }),
     recent,
   );
@@ -105,7 +108,8 @@ async function run(root, method, text) {
   const build = h('div', { class: 'build' }, figure([0, 0, 0, 0, 0, 0], { size: 120, ghostFrom: 0 }));
   const tally = h('ol', { class: 'tally', 'aria-label': 'Lines so far' });
   const skipBtn = h('button', { class: 'btn quiet', type: 'button', text: 'Skip', onclick: () => { skip = true; } });
-  const stage = h('div', { class: 'stage' }, h('div', { class: 'stage-grid' }, field, h('div', { class: 'stage-side' }, build, tally)), status, h('div', { class: 'row actions' }, skipBtn));
+  const strip = h('div', { class: 'strip-box' }, mapStrip('cast'));
+  const stage = h('div', { class: 'stage' }, h('div', { class: 'stage-grid' }, field, h('div', { class: 'stage-side' }, build, tally)), status, strip, h('div', { class: 'row actions' }, skipBtn));
   fill(root, stage);
 
   const values = [];
@@ -220,14 +224,16 @@ async function reveal(stage, field, build, status, r, values, text, d, wait) {
   fill(build, turn);
   status.replaceChildren(
     picto(tri.upper, { size: 22 }), ` ${TRIGRAMS[tri.upper].imageEn} above, `, picto(tri.lower, { size: 22 }), ` ${TRIGRAMS[tri.lower].imageEn} below. `,
-    r.moving.length ? `${r.moving.length} moving line${r.moving.length > 1 ? 's' : ''}: the moment is turning.` : 'No line moves: the moment stands as it is.');
+    r.moving.length ? `${r.moving.length} moving line${r.moving.length > 1 ? 's' : ''}: the moment is turning. ` : 'No line moves: the moment stands as it is. ',
+    r.moving.length ? whyLink('becomes', 'what it becomes?') : whyLink('moving', 'why do lines move?'));
+  fill(stage.querySelector('.strip-box'), mapStrip(r.relating ? 'becomes' : 'moment', { from: r.primary, to: r.relating }));
   if (r.relating) {
     await wait(900);
     turn.append(h('span', { class: 'turn-arrow', 'aria-hidden': 'true', text: '→' }));
     const relFig = figure(bitsOf(r.relating), { size: 120, label: `Becomes ${name(r.relating)}` });
     relFig.classList.add('arriving');
     const a = card(r.relating, relFig, 'what it becomes');
-    a.href = `#/h/${r.relating}`;
+    a.href = `#/h/${r.relating}?d=${d.id}`; // with the draw: that page knows it is what the cast became
     turn.append(a);
   }
   stage.querySelector('.stage-grid').classList.add('done');

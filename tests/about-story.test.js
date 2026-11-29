@@ -80,16 +80,10 @@ test('a person opens to their story', () => {
   } finally { p.b.restore(); }
 });
 
-test('the binary figure: a tap on a line changes the number and the hexagram', () => {
+test('the figure card points to Binary and logic (the tappable figure lives there now)', () => {
   const p = page();
   try {
-    const lines = () => p.findAll('lz-line');
-    assert.equal(lines().length, 6);
-    assert.equal(p.find('lz-bits').textContent, '101010');
-    assert.equal(p.find('lz-link').getAttribute('href'), '#/h/63');
-    lines()[0].click(); // the bottom line: firm → open; water over mountain
-    assert.equal(p.find('lz-bits').textContent, '001010');
-    assert.equal(p.find('lz-value').textContent, '= 10');
-    assert.equal(p.find('lz-link').getAttribute('href'), '#/h/39');
+    assert.equal(p.findAll('lz-line').length, 0);
+    assert.ok(p.all().some((e) => e.tagName === 'A' && e.getAttribute('href') === '#/about?s=binary'));
   } finally { p.b.restore(); }
 });

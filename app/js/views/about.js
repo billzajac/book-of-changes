@@ -1,7 +1,17 @@
-// About: story cards (about-story.js), then the book's origins and history, why use this site, the translation's approach, the two layers of the book, the term table, the translators.
+// About, in seven chapters with a contents list at the top:
+//   1 The big picture (about-map.js) · 2 The story (story cards in about-story.js, why read, origins, history,
+//   why use this site) · 3 How a cast works · 4 Binary and logic (about-binary.js) · 5 The trigrams ·
+//   6 The translation (frame, terms, two books, translators) · 7 Sources and your data.
+// Names of people and works link to Wikipedia (first mention on the page), hexagram references and page names
+// link in the app. The story cards link their own (see about-story.js).
 import { h, scrollSoon } from '../core/ui.js';
 import { getTranslators, getIndex } from '../text/data.js';
 import { storyCards } from './about-story.js';
+import { bigPictureSection, chapterKicker, sectionLink } from './about-map.js';
+import { binarySection } from './about-binary.js';
+import { mapStrip } from './map-strip.js';
+import { linkNamesIn, linkRefsIn, namesReady } from '../text/refs.js';
+import { whyLink } from '../text/explain.js';
 import { CREDITS } from '../text/story.js';
 import { openTranslator } from './hexagram.js';
 import { castingWalkthrough } from './how.js';
@@ -21,13 +31,25 @@ const TERMS = [
   ['陽 / 陰 lines', 'firm / open', 'strong / weak; male / female', 'Two ways of moving, each turning into the other. Neither is better.'],
 ];
 
+const CHAPTERS = [
+  ['big-picture', 'The big picture'], ['story', 'The story'], ['cast', 'How a cast works'], ['binary', 'Binary and logic'],
+  ['trigrams', 'The trigrams'], ['translation', 'The translation'], ['data', 'Sources and your data'],
+];
+
 export async function aboutView(sectionId) {
-  const [tr, index] = await Promise.all([getTranslators(), getIndex()]);
+  const [tr, index] = await Promise.all([getTranslators(), getIndex(), namesReady]);
+  // The story cards link their own names (about-story.js); the page's prose shares one first-mention set.
+  const cards = h('div', { class: 'story' }, ...storyCards());
+  const cardsSlot = h('div');
   const root = h('article', { class: 'about' },
     h('h1', { text: 'About the Book of Changes' }),
     brushMark(PAGE_BRUSH.about),
     h('p', { class: 'lede', text: 'The Book of Changes is a book of moments. Each hexagram names a time, a configuration of forces already turning into the next. This rendering tries to keep it that way.' }),
-    h('div', { class: 'story' }, ...storyCards(index)),
+    h('nav', { class: 'about-toc', 'aria-label': 'Contents' }, h('p', { class: 'toc-k', text: 'Contents' }),
+      h('ol', {}, CHAPTERS.map(([id, title]) => h('li', {}, sectionLink(id, title))))),
+    bigPictureSection(),
+    h('section', { id: 'story', class: 'chapter' }, chapterKicker(2, 'The story'),
+    cardsSlot,
     h('section', { id: 'why' }, h('h2', { text: 'Why read it' }),
       h('p', { text: 'For about three thousand years, people have opened this book at a turning point: a marriage, a war, a journey, a hard choice, or an ordinary morning. It does not say what will happen. It names the kind of time you are in and shows how that time is already changing into another.' }),
       h('p', { text: 'Kings asked it about battles. Scholars made it the head of the classics. Poets, doctors, mathematicians, composers, and novelists have all taken something from it. Read slowly, it is a mirror for your own question and a store of plain, practical wisdom about timing: when to push, when to wait, when to yield.' })),
@@ -35,12 +57,12 @@ export async function aboutView(sectionId) {
       h('h3', { text: 'The story tradition tells' }),
       h('p', { text: 'Tradition calls it the work of three sages. Fu Xi, a culture hero of the first age, looked up at the patterns in the sky and down at the shapes of the land, and drew the eight trigrams. The painting on the Cast page shows him with one. King Wen of Zhou, held prisoner by the last Shang king, doubled them into the sixty-four hexagrams. Later tradition gives the line statements to his son, the Duke of Zhou. Confucius, it is said, read the book so often in old age that the leather cords binding its bamboo slips broke three times, and he wrote the commentaries called the Ten Wings.' }),
       h('h3', { text: 'What the record shows' }),
-      h('p', { text: 'The history is longer and has no single author. Shang kings (c. 1600–1046 BCE) put their questions to the cracks in heated bone and turtle shell. Groups of six numbers carved on bones, pots, and bronzes of the late Shang and early Zhou are reported to be early records of casts. The core text, the Zhouyi, took shape at the Zhou court, probably in the 9th–8th centuries BCE, from the omens and rhymes of working diviners. The Ten Wings were written centuries later.' }),
-      h('p', { text: 'Old copies have come out of the ground. A bamboo copy from about 300 BCE, now in the Shanghai Museum, and a silk copy buried at Mawangdui in 168 BCE are already close to the text we read. The silk copy puts the hexagrams in another order and gives some of them other names.' })),
+      h('p', { text: 'The history is longer and has no single author. Shang kings (c. 1600–1046 BCE) put their questions to oracle bones: they read the cracks in heated bone and turtle shell. Groups of six numbers carved on bones, pots, and bronzes of the late Shang and early Zhou are reported to be early records of casts. The core text, the Zhouyi, took shape at the Zhou court, probably in the 9th–8th centuries BCE, from the omens and rhymes of working diviners. The Ten Wings were written centuries later.' }),
+      h('p', { text: 'Old copies have come out of the ground. The Shanghai Museum bamboo slips, a copy from about 300 BCE, and a silk copy buried at Mawangdui in 168 BCE are already close to the text we read. The silk copy puts the hexagrams in another order and gives some of them other names.' })),
     h('section', { id: 'history' }, h('h2', { text: 'How it has been read' }),
-      h('p', { text: 'When the First Emperor burned the books in 213 BCE, the Changes was spared as a manual of divination. Under the Han it became one of the Five Classics, and it came to stand first among them. Han scholars read it as a code of the cosmos: numbers, seasons, the five phases. Wang Bi (226–249) set the codes aside and read it for its ideas. His commentary, with Kong Yingda’s subcommentary of the 7th century, became the standard text for the imperial examinations.' }),
-      h('p', { text: 'In the 11th century Shao Yong drew the sixty-four as a circle of waxing and waning (see Browse). Zhu Xi (1130–1200) insisted that it was a book of divination before it was a book of philosophy. Its trigrams name a martial art, Baguazhang, set the compass of feng shui, and stand on the flag of South Korea.' }),
-      h('p', { text: 'Jesuit missionaries brought it to Europe. In 1701 Joachim Bouvet sent Leibniz a diagram of the hexagrams, and Leibniz saw in it his own binary numbers. James Legge translated it in 1882. Richard Wilhelm’s German version (1924), put into English by Cary F. Baynes in 1950 with a foreword by Carl Jung, made it a book for the inner life. John Cage composed music by casting it. Philip K. Dick cast it to plot The Man in the High Castle, whose characters cast it too.' }),
+      h('p', { text: 'In the burning of the books under the First Emperor, in 213 BCE, the Changes was spared as a manual of divination. Under the Han it became one of the Five Classics, and it came to stand first among them. Han scholars read it as a code of the cosmos: numbers, seasons, the five phases. Wang Bi (226–249) set the codes aside and read it for its ideas. His commentary, with Kong Yingda’s subcommentary of the 7th century, became the standard text for the imperial examinations.' }),
+      h('p', { text: 'In the 11th century Shao Yong drew the sixty-four as a circle of waxing and waning (see the Browse page). Zhu Xi (1130–1200) insisted that it was a book of divination before it was a book of philosophy. Its trigrams name a martial art, Baguazhang, set the compass of feng shui, and stand on the flag of South Korea.' }),
+      h('p', {}, 'Jesuit missionaries brought it to Europe. In 1701 Joachim Bouvet sent Leibniz a diagram of the hexagrams, and Leibniz saw in it his own binary numbers (see ', sectionLink('binary', 'Binary and logic'), '). James Legge translated it in 1882. Richard Wilhelm’s German version (1924), put into English by Cary F. Baynes in 1950 with a foreword by Carl Jung, made it a book for the inner life. John Cage composed music by casting it. Philip K. Dick cast it to plot The Man in the High Castle, whose characters cast it too.'),
       h('p', { text: 'Today historians read it as a Bronze Age document, philosophers as a book about change, and many people still cast it: a way to step back from a question and see it whole.' })),
     h('section', { id: 'this-tool' }, h('h2', { text: 'Why use this site' }),
       h('ul', {},
@@ -49,10 +71,19 @@ export async function aboutView(sectionId) {
         h('li', { text: 'See which lines move and what the moment becomes.' }),
         h('li', { text: 'Hear the Chinese and the English read aloud, and open any character for its meaning and sound.' }),
         h('li', { text: `Compare how ${Object.keys(tr.translators).length} translators, from Legge to today, read the same line.` }),
-        h('li', { text: 'Answer questions about your cast and keep a journal that stays in your browser. No account is needed.' }))),
-    h('section', {}, ...castingWalkthrough('h2'),
-      h('p', {}, h('a', { href: '#/how', text: 'Read the full casting instructions and odds' }))),
-    h('section', { id: 'trigrams', class: 'trigrams' }, ...trigramsContent('h2')),
+        h('li', { text: 'Answer questions about your cast and keep a journal that stays in your browser. No account is needed.' })))),
+    h('section', { id: 'cast', class: 'chapter' }, chapterKicker(3, 'How a cast works'),
+      mapStrip(null),
+      ...castingWalkthrough('h2'),
+      h('p', {}, 'Why the stalks give 6, 7, 8, or 9, and why not with even odds: ', whyLink('yarrow-why', 'the numbers'), ' ', whyLink('odds', 'the odds'), '.'),
+      h('ul', { class: 'small' },
+        h('li', {}, h('a', { href: '#/how?s=numbers', text: 'Where the numbers come from' }), ', step by step'),
+        h('li', {}, h('a', { href: '#/how?s=moment', text: 'The moment and what it becomes' })),
+        h('li', {}, h('a', { href: '#/how', text: 'The full casting instructions and odds' })))),
+    binarySection(index),
+    h('section', { id: 'trigrams', class: 'chapter trigrams' }, chapterKicker(5, 'The trigrams'), ...trigramsContent('h2'),
+      h('p', {}, 'Why a father, a mother, and six children? ', whyLink('family'))),
+    h('section', { id: 'translation', class: 'chapter' }, chapterKicker(6, 'The translation'),
     h('section', {}, h('h2', { text: 'The frame we leave out' }),
       h('p', { text: 'Most English versions were made inside a frame that is not in the Chinese: a moral contest of good and evil, a soul that stands apart from the world and is judged, a fate that is fixed, a God who rewards. Legge was a Victorian missionary and a careful scholar. Wilhelm wove the book into Song-dynasty moral philosophy, and Jung read it as a mirror of the psyche. Each frame sees something real. Each also adds words that the Chinese does not have.' }),
       h('p', { text: 'Here, the person and the situation are one field. The lines often have no subject, so we add none. Firm and open lines are not ranked. The words for “in accord” and “out of accord” say whether an act moves with the time. Where English forces a choice, a note says so.' })),
@@ -60,7 +91,7 @@ export async function aboutView(sectionId) {
       h('div', { class: 'scroll-x' }, h('table', { class: 'terms' },
         h('thead', {}, h('tr', {}, h('th', { text: 'Chinese' }), h('th', { text: 'Here' }), h('th', { text: 'Often' }), h('th', { text: 'Why' }))),
         h('tbody', {}, TERMS.map(([z, ours, often, why]) => h('tr', {}, h('td', { lang: 'zh-Hant', text: z }), h('td', {}, h('b', { text: ours })), h('td', { class: 'muted', text: often }), h('td', { text: why }))))))),
-    h('section', {}, h('h2', { text: 'Two books in one' }),
+    h('section', { id: 'two-books' }, h('h2', { text: 'Two books in one' }),
       h('div', { class: 'layers' },
         h('div', { class: 'layer-card' }, h('h3', {}, 'The Zhouyi ', h('span', { lang: 'zh-Hant', text: '周易' })), h('p', { class: 'muted small', text: 'Western Zhou, commonly dated 9th–8th c. BCE' }),
           h('p', { text: 'The names, the judgments, the line statements. A diviner’s book: omens, sacrifices, journeys, hunts, marriages, war, many lines in rhyme.' })),
@@ -71,13 +102,14 @@ export async function aboutView(sectionId) {
       h('p', { text: 'Every note marked “Translators” compares a choice. We quote Legge (1882, public domain). Translators still in copyright are described in our own words, never quoted.' }),
       h('ul', { class: 'tr-list' }, Object.entries(tr.translators).sort((a, b) => a[1].year - b[1].year).map(([id, p]) => h('li', {},
         h('button', { type: 'button', class: 'tr-who', onclick: () => openTranslator(id, tr) }, h('span', { class: 'yr', text: String(p.year) }), ` ${p.name}`),
-        h('span', { class: 'chip', text: tr.schools[p.school]?.name || '' }))))),
-    h('section', {}, h('h2', { text: 'Sources' }),
+        h('span', { class: 'chip', text: tr.schools[p.school]?.name || '' })))))),
+    h('section', { id: 'data', class: 'chapter' }, chapterKicker(7, 'Sources and your data'),
+    h('section', { id: 'sources' }, h('h2', { text: 'Sources' }),
       h('ul', { class: 'small' },
         h('li', { text: 'Chinese text: the received Zhouyi with the Ten Wings, from Wikisource (周易). The classical text is in the public domain.' }),
         h('li', { text: 'Legge: The Yî King, Sacred Books of the East vol. 16 (Oxford, 1882). Hexagrams 1–31 from the Wikisource transcription; 32–64 from an OCR scan on archive.org, lightly cleaned.' }),
         h('li', { text: 'Character data: Unicode Unihan; the Shuowen Jiezi (c. 100 CE).' }),
-        h('li', {}, h('i', { text: 'Fuxi, the maker of men' }), ' by Guo Xu, 1503, Shanghai Museum. ',
+        h('li', {}, h('span', { class: 'work-title', text: '“Fuxi, the maker of men”' }), ' by Guo Xu, 1503, Shanghai Museum. ',
           h('a', { href: 'https://commons.wikimedia.org/wiki/File:Guo_Xu_album_dated_1503_(1).jpg', text: 'Public-domain reproduction on Wikimedia Commons' }), '.'),
         h('li', {}, 'The other pictures on this page, all public domain, from Wikimedia Commons: ',
           CREDITS.map(([what, url], i) => [i ? '; ' : '', ext(what, url)]), '.'),
@@ -97,8 +129,12 @@ export async function aboutView(sectionId) {
     h('section', {}, h('h2', { text: 'Sync with a passkey (optional)' }),
       h('p', { text: 'On the Journal page you can turn on sync with a passkey: no email, no password. Then your phone and computer share one journal, including the cast history. When sync is on, your journal is stored on our server so your other devices can get it. It is not end-to-end encrypted. “Delete synced copy” removes it; database backups expire within 30 days. Export still works and keeps a copy that does not depend on the server.' })),
     h('section', {}, h('h2', { text: 'What this site counts' }),
-      h('p', { text: 'To learn which parts of the site people use, the site counts page visits and a few actions (a cast, a search, a Listen play, sync turned on), with a random ID kept in your browser and the route you came from. It does not record your journal, the words you search for, your IP address, or anything that names you. If your browser sends “Do Not Track” or Global Privacy Control, nothing is counted.' })),
+      h('p', { text: 'To learn which parts of the site people use, the site counts page visits and a few actions (a cast, a search, a Listen play, sync turned on), with a random ID kept in your browser and the route you came from. It does not record your journal, the words you search for, your IP address, or anything that names you. If your browser sends “Do Not Track” or Global Privacy Control, nothing is counted.' }))),
   );
+  const seen = new Set();
+  linkNamesIn(root, seen);
+  linkRefsIn(root);
+  cardsSlot.replaceWith(cards);
   // After the router put the page in and scrolled to the top; reader input first cancels it.
   if (sectionId) scrollSoon(() => (root.isConnected ? root.querySelector(`#${CSS.escape(sectionId)}`) : null));
   return root;
