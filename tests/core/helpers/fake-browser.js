@@ -1,7 +1,9 @@
 // A small stand-in for the browser, so a page built with core/ui.js runs in Node: a document of elements and
 // text nodes (attributes, classList, listeners, focus, replaceWith), location.hash, history.replaceState, and
-// timers that run only when the test calls tick(ms). No layout and no CSS; querySelector takes simple selectors
-// only (tag, .class, [attr], [attr="v"], one :not(), comma lists). restore() puts the real globals back.
+// timers that run only when the test calls tick(ms). No layout and no CSS: getBoundingClientRect() returns an
+// element's `rect` (a test sets it; all zeros by default), and scrollBy() only records its call in `scrolls`.
+// querySelector takes simple selectors only (tag, .class, [attr], [attr="v"], one :not(), comma lists).
+// restore() puts the real globals back.
 
 class FakeNode {
   constructor() { this.parentNode = null; this.childNodes = []; }
@@ -108,6 +110,7 @@ class FakeElement extends FakeNode {
     return true;
   }
   click() { this.dispatchEvent({ type: 'click' }); }
+  getBoundingClientRect() { return { top: 0, bottom: 0, left: 0, right: 0, width: 0, height: 0, ...this.rect }; }
   focus() { this.ownerDocument().activeElement = this; }
   blur() { const d = this.ownerDocument(); if (d.activeElement === this) d.activeElement = null; }
   ownerDocument() { let n = this; while (n.parentNode) n = n.parentNode; return n instanceof FakeDocument ? n : {}; }
@@ -122,6 +125,8 @@ class FakeDocument extends FakeNode {
   }
   createElement(tag) { return new FakeElement(tag); }
   getElementById(id) { return elements(this).find((e) => e.getAttribute('id') === id) ?? null; }
+  querySelectorAll(selector) { return elements(this).filter((e) => matches(e, selector)); }
+  querySelector(selector) { return this.querySelectorAll(selector)[0] ?? null; }
   createElementNS(ns, tag) { return new FakeElement(tag); }
   createTextNode(s) { return new FakeText(String(s)); }
 }
@@ -135,7 +140,7 @@ export function elements(root) {
 }
 
 export function fakeBrowser({ hash = '#/' } = {}) {
-  const names = ['document', 'Node', 'location', 'history', 'setTimeout', 'clearTimeout'];
+  const names = ['document', 'Node', 'location', 'history', 'setTimeout', 'clearTimeout', 'matchMedia', 'scrollBy'];
   const saved = names.map((k) => [k, Object.getOwnPropertyDescriptor(globalThis, k)]);
   const set = (k, value) => Object.defineProperty(globalThis, k, { value, configurable: true, writable: true });
 
@@ -145,6 +150,9 @@ export function fakeBrowser({ hash = '#/' } = {}) {
   set('Node', FakeNode);
   set('location', location);
   set('history', { replaceState: (state, title, url) => { location.hash = String(url); } });
+  const scrolls = [];
+  set('matchMedia', () => ({ matches: false }));
+  set('scrollBy', (o) => { scrolls.push(o); });
 
   // Timers: a callback runs only inside tick(ms), at its due time, in due order.
   let now = 0;
@@ -167,5 +175,5 @@ export function fakeBrowser({ hash = '#/' } = {}) {
   function restore() {
     for (const [k, d] of saved) { if (d) Object.defineProperty(globalThis, k, d); else delete globalThis[k]; }
   }
-  return { document, location, tick, restore };
+  return { document, location, tick, restore, scrolls };
 }

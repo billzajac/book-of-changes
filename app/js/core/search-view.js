@@ -2,7 +2,7 @@
 // Search by idea (static embeddings) plus exact words, all on this device: the query never leaves it.
 // The pack passes its words (intro, suggest, filters), how one result looks (renderResult), and the data
 // (makeSearchData() from search.js).
-import { h, fill } from './ui.js';
+import { h, s, fill } from './ui.js';
 import { rank, knowsAWord } from './search.js';
 import { track as coreTrack } from './track.js';
 
@@ -62,6 +62,12 @@ export function searchPage({ initial = '', intro, suggest = [], filters, renderR
   const pills = h('div', { class: 'filters', role: 'group', 'aria-label': 'Show' });
   const results = h('ol', { class: 'results' });
   const tryRow = h('p', { class: 'suggest' }, 'Try: ', suggest.map((s) => h('button', { class: 'pill', type: 'button', text: s, onclick: () => { input.value = s; search(); } })));
+  const clearBtn = h('button', {
+    type: 'button', class: 'search-clear', 'aria-label': 'Clear the search', hidden: !initial,
+    onclick: () => { clearTimeout(timer); input.value = ''; search(); input.focus(); },
+  }, crossGlyph());
+  const form = h('form', { class: 'search-box', role: 'search', onsubmit: (e) => { e.preventDefault(); search(); input.blur(); } }, input, clearBtn);
+  let reveal = false; // the reader searched: when results show, scroll the search box to the top of the screen
 
   const setStatus = () => {
     if (failed.index) status.textContent = 'The search index could not load. If you are offline, open Search once while online.';
@@ -76,11 +82,13 @@ export function searchPage({ initial = '', intro, suggest = [], filters, renderR
     const q = input.value.trim();
     history.replaceState(null, '', q ? `#/search?q=${encodeURIComponent(q)}` : '#/search');
     tryRow.hidden = !!q;
-    if (!q) { fill(results); setStatus(); return; } // no "2 results" over an empty list
+    clearBtn.hidden = !input.value;
+    if (!q) { reveal = false; fill(results); setStatus(); return; } // no "2 results" over an empty list
     if (!index) { fill(results); return; }
     const types = filters.find(([k]) => k === filter)[2];
     const shown = searchResults(model, q, index, { filter: types ? (d) => types.includes(index.docs[d].type) : null });
     fill(results, ...shown.map(([d]) => renderResult(index.docs[d])));
+    if (reveal && shown.length) { reveal = false; boxToTop(form); }
     if (!shown.length) results.append(h('li', { class: 'muted', text: 'Nothing close. Try other words, or fewer.' }));
     if (model) status.textContent = shown.length ? `${shown.length} result${shown.length === 1 ? '' : 's'}` : 'No close matches.';
   };
@@ -97,12 +105,13 @@ export function searchPage({ initial = '', intro, suggest = [], filters, renderR
       track('search', f);
     }, 1500);
   };
-  const search = () => { run(); count(); };
+  const search = () => { reveal = true; run(); count(); };
   const drawPills = () => fill(pills, ...filters.map(([k, label]) => h('button', {
     type: 'button', class: 'pill', 'aria-pressed': String(filter === k), text: label, onclick: () => { filter = k; drawPills(); search(); },
   })));
   drawPills();
   input.addEventListener('input', () => {
+    clearBtn.hidden = !input.value;
     clearTimeout(timer);
     if (!input.value.trim()) clearTimeout(searchTimer); // cleared: a pending count stops now, not after the debounce
     timer = setTimeout(search, 160);
@@ -121,6 +130,24 @@ export function searchPage({ initial = '', intro, suggest = [], filters, renderR
   return h('section', { class: 'search' },
     h('h1', { text: 'Search' }),
     intro ? h('p', { class: 'muted', text: intro }) : null,
-    h('form', { class: 'search-box', role: 'search', onsubmit: (e) => { e.preventDefault(); search(); input.blur(); } }, input),
+    form,
     pills, status, tryRow, results);
+}
+
+/** The clear button's glyph: a thin ×. */
+function crossGlyph() {
+  return s('svg', { viewBox: '0 0 24 24', width: 18, height: 18, 'aria-hidden': 'true' },
+    s('path', { d: 'M6 6l12 12M18 6L6 18', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round' }));
+}
+
+/**
+ * Scroll the search box up to just under the sticky top bar, so the results show under it (on a phone the
+ * heading, intro, and keyboard leave no room for them). Only down: a box already at the top, or above it, stays.
+ */
+function boxToTop(form) {
+  const bar = document.querySelector('.bar');
+  const y = form.getBoundingClientRect().top - (bar ? bar.getBoundingClientRect().bottom : 0) - 8;
+  if (y < 4) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  scrollBy({ top: y, behavior: still ? 'auto' : 'smooth' });
 }

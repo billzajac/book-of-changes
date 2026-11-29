@@ -72,6 +72,62 @@ test('the search event carries the filter, never the query', async () => {
   } finally { b.restore(); }
 });
 
+test('the × shows once there is text, and clears the search', async () => {
+  const b = fakeBrowser({ hash: '#/search' });
+  try {
+    const page = searchPage({
+      filters: FILTERS, renderResult: (d) => h('li', { class: 'result', text: d.title }),
+      data: { fetchIndex: async () => INDEX, fetchModel: () => new Promise(() => {}) }, track: () => {},
+    });
+    b.document.body.append(page);
+    await settle();
+    b.tick(0);
+    const input = elements(page).find((e) => e.tagName === 'INPUT');
+    const x = elements(page).find((e) => e.getAttribute('class') === 'search-clear');
+    const results = () => elements(page).filter((e) => e.getAttribute('class') === 'result');
+    assert.equal(x.hidden, true, 'no × over an empty box');
+    input.value = 'g';
+    input.dispatchEvent({ type: 'input' });
+    assert.equal(x.hidden, false, 'the × shows at the first key, before the search runs');
+    input.value = 'grief';
+    input.dispatchEvent({ type: 'input' });
+    b.tick(160);
+    assert.equal(results().length, 2);
+    x.click();
+    assert.equal(input.value, '');
+    assert.equal(x.hidden, true);
+    assert.equal(results().length, 0);
+    assert.equal(b.location.hash, '#/search');
+    assert.equal(b.document.activeElement, input, 'the box keeps the focus, to type again');
+  } finally { b.restore(); }
+});
+
+test('a search with results scrolls the search box up under the top bar, once', async () => {
+  const b = fakeBrowser({ hash: '#/search' });
+  try {
+    const bar = h('header', { class: 'bar' });
+    bar.rect = { bottom: 50 };
+    const page = searchPage({
+      filters: FILTERS, renderResult: (d) => h('li', { class: 'result', text: d.title }),
+      data: { fetchIndex: async () => INDEX, fetchModel: () => new Promise(() => {}) }, track: () => {},
+    });
+    b.document.body.append(bar, page);
+    await settle();
+    b.tick(0);
+    const input = elements(page).find((e) => e.tagName === 'INPUT');
+    const form = elements(page).find((e) => e.tagName === 'FORM');
+    form.rect = { top: 300 };
+    const search = (q) => { input.value = q; input.dispatchEvent({ type: 'keydown', key: 'Enter' }); };
+    search('zzqxv');
+    assert.deepEqual(b.scrolls, [], 'no results: no scroll');
+    search('grief');
+    assert.deepEqual(b.scrolls, [{ top: 242, behavior: 'smooth' }], '300 - 50 - 8: the box sits 8 px under the bar');
+    form.rect = { top: 58 }; // it is there now
+    search('rain');
+    assert.equal(b.scrolls.length, 1, 'a box already at the top stays');
+  } finally { b.restore(); }
+});
+
 test('with no close match the live status says so, for screen readers too', async () => {
   const bin = readFileSync(new URL('../../app/model/potion-r29k-256-q4.bin', import.meta.url));
   const model = loadModel(JSON.parse(readFileSync(new URL('../../app/model/potion-r29k-256-q4.json', import.meta.url), 'utf8')),
