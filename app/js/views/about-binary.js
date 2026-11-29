@@ -117,7 +117,7 @@ export function binarySection(index) {
   return h('section', { id: 'binary', class: 'chapter binary' },
     chapterKicker(4, 'Binary and logic'),
     h('h2', { text: 'Binary and logic' }),
-    h('p', { text: 'In 1701 Joachim Bouvet sent Leibniz a diagram of the hexagrams. It reached him in 1703. Leibniz saw in it the binary numbers he had worked out. He published them that year as “Explication de l’arithmétique binaire”.' }),
+    h('p', { text: 'In 1701 Joachim Bouvet sent a diagram of the hexagrams to Gottfried Wilhelm Leibniz, the German polymath best known as a mathematician and, with Isaac Newton, a co-inventor of calculus. It reached him in 1703. Leibniz saw in it the binary numbers he had worked out. He published them that year as “Explication de l’arithmétique binaire”.' }),
     h('p', { text: 'Read a firm line as 1 and an open line as 0, with the bottom line as the highest place. Then 坤 is 0 and 乾 is 63. The 64 hexagrams are the 64 numbers from 0 to 63. Tap a line to change it.' }),
     h('div', { class: 'lz bin-lz' }, fig.el, h('div', { class: 'lz-out' }, out.bits, out.value, out.link), live),
     out.tri,

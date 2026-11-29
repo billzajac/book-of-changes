@@ -15,7 +15,7 @@ export const EXPLAIN = {
     body: [
       'Read a firm line as 1 and an open line as 0. Read the bottom line as the highest place. Then each hexagram is a six-place binary number.',
       '坤, all open, is 000000 = 0. 乾, all firm, is 111111 = 63. The 64 hexagrams are the 64 numbers from 0 to 63, because 2⁶ = 64.',
-      'In 1701 Joachim Bouvet sent Leibniz a diagram of the hexagrams. It reached him in 1703, and he saw in it the binary numbers he had worked out.',
+      'In 1701 Joachim Bouvet sent a diagram of the hexagrams to Leibniz, the mathematician who invented calculus at the same time as Isaac Newton. It reached him in 1703, and he saw in it the binary numbers he had worked out.',
     ],
     more: { href: '#/about?s=binary', text: 'Binary and logic' },
   },
