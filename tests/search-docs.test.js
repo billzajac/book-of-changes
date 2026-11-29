@@ -184,12 +184,22 @@ test('made-up words find nothing, so the page says "Nothing close"; real queries
   assert.equal(shown('the cultivated one')[0].title, '君子: the cultivated one');
 });
 
+test('an idea with no word in the book still finds ideas, after every word match', () => {
+  for (const q of ['gratitude', 'thankfulness', 'contentment', 'jealousy']) assert.ok(shown(q).length >= 3, `${q}: ${shown(q).length}`);
+  for (const q of ['gratitude', 'peace', 'serenity', 'courage', 'water', 'the dragon', ...SUGGEST]) {
+    const flags = searchResults(model, q, index).map(([, , exact]) => exact);
+    const firstIdea = flags.indexOf(false);
+    assert.ok(firstIdea === -1 || flags.slice(firstIdea).every((e) => !e), `${q}: a word match after an idea match`);
+  }
+});
+
 test('an exact word past rank 40 still shows: the page filters before it caps', () => {
   // Each word is in one note only, and 40 or more docs are closer in meaning. Capped first, the note was cut
   // and the page said "Nothing close".
   for (const [q, title] of [['canopy', '維心亨'], ['attests', 'The Lord of Kang']]) {
+    const isIt = (d) => ix.docs[d].type === 'note' && ix.docs[d].title.includes(title);
     const old = visibleResults(rank(model, q, index, { limit: 40 }), { meaning: knowsAWord(model, q) });
-    assert.equal(old.length, 0, `${q}: hidden when the cap comes first`);
+    assert.ok(!old.some(([d]) => isIt(d)), `${q}: hidden when the cap comes first`);
     const got = shown(q);
     assert.ok(got.some((d) => d.type === 'note' && d.title.includes(title)), `${q}: ${got.map((d) => d.title).join(' | ')}`);
   }

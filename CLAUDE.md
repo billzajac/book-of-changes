@@ -144,10 +144,14 @@ offer a Reload button and ask first when a text box holds text.
   `app/js/core/search.js` (BERT WordPiece + mean of 4-bit static token vectors
   from `app/model/`, copied byte for byte from the Tao app: Model2Vec
   potion-retrieval-32M, MIT) plus a keyword bonus. A query of Han characters
-  only scores on exact matches. A result with no query word in it (meaning
-  only) shows only when the query has a word the model knows whole
-  (`knowsAWord`; a made-up word splits into pieces) and scores 0.2
-  (`MEANING_FLOOR` in `core/search-view.js`) or more. A query equal to a document's whole title or
+  only scores on exact matches. Results with a query word in them show
+  first. Results with no query word in them (meaning only) follow under
+  "Close in meaning" (`visibleResults` in `core/search-view.js`: at least
+  `MEANING_MIN` 0.15, within 80 % of the best one or 0.2 and within 60 %,
+  at most `MEANING_MAX` 12, only in places the word matches leave, and
+  never a doc in Chinese only). They show only when the query has a word the
+  model knows (`knowsAWord`: a whole token, or 2-3 pieces of 3+ letters; a
+  made-up word splits into short pieces). A query equal to a document's whole title or
   one of its `names` (a hexagram's Chinese or English name; a translator's
   name or surname) ranks that document first. `scripts/build-search.mjs` (part of
   `npm run build`) lists every hexagram, line, note, reflection, question,

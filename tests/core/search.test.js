@@ -113,6 +113,10 @@ test('knowsAWord: a word of the query (not a stop word) is one whole token of th
   // Made-up words split into word pieces (zzqxv: z ##z ##q ##x ##v; asdf: as ##df): their vector is noise.
   for (const q of ['zzqxv', 'asdf qwer', 'xyz', 'qqq', 'lorem ipsum', 'blorp', 'the', 'what is it', '', '井', '🙂']) assert.equal(knowsAWord(model, q), false, q);
   for (const q of ['loneliness', 'my mother died', 'a new job', 'dragon', 'well 井', 'Feeling stuck?']) assert.equal(knowsAWord(model, q), true, q);
+  // A real word the model holds in 2 or 3 long pieces: thankful ##ness, ser ##enity, tranquil ##ity.
+  for (const q of ['thankfulness', 'serenity', 'tranquility']) assert.equal(knowsAWord(model, q), true, q);
+  // Four pieces, or a piece under 3 letters, is too short to trust: e ##qua ##ni ##mity, as ##df.
+  for (const q of ['equanimity', 'asdf']) assert.equal(knowsAWord(model, q), false, q);
   assert.equal(knowsAWord(null, 'dragon'), false); // no model yet
 });
 

@@ -2,25 +2,46 @@
 // Search by idea (static embeddings) plus exact words, all on this device: the query never leaves it.
 // The pack passes its words (intro, suggest, filters), how one result looks (renderResult), and the data
 // (makeSearchData() from search.js).
-import { h, s, fill } from './ui.js';
+import { h, s, fill, reducedMotion } from './ui.js';
 import { rank, knowsAWord } from './search.js';
 import { track as coreTrack } from './track.js';
 
-/** The lowest score of a result that no query word is in (meaning only). */
+/** A meaning-only result (no query word in it) never shows under this score. */
+export const MEANING_MIN = 0.15;
+/** At most this many meaning-only results show. */
+export const MEANING_MAX = 12;
+/** A meaning-only result of this score or more shows when it is within 60 % of the best one. */
 export const MEANING_FLOOR = 0.2;
 
 /**
- * The results worth showing, from rank()'s [doc, score, exact]: within 60 % of the top score and over a floor
- * of 0.12. The cutoff is relative because scores vary a lot by query (a query in Han characters scores only on
- * exact matches). A meaning-only result (exact false) shows only when meaning is true (the query has a word the
- * model knows: knowsAWord) and its score is MEANING_FLOOR or more; without this, a made-up word such as
- * "zzqxv" showed 40 weak results and never "Nothing close". The 60 % counts only the results that may show.
+ * The results worth showing, from rank()'s [doc, score, exact], in two groups: first the results that hold a
+ * query word (exact), then the results that are only close in meaning. Each group is cut by its own top score,
+ * because a word match adds a bonus to its score, and an idea query ("gratitude", "serenity") with no word in
+ * any text tops out near 0.2.
+ * - Exact: within 60 % of the top exact score, and over 0.12.
+ * - Meaning only: only when meaning is true (the query has a word the model knows: knowsAWord), at least
+ *   MEANING_MIN, and within 80 % of the top meaning score, or MEANING_FLOOR or more and within 60 % of it.
+ *   At most MEANING_MAX. Without the knowsAWord check, a made-up word such as "zzqxv" showed weak results
+ *   and never "Nothing close".
+ * limit: at most this many in all. The exact group comes first; the meaning group fills only the places left.
  */
-export function visibleResults(ranked, { meaning = true } = {}) {
-  const may = ranked.filter(([, s, exact = true]) => s > 0.01 && (exact || (meaning && s >= MEANING_FLOOR)));
-  const top = may[0]?.[1] || 0;
-  return may.filter(([, s]) => s >= Math.max(0.12, top * 0.6));
+export function visibleResults(ranked, { meaning = true, limit = Infinity } = {}) {
+  const exact = ranked.filter(([, s, e = true]) => e && s > 0.01);
+  const topExact = exact[0]?.[1] || 0;
+  const words = exact.filter(([, s]) => s >= Math.max(0.12, topExact * 0.6));
+  const close = meaning ? ranked.filter(([, s, e = true]) => !e && s >= MEANING_MIN) : [];
+  const topClose = close[0]?.[1] || 0;
+  const cut = Math.min(topClose * 0.8, Math.max(MEANING_FLOOR, topClose * 0.6));
+  const shown = words.slice(0, limit);
+  const ideas = close.filter(([, s]) => s >= cut).slice(0, Math.min(MEANING_MAX, limit - shown.length));
+  return [...shown, ...ideas];
 }
+
+/**
+ * True when a text has a Latin letter. A doc in Chinese only is never a meaning-only match: the model knows few
+ * Han characters, so its vector is noise for a query in English ("dragon" brought up twelve Chinese lines).
+ */
+const latin = (text) => /\p{Script=Latin}/u.test(text);
 
 /** At most this many results show. */
 export const MAX_RESULTS = 40;
@@ -33,8 +54,8 @@ export const MAX_RESULTS = 40;
  * @param {{ filter?: (d: number) => boolean, limit?: number }} [o]
  */
 export function searchResults(model, q, index, { filter = null, limit = MAX_RESULTS } = {}) {
-  const ranked = rank(model, q, index, { limit: Infinity, filter });
-  return visibleResults(ranked, { meaning: knowsAWord(model, q) }).slice(0, limit);
+  const ranked = rank(model, q, index, { limit: Infinity, filter }).filter(([d, , exact]) => exact !== false || latin(index.texts[d]));
+  return visibleResults(ranked, { meaning: knowsAWord(model, q), limit });
 }
 
 /**
@@ -62,12 +83,19 @@ export function searchPage({ initial = '', intro, suggest = [], filters, renderR
   const pills = h('div', { class: 'filters', role: 'group', 'aria-label': 'Show' });
   const results = h('ol', { class: 'results' });
   const tryRow = h('p', { class: 'suggest' }, 'Try: ', suggest.map((s) => h('button', { class: 'pill', type: 'button', text: s, onclick: () => { input.value = s; search(); } })));
+  // Meaning-only results (no query word in them) come after the word matches, in their own list under a heading:
+  // a label inside the first list would be read as one more result.
+  const ideasLabel = h('h2', { class: 'results-label', text: 'Close in meaning', hidden: true });
+  const ideasList = h('ol', { class: 'results', hidden: true });
   const clearBtn = h('button', {
     type: 'button', class: 'search-clear', 'aria-label': 'Clear the search', hidden: !initial,
+    onpointerdown: (e) => e.preventDefault(), // keep the focus (and the phone keyboard) in the box
     onclick: () => { clearTimeout(timer); input.value = ''; search(); input.focus(); },
   }, crossGlyph());
-  const form = h('form', { class: 'search-box', role: 'search', onsubmit: (e) => { e.preventDefault(); search(); input.blur(); } }, input, clearBtn);
-  let reveal = false; // the reader searched: when results show, scroll the search box to the top of the screen
+  const form = h('form', { class: 'search-box', role: 'search', onsubmit: (e) => { e.preventDefault(); input.blur(); search(); } }, input, clearBtn);
+  // The reader searched: when its results show, scroll the search box to the top of the screen. Only the first
+  // run after the search may scroll: a model or index that arrives seconds later does not move the page.
+  let reveal = false;
 
   const setStatus = () => {
     if (failed.index) status.textContent = 'The search index could not load. If you are offline, open Search once while online.';
@@ -83,12 +111,19 @@ export function searchPage({ initial = '', intro, suggest = [], filters, renderR
     history.replaceState(null, '', q ? `#/search?q=${encodeURIComponent(q)}` : '#/search');
     tryRow.hidden = !!q;
     clearBtn.hidden = !input.value;
-    if (!q) { reveal = false; fill(results); setStatus(); return; } // no "2 results" over an empty list
+    const scroll = reveal;
+    reveal = false;
+    fill(ideasList);
+    ideasList.hidden = ideasLabel.hidden = true;
+    if (!q) { fill(results); setStatus(); return; } // no "2 results" over an empty list
     if (!index) { fill(results); return; }
     const types = filters.find(([k]) => k === filter)[2];
     const shown = searchResults(model, q, index, { filter: types ? (d) => types.includes(index.docs[d].type) : null });
-    fill(results, ...shown.map(([d]) => renderResult(index.docs[d])));
-    if (reveal && shown.length) { reveal = false; boxToTop(form); }
+    const ideas = shown.filter(([, , exact]) => exact === false);
+    fill(results, ...shown.filter(([, , exact]) => exact !== false).map(([d]) => renderResult(index.docs[d])));
+    fill(ideasList, ...ideas.map(([d]) => renderResult(index.docs[d])));
+    ideasList.hidden = ideasLabel.hidden = !ideas.length;
+    if (scroll && shown.length) boxToTop(form);
     if (!shown.length) results.append(h('li', { class: 'muted', text: 'Nothing close. Try other words, or fewer.' }));
     if (model) status.textContent = shown.length ? `${shown.length} result${shown.length === 1 ? '' : 's'}` : 'No close matches.';
   };
@@ -116,7 +151,8 @@ export function searchPage({ initial = '', intro, suggest = [], filters, renderR
     if (!input.value.trim()) clearTimeout(searchTimer); // cleared: a pending count stops now, not after the debounce
     timer = setTimeout(search, 160);
   });
-  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { clearTimeout(timer); search(); input.blur(); } });
+  // Enter: close the keyboard first, so the scroll to the results is measured on the screen that stays.
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { clearTimeout(timer); input.blur(); search(); } });
 
   setStatus();
   // setTimeout: when the files are already loaded, these resolve before the router puts the page in the document.
@@ -131,7 +167,7 @@ export function searchPage({ initial = '', intro, suggest = [], filters, renderR
     h('h1', { text: 'Search' }),
     intro ? h('p', { class: 'muted', text: intro }) : null,
     form,
-    pills, status, tryRow, results);
+    pills, status, tryRow, results, ideasLabel, ideasList);
 }
 
 /** The clear button's glyph: a thin ×. */
@@ -145,9 +181,11 @@ function crossGlyph() {
  * heading, intro, and keyboard leave no room for them). Only down: a box already at the top, or above it, stays.
  */
 function boxToTop(form) {
+  // On iPhone an open keyboard can pan the visible part of the page down (visualViewport.offsetTop), as in
+  // keepAboveKeyboard() in ui.js.
   const bar = document.querySelector('.bar');
-  const y = form.getBoundingClientRect().top - (bar ? bar.getBoundingClientRect().bottom : 0) - 8;
+  const top = Math.max(globalThis.visualViewport?.offsetTop ?? 0, bar ? bar.getBoundingClientRect().bottom : 0);
+  const y = form.getBoundingClientRect().top - top - 8;
   if (y < 4) return;
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  scrollBy({ top: y, behavior: still ? 'auto' : 'smooth' });
+  scrollBy({ top: y, behavior: reducedMotion() ? 'auto' : 'smooth' });
 }

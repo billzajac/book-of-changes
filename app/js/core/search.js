@@ -117,14 +117,27 @@ export function keywords(q) {
 }
 
 /**
- * True when a word of the query (not a stop word, 2+ letters) is one whole token of the model. A made-up
- * word splits into word pieces ("zzqxv" is z ##z ##q ##x ##v, "asdf" is as ##df), and the mean of those
- * pieces lands near random texts with a meaning score as high as a real query's (0.31 for "asdf qwer",
- * 0.26 for "loneliness"), so the page keeps meaning-only results only for a query with a known word.
+ * True when the model knows word w: it is one whole token, or it splits into 2 or 3 word pieces of 3 or more
+ * letters each ("thankfulness" is thankful ##ness, "serenity" is ser ##enity). A made-up word splits into
+ * short pieces ("zzqxv" is z ##z ##q ##x ##v, "asdf" is as ##df, "qwer" is q ##wer). On 40 real words and 31
+ * made-up ones (late 2026), this kept 38 real words (not "equanimity", e ##qua ##ni ##mity, or "grieving",
+ * gr ##ieving) and let in 2 made-up ones ("flurgen", "foobar"), which then get weak idea matches.
+ */
+function knownWord(model, w) {
+  if (model.ids.has(w)) return true;
+  const pieces = wordPiece(w, model.ids);
+  return pieces.length >= 2 && pieces.length <= 3 && pieces.every((p) => p.replace(/^##/, '').length >= 3);
+}
+
+/**
+ * True when a word of the query (not a stop word, 2+ letters) is a word the model knows (knownWord). The
+ * mean of a made-up word's pieces lands near random texts with a meaning score as high as a real query's
+ * (0.31 for "asdf qwer", 0.26 for "loneliness"), so the page keeps meaning-only results only for a query
+ * with a known word.
  */
 export function knowsAWord(model, query) {
   if (!model) return false;
-  return preTokenize(query).some((w) => w.length >= 2 && /\p{L}/u.test(w) && !STOP.has(w) && model.ids.has(w));
+  return preTokenize(query).some((w) => w.length >= 2 && /\p{L}/u.test(w) && !STOP.has(w) && knownWord(model, w));
 }
 
 /** True when every letter and digit of q is a Han character. */

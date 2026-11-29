@@ -1,7 +1,7 @@
 // The search page (app/js/core/search-view.js): which results show, and what reaches analytics.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { visibleResults, searchResults, searchPage, MEANING_FLOOR } from '../../app/js/core/search-view.js';
+import { visibleResults, searchResults, searchPage, MEANING_FLOOR, MEANING_MIN, MEANING_MAX } from '../../app/js/core/search-view.js';
 import { loadIndex, makeSearchData, loadModel, embed, toInt8, bytesHash, rank } from '../../app/js/core/search.js';
 import { readFileSync } from 'node:fs';
 import { h } from '../../app/js/core/ui.js';
@@ -17,16 +17,29 @@ test('visibleResults keeps scores near the top one', () => {
   assert.deepEqual(ids([]), []);
 });
 
-test('visibleResults: a meaning-only result needs a known word in the query and a score of MEANING_FLOOR', () => {
+test('visibleResults: word matches first, then meaning-only matches, each group cut by its own top score', () => {
   // [doc, score, exact]: exact = a query word is in the doc, or the query names it.
   const shown = (ranked, o) => visibleResults(ranked, o).map(([d]) => d);
   const f = MEANING_FLOOR;
-  assert.deepEqual(shown([[0, f + 0.1, false], [1, f, false], [2, f - 0.01, false]]), [0, 1]);
-  assert.deepEqual(shown([[0, f + 0.1, false], [1, 0.2, true]], { meaning: false }), [1]); // a made-up word: exact matches only
-  // The 60 % cutoff counts only the results that may show: a dropped meaning-only top does not hide an exact match.
+  // Word matches first, even under a higher meaning-only score.
+  assert.deepEqual(shown([[0, 0.5, false], [1, 0.2, true]]), [1, 0]);
+  // An idea query with no word in any text ("gratitude"): the best one is under MEANING_FLOOR and still shows,
+  // with the others within 80 % of it.
+  assert.deepEqual(shown([[0, 0.21, false], [1, 0.17, false], [2, 0.16, false]]), [0, 1]); // 0.8 x 0.21 = 0.168
+  // At MEANING_FLOOR or more, 60 % of the top is enough.
+  assert.deepEqual(shown([[0, 0.3, false], [1, f, false], [2, f - 0.01, false]]), [0, 1]); // min(0.24, max(0.2, 0.18))
+  assert.deepEqual(shown([[0, MEANING_MIN - 0.01, false]]), [], 'never under MEANING_MIN');
+  // No known word in the query: meaning-only results never show.
   assert.deepEqual(shown([[0, 0.5, false], [1, 0.2, true]], { meaning: false }), [1]);
-  assert.deepEqual(shown([[0, 0.5, false], [1, 0.2, true]]), [0]); // 0.6 x 0.5 = 0.3
-  assert.deepEqual(shown([[0, 0.3, true], [1, f + 0.02, false]]), [0, 1]);
+  // At most MEANING_MAX, and they fill only the places the word matches leave.
+  const ideas = Array.from({ length: 30 }, (_, i) => [i, 0.3, false]);
+  assert.equal(shown(ideas).length, MEANING_MAX);
+  const words = Array.from({ length: 38 }, (_, i) => [100 + i, 0.4, true]);
+  assert.deepEqual(shown([...words, ...ideas], { limit: 40 }).slice(36), [136, 137, 0, 1]);
+  const full = shown([...words, [200, 0.4, true], [201, 0.4, true], ...ideas], { limit: 40 });
+  assert.equal(full.length, 40);
+  assert.ok(full.every((d) => d >= 100), 'no idea pushes out a word match');
+  assert.deepEqual(shown([]), []);
 });
 
 // Three docs, two of them notes; no meaning model, so only exact words score.
@@ -102,22 +115,27 @@ test('the × shows once there is text, and clears the search', async () => {
   } finally { b.restore(); }
 });
 
-test('a search with results scrolls the search box up under the top bar, once', async () => {
+test('a search with results scrolls the search box up under the top bar, right after the search only', async () => {
   const b = fakeBrowser({ hash: '#/search' });
   try {
     const bar = h('header', { class: 'bar' });
     bar.rect = { bottom: 50 };
+    let indexArrives;
     const page = searchPage({
       filters: FILTERS, renderResult: (d) => h('li', { class: 'result', text: d.title }),
-      data: { fetchIndex: async () => INDEX, fetchModel: () => new Promise(() => {}) }, track: () => {},
+      data: { fetchIndex: () => new Promise((r) => { indexArrives = r; }), fetchModel: () => new Promise(() => {}) }, track: () => {},
     });
     b.document.body.append(bar, page);
-    await settle();
-    b.tick(0);
     const input = elements(page).find((e) => e.tagName === 'INPUT');
     const form = elements(page).find((e) => e.tagName === 'FORM');
     form.rect = { top: 300 };
     const search = (q) => { input.value = q; input.dispatchEvent({ type: 'keydown', key: 'Enter' }); };
+    search('grief'); // before the index: nothing shows yet
+    indexArrives(INDEX);
+    await settle();
+    b.tick(0); // the index arrives later and the results show
+    assert.equal(elements(page).filter((e) => e.getAttribute('class') === 'result').length, 2);
+    assert.deepEqual(b.scrolls, [], 'a late index does not move the page');
     search('zzqxv');
     assert.deepEqual(b.scrolls, [], 'no results: no scroll');
     search('grief');
@@ -153,6 +171,18 @@ test('with no close match the live status says so, for screen readers too', asyn
     assert.equal(status.textContent, '2 results');
     search('sorrow'); // a known word in no text: the meaning-only match shows
     assert.ok(status.textContent.endsWith('results') || status.textContent === '1 result', status.textContent);
+    const label = elements(page).filter((e) => e.getAttribute('class') === 'results-label');
+    const rows = elements(page).filter((e) => e.getAttribute('class') === 'result');
+    assert.deepEqual(label.map((e) => e.textContent), ['Close in meaning'], 'one heading over the meaning-only matches');
+    assert.equal(label[0].tagName, 'H2');
+    assert.equal(label[0].hidden, false);
+    const after = label[0].parentNode.childNodes[label[0].parentNode.childNodes.indexOf(label[0]) + 1];
+    assert.equal(after.tagName, 'OL', 'the meaning-only matches are their own list, right after the heading');
+    assert.ok(after.childNodes.length >= 1 && after.childNodes.every((e) => e.getAttribute('class') === 'result'));
+    assert.ok(status.textContent.startsWith(String(rows.length)), 'the heading is not counted as a result');
+    search('zzqxv'); // nothing close: the heading and its list go
+    assert.equal(label[0].hidden, true);
+    assert.equal(after.hidden, true);
     search('zzqxv');
     assert.equal(status.textContent, 'No close matches.');
     assert.ok(elements(page).some((e) => e.textContent === 'Nothing close. Try other words, or fewer.'));
