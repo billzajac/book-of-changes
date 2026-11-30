@@ -6,5 +6,5 @@ export const PAGE_BRUSH = {
   browse: [{ c: '變', py: 'biàn', en: 'to change; a change' }],
   trigrams: [{ c: '卦', py: 'guà', en: 'a figure of lines' }],
   journal: [{ c: '記', py: 'jì', en: 'to note down; to keep in mind' }],
-  about: [{ c: '易', py: 'yì', en: 'change; easy' }, { c: '卜', py: 'bǔ', en: 'to read the cracks in bone' }],
+  about: [{ c: '易', py: 'yì', en: 'change; easy' }, { c: '卜', py: 'bǔ', en: 'to read bone cracks' }],
 };

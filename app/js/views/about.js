@@ -45,7 +45,7 @@ export async function aboutView(sectionId) {
     h('h1', { text: 'About the Yi Jing' }),
     h('p', { class: 'subtitle', text: 'Book of Changes · 易經' }),
     brushMark(PAGE_BRUSH.about),
-    h('p', { class: 'intro', text: 'The Yi Jing, the Book of Changes, is a book of moments. Each hexagram names a time, a configuration of forces already turning into the next. This rendering tries to keep it that way.' }),
+    h('p', { class: 'intro', text: 'This is a book of moments. Each hexagram names a time, a configuration of forces already turning into the next. This rendering tries to keep it that way.' }),
     h('section', { id: 'library' }, h('h2', { text: 'Part of the Tensor Group Library' }),
       h('p', {}, 'This app is one book in ', ext('the Tensor Group Library', 'https://library.tensor.group/'),
         ': old texts, read slowly. Each text gets a small app of its own, built the same way: the source language first, a new English translation made from it, and the depth one tap away. Each one is a website, with nothing to install and no account.'),
