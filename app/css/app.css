@@ -60,7 +60,7 @@ h3 { font-size: 1.1rem; margin: 1.2rem 0 .4rem; }
 .home-art figcaption, .sheet-art figcaption { margin-top: .4rem; font-size: .9rem; line-height: 1.4; color: var(--ink-2); }
 .sheet-art { margin: 0; }
 .lede { text-align: center; color: var(--indigo); margin: 1.4rem 0; }
-.cast > .lede { margin: .75rem 0; font-size: .9rem; }
+.cast > .lede { margin: .75rem 0; font-size: 1.05rem; font-style: normal; }
 .cast > .seg { gap: 8px; margin-bottom: 0; }
 .cast > .seg button { min-height: var(--tap); }
 .cast > .actions { margin: .75rem 0; }
