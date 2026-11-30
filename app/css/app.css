@@ -60,15 +60,19 @@ h3 { font-size: 1.1rem; margin: 1.2rem 0 .4rem; }
 .home-art figcaption, .sheet-art figcaption { margin-top: .4rem; font-size: .9rem; line-height: 1.4; color: var(--ink-2); }
 .sheet-art { margin: 0; }
 .lede { text-align: center; color: var(--indigo); margin: 1.4rem 0; }
-.cast > .lede { margin: .75rem 0; font-size: 1.05rem; font-style: normal; }
+.cast > .lede { margin: .75rem auto; max-width: 22rem; font-size: 1.05rem; font-style: normal; text-wrap: balance; }
 .cast > .seg { gap: 8px; margin-bottom: 0; }
-.cast > .seg button { min-height: var(--tap); }
-.cast > .actions { margin: .75rem 0; }
+.cast > .seg button { min-height: 34px; padding: 0 .85rem; font-size: .9rem; }
+.cast > .actions { margin: 1rem 0 .75rem; }
+.cast > .actions .btn.primary { padding: .85rem 2.6rem; font-size: 1.15rem; letter-spacing: .12em; }
 .seg { display: flex; justify-content: center; gap: 0; margin: 0 auto 1.2rem; width: max-content; max-width: 100%; border: 1px solid var(--rule); border-radius: 999px; padding: 3px; }
 .seg button, .seg a { appearance: none; border: 0; background: none; padding: 0 1rem; min-height: 38px; border-radius: 999px; cursor: pointer; color: var(--ink-2); text-decoration: none; display: inline-flex; align-items: center; font-size: .98rem; }
 .seg .on { background: var(--ink); color: var(--paper); }
 .actions { justify-content: center; margin: 1rem 0; }
 .cast .how-link { margin: .75rem 0; text-align: center; }
+.cast .how-link + .how-link { margin-top: -.5rem; }
+.cast .how-link + .how-link a { padding-left: .3rem; }
+.cast .how-link a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 .75rem; }
 .recent h2 { font-size: 1.1rem; }
 .recent ul, .casts ul { list-style: none; padding: 0; margin: 0; }
 .recent li a, .casts li a { display: grid; grid-template-columns: auto 1fr auto; gap: .8rem; align-items: center; padding: .55rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
