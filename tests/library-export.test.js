@@ -1,8 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, mkdtempSync, mkdirSync, copyFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { LABEL, resultHref } from '../app/js/text/search.js';
+import { excerpt, writeLibraryExport } from '../scripts/core/search-index.mjs';
+import { hexagramDocs } from '../scripts/build-search.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
@@ -49,6 +54,29 @@ test('excerpts are at most 601 characters; a cut one ends with an ellipsis', () 
     if (e.length > 560) assert.ok(e.endsWith('…') || e.length <= 600);
   }
   assert.ok(exc.excerpts.some((e) => e.endsWith('…')));
+});
+
+test('each excerpt is the excerpt of that doc rebuilt from the data files', () => {
+  const hexagrams = readdirSync(new URL('app/data/hexagrams/', root)).filter((f) => /^\d\d\.json$/.test(f)).sort().map((f) => read(`app/data/hexagrams/${f}`));
+  const docs = hexagramDocs({ hexagrams, text, translators: read('app/data/translators.json') });
+  assert.equal(docs.length, index.count);
+  docs.forEach((d, i) => {
+    assert.equal(d.title, index.docs[i].title, `${i}: doc order differs from index.json`);
+    assert.equal(exc.excerpts[i], excerpt(d.body), `${i}: ${d.title}`);
+  });
+});
+
+test('writeLibraryExport throws when the docs and the index differ in count', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'lib-export-'));
+  try {
+    mkdirSync(join(dir, 'out'));
+    copyFileSync(new URL('app/data/search/index.json', root), join(dir, 'out', 'index.json'));
+    const docs = Array.from({ length: index.count - 1 }, () => ({ body: 'x', units: [] }));
+    assert.throws(
+      () => writeLibraryExport({ docs, root: pathToFileURL(dir + '/'), book: {}, labels: {}, hrefOf: () => '#/', contextOf: () => '', out: 'out/' }),
+      (e) => e.message.includes(String(index.count - 1)) && e.message.includes(String(index.count)),
+    );
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
 test('labels match the search page labels; the core stays text-agnostic', () => {

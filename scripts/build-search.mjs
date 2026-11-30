@@ -77,8 +77,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   writeLibraryExport({
     docs, root, labels: LABEL,
     book: { id: 'yijing', title: 'Yi Jing', origin: 'https://yijing.tensor.group' },
-    hrefOf: (d) => (d.units.length ? resultHref(d) : `#/search?q=${encodeURIComponent(d.title)}`),
-    contextOf: (d) => (d.units.length ? context.get(d.units[0]) : ''),
+    hrefOf: (d) => ((d.units || []).length ? resultHref(d) : `#/search?q=${encodeURIComponent(d.title)}`),
+    contextOf: (d) => ((d.units || []).length ? context.get(d.units[0]) : ''),
   });
   console.log(`search: ${count} entries`, byType);
 }

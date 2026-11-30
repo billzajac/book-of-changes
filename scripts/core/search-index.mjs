@@ -61,7 +61,8 @@ export const excerpt = (s) => snip(s, 600);
  */
 export function writeLibraryExport({ docs, root, book, labels, hrefOf, contextOf, out = 'app/data/search/' }) {
   const dir = dirUrl(out, root);
-  const { vecsHash } = JSON.parse(readFileSync(new URL('index.json', dir), 'utf8'));
+  const { vecsHash, count } = JSON.parse(readFileSync(new URL('index.json', dir), 'utf8'));
+  if (docs.length !== count) throw new Error(`library export: ${docs.length} docs, but index.json has ${count}; call it with the docs writeIndex got`);
   writeFileSync(new URL('library.json', dir), JSON.stringify({
     v: 1, book, vecsHash, labels, docs: docs.map((d) => ({ href: hrefOf(d), context: contextOf(d) })),
   }));
