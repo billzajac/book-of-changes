@@ -1,7 +1,8 @@
 // Dev only: drive headless Chrome over CDP at phone size. Usage:
 //   node scripts/dev/drive.mjs <url> <outdir> '<json steps>' [width]
 // width: CSS pixels, default 390 (an iPhone); 320 checks the narrowest phones.
-// steps: [{"eval":"js"}, {"wait":ms}, {"shot":"name"}, {"tap":"css selector"}, {"assert":"js", "msg":"..."}]
+// steps: [{"eval":"js"}, {"wait":ms}, {"shot":"name"}, {"tap":"css selector"}, {"assert":"js", "msg":"..."},
+//         {"swipe":[x0, y0, x1, y1, ms, n]}]
 // tap: a real (trusted) touch at the centre of the first match, scrolled into view first when it is off screen.
 // assert: a js expression that must be true; a false or a throw prints FAIL and the run exits 1.
 import { spawn } from 'node:child_process';
@@ -54,6 +55,17 @@ for (const s of steps) {
       await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
       console.log('tap', s.tap);
     }
+  }
+  if (s.swipe) {
+    // A real (trusted) finger move: start, n moves (default 10), end, over ms (default 200).
+    const [x0, y0, x1, y1, ms = 200, n = 10] = s.swipe;
+    await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: x0, y: y0, id: 1 }] });
+    for (let k = 1; k <= n; k++) {
+      await sleep(ms / n);
+      await send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x0 + ((x1 - x0) * k) / n, y: y0 + ((y1 - y0) * k) / n, id: 1 }] });
+    }
+    await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    console.log('swipe', JSON.stringify(s.swipe));
   }
   if (s.assert) {
     const r = await send('Runtime.evaluate', { expression: s.assert, awaitPromise: true, returnByValue: true });
