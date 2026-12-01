@@ -6,6 +6,7 @@ import { openNote } from '../core/notes.js';
 import { getHexagram, getTranslators } from '../text/data.js';
 import { LABEL, FILTERS, SUGGEST, INTRO, resultHref } from '../text/search.js';
 import { openTranslator } from './hexagram.js';
+import { takeTap } from '../core/trail.js';
 
 const data = makeSearchData();
 
@@ -14,8 +15,9 @@ const mixed = (s) => String(s).split(/([\p{Script=Han}\u3000-\u303F\uFF00-\uFFEF
   .map((part, i) => (i % 2 ? h('span', { lang: 'zh-Hant', text: part }) : part || null));
 
 async function openHexNote(n, id) {
+  const origin = takeTap(); // before the await: the tap belongs to this click only
   const { rich } = await getHexagram(n);
-  if (rich?.notes?.[id]) openNote(id, { notes: rich.notes });
+  if (rich?.notes?.[id]) openNote(id, { notes: rich.notes }, origin);
 }
 
 function renderResult(d) {
@@ -27,7 +29,7 @@ function renderResult(d) {
       h('span', { class: 'r-links' }, h('a', { href: `#/h/${n}`, text: `Hexagram ${n}` })));
   }
   if (d.type === 'translator') {
-    return h('li', { class: 'result' }, h('button', { class: 'r-main', type: 'button', onclick: () => getTranslators().then((tr) => openTranslator(d.key, tr)) }, main));
+    return h('li', { class: 'result' }, h('button', { class: 'r-main', type: 'button', onclick: () => { const origin = takeTap(); getTranslators().then((tr) => openTranslator(d.key, tr, origin)); } }, main));
   }
   return h('li', { class: 'result' }, h('a', { class: 'r-main', href: resultHref(d) }, main));
 }

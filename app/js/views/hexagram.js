@@ -259,10 +259,11 @@ function translatorsSection(list, tr, ctx) {
   return box;
 }
 
-export function openTranslator(id, tr) {
+export function openTranslator(id, tr, origin) {
   const p = tr.translators[id];
   if (!p) return;
   openSheet({
+    origin,
     key: `tr:${id}`, kind: 'Translator', title: `${p.name}, ${p.year}`,
     build: () => h('div', {},
       h('p', { class: 'work', text: `“${p.work}”` }),

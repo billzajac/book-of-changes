@@ -70,9 +70,11 @@ export function hanify(text, ctx = {}, { inert = false, gloss = null } = {}) {
 export const hanText = (text, cls = null, ctx = {}) => h('span', { lang: 'zh-Hant', class: cls },
   [...text].map((c) => (isHan(c) ? h('button', { type: 'button', class: 'han', onclick: () => openChar(c, null, ctx) }, c) : c)));
 
-export function openNote(id, ctx) {
+/** origin: the tap that opened it, when the caller awaited first (takeTap() before the await); else this click's. */
+export function openNote(id, ctx, origin) {
   const n = ctx.notes[id];
   openSheet({
+    origin,
     key: `note:${id}`,
     kind: CFG.kindLabel[n.kind] || n.kind,
     title: n.title,
