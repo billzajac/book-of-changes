@@ -7,7 +7,7 @@
     "literal": "to go back, to come back; again; to turn around on a road"
   },
   "title": "Thunder Inside the Earth",
-  "moment": "One firm line comes back at the bottom under five open ones; movement begins again in the dark, small, and it is given rest to grow.",
+  "moment": "One firm line returns at the bottom, beneath five open lines, like the first stir of thunder in the quiet earth.",
   "judgment": {
     "zh": "亨。出入无疾，朋來无咎。反復其道，七日來復，利有攸往。",
     "gloss": {
@@ -129,7 +129,7 @@
         "[[Thick and generous|dun-fu]], returning.",
         "No regret."
       ],
-      "comment": "An open line in the ruler's place, at the center of the earth trigram. It is far from the firm line and no line answers it. It returns out of its own thickness, the quality of earth. The 小象 says 中以自考也, 'in the center, it examines itself'. No one leads this line back and no one sees it. The return is slow and whole, and there is no regret."
+      "comment": "An open line in the ruler's place, at the center of the earth trigram. It is far from the firm line and no line answers it. On this reading the line draws on a quality of earth, its depth, to find its own way back. The 小象 says 中以自考也, 'in the center, it examines itself'. No one leads this line back and no one sees it. The return is slow and whole, and there is no regret."
     },
     {
       "label": "上六",
@@ -320,7 +320,7 @@
     }
   },
   "lenses": {
-    "ground": "The word is [[a road word|fu-name]]: to go and come back. The judgment reads as a traveler's or a trader's oracle: out and in without harm, [[companions, or strings of cowries|companions]], arriving, back along the road, and [[seven days|seven-days]]. The lines list [[six kinds of returning|six-returns]]. The last line turns to war: an army sent out, a defeat, a ruler, [[ten years|army-ten]]. The Great Image adds a rite of the calendar: on the solstice the passes are shut and no one travels. The plain scene is a journey home.",
+    "ground": "The word is [[a road word|fu-name]]: to go and come back. The judgment sounds like an oracle for a traveler or trader. The journey out and back goes safely, [[companions, or strings of cowries|companions]] arrive, and the road leads home in [[seven days|seven-days]]. The lines list [[six kinds of returning|six-returns]]. The last line turns to war: an army sent out, a defeat, a ruler, [[ten years|army-ten]]. The Great Image adds a rite of the calendar: on the solstice the passes are shut and no one travels. The plain scene is a journey home.",
     "flow": "In [[剝|pair-bo]] the layers came away and one fruit was left. Between the two, in the scheme of months, is 坤, with no firm line. Then one firm line is at the bottom. This is midwinter. The light is at its least, and it has turned. Nothing is done with it yet. The gates are shut. Next comes 臨 (19) with two firm lines, then 泰 with three. After 復 in the book's order comes 无妄 (25), Nothing False. What has returned moves by its own nature.",
     "inner": "Attention leaves, and it comes back. The first line says that it need not have gone far. The moment of noticing is the return, and nothing has to be added to it. Line three leaves and returns many times, and each return carries no fault. Line five returns with no one to help and no one to see. The 彖 asks whether [[the heart of sky and earth|heart]] is seen here. The one who returns and the place returned to are not two things. The turning is the way itself: [[反復其道|turning-way]].",
     "relating": "After a break, a quarrel, or an absence, the first move back is small, and it is easily crushed by too much welcome or too many demands. The Great Image says: [[shut the gates|solstice]], and let it rest. Line two shows how others return: by leaning on the one who already has. Line four turns back alone inside a group that does not. The top line is the group or the leader that missed the turn and reaches for force. Compare [[姤|pair-gou]], where the small arrival is the open line.",
@@ -357,17 +357,17 @@
         "Do you agree or disagree?",
         "Where does your view come from: a new start that you rushed, or one that you sheltered?",
         "Hold the opposite view for a minute: a new beginning must be seized or it is lost. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "What would give a new beginning time to grow? What might be lost by waiting?"
       ]
     },
     {
       "id": "stripping-and-return",
-      "claim": "The return is the same line as the stripping away; to welcome one and resent the other is to split one movement.",
+      "claim": "The last firm line of Stripping Away becomes the first line of Return, joining an ending to a beginning.",
       "prompts": [
-        "Do you agree or disagree?",
-        "Where does the view come from: your past, your shadow?",
-        "Hold the view of 剝, the paired hexagram: what falls away is simply gone. What arises?",
-        "Why is it worth knowing which half you favor?"
+        "Do endings and beginnings look that closely related in your experience?",
+        "Can you recall an ending that made a beginning possible?",
+        "Stay with 剝, Stripping Away, for a moment. What was lost, whatever happened later?",
+        "When could you first tell that something was beginning again?"
       ]
     },
     {

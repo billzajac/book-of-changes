@@ -100,7 +100,7 @@
         "it bites the person. [[Out of accord|accord]].",
         "[[A soldier acts for a great lord|soldier]]."
       ],
-      "comment": "This is [[the one open line|open-third]], and it stands in a firm place, at the top of the lower trigram, right under the sky. It can see a little and walk a little, and it steps as if it had full sight and two sound legs. The same tiger that did not bite in the judgment bites here. See [[the bite and no bite|pair-bite]]. The line does not blame the weak eye. It shows a step that does not fit the eye."
+      "comment": "This is [[the one open line|open-third]], and it stands in a firm place, at the top of the lower trigram, right under the sky. The walker can see with one eye and take a step with a lame leg. One reading hears a warning about taking a step without seeing where it will land. The same tiger that did not bite in the judgment bites here. See [[the bite and no bite|pair-bite]]."
     },
     {
       "label": "九四",
@@ -270,7 +270,7 @@
     "guai": {
       "kind": "wordplay",
       "title": "夬: the name of another hexagram",
-      "body": "夬 is to cut through and to decide. The Shuowen says 分決也, 'to part, to break open', like water that breaks a bank. It is the name of hexagram 43, where five firm lines push out one open line at the top. So 夬履 puts one hexagram inside another: treading in the manner of 夬. The fifth line here is the kind of line that rules hexagram 43, firm and central and high. The text answers it with 貞厲. Decision is at the edge when it treads.",
+      "body": "夬 is to cut through and to decide. The Shuowen says 分決也, 'to part, to break open', like water that breaks a bank. It is the name of hexagram 43, where five firm lines push out one open line at the top. So 夬履 puts one hexagram inside another: treading in the manner of 夬. The fifth line here is the kind of line that rules hexagram 43, firm and central and high. The text answers it with 貞厲. Even a ruler who steps forward with the authority to decide is close to danger here.",
       "src": [
         "Shuowen Jiezi, 又部"
       ]
@@ -302,7 +302,7 @@
   "lenses": {
     "ground": "A person walks behind a tiger and steps on its tail. That is the whole judgment. The lines add plain shoes, a level road, a hidden man, a one-eyed man, a lame man, a soldier and a lord. 履 is the shoe and the step. The world of the text is one where people walked, and where how a person walked into a hall, before a lord or an ancestor, was the first thing others saw. The tiger does not bite. The text says that the offering goes through, and gives no reason.",
     "flow": "Before this moment is Small Holding (hexagram 9): force held and stored. The Xugua, a Ten Wings text, says that when things are gathered there are rites, and so Treading follows. The stored force has to move, and to move among others it needs a way of stepping. The six lines are six steps: plain, level, blind, afraid, resolute, and looking back. After the last step comes Open Passage (hexagram 11), where sky and earth meet. A good walk ends in meeting.",
-    "inner": "Each act is a step on something alive. Words land on a person. A decision lands on a family. The force that is stepped on is much larger than the foot. The hexagram does not say: do not step. It does not say: be brave. It shows one step done six ways. In the lines that end in accord, the foot knows what is under it. Line four calls that knowing fear. From the inside it is the end of the idea that the walker and the ground are two things.",
+    "inner": "Each act is a step on something alive. Words land on a person. A decision lands on a family. The force that is stepped on is much larger than the foot. The hexagram does not say: do not step. It does not say: be brave. It shows one step done six ways. In the lines that end in accord, the foot knows what is under it. Line four calls that knowing fear. Imagine feeling the tail move underfoot. The tiger's response is already part of the step you are taking.",
     "body": "Walk ten slow steps without shoes. Feel the heel land, then the outer edge, then the ball of the foot. Feel the ground push back. This is 素履, plain treading. Then walk ten steps as line five walks: fast, decided, the eyes ahead. Note what the feet stop feeling. In taijiquan a step is empty until the ground is tested, and only then does the weight move. The body knows the tiger's tail before the mind does.",
     "practice": "Tonight, do what the top line does. Look back at the steps of the day, one by one, without praise or blame. Ask where a step landed on something alive, and what the sign was: a pause, a look, a change in the voice. Then see if the day comes round to where it began. Write one line about what you saw."
   },
@@ -330,18 +330,18 @@
       "prompts": [
         "Do you agree or disagree?",
         "Where does your view come from: a time fear saved you, or a time it stopped you?",
-        "Hold the opposite view for a minute: the resolute step of line five is the right one. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Line five steps resolutely, close to danger. When has a decision been yours to make even while you were afraid?",
+        "Think back to the instant you had to move. What did fear let you notice, and what did it put out of reach?"
       ]
     },
     {
       "id": "half-sight",
-      "claim": "A person with half sight can act well, if the step fits what the eye can see.",
+      "claim": "Even with only part of the path in sight, a walker can choose a sound next step.",
       "prompts": [
         "Do you agree or disagree?",
-        "Where do you act now with one eye, as if you had two?",
-        "Hold the view of hexagram 15, the opposite figure: go low and do not step. What arises?",
-        "What would the hidden person of line two say?"
+        "Think of a decision you made with only part of the picture. How far ahead could you see?",
+        "Hexagram 15, the opposite figure, pictures a mountain low beneath the earth. When might you prefer to give way and let someone else go ahead?",
+        "Line two puts someone out of sight on a level road. Where would the footing feel surer to you?"
       ]
     },
     {
@@ -350,7 +350,7 @@
       "prompts": [
         "Do you agree or disagree?",
         "When did a tiger not bite you, and why do you think it did not?",
-        "Hold the opposite view: the tiger decides, and the manner is luck told afterward. What arises?"
+        "Suppose the tiger simply chose to let the person pass. How much of the outcome would you still credit to the way the person walked?"
       ]
     }
   ],

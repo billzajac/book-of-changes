@@ -93,7 +93,7 @@
         "Marching out: out of accord.",
         "No fault."
       ],
-      "comment": "A firm line in an open place, at the center of the lower trigram, with an open line on each side. This is what the 彖 calls [[the firm covered over|gang-yan]]. The trouble here is at the table, and honor is on its way. The line turns both toward the rite: offer what is there. To march out goes against the time. The 小象 says 中有慶也, 'at the center there is cause for joy'."
+      "comment": "A firm line in an open place, at the center of the lower trigram, with an open line on each side. The 彖 calls this position [[the firm covered over|gang-yan]]. At the table there is wine and food, and the crimson knee-covers of office are on their way. Here the line favors making an offering. To march out goes against the time. The 小象 says 中有慶也, 'at the center there is cause for joy'."
     },
     {
       "label": "六三",
@@ -309,8 +309,8 @@
     },
     "gang-yan": {
       "kind": "position",
-      "title": "剛掩: the firm covered over",
-      "body": "The 彖 defines the hexagram in two words: 剛掩也, 'the firm is covered'. Look at the figure. The firm second line lies between two open lines. The firm fourth and fifth lines lie under the open top line. Each firm line is shut in by open ones. This is a statement of position and it does not accuse the open lines. The same trigrams also give 險以說, 'danger, with gladness': the pit below and the lake above. The two central lines, both firm, are the reason the judgment can say 'flowing through'."
+      "title": "剛掩: where the firm lines lie",
+      "body": "The 彖 defines the hexagram in two words: 剛掩也, 'the firm is covered'. Look at the figure. The firm second line lies between two open lines. The firm fourth and fifth lines lie under the open top line. That is what the commentary means by a cover. The same trigrams also give 險以說, 'danger, with gladness': the pit below and the lake above. The two central lines, both firm, are the reason the judgment can say 'flowing through'."
     },
     "pair-jing": {
       "kind": "pair",
@@ -335,16 +335,16 @@
     "try-aim": {
       "kind": "practice",
       "title": "One Aim, No Explaining",
-      "body": "Pick the place where life is tightest now. For one day, stop explaining it to anyone, including yourself. The judgment says that words are not believed in this time. In place of the words, write one line: the aim that would still be worth following if nothing about the situation changed. Then do the smallest act that serves that aim inside the walls as they are. In the evening, check which wall is the softest, and whether it is stone or only vines."
+      "body": "Think of a difficulty you have already tried to explain. Recall one thing you still wanted to do when your words went unheard. Write that aim down. Is there a small part of it you could carry out today, even if the situation stays as it is? At the end of the day, consider which obstacles still feel like stone and which have begun to give like vines."
     }
   },
   "lenses": {
     "ground": "[[The name|kun-name]] is a tree shut inside a wall. The judgment is spare: an offering, a steady great person, and speech that no one credits. The lines read like a list of confinements. Someone sits on a stump in a dark valley. Someone is stuck at the table while robes of office approach. One person is caught between rock and thorns and comes home to an empty house. Another is delayed by a bronze carriage. At the ruler's place there are mutilations and red knee-covers, and at the top there are vines. See [[the full list|six-kun]]. [[Legge|legge-kun]] gives every one of them the word 'straitened'.",
     "flow": "The 序卦 says that rising that does not stop must be hemmed in. The climb of 升 has used up its room. Inside this hexagram, the enclosures soften from stone to vines, and the verdict on marching out turns from 'out of accord' in line two to 'in accord' at the top. What comes next is [[the Well|pair-jing]]: what is hemmed in above turns back below, and below there is water. The dry lake is where the digging of the well begins.",
-    "inner": "The mind in straits talks. It explains, defends, and plans, and the judgment says plainly that the words are not believed. The Great Image offers something other than talk: [[hand over what is given, and follow the aim|zhi-ming]]. The water has not left the world. It is under the lakebed. The 彖 says 'hemmed in, and not losing its place'. That place is not somewhere else. The top line shows a last wall made only of a voice saying 'if I move, I will regret it'.",
+    "inner": "When you are in difficulty, it can take a great many words to explain what has happened. In this judgment no one believes them. The Great Image offers something other than talk: [[hand over what is given, and follow the aim|zhi-ming]]. The water has not left the world. It is under the lakebed. The 彖 says 'hemmed in, and not losing its place'. The same aim can still matter here, in the dry basin. At the top there are vines and unsteady ground. A voice adds one more obstacle, 'if I move, I will regret it'.",
     "relating": "People in a tight time often cannot hear each other. One sits in a valley and is not seen for years. One comes to help and [[comes very slowly|jin-che]]. One goes home and does not find the partner there. The hexagram does not ask them to talk it out, because talk is what fails here. It shows two things that hold: the shared rite in lines two and five, and the plain company of the fourth line, which arrives late and does arrive. The [[Ten Wings|de-bian]] say such a time makes resentment less.",
     "body": "The lines begin with the seat of the body on a hard stump and end with the feet on [[tottering ground|niewu]]. Being hemmed in is first a posture: sitting where there is no rest, and leaning on what hurts. Check the body for both. What is being sat on that gives nothing back? What support has spikes? Change one of them. Then try the fifth line's word, 徐, 'slowly', and let the breath go out with it.",
-    "practice": "Do [[One Aim, No Explaining|try-aim]]. Then sort the present walls by the hexagram's own scale, from stone to vines, and note which ones are in fact comforts or honors. Take the softest wall and test the top line: go out through it, and let the regret come along. For the hardest wall, do what lines two and five do. Make an offering of the day as it is. The [[complement, 賁|pair-bi]], shows the same things as ornament."
+    "practice": "Do [[One Aim, No Explaining|try-aim]]. Think of something that limits what you can do today. Does it feel as fixed as stone, or can you work a hand free of the vines? Even a place of honor at the table can be hard to leave. At the top, a person can set out while still feeling regret. In lines two and five, there is still an offering to make from where you are. The [[complement, 賁|pair-bi]], shows the same things as ornament."
   },
   "translators": [
     {
@@ -366,12 +366,12 @@
   "questions": [
     {
       "id": "aim-not-words",
-      "claim": "When hemmed in, explaining does not help; staying with the aim does.",
+      "claim": "When people have stopped believing your words, one act toward your aim may carry more weight than another explanation.",
       "prompts": [
         "Agree or disagree?",
-        "Where does your view come from: a time when talking saved you, or a time when it made things worse?",
-        "Hold the view of the Well for a minute: go down, find the source, and draw for everyone. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Think of a time someone doubted you. What difference did speaking make? What difference did acting make?",
+        "At the Well, one person draws water for another. When might asking for help bring something within reach?",
+        "If you were the one waiting in the valley, what would you want to hear or see from the person on the way?"
       ]
     },
     {
@@ -379,18 +379,18 @@
       "claim": "Comfort and rank can hem a person in as surely as stone and thorns.",
       "prompts": [
         "Do you agree?",
-        "Which of your present walls is in fact a comfort or an honor?",
-        "Hold the opposite: only real hardship counts as being in straits. What arises?",
-        "What would 'marching out' through the softest wall look like?"
+        "Has a place of honor ever limited what you felt free to do? What else came with it?",
+        "How does having a seat at a well-stocked table change the choices available to someone in trouble?",
+        "What might 'marching out' mean for someone at that table?"
       ]
     },
     {
       "id": "exhaustion-is-level",
-      "claim": "What seems used up has moved to a lower level and is still there.",
+      "claim": "A dry lakebed can hide water below. Some things that seem used up may still be within reach.",
       "prompts": [
         "Agree or disagree?",
-        "Where does the view come from: your past, or a hope?",
-        "Hold the opposite: some things do run out for good. What arises in the body?",
+        "When has something you thought was gone turned up elsewhere?",
+        "Some wells do run dry. What would help you recognize that possibility?",
         "Where would you dig?"
       ]
     }

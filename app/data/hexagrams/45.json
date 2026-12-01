@@ -168,7 +168,7 @@
         "at the source, holding steady for long.",
         "Regret falls away."
       ],
-      "comment": "The firm fifth line is central and in its correct place. It is the king of the judgment, and the gathering has a seat in it. Yet the line admits a gap. Wang Bi gives a cause: the fourth line holds the people, and the fifth keeps only its seat. The trust is not there. The 小象 says 志未光也, 'the aim is not yet bright'. The answer is not a command to trust. It is three words: source, long, steady. Then regret goes."
+      "comment": "The firm fifth line is central and in its correct place. This is the king's seat. Wang Bi sees a difficulty here. The people have gathered around the fourth line, while the fifth holds the title. A seat at court gives the king no assurance of their trust. The 小象 says 志未光也, 'the aim is not yet bright'. The line answers with three words, source, long, steady. Only then does it speak of regret falling away."
     },
     {
       "label": "上六",
@@ -273,7 +273,7 @@
     "wei": {
       "kind": "gap",
       "title": "萃有位: gathering with a seat",
-      "body": "位 is a place to stand at court, and so rank and position. 萃有位 can be 'the gathering has its seat', 'gathering those who hold rank', or 'one gathers by having the position'. All three touch the same point: at the fifth line the gathering has a formal center. The next words show the limit of a seat. A position can assemble people and cannot make them trust. Legge speaks of 'the place of dignity'. We keep the short word, which a reader can sit in."
+      "body": "位 is a place to stand at court, and so rank and position. 萃有位 can be 'the gathering has its seat', 'gathering those who hold rank', or 'one gathers by having the position'. All three touch the same point: at the fifth line the gathering has a formal center. The next words show the limit of a seat. A position can assemble people and cannot make them trust. Legge speaks of 'the place of dignity'. A seat at court makes rank visible."
     },
     "fei-fu": {
       "kind": "gap",
@@ -373,7 +373,7 @@
     "ground": "[[The name|cui-name]] is a clump of grass, and so a crowd. The judgment is a state occasion. The king arrives at the ancestral temple, a great person is to be seen, and cattle are offered. Below this, the lines show the crowd from inside. People form up and break apart. There is a cry, a clasped hand, and laughter. One is drawn in, one sighs with no partner, and one weeps at the edge. The second line keeps the spare offering beside the royal one.",
     "flow": "The 序卦 says that things meet and then gather, so 萃 follows 姤. A single meeting has become many. The moment is the forming of a center. The lower lines are still loose, the fourth line pulls them in, and the fifth gives them [[a seat|wei]]. What comes next is [[Rising|pair-sheng]]: the mass that has collected begins to go up. The Great Image marks the risk on the way. A gathering that does not watch its banks ends as a flood. The [[complement, 大畜|pair-daxu]], shows a store that is held by restraint.",
     "inner": "Attention gathers as people do. It collects around a center, and the center is rarely chosen. The 彖 gives a method: [[look at what gathers|tuan-qing]], and what is real can be seen. No self stands apart and does the gathering. There is a low place, and things run to it. The fifth line adds a caution. A center with a seat and no trust has to wait at the source for a long time. The top line shows the part that is left outside, in tears, and without fault.",
-    "relating": "Every family feast and every team meeting has these six places. Someone wavers at the door. Someone is drawn in gladly. Someone has no partner and sighs. Someone does the real work of bringing people in and holds [[an awkward seat|wei-budang]]. Someone has the title. Someone is outside and crying. The hexagram calls none of them wrong. It asks for a shared rite, for [[trust more than rank|fei-fu]], and for a hand to the one who cries out. [[Legge|legge-cui]] reads the same lines as rules for a ruler and his minister.",
+    "relating": "At a family feast or a team meeting, you might recognize some of these six places. Someone wavers at the door. Someone is drawn in gladly. Someone has no partner and sighs. Someone does the real work of bringing people in and holds [[an awkward seat|wei-budang]]. Someone has the title. Someone is outside and crying. The top line gives the one in tears a particular verdict, no fault. Elsewhere the hexagram pictures a shared rite, a need for [[trust more than rank|fei-fu]], and a hand held out to the one who cries. [[Legge|legge-cui]] reads the same lines as rules for a ruler and his minister.",
     "practice": "Do [[Look at What Has Gathered|try-gather]]. Then, at the next gathering of any size, find the first line and the top line: the one who is unsure at the entrance and the one who is alone at the edge. Offer the first a hand. Do not try to stop the second from weeping. For the offering, ask whether today wants [[the great animals|da-sheng]] or [[the spare offering|yue]]."
   },
   "translators": [
@@ -396,22 +396,22 @@
   "questions": [
     {
       "id": "center-needs-trust",
-      "claim": "A seat can bring people together, but only trust held for a long time makes them a gathering.",
+      "claim": "A king can call people to the temple. They may take longer to trust the person who called them.",
       "prompts": [
         "Agree or disagree?",
-        "Where does your view come from: a group held by a title, or one held by a bond?",
-        "Hold the view of Rising for a minute: do not gather, go up alone and do not look back. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Think of a group you joined. Who called the meeting, and what brought you back?",
+        "Rising pictures a visit to the great person. When might going to meet someone be the first step toward trust?",
+        "At a gathering you know, whom do people turn to once everyone has taken their seat?"
       ]
     },
     {
       "id": "outside-no-fault",
-      "claim": "The one who weeps outside the gathering is without fault, and so is the gathering.",
+      "claim": "At the edge of a gathering, a person can weep openly and still be free of blame.",
       "prompts": [
-        "Do you agree, or must someone be to blame?",
-        "When were you the top line? Who was at the center?",
-        "Hold the opposite: a good gathering leaves no one out. What arises?",
-        "Who is at the edge of a gathering you are in now?"
+        "How do you read the top line's verdict?",
+        "When have you noticed someone at the edge of a gathering? Where were you standing?",
+        "What might the people at the center be responsible for when someone at the edge is in tears?",
+        "If you were there, what would help you decide whether to go over or give the person room?"
       ]
     }
   ],

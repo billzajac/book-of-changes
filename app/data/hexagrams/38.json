@@ -7,7 +7,7 @@
     "literal": "eyes that do not look the same way; to look apart; estranged"
   },
   "title": "A Cart Loaded with Ghosts",
-  "moment": "Fire moves up and the lake moves down: two that belong together look apart, and chance meetings in back lanes begin to join them again.",
+  "moment": "Fire rises while the lake settles below, and people who have grown apart begin to meet again in lanes and on the road.",
   "judgment": {
     "zh": "小事吉。",
     "gloss": {
@@ -190,7 +190,7 @@
     "small-matters": {
       "kind": "gap",
       "title": "小事吉: Small Matters",
-      "body": "The judgment is three characters: small, affair, in accord. 事 is a matter or an undertaking, and in early texts often a service or a rite. So the line can be a diviner's answer: for small undertakings, [[in accord|ji]]. It does not forbid large ones in words. Kong Yingda draws that inference: great affairs, which raise labor and move the many, need a time of common will, and small affairs, such as food and clothing, do not. The Chinese does not say that divergence is bad. It names the scale at which action fits. The [[Tuan|tuan]] goes further and praises the time.",
+      "body": "The judgment is three characters: small, affair, in accord. 事 is a matter or an undertaking, and in early texts often a service or a rite. So the line can be a diviner's answer: for small undertakings, [[in accord|ji]]. It does not forbid large ones in words. Kong Yingda draws that inference. Large projects need many people willing to work together. Everyday matters such as food and clothing can go ahead while people disagree. The Chinese does not say that divergence is bad. It names the scale at which action fits. The [[Tuan|tuan]] goes further and praises the time.",
       "src": [
         "Kong Yingda, 周易正義"
       ]
@@ -315,7 +315,7 @@
     "meet": {
       "kind": "wordplay",
       "title": "Seeing and Meeting",
-      "body": "Two verbs carry the hexagram. 見, \"to see\", comes in the first, third, and top lines. 遇, \"to meet by chance\", comes in the second, fourth, and top lines. The name itself is a word about eyes. In the first half of the top line there is only seeing, at a distance, and the things seen are monstrous. Then there is meeting, and the things are people and rain. The figure moves from sight to contact. Sight alone keeps things apart."
+      "body": "Two verbs carry the hexagram. 見, \"to see\", comes in the first, third, and top lines. 遇, \"to meet by chance\", comes in the second, fourth, and top lines. The name itself is a word about eyes. From a distance the traveler sees monsters. Once the bow is lowered, a wedding party comes into view, and the traveler meets rain. The figure moves from sight to contact. Sight alone keeps things apart."
     },
     "ji": {
       "kind": "gap",
@@ -349,9 +349,9 @@
   "lenses": {
     "ground": "The scenes are from roads and lanes. A horse has strayed. An ugly person is met. A lord is met in an alley. A cart is stuck, its ox held, its person marked on the brow and cut. A man who is alone meets another man. Kin eat meat together. Then the long last scene: a muddy pig, a cart of ghosts or strangers, a bow drawn and put down, a wedding party, rain. [[The name|name]] is a word for eyes that look in two directions. The judgment finds accord in small matters.",
     "flow": "The Xugua says that when the way of the house is used up, there is certain to be divergence, and so this figure follows the [[Household|pair]]. Those who lived as one begin to look in different directions, as sisters do who must marry out. The six lines do not repair this by a great act. They show small contacts, most of them by chance: [[seeing, then meeting|meet]]. At the top the distance is greatest, and there the sight turns. The next hexagram is a hard road, and help comes on it.",
-    "inner": "The top line is a full account of projection, some three thousand years before the word. A mind that feels cut off sees filth and ghosts and gets ready to shoot. The pig and the cart are not changed. The doubt is dropped, and the same shapes are a wedding party. The line does not say that the first sight was a sin or that the second is a reward. Seer and seen arise together. When \"alone\" loosens, the world that \"alone\" made loosens too.",
+    "inner": "Read inwardly, the top line shows how fear can change what a person sees. A mind that feels cut off sees filth and ghosts and gets ready to shoot. The traveler lowers the bow. Where there seemed to be raiders, a wedding party comes into view. The line starts with a person \"alone\". The figures on the road look different when that person no longer sees them from the position of someone \"alone\".",
     "relating": "When two people or two groups have grown apart, the hexagram advises against the two usual moves. Do not chase: the horse returns. Avoidance is the second: the line finds no fault in a meeting with a disliked person. Use side doors. A talk in a lane can do what a formal meeting cannot. Like can ally with like through trust that is given. And before the bow is loosed, look again. The other party may have come for a marriage. The Image keeps both words: at one, and different.",
-    "practice": "Think of one person you now see as a pig in the mud or a cart of ghosts. Today, do one small thing that is contact and not pursuit: a short message, a greeting in a corridor, a question with no demand in it. Do not try to settle the large matter. The judgment says small matters are in accord. Then watch if the picture of the person changes."
+    "practice": "Think of someone you have seen only from a distance lately. If you would welcome contact, try a small greeting or a question that leaves the other person free to answer. A greeting can be enough for today. The judgment says small matters are in accord. Afterward, think of one detail that confirmed your first impression or gave you a reason to look again."
   },
   "translators": [
     {
@@ -378,17 +378,17 @@
   "questions": [
     {
       "id": "difference-joins",
-      "claim": "Things can meet only because they differ; divergence is the ground of union.",
+      "claim": "Two people can find common ground in the very thing they see differently.",
       "prompts": [
         "Do you agree or disagree?",
         "Where does your view come from: a difference that enriched you, or one that broke something?",
-        "Hold the opposite view for a minute, the view of the Household: union needs shared roles and one way. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "The Household gives each person a place by the same hearth. What does the shared task make possible?",
+        "After meeting someone halfway, what difference would you want to keep?"
       ]
     },
     {
       "id": "ghosts-in-the-cart",
-      "claim": "When I feel cut off, I see enemies where there are none.",
+      "claim": "Seen from far off, a wedding party can look like raiders to a traveler who is alone.",
       "prompts": [
         "Do you agree or disagree?",
         "Recall a time when you drew the bow, in word or thought, and later saw a wedding party. What changed: the others, or the seeing?",
@@ -401,7 +401,7 @@
       "claim": "What has strayed returns more surely when it is not chased.",
       "prompts": [
         "Do you agree or disagree?",
-        "What do you chase now: a person, an approval, a lost position?",
+        "Can you remember something that found its way back once you gave it time?",
         "Hold the opposite view for a minute: what is not pursued is lost for good. What arises?"
       ]
     }

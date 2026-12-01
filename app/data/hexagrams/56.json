@@ -92,7 +92,7 @@
         "The young servant is lost.",
         "Holding steady: at the edge."
       ],
-      "comment": "The firm line at the top of the lower trigram, next to the fire above. All that the second line gained is undone: the roof, and the person. The Small Image gives a reason: the traveler has treated those below in the manner of a traveler, as people who are met in passing. A guest who is hard has no place to stand. The line ends with 貞厲 and gives no link: steadiness, at the edge."
+      "comment": "The firm line at the top of the lower trigram, next to the fire above. The traveler loses both the roof and the young servant gained in the second line. The Small Image gives a reason: the traveler has treated those below in the manner of a traveler, as people who are met in passing. In that reading, a guest who treats a servant as easily replaced can lose the very person they depend on. The line ends with 貞厲 and gives no link: steadiness, at the edge."
     },
     {
       "label": "九四",
@@ -136,7 +136,7 @@
         "[[one arrow, gone|one-arrow]].",
         "In the end: praise, and a charge."
       ],
-      "comment": "The open line in the center of the upper trigram, the trigram of fire and brightness, whose bird is the pheasant. This is the only line without the word \"traveler\". Something is spent, one arrow, and then come praise and a charge from above. The guest has found a way to be received. The Small Image says 上逮也: it reaches upward. The center, held with an open line, connects."
+      "comment": "The open line in the center of the upper trigram, the trigram of fire and brightness, whose bird is the pheasant. This is the only line without the word \"traveler\". Something is spent, one arrow, and then come praise and a charge from above. The Small Image says 上逮也, reaching upward. In this reading the traveler gains the notice of someone able to offer a post."
     },
     {
       "label": "上九",
@@ -226,7 +226,7 @@
     "lodging-burns": {
       "kind": "gap",
       "title": "Who Burns the Lodging?",
-      "body": "旅焚其次 is four words: traveler, burn, the, lodging. The verb 焚 has an object, the lodging. The open question is 旅: the traveler can be the one who sets the fire, or the one to whom the fire happens. Legge takes the first: \"the stranger, burning his lodging-house\". Wang Bi takes the second: the host suspects the guest, and the lodging is burned. The Small Image lays the loss on the traveler's own manner. We use a form that leaves the agent open. In the experience of a person on the road, the two are often not separate."
+      "body": "旅焚其次 is four words: traveler, burn, the, lodging. The verb 焚 has an object, the lodging. The open question is 旅: the traveler can be the one who sets the fire, or the one to whom the fire happens. Legge takes the first: \"the stranger, burning his lodging-house\". Wang Bi takes the second: the host suspects the guest, and the lodging is burned. The Small Image lays the loss on the traveler's own manner. We use a form that leaves the agent open. Either way, by nightfall the traveler has lost a place to sleep."
     },
     "stopping-place": {
       "kind": "gap",
@@ -281,7 +281,7 @@
     "ground": "A person on the road, in the Western Zhou: a merchant, an envoy, an exile, or a soldier far from the main force. The lines go through the facts of that life. There is a lodging for the night, money in the coat, a servant, a fire, an axe, a pheasant shot, a nest that burns, and cattle lost in a foreign place. See [[the troop under a banner|lv-name]] and [[the ox lost at Yi|ox-yi]].",
     "flow": "The moment comes out of Abundance. The great house was screened and silent, and now there is no house. The lines show the road as a set of stops: a good one, a burned one, an uneasy one. At the fifth line the traveler is received. At the top the traveler climbs too high and the nest burns. The 序卦 goes on: a traveler has nowhere to be taken in, and so comes 巽, the wind that enters by yielding. See [[the pair|pair-abundance]].",
     "inner": "Every person is a guest: in a body, in a house, in a span of years. Later Chinese poets used the word 旅 in this sense, and spoke of sky and earth as an inn. Read this way, the hexagram is not about a special misfortune. It describes how to hold things when nothing is one's own ground: with little, clearly, without pettiness, and without the laugh of the one who thinks the high nest is safe. The steadiness that the judgment names is carried inside. No place gives it. See [[fire on the mountain|fire-mountain]].",
-    "relating": "A guest lives by the goodwill of hosts. The third line and the top line both lose what they had. The Small Image gives each a cause: the third treats those below in the manner of a traveler, and the top stands above the people of the place. The second and fifth lines are open lines at the centers, and both are received. This holds for a new employee, a person who marries into a family, and a migrant. It also holds for the hosts. The [[Great Image|no-linger]] tells those who have power over a stranger to be clear and careful, and not to keep the stranger waiting.",
+    "relating": "A guest lives by the goodwill of hosts. The third line and the top line both lose what they had. The Small Image gives each a cause: the third treats those below in the manner of a traveler, and the top stands above the people of the place. The second and fifth lines are open lines at the centers, and both are received. Starting a job, marrying into a family, or moving to a new country can leave a great deal in the hands of the people who are already there. The [[Great Image|no-linger]] gives those who judge a case a duty of their own. They must weigh a penalty carefully and bring the waiting to an end.",
     "practice": "Today, be a guest in one place where you usually act as the owner: your kitchen, your desk, your street. Notice what you would carry if you had to leave within the hour. Notice one petty count that you keep, and drop it for the day. If you meet somebody who is far from home, shorten that person's wait by one step."
   },
   "translators": [
@@ -307,19 +307,19 @@
       "claim": "A person who holds little and expects to move on sees more clearly than one who is settled.",
       "prompts": [
         "Agree or disagree?",
-        "Where does this view come from: a real freedom, or a fear to stay?",
-        "Hold the view of Abundance for a minute: only a full house can feed others and keep a rite. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "What did you notice on entering a place as a guest that you might have missed after years there?",
+        "Abundance gives us the other view, from inside the house. What can a host offer or notice that a passing guest cannot?",
+        "If you knew you had only one night at this lodging, what would you pay attention to?"
       ]
     },
     {
       "id": "guest-above",
-      "claim": "A guest who takes the high place loses the nest; the road is safe only for those who stay low.",
+      "claim": "The Small Image hears a warning in the burning nest for a guest who takes a place above the hosts.",
       "prompts": [
         "Agree or disagree?",
-        "Where are you a guest who acts as the owner?",
-        "Hold the opposite view: a stranger must stand tall or be used. When did that prove true?",
-        "Whom do you keep waiting, as a host?"
+        "When you have been the guest, how did you learn which decisions were yours to make?",
+        "When might a guest need to speak first or ask the host to change something?",
+        "As a host, what could you do to shorten a guest's wait?"
       ]
     }
   ],

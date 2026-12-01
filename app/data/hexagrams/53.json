@@ -104,7 +104,7 @@
         "Out of accord.",
         "Fitting to [[hold off raiders|raiders]]."
       ],
-      "comment": "The firm line at the top of the lower trigram, the top of the mountain. Dry upland is no place for a water bird. The advance has gone one stage too far, too quickly, and the pair is broken: one goes and does not come back, and one cannot bring up what was begun. The last phrase turns the same force to its use. It is fitting for defense, not for a march."
+      "comment": "The firm line at the top of the lower trigram, the top of the mountain. Dry upland is no place for a water bird. Beside the exposed bird the verse sets a husband who marches away and never returns, and a wife who cannot rear her child. The last phrase turns the same force to its use. It is fitting for defense, not for a march."
     },
     {
       "label": "六四",
@@ -153,7 +153,7 @@
         "In the end, nothing prevails over this.",
         "In accord."
       ],
-      "comment": "The firm line in the center of the upper trigram, in its correct place. The goose is high now, and the height brings a long wait. Three years is a long time in a marriage that is expected to give a child. The line does not blame the wife. It says that the bond outlasts the thing that stands against it. The slow way is not beaten here."
+      "comment": "The firm line in the center of the upper trigram, in its correct place. The goose has reached the hill. Beside it stands a wife who has waited three years in a household that expects a child. The line does not blame the wife. What finally outlasts the obstacle could be the wife, the marriage, or the hope of a child. The line leaves that open."
     },
     {
       "label": "上九",
@@ -204,7 +204,7 @@
     "six-places": {
       "kind": "image",
       "title": "Six Resting Places",
-      "body": "The goose comes to six places: the bank (干), the flat rock (磐), the high dry land (陸), the trees (木), the hill (陵), and the high dry land again (陸). The order goes up and away from the water. The first two places are close to the home of the bird and are easy. The third is too dry. The fourth needs luck. The fifth is high and slow. The six lines of the figure are six stages of one flight, and each stage has its own verdict."
+      "body": "The goose comes to six places: the bank (干), the flat rock (磐), the high dry land (陸), the trees (木), the hill (陵), and the high dry land again (陸). The order goes up and away from the water. The bank and the rock are both close to water, but on the bank the young one is in danger. The rock offers a place to eat. Farther up, dry ground leaves the bird exposed, and among the trees it has to find a branch it can stand on. The six lines of the figure are six stages of one flight, and each stage has its own verdict."
     },
     "song-form": {
       "kind": "wordplay",
@@ -291,7 +291,7 @@
     "ground": "Six short verses about a wild goose. It comes to the bank, the rock, the dry upland, the trees, the hill, and the high dry land again. Each verse then names a human matter: a young one who is talked about, a meal, a husband lost in war, a wife and a child, feathers for a rite. The judgment speaks of a woman who goes to the house of her husband. See [[a song in six stanzas|song-form]] and [[the goose|goose]].",
     "flow": "The moment follows Stilling. The 序卦 says that things cannot stop for ever, so advance comes, but it comes slowly, with the mountain still under it. The order of the lines is the order of [[six resting places|six-places]]. The danger is in the middle, at line three, where the advance leaves its own nature behind. After the top line, the book turns the figure over into [[Marrying the Maiden|pair-maiden]], where movement is quick and led by feeling.",
     "inner": "No line of this hexagram names a last place. The goose only comes to the next place. A contemplative reading takes this as a relief: there is no final state to reach, and each resting place is complete while it lasts. Slowness here is not patience as an effort, in which one part of a person holds another part back. It is the pace of a thing that grows, as a tree on a mountain grows. The grower and the growing are not two.",
-    "relating": "The judgment uses marriage, the slowest bond that its age knew: a matter of go-betweens, gifts, and seasons. In any bond, trust seeps in. It cannot be poured. Line three shows the cost of a jump: one partner goes far ahead, and the shared work is not brought up. Line five shows a long time with no result, and a bond that still holds. See [[what the Great Image says about influence|dwell-worth]].",
+    "relating": "In the judgment a bride leaves for her new home. A Zhou marriage took time, with go-betweens to consult, gifts to send, and a day to choose. The third line shows how war can cut across the plans of a household. The husband fails to return and the wife cannot rear her child. In line five the wife has waited three years for a child. On one reading the marriage holds through that wait. See [[what the Great Image says about influence|dwell-worth]].",
     "practice": "Choose one thing that you want to move forward. Today, find only its next resting place: the flat rock, not the hill. Do that one stage, and then stop and eat. Tell nobody about the heights. Tomorrow, ask again where the next rock is. At the end of the week, look back at the places, and see if the slow way was slow."
   },
   "translators": [
@@ -314,12 +314,12 @@
   "questions": [
     {
       "id": "slow-is-true",
-      "claim": "What is built by small stages holds; what is taken at one leap does not.",
+      "claim": "The goose can rest and feed on its way. Taking a journey in stages can make it possible to go farther.",
       "prompts": [
         "Agree or disagree?",
-        "Where does this view come from: your patience, or your fear of a leap?",
-        "Hold the view of Marrying the Maiden for a minute: feeling moves first, and form follows later or never. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Think of something you approached in stages. What did the pauses make possible?",
+        "In Marrying the Maiden, feeling sets things in motion. When has taking a chance opened a way you could scarcely have planned?",
+        "If you were choosing your next resting place, what would you need to find there?"
       ]
     },
     {
@@ -327,8 +327,8 @@
       "claim": "No place is right in itself; the same high ground is safety for one creature and exposure for another.",
       "prompts": [
         "Agree or disagree?",
-        "Where are you now a goose on dry land?",
-        "Hold the opposite view: a strong person does well in any place. What does it protect you from?",
+        "When has a change of surroundings left you exposed or given you shelter?",
+        "The goose may find a flat branch even in a tree. What has helped you make use of an unlikely place?",
         "Which of the six places is yours this year?"
       ]
     }

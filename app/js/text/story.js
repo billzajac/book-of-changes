@@ -6,7 +6,7 @@ export const NAMES = [
   { label: 'I Ching', text: '易經 in Wade–Giles, the spelling of the 1800s. Most English readers know the book by this name.' },
   { label: 'Yijing', text: '易經 in pinyin, the spelling that China has used since the 1950s. Scholars use it now. It is the same book.' },
   { label: 'Zhouyi', zh: '周易', text: '“The Changes of Zhou”: the old core text alone. The names, the judgments, and the line statements, without the Ten Wings.' },
-  { label: 'Book of Changes', text: 'The English title. 易 means change. 經 means a classic: a book that the tradition holds as a standard.' },
+  { label: 'Book of Changes', text: '易 means change. 經 means a classic, a book that generations of readers have taken as a standard.' },
   { label: 'Yi', zh: '易', text: 'Plain “the Changes”, as old texts often say. The Rites of Zhou names three books of changes. Only the Zhouyi came down to us whole.' },
 ];
 
@@ -20,14 +20,14 @@ export const YI_STEPS = [
 /** When people open the book. */
 export const WHEN = [
   { zh: '轉', text: 'At a turning point: a move, a marriage, new work, a loss.' },
-  { zh: '疑', text: 'When two choices pull and neither wins.' },
+  { zh: '疑', text: 'When we can see a reason to take either of two paths.' },
   { zh: '靜', text: 'On an ordinary morning, as a pause before the day.' },
   { zh: '觀', text: 'To see a question whole, from one step back.' },
 ];
 
 /** The book's story beside the rest of the world. year: for order only (BCE negative). photo: shown when the row opens; source: its page on Wikimedia Commons. */
 export const TIMELINE = [
-  { year: -1250, when: 'c. 1250 BCE', book: 'Shang kings put questions to cracks in bone and shell', world: 'Ramesses II rules Egypt',
+  { year: -1250, when: 'c. 1250 BCE', book: 'Shang diviners read cracks in bone and shell for their kings', world: 'Ramesses II rules Egypt',
     more: 'A diviner heated a bone or a turtle shell until it cracked, read the crack as the answer, and carved the question on the bone. These are the oldest Chinese writings we have.',
     photo: { src: 'art/lazy/oracle-bone.jpg', source: 'https://commons.wikimedia.org/wiki/File:Shang_Inscribed_Ox_Scapula_(for_divination).jpg', w: 860, h: 900, alt: 'An ox shoulder blade carved with columns of characters', caption: 'An inscribed ox shoulder blade, c. 1200 BCE. National Museum of China.' } },
   { year: -1046, when: '1046 BCE', book: 'The Zhou conquer the Shang', world: 'Israel’s first kings, by tradition',
@@ -50,7 +50,7 @@ export const TIMELINE = [
   { year: 640, when: '7th c.', book: 'Kong Yingda’s commentary becomes the standard', world: 'The rise of Islam',
     more: 'His subcommentary on Wang Bi, the 周易正義, was the text for the imperial examinations.' },
   { year: 1060, when: '11th c.', book: 'Shao Yong draws the sixty-four as a circle', world: 'The Norman conquest of England, 1066',
-    more: 'A circle of waxing and waning. You can see it on the Browse page.' },
+    more: 'Follow the circle on the Browse page and watch the pattern of firm and open lines change.' },
   { year: 1180, when: '12th c.', book: 'Zhu Xi: a book of divination first', world: 'The Third Crusade, 1189',
     more: 'He read it as a book for casting before a book of philosophy, and wrote down how to cast with yarrow.' },
   { year: 1701, when: '1701', book: 'Bouvet sends Leibniz a diagram of the hexagrams', world: 'Peter the Great founds St Petersburg, 1703',
@@ -61,7 +61,7 @@ export const TIMELINE = [
   { year: 1924, when: '1924', book: 'Richard Wilhelm’s German translation', world: 'The first Winter Olympic Games',
     more: 'Wilhelm made it in Qingdao with the scholar Lao Naixuan.' },
   { year: 1950, when: '1950', book: 'The Wilhelm–Baynes English, with a foreword by Jung', world: 'The Korean War begins. South Korea’s flag carries four trigrams.',
-    more: 'It made the book a guide for the inner life in the West. John Cage composed Music of Changes (1951) by casting it.' },
+    more: 'Jung’s foreword invited readers to bring questions about their inner lives to the book. John Cage used it to choose notes for Music of Changes (1951).' },
   { year: 1962, when: '1962', book: 'Philip K. Dick plots a novel with it', world: 'The Cuban Missile Crisis',
     more: 'In The Man in the High Castle, the characters cast the book too.' },
 ];
@@ -71,14 +71,14 @@ export const TIMELINE = [
 export const PEOPLE = [
   { id: 'fuxi', zh: '伏', name: 'Fu Xi', dates: 'legend', story: 'A culture hero of the first age. He looked up at the sky and down at the land, and drew the eight trigrams. The painting on the Cast page shows him.', face: 'art/lazy/fuxi-face.jpg',
     photo: { src: 'art/fuxi-guo-xu.jpg', source: 'https://commons.wikimedia.org/wiki/File:Guo_Xu_album_dated_1503_(1).jpg', w: 960, h: 578, alt: 'Fu Xi crouching with a brush beside a sheet with a trigram', caption: 'Fuxi, the maker of men, by Guo Xu, 1503. Shanghai Museum.' } },
-  { id: 'kingwen', zh: '文', name: 'King Wen', dates: 'c. 1100–1050 BCE', story: 'Held prisoner by the last Shang king, tradition says, he doubled the trigrams into the sixty-four.', face: 'art/lazy/king-wen-face.jpg',
+  { id: 'kingwen', zh: '文', name: 'King Wen', dates: 'c. 1100–1050 BCE', story: 'Tradition says the last Shang king held King Wen prisoner. During that time, the story goes, King Wen paired the eight trigrams to form the sixty-four hexagrams.', face: 'art/lazy/king-wen-face.jpg',
     photo: { src: 'art/lazy/king-wen.jpg', source: 'https://commons.wikimedia.org/wiki/File:Portraits_of_Famous_Men_-_King_Wen_of_Zhou.jpg', w: 429, h: 640, alt: 'Painted portrait of King Wen in a tall ornate hat', caption: 'An imagined portrait, 19th century. Philadelphia Museum of Art.' } },
   { id: 'confucius', zh: '孔', name: 'Confucius', dates: '551–479 BCE', story: 'A story says that he read his bamboo copy so often that the leather cords holding it together broke three times. Tradition gives him the Ten Wings; modern scholars do not.', face: 'art/lazy/confucius-face.jpg',
     photo: { src: 'art/lazy/confucius.jpg', source: 'https://commons.wikimedia.org/wiki/File:至聖先賢半身像_冊-001-孔子.jpg', w: 455, h: 640, alt: 'Painted portrait of Confucius in a grey cap and white robe', caption: 'From an album of sages’ portraits. National Palace Museum, Taipei.' } },
   { id: 'wangbi', zh: '弼', name: 'Wang Bi', dates: '226–249', story: 'He set aside the number codes and read each hexagram as a situation. He died at 23, and his commentary was read for centuries.' },
-  { id: 'shaoyong', zh: '邵', name: 'Shao Yong', dates: '1011–1077', story: 'He drew the sixty-four as a circle and a square of waxing and waning. His diagram reached Leibniz six centuries later.', face: 'art/lazy/shao-yong-face.jpg',
+  { id: 'shaoyong', zh: '邵', name: 'Shao Yong', dates: '1011–1077', story: 'He arranged the sixty-four hexagrams in a circle and a square. Follow the lines around the circle to see where firm lines give way to open ones. His diagram reached Leibniz six centuries later.', face: 'art/lazy/shao-yong-face.jpg',
     photo: { src: 'art/lazy/shao-yong.jpg', source: 'https://commons.wikimedia.org/wiki/File:至聖先賢半身像_冊-114-邵雍.jpg', w: 455, h: 640, alt: 'Painted portrait of Shao Yong in a tall black hat', caption: 'From the same album. National Palace Museum, Taipei.' } },
-  { id: 'zhuxi', zh: '熹', name: 'Zhu Xi', dates: '1130–1200', story: 'The great Neo-Confucian. He said it was a book of divination first, and wrote down how to cast with yarrow.', face: 'art/lazy/zhu-xi-face.jpg',
+  { id: 'zhuxi', zh: '熹', name: 'Zhu Xi', dates: '1130–1200', story: 'This Neo-Confucian scholar wrote down how to cast with yarrow stalks. He saw divination as the starting point for reading the Changes.', face: 'art/lazy/zhu-xi-face.jpg',
     photo: { src: 'art/lazy/zhu-xi.jpg', source: 'https://commons.wikimedia.org/wiki/File:至聖先賢半身像_冊-117-朱熹.jpg', w: 455, h: 640, alt: 'Painted portrait of Zhu Xi in a black cap', caption: 'From the same album. National Palace Museum, Taipei.' } },
   { id: 'leibniz', zh: '萊', name: 'Leibniz', dates: '1646–1716', story: 'A German polymath: philosopher, logician, and diplomat, best known as a mathematician and, with Isaac Newton, a co-inventor of calculus. He saw his binary numbers in Shao Yong’s diagram: firm = 1, open = 0.', face: 'art/lazy/leibniz-face.jpg',
     photo: { src: 'art/lazy/leibniz.jpg', source: 'https://commons.wikimedia.org/wiki/File:Christoph_Bernhard_Francke_-_Bildnis_des_Philosophen_Leibniz_(ca._1695).jpg', w: 518, h: 640, alt: 'Oil portrait of Leibniz in a long dark wig', caption: 'By Christoph Bernhard Francke, c. 1695. Herzog Anton Ulrich Museum.' } },

@@ -7,7 +7,7 @@
     "literal": "to add to, to make more; overflowing"
   },
   "title": "Wind and Thunder Feed Each Other",
-  "moment": "The time when what is above gives itself downward, growth spreads from the root, and large works and crossings become possible.",
+  "moment": "When those above share their resources with those below, a community can build, move a settlement, or set out across a great river.",
   "judgment": {
     "zh": "利有攸往。利涉大川。",
     "gloss": {
@@ -287,7 +287,7 @@
     "pair-sun-yi": {
       "kind": "pair",
       "title": "益 and 損: Increase and Decrease",
-      "body": "Turn this hexagram upside down and it is 損 (41), Decrease. The 彖 here says 損上益下, 'lessen above, add below'. The 彖 there says the reverse. So the two figures show transfers in opposite directions. Kong Yingda notes that the two names are given from the side of those below: to take from below is Decrease, and to give to below is Increase. The 雜卦 calls the pair 盛衰之始, 'the beginnings of fullness and of decline'. Increase is not the better of the two. Its top line is among the harshest in the pair, and the top line of Decrease is among the kindest.",
+      "body": "Turn this hexagram upside down and it is 損 (41), Decrease. The 彖 here says 損上益下, 'lessen above, add below'. The 彖 there says the reverse. So the two figures show transfers in opposite directions. Kong Yingda explains the names from the point of view of those below. When others take from them, they experience Decrease. When others give to them, they experience Increase. The 雜卦 calls the pair 盛衰之始, 'the beginnings of fullness and of decline'. Increase is not the better of the two. Its top line is among the harshest in the pair, and the top line of Decrease is among the kindest.",
       "src": [
         "Kong Yingda, 周易正義"
       ]
@@ -310,7 +310,7 @@
     "try-pass": {
       "kind": "practice",
       "title": "Pass It Down",
-      "body": "Find one thing that has come to you from above: knowledge, a contact, money, time given by someone older or better placed. Today, pass some of it to someone who has less of it. Do not announce it. Then watch the fifth line happen. See whether the giving returns as a change in your own standing, with no account kept. If the thought 'what do I get?' comes up, that is the top line. Note it and continue."
+      "body": "Find one thing that has come to you from above: knowledge, a contact, money, time given by someone older or better placed. Today, pass some of it to someone who has less of it. Do not announce it. The fifth line puts giving and receiving side by side. What, if anything, did giving change for you? If the thought 'what do I get?' comes up, that is the top line. Note it and continue."
     },
     "yuanji": {
       "kind": "gap",
@@ -354,8 +354,8 @@
     "ground": "The judgment has only two sentences, and both say that large action fits: a journey and a river crossing. The lines name public works. There are [[great works|da-zuo]] at the base, a king's offering, relief in a disaster, a formal report to a duke with [[the jade tablet|gui]], and the moving of a settlement. This is the language of a Zhou court in a season of plenty. Wealth moves down from the center, and the base builds with it. [[Legge|legge-yi]] reads the same scene as a portrait of a kind ruler.",
     "flow": "Increase comes out of Decrease: the 序卦 says decrease that does not stop must turn to increase. The figure itself is 損 turned over. Inside the hexagram the flow runs from line five down to line one, and from the base it rises again as works and offerings. At the top it stops; in Wang Bi's reading the top line only seeks more. Then comes [[the breach|flow-turn]]. In this reading Increase is a current that is passed on.",
     "inner": "The fifth line gives the inner reading in a few words. A generous heart needs no oracle. The verdict stands before any result is named. The line then says the kindness reaches [[my inner power|de]]. A contemplative reading takes the two as one movement; the line does not state their timing. The Great Image adds a second movement: [[move toward what is good|qian-gai]] as fast as wind follows thunder, and treat an error as something that can be put down.",
-    "relating": "Every group has a top and a base, even a family or two friends with unequal means. The hexagram says the group grows when the better-placed side gives downward, and it shows the forms that make this work: trust, [[the middle road|zhong-xing]], an open report. It also shows the failure. At the top line no one adds, someone strikes, and the heart is not constant. The commentaries connect this with one who seeks more and does not give.",
-    "practice": "Try [[Pass It Down|try-pass]] once today. Then use line three for one hard thing in the week: a loss, an illness, a failure at work. Ask what increase could come by way of it, for someone, and what open request would bring that about. Make the request plainly, to the right person, with the facts in hand. Do not march out alone."
+    "relating": "Even between two friends, one may have resources the other needs. The hexagram says the group grows when the better-placed side gives downward, and it shows the forms that make this work: trust, [[the middle road|zhong-xing]], an open report. It also shows the failure. At the top line no one adds, someone strikes, and the heart is not constant. The commentaries connect this with one who seeks more and does not give.",
+    "practice": "Try [[Pass It Down|try-pass]] once today. Then think of the third line, where someone brings a jade tablet to the duke and reports a hardship. If you wanted help with a difficulty this week, who would you approach? What would they need to know? Try putting the request into a sentence that tells them what happened and what they could do."
   },
   "translators": [
     {
@@ -377,22 +377,22 @@
   "questions": [
     {
       "id": "gain-needs-passing",
-      "claim": "Increase is a gift that moves downward; one who only seeks more finds no one to add to it.",
+      "claim": "Increase reaches the people below. Wang Bi sees the top line asking for more until no one gives.",
       "prompts": [
         "Agree or disagree?",
-        "Where does your view come from: a time you were given to, or a time you held on?",
-        "Hold the view of Decrease for a minute: having less is the fuller state. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "What have you been able to do because someone shared their time or resources?",
+        "In Decrease, the offering can be as small as two bowls. When would passing on a little be enough?",
+        "Who else could use what has come your way?"
       ]
     },
     {
       "id": "hardship-as-increase",
-      "claim": "Help that comes by way of a grievous event carries no fault, for the giver or the receiver.",
+      "claim": "A bad harvest can bring an offer of relief. The line finds no fault in help that comes this way.",
       "prompts": [
-        "Do you agree, or does accepting help in a bad time feel like a debt?",
-        "Whose voice is in that feeling?",
+        "What would you want to know about the offer before deciding whether it helps?",
+        "What might make it easier for someone to accept help after a bad harvest?",
         "Hold the opposite for a minute: gain from another's hardship is always suspect. What arises?",
-        "What open request have you avoided making?"
+        "What would you want the person reporting the hardship to tell the duke?"
       ]
     }
   ],

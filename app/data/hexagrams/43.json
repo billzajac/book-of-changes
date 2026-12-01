@@ -7,7 +7,7 @@
     "literal": "to breach, to part, to decide; water breaking a bank"
   },
   "title": "The Lake Risen to the Sky",
-  "moment": "The time when five firm lines have risen under one open line, the pressure is at its height, and the matter is opened without force of arms.",
+  "moment": "As five firm lines press up beneath one open line, a call goes out at court and the judgment counsels against taking up arms.",
   "judgment": {
     "zh": "揚于王庭，孚號，有厲，告自邑，不利即戎，利有攸往。",
     "gloss": {
@@ -122,7 +122,7 @@
         "Soaked through, it seems; there is resentment.",
         "[[No fault|wu-jiu]]."
       ],
-      "comment": "A firm line in a firm place, at the top of the lower trigram. It is the only firm line with a partner: it answers the open line at the top. So it stands in two camps. Wang Bi reads a choice. To help the open line is out of accord. The cultivated one cuts with no doubt. One who walks alone to the partner is soaked, and has no one else to blame. Later readers take the walk and the rain as the meeting itself, with no fault."
+      "comment": "A firm line in a firm place, at the top of the lower trigram. It is the only firm line with a partner: it answers the open line at the top. So it stands in two camps. For Wang Bi, helping the open line is out of accord. He reads the cultivated one as decisive. In his account, whoever walks alone to meet the partner bears responsibility for getting soaked. Later readers take the walk and the rain as the meeting itself, with no fault."
     },
     {
       "label": "九四",
@@ -205,7 +205,7 @@
     "fu-hao": {
       "kind": "gap",
       "title": "孚號: a call in trust",
-      "body": "孚 is trust, or in Bronze Age readings captives. 號 is to call out loud. The Shuowen (号部) gives 號 as 呼, a shout. Kong Yingda takes it here as 號令, an order that is given out. The pair can mean 'call out sincerely', 'a trusted proclamation', or 'the captives cry out'. We write 'a call in trust'. The word 號 marks the hexagram. It stands in the judgment, as a cry of alarm in line two, and as silence at the top. The whole process is carried by the voice, and the judgment rules out the weapon.",
+      "body": "孚 is trust, or in Bronze Age readings captives. 號 is to call out loud. The Shuowen (号部) gives 號 as 呼, a shout. Kong Yingda takes it here as 號令, an order that is given out. The pair can mean 'call out sincerely', 'a trusted proclamation', or 'the captives cry out'. We write 'a call in trust'. The word 號 marks the hexagram. It stands in the judgment, as a cry of alarm in line two, and as silence at the top. From the call at court to the silence at the top, listen for who can still speak. The judgment counsels against taking up arms.",
       "src": [
         "Shuowen, 号部",
         "Kong Yingda, 周易正義"
@@ -373,7 +373,7 @@
     "inner": "The pressure in this hexagram is the pressure of being nearly sure. Five parts of the mind agree and one does not. The easy move is to crush the one. The judgment refuses that. It asks for the matter to be said aloud, in trust, with its danger felt. In one reading, line three goes further and walks out [[to meet the rain|rain]]. The last open place in a firm mind is where weather still gets in. The [[complement, 剝|pair-bo]], shows the same scene with the roles changed.",
     "relating": "A group that is almost of one mind is hard on its last dissenter, and hard on any member who still talks to that person. In one reading, line three is that member, soaked and resented, and without fault. The judgment gives the group a procedure: bring it to the open court, [[call in trust|fu-hao]], start in the home city, and use no force. The 彖 names the tone: [[cutting, and in harmony|tuan-he]]. A decision is reached. A person is not destroyed.",
     "body": "The body images do not rise in order: toes, then cheekbones, then raw buttocks and a halting walk. Force that sits in the toes leaves too early. Force that sits in the face is a clenched jaw. Notice where resolve is held today. Then try the fourth line's remedy and take the pace of [[a led sheep|qian-yang]]: slower than the will wants, steady, with a loose rope.",
-    "practice": "Do [[Say It in the Open|try-say]] once. Before speaking, check the first line: is the strength equal to the going, or are only the toes ready? After speaking, check the top line: did anyone lose their voice? The ancient readers linked this hexagram with [[the cut tally|shu-qi]], so write the decision down where both sides can see it. Then let the matter rest."
+    "practice": "Do [[Say It in the Open|try-say]] once. Before speaking, recall the toes in the first line. Are you ready to carry through what you are about to say? After speaking, check the top line: did anyone lose their voice? The ancient readers linked this hexagram with [[the cut tally|shu-qi]], so write the decision down where both sides can see it. Then let the matter rest."
   },
   "translators": [
     {
@@ -395,20 +395,20 @@
   "questions": [
     {
       "id": "open-not-armed",
-      "claim": "A matter under great pressure is best opened in public and in trust, and force does not fit even when force would win.",
+      "claim": "Even with five firm lines facing one open line, the judgment favors a public call in trust and counsels against taking up arms.",
       "prompts": [
         "Agree or disagree?",
-        "Where does your view come from: a time you were overruled, or a time you overruled someone?",
-        "Hold the view of Meeting for a minute: let the thing come in quietly and deal with it one to one. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Can you recall a decision being made public while people still disagreed?",
+        "The next hexagram is Meeting. What difference might it make to meet the person privately first?",
+        "What would the people outside the court need to hear?"
       ]
     },
     {
       "id": "last-doubt",
-      "claim": "The last open place in a settled mind is worth walking out to meet, and it is no enemy.",
+      "claim": "Even after a group has made up its mind, someone may still have a doubt worth hearing.",
       "prompts": [
         "Do you agree?",
-        "What is the one doubt, or the one person, that your certainty leaves out?",
+        "Have you ever heard a different view after you thought a matter was settled?",
         "Hold the opposite: some things must simply be ended. What arises in the body?",
         "What would the rain in line three be, in your case?"
       ]

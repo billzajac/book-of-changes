@@ -7,7 +7,7 @@
     "literal": "a pit, a sunken place; the trigram of water in a gorge; doubled, \"pit upon pit\""
   },
   "title": "Water Comes, and Comes Again",
-  "moment": "Water runs into one sunken place and then another; it fills each only as far as needed and moves on, keeping its nature through the whole descent.",
+  "moment": "Water spills from one hollow into the next, filling each just high enough to flow on down the slope.",
   "judgment": {
     "zh": "習坎，有孚，維心亨。行有尚。",
     "gloss": {
@@ -212,12 +212,12 @@
     "image-water": {
       "kind": "image",
       "title": "Water Arriving Twice",
-      "body": "The Great Image belongs to the Ten Wings. Both trigrams are 坎, water. 洊 is \"again, one after another\": the stream arrives, and arrives again. The wing does not see danger here. It sees repetition. Water takes the shape of each place and goes on to the next, and so it never stops being water. The image treats the doubled pit as the model of something learned by repeating. Compare [[the name|xi-kan]], where 習 means both \"again\" and \"practice\"."
+      "body": "The Great Image belongs to the Ten Wings. Both trigrams are 坎, water. 洊 is \"again, one after another\": the stream arrives, and arrives again. Water takes the shape of each hollow and flows on to the next. The wing sees in that recurring movement a picture of learning by practice. Compare [[the name|xi-kan]], where 習 means both \"again\" and \"practice\"."
     },
     "teaching": {
       "kind": "wings",
       "title": "常德行，習教事",
-      "body": "The Great Image draws two things from flowing water. 常德行: to make inner power constant, and the conduct that comes from it. 習教事: to practice the work of teaching. 習 is the word from the hexagram's own name. Teaching, on this reading, is like the stream: it arrives again and again, and the repeating is the method. This is Ten Wings ethics, a Warring States or Han reading. The Zhouyi lines have no teacher in them. They have a pit, a little wine, and a thorn hedge."
+      "body": "The Great Image draws two things from flowing water. 常德行 means keeping inner power steady in what one does. 習教事 means practicing the work of teaching. 習 is the word from the hexagram's own name. On this reading, a teacher returns to the lesson as often as the stream returns to its course. That repetition is how the lesson takes hold. This is Ten Wings ethics, a Warring States or Han reading. The Zhouyi lines have no teacher in them. They have a pit, a little wine, and a thorn hedge."
     },
     "dan": {
       "kind": "etymology",
@@ -327,9 +327,9 @@
   "lenses": {
     "ground": "[[坎|kan-name]] is a hole in the ground. The Zhou dug pits to trap game, to hold prisoners, and to bury offerings, and the loess country of the north is cut by deep gullies that flood. The lines stay in that world: a hole within a hole, a sheer bank, a meal of wine and grain in clay passed [[through a window|window]], a captive tied and set among [[thorns|bound]]. The judgment opens with 孚, which early readers may have heard as \"captives\". Read that way, the hexagram is about people in pits.",
     "flow": "The Xugua wing says 物不可以終過，故受之以坎: things cannot exceed to the end. After the overload of 28, where water closed over a head, comes the fall. Inside the figure the water moves down and through. Line 1 is the bottom. Line 2 gains a little. Line 3 has a pit on each side. Line 4 finds the window. Line 5 comes level. Line 6 is the place where movement stops. Then the figure turns inside out and becomes [[fire|pair-li]], which rises. Falling completely is how the rising starts.",
-    "inner": "In fear, the mind looks for the way out. The hexagram points to something else: what is still flowing. The body may be stuck, and the facts may be steep. 維心亨: [[it is the heart that flows through|wei-xin]]. This is not a brave thought laid over the fear. It is the plain observation that awareness is not itself in the pit. Water takes the shape of the hole and is not damaged by it. The firm line in the middle of each trigram is drawn exactly so, between two open lines.",
+    "inner": "In fear, the mind looks for the way out. The hexagram points to something else: what is still flowing. Someone caught in a pit may still hear water moving beyond the place where they fell. 維心亨: [[it is the heart that flows through|wei-xin]]. On this reading, someone who is afraid can still notice the fear and the sound of the stream. Water takes the shape of each hollow and keeps flowing. The firm line in the middle of each trigram is drawn exactly so, between two open lines.",
     "relating": "Line 4 is the guide for helping someone in a bad place. Bring little. Bring it [[in plain vessels|vessels]]. Do not insist on the front door. Use the window that is open: a short message, a meal left on the step, ten minutes. The line says \"in the end, no fault\", not \"at once, relief\". And lines 2 and 5 show the other side. Each firm line works [[inside its own pit|small-gain]]. Two people in trouble at the same time may not be able to reach each other, and each can still come level.",
-    "body": "Breathe out fully and wait at the bottom of the breath. There is a small drop there, and often a small fear. That is the pit. Do not pull the next breath in. Let it arrive the way water arrives, filling from below to level, and no higher. Repeat. This is [[習|xi-kan]], practice by repetition. After some rounds the bottom of the breath stops feeling like a fall. For a trial in the day's work, see [[fill to level|practice-level]]."
+    "body": "Breathe out fully and wait at the bottom of the breath. Notice how that pause feels. Think of the hollow in a streambed just before the next water reaches it. Do not pull the next breath in. Let it arrive the way water arrives, filling from below to level, and no higher. Repeat. This is [[習|xi-kan]], practice by repetition. After a few rounds, does the pause feel any different? For a trial in the day's work, see [[fill to level|practice-level]]."
   },
   "translators": [
     {
@@ -360,8 +360,8 @@
       "prompts": [
         "Do you agree or disagree?",
         "Think of a hard stretch you came through. What kept flowing while the rest was stuck?",
-        "Hold the view of 離 for a minute: rise, fasten on something bright, be seen. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "In hexagram 30 (Light That Holds, 離), a flame rises while its fuel holds it in place. What might you hold on to when it is hard to see a way through?",
+        "What would count as a next step in the middle of that stretch?"
       ]
     },
     {
@@ -369,7 +369,7 @@
       "claim": "In real difficulty the right aim is small: one thing that can be had now.",
       "prompts": [
         "Do you agree, or does a hard time call for a large aim?",
-        "Where does your view come from: a parent, an illness, a rescue that worked or failed?",
+        "What has made a small gain worth pursuing in a difficult time?",
         "Hold the opposite for a minute: only a great hope carries a person out. What arises?"
       ]
     },
@@ -380,7 +380,7 @@
         "Do you agree or disagree?",
         "What have you learned only by going through it twice?",
         "Hold the opposite: repeated falls wear a person down and teach nothing. What arises?",
-        "Which pit are you in for the second time now?"
+        "If you found yourself on that ground again, what would you recognize?"
       ]
     }
   ],

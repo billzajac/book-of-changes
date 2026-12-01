@@ -79,7 +79,7 @@
         "[[Stripping it.|strip-it]]",
         "No fault."
       ],
-      "comment": "The shortest line of the hexagram, and the only lower line without 'out of accord'. This open line is the one that answers the firm line at the top. It is in the middle of the stripping, and it is tied to the thing that is not stripped. The 小象 says that it parts from the lines above and below it. The same act, done from this place, carries no fault."
+      "comment": "The shortest line of the hexagram, and the only lower line without 'out of accord'. This open line is the one that answers the firm line at the top. The layers below are still falling away, but the third line has a tie to the one firm line that remains. The 小象 says that it parts from the lines above and below it. The same act, done from this place, carries no fault."
     },
     {
       "label": "六四",
@@ -189,7 +189,7 @@
     "strip-it": {
       "kind": "position",
       "title": "Line three: the same act, no fault",
-      "body": "剝之，无咎: 'stripping it; no fault'. Some old texts are reported to lack 之. Line three is an open line among open lines, so it takes part in the stripping. But the third place answers the sixth, and the sixth is the one firm line. The 小象 says 失上下也: it 'loses', or leaves, the open lines above and below it. So the commentary tradition reads this as one who is inside the stripping and loyal to what remains. Read as a moment: in any falling away there is a point that is in touch with what does not fall. From there the falling is only falling."
+      "body": "剝之，无咎: 'stripping it; no fault'. Some old texts are reported to lack 之. Line three is an open line among open lines, so it takes part in the stripping. But the third place answers the sixth, and the sixth is the one firm line. The 小象 says 失上下也: it 'loses', or leaves, the open lines above and below it. So the commentary tradition reads this as one who is inside the stripping and loyal to what remains. In the figure, the tie to the top line holds even as the bed comes apart beneath it."
     },
     "skin": {
       "kind": "gap",
@@ -270,7 +270,7 @@
   "lenses": {
     "ground": "The name is [[a knife word|bo-name]]: to peel, to flay, to husk. The lines show [[a bed|bed]] that is stripped from the legs upward, to the frame, to the skin. Then come three other pictures: [[fish strung on a cord|fish]], the women of a palace, and at the top a great fruit, a cart, and [[a field hut|hut]]. In Bronze Age readings these are omens and notes with their verdicts. The first four lines are [[one verse|three-times]] that climbs. The harvest is in, the fields are bare, and the hut of the working season is taken down.",
     "flow": "In 賁 (22) form rose and thinned to white. The 序卦 says that when adornment is carried to its end, the flowing through is used up, and so comes 剝. Now the surface itself comes away, from below. In the month scheme it is [[the ninth month|ninth-month]]. The lines go down into the stripping as far as the skin. At line five they turn and come in order. At the top one fruit remains. Then the figure turns over into [[復, Return|pair-fu]]. The 彖 calls the whole of it [[the sky's movement|tuan-wax-wane]].",
-    "inner": "Much that is called 'mine' is a layer: a role, a plan, a strength, a way of being seen. In this time the layers come off without being asked. The judgment says that this is [[not a time for a destination|not-fitting-go]]. The trigrams say: go along, and stop, and look. What is left when the stripping has gone through is not nothing. It is the fruit that was not eaten, and it was not made by effort. The one who is stripped and the stripping are one process, and the seed is in it.",
+    "inner": "Much that is called 'mine' is a layer: a role, a plan, a strength, a way of being seen. In this time the layers come off without being asked. The judgment says that this is [[not a time for a destination|not-fitting-go]]. The trigrams say: go along, and stop, and look. When the branches are bare, one fruit still hangs there. It ripened on the tree. The tree that has lost its leaves is the tree that carries the seed.",
     "relating": "In a family or a team, this is the time when supports fail from the bottom and few see it. The Great Image is addressed to [[those above|thick-below]]: make the base thick. Give downward. A top that guards itself is a mountain with no ground. Line five shows another turn. The many who seemed to wear the old order down come in a row, and they are received. The [[moral reading|small-grow]] sets the many against the one. The lines of the Zhouyi show them as fish on one string.",
     "practice": "Find one thing today that is already falling away: a habit that no longer holds, a task no one needs, a claim you keep defending. Do not prop it up and do not push it over. Let it go at its own speed, and watch. Then look for the 'great fruit': the one thing in that area that is still whole. Do not use it up today. Leave it uneaten. This is the top line, and it is the first line of [[Return|pair-fu]]. See also [[the mirror figure|pair-guai]]."
   },
@@ -283,7 +283,7 @@
     {
       "who": "lynn",
       "on": "順而止之，觀象也",
-      "body": "Wang Bi, whom Lynn translates, puts the weight on the stance that the 彖 gives: go along and stop, by looking at the figure itself. Earth below goes along; mountain above stops. The cultivated one does not dare to stop the stripping by firmness: hard resistance loses the person and leaves the work undone (身既傾焉，功又不就). On line five he reads the string of fish as the open lines brought in order, with the favor kept inside the palace so that the firm line is not harmed. This is the time-and-position reading. It shows that the hexagram has a way through it, and it still speaks in terms of small people."
+      "body": "Wang Bi, whom Lynn translates, puts the weight on the stance that the 彖 gives: go along and stop, by looking at the figure itself. Earth below goes along; mountain above stops. In his reading, if the cultivated one tries to stop the stripping by force, the person falls and the work goes unfinished (身既傾焉，功又不就). On line five he reads the string of fish as the open lines brought in order, with the favor kept inside the palace so that the firm line is not harmed. This is the time-and-position reading. It shows that the hexagram has a way through it, and it still speaks in terms of small people."
     },
     {
       "who": "kunst",
@@ -294,12 +294,12 @@
   "questions": [
     {
       "id": "stripping-is-not-bad",
-      "claim": "What falls away in a time of stripping was a layer; the loss uncovers the seed and does not destroy it.",
+      "claim": "The tree has lost its leaves, yet one fruit on the bare branch still holds a seed.",
       "prompts": [
         "Do you agree or disagree?",
         "Where does your view come from: a loss that opened something, or one that only took?",
-        "Hold the view of 復, the paired hexagram, for a minute: only the return matters, and the stripping was the price. What arises?",
-        "Why is it worth knowing which half of the movement you favor?"
+        "In the paired hexagram 復, Return, the seed begins to grow. What would you miss if you told only that part of the story?",
+        "Looking back, could you tell at the time what would survive?"
       ]
     },
     {
@@ -307,17 +307,17 @@
       "claim": "When things are falling away, it is fitting to have no destination: go along, stop, and look.",
       "prompts": [
         "Do you agree or disagree?",
-        "Where does the view come from: your past, your shadow?",
+        "What has helped you find your footing when something you counted on gave way?",
         "Hold the opposite view: a falling time is exactly when a goal is needed. What arises?",
-        "Why is it worth knowing what you do when the ground goes?"
+        "What would you want to know about the ground before choosing where to go?"
       ]
     },
     {
       "id": "thick-below",
-      "claim": "A height stays at rest by giving to what is below it, not by guarding its top.",
+      "claim": "A mountain stands on the earth beneath it. Those at the top can keep their place by strengthening what supports them.",
       "prompts": [
         "Do you agree or disagree?",
-        "Where does the view come from: a time you were above, or below?",
+        "Who did the work that kept a group you knew on its feet?",
         "Hold the opposite view: in a hard time the top must protect itself first. What arises?"
       ]
     }

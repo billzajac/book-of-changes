@@ -7,7 +7,7 @@
     "literal": "to go forward, to rise; the sun coming up"
   },
   "title": "Brightness Comes Out over the Earth",
-  "moment": "The sun clears the horizon and climbs: an advance that is carried by welcome from above, and that hardens into horns at its top.",
+  "moment": "A lord finds a welcome at court, the sun climbs over the earth, and the advance hardens into horns at its height.",
   "judgment": {
     "zh": "康侯用錫馬蕃庶，晝日三接。",
     "gloss": {
@@ -223,7 +223,7 @@
     "wang-fu": {
       "kind": "gap",
       "title": "罔孚, 裕: No Trust, and Room",
-      "body": "罔 is \"there is none\". 孚 is trust, the bond that makes others rely on a person. Bronze Age readings take 孚 as captives, and then the phrase reports that no captives were taken. 裕 is ample, wide, with something to spare. Most readers take it as a manner: be wide, do not press, and there is no fault. The line does not blame others for the missing trust. Trust has its own time to grow."
+      "body": "罔 is \"there is none\". 孚 is trust, the bond that makes others rely on a person. Bronze Age readings take 孚 as captives, and then the phrase reports that no captives were taken. 裕 is ample, wide, with something to spare. Most readers take it to describe how to act when trust is lacking. When others are slow to trust, giving them room carries no fault. Trust has its own time to grow."
     },
     "wu-jiu": {
       "kind": "gap",
@@ -309,9 +309,9 @@
   },
   "lenses": {
     "ground": "The judgment is a court scene of the early Zhou. A lord, perhaps the brother of King Wu, receives a grant of horses and three audiences in a day. Or he breeds the horses into a great herd. The lines move from a first step that is pushed back, to a blessing from a senior royal woman, to the assent of the many. Then a rodent in the grain, a ruler who does not count gain and loss, and a strike on a town. The scenes are bronze-inscription matter: grants, ancestors, towns, and war.",
-    "flow": "The Xugua says that things cannot stay at full vigor forever, and so Advancing follows [[Great Vigor|vigor]]. The force of 34 finds a path here that is not a push: the earth turns, and the light rises. The three open lines of earth move up together. The advance is slow and has sorrow at its start, it is shared in the middle, and it is free of counting at the fifth place. At the top it becomes a point. The next figure is the same sun, going under.",
+    "flow": "The Xugua says that things cannot stay at full vigor forever, and so Advancing follows [[Great Vigor|vigor]]. The force of 34 finds a path here that is not a push: the earth turns, and the light rises. The three open lines of earth move up together. The advance begins slowly and in sorrow. Others join in the middle. By the fifth line, the leader has put aside worries about gain and loss. At the top the advance has hardened into the point of a horn. The next figure is the same sun, going under.",
     "inner": "The Great Image says that the cultivated one brings one's own bright inner power to light. The inner power is already bright, and the work is to show it. What rises in this hexagram is not a self that climbs over others. The second and fifth lines are open. They advance by being clear and unoccupied, as the morning sky is. The fifth line gives the test: loss and gain are not taken to heart. When the worry stops, the advance does not stop. It becomes easy.",
-    "relating": "New work in a group often goes as the first lines go. The first effort is pushed back, and trust is not yet there. The text says: stay wide, do not press. Help then comes from someone senior who sees the worth of the work, and then the many agree. The fourth line is the warning: the person who moves up by taking, and who must hide the taking. The top line shows the leader who has only hardness left. The text gives that hardness one narrow use.",
+    "relating": "New work in a group often goes as the first lines go. The first effort is pushed back, and trust is not yet there. The text leaves time for others to decide whether to trust the work. Help then comes from someone senior who sees the worth of the work, and then the many agree. The fourth line is the warning: the person who moves up by taking, and who must hide the taking. The top line shows the leader who has only hardness left. The text gives that hardness one narrow use.",
     "practice": "Tomorrow, watch the light come up, even for five minutes, through a window. See that nothing in the scene makes an effort. Then take one thing that is in progress, and for one day do the work without counting what it gains or costs. At evening, look to see if the work went worse, the same, or better without the count."
   },
   "translators": [
@@ -334,12 +334,12 @@
   "questions": [
     {
       "id": "advance-by-yielding",
-      "claim": "The best advance is carried by openness and welcome, and force does not make it.",
+      "claim": "A welcome at court opens a way for the lord to advance.",
       "prompts": [
-        "Do you agree or disagree?",
+        "How far does that picture fit the way people advance in a group you know?",
         "Where does your view come from: a time when you were lifted, or a time when you had to push?",
-        "Hold the opposite view for a minute: nothing rises unless someone drives it. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Where in an advance like that can you see someone's own effort?",
+        "What might a welcome make possible that the visitor could hardly do alone?"
       ]
     },
     {
@@ -347,7 +347,7 @@
       "claim": "Work goes better when loss and gain are not taken to heart.",
       "prompts": [
         "Do you agree or disagree?",
-        "Whose voice do you hear when you count: a parent, a rival, a fear?",
+        "When you count what you have gained or lost, what are you measuring it against?",
         "Hold the opposite view for a minute, the view of Brightness Wounded: in a dark time each loss must be watched and the light hidden. What arises?",
         "What is one thing you could do today without the count?"
       ]
@@ -357,7 +357,7 @@
       "claim": "When others do not yet trust me, room helps more than proof.",
       "prompts": [
         "Do you agree or disagree?",
-        "What do you do in the body when you are doubted: press forward, or go wide?",
+        "When trust is slow to come, how do you decide whether to explain yourself or give it time?",
         "Hold the opposite view for a minute: trust must be claimed, or it never comes. What arises?"
       ]
     }

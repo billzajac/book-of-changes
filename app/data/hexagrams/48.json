@@ -89,7 +89,7 @@
         "In the well's hollow, [[shooting at minnows|she-fu]].",
         "The jar is worn and leaks."
       ],
-      "comment": "A firm line in an open place, at the center of the lower trigram. There is water here, and life in it. Yet the fifth line above is also firm and gives no answer, and the 小象 says 无與也, 'no one joins it'. So the water serves only a small sport, and what is drawn runs out through the jar. The spring is good, and the means of raising it is the failure. Nothing reaches the top."
+      "comment": "A firm line in an open place, at the center of the lower trigram. There is water here, and life in it. Yet the fifth line above is also firm and gives no answer, and the 小象 says 无與也, 'no one joins it'. In the hollow someone shoots at minnows. There is water to draw, but the worn jar leaks before anyone at the top can drink."
     },
     {
       "label": "九三",
@@ -223,7 +223,7 @@
     "qin": {
       "kind": "gap",
       "title": "舊井无禽: no birds, no game",
-      "body": "禽 is birds, and in early texts any wild creature; it is also the old way to write 擒, 'to catch'. So an old well has no birds coming to drink. Or it has no animals at all. Some modern scholars read 井 here as 阱, a pit trap: 'an old pit catches no game'. That reading fits the hunting vocabulary of the next line. Legge has 'neither birds (nor other creatures) resort' to it. We write 'no birds', the first sense. In every reading, the wild things know before people do that the place is dead."
+      "body": "禽 is birds, and in early texts any wild creature; it is also the old way to write 擒, 'to catch'. So an old well has no birds coming to drink. Or it has no animals at all. Some modern scholars read 井 here as 阱, a pit trap: 'an old pit catches no game'. That reading fits the hunting vocabulary of the next line. Legge has 'neither birds (nor other creatures) resort' to it. We write 'no birds', the first sense. Whether it once supplied water or caught game, the old pit now stands unused."
     },
     "she-fu": {
       "kind": "gap",
@@ -311,7 +311,7 @@
     "flow": "The well comes after the dry lake. The 序卦 says that what is hemmed in above must turn back below, and [[below is where the water was|pair-kun]]. Inside the hexagram [[the movement is upward|climb]], from neglect to use. It can fail at any level: silt, leaks, good water unused, a jar lost at the rim. What follows is [[Shedding the Hide|jing-ge]], because a well lasts only if its parts are renewed. The moment is the reaching of a source, and the work of keeping the way to it open.",
     "inner": "The judgment says [[no losing, no gaining|wu-sang]]. It describes something in experience that does not rise with success or fall with failure, and that is there on the way out and on the way back. The lines are honest about access to it. It can be silted up. It can be spent on small aims. It can be clear and still unused, and this is where the text [[says 'my heart'|ce]]. Nothing is added to the water at any stage. The work is all on the shaft, the rope, and the jar.",
     "relating": "A well serves many households. The Great Image draws [[a duty of care|lao-min]] from it: to comfort those who toil and to urge them to help one another. The Wings call the well [[the ground of character|de-di]]. The third line is the pain of every group with unused good in it: the able person no one asks, the knowledge no one draws on. The line does not tell that person to push. It points upward, to the need for someone who sees. The top line states the rule for whatever is drawn: do not cover it.",
-    "body": "Drawing water is a whole-body act. The legs are set, the rope is let down hand over hand, there is a pause as the jar fills, and then comes the long even pull. The jar is lost in the last moment, when attention goes to the next thing. Try one slow breath as a draw: down, a pause at the bottom, an even rise, and care at the top. Notice whether the end of the breath is rushed.",
+    "body": "Drawing water is a whole-body act. The legs are set, the rope is let down hand over hand, there is a pause as the jar fills, and then comes the long even pull. Even when the jar is nearly at the rim, it can still break. Try one slow breath as a draw: down, a pause at the bottom, an even rise, and care at the top. Notice whether the end of the breath is rushed.",
     "practice": "Do [[Draw, Carry, Leave It Open|try-well]]. Then inspect one well as the lines do. Is there mud at the bottom that needs clearing? Is the jar leaking, so that effort drains away into small things? Is good water standing unused? Does the wall need a quiet day of repair, with nothing given out? The [[complement, 噬嗑|pair-shihe]], is for a different day, when something must be bitten through."
   },
   "translators": [
@@ -342,28 +342,28 @@
       "claim": "There is a source in life that neither success nor failure makes greater or less.",
       "prompts": [
         "Agree or disagree?",
-        "Where does your view come from: something you have tasted, or something you were told?",
-        "Hold the view of Hemmed In for a minute: the water is gone and there is only the aim. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Think of something you return to in good times and hard ones. What stays the same when you go back?",
+        "Hemmed In (47) shows a dry lakebed. Does it matter that water may still be there if you cannot reach it?",
+        "How do you decide whether to lower the jar again or look for another well?"
       ]
     },
     {
       "id": "unused-good",
-      "claim": "Clear water that no one drinks is a real grief, and the remedy is clear sight above more than effort below.",
+      "claim": "A well can be clean and ready before anyone drinks. A leader who notices it can help a whole village.",
       "prompts": [
         "Do you agree?",
-        "Where are you the dredged well? Where are you the king who does not see?",
-        "Hold the opposite: what is good will always be found, so no one needs to look. What arises?",
+        "When has someone noticed an ability that was going unused? Who else got to draw on it?",
+        "What could the person who cleaned the well, or a neighbor with a jar, do before the king hears of it?",
         "Whose water could you draw this week?"
       ]
     },
     {
       "id": "last-arms-length",
-      "claim": "Most of what is lost is lost in the last arm's length, after the hard part is done.",
+      "claim": "The last arm's length can matter as much as the whole pull up from the water.",
       "prompts": [
         "Agree or disagree?",
-        "Recall a jar that broke at the rim. What took your attention away?",
-        "Hold the opposite: the beginning decides everything. What arises?"
+        "Think of something that went wrong just before it was finished. What happened?",
+        "When would inspecting the rope or jar before lowering it have made the greater difference?"
       ]
     }
   ],

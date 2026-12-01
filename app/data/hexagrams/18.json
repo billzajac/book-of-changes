@@ -7,7 +7,7 @@
     "literal": "worms in a vessel; decay; a spell, a disorder"
   },
   "title": "Three Days Before, Three After",
-  "moment": "What was left alone has spoiled, and the spoiling itself opens the work: an end is turning into a beginning, across a marked day.",
+  "moment": "Food has spoiled in the bowl, and the work of setting things right stretches across the three days before a new beginning and the three days after.",
   "judgment": {
     "zh": "元亨。利涉大川。先甲三日，後甲三日。",
     "gloss": {
@@ -82,7 +82,7 @@
         "Setting right [[the mother's decay|father-mother]].",
         "[[Holding steady is not possible.|not-steady]]"
       ],
-      "comment": "A firm line in the center of the lower trigram, the wind. It answers the open fifth line above. The matter here is the mother's, and the firm line meets something that does not want firmness. The same hand that set the father's matter straight would do harm here. The 小象 says that the line gets the middle way. In this place, the repair gives way and goes around."
+      "comment": "A firm line in the center of the lower trigram, the wind. It answers the open fifth line above. Here the work concerns what the mother left behind. A firm hand could do damage in trying to straighten it. The 小象 says that the line gets the middle way. In this place, the repair gives way and goes around."
     },
     {
       "label": "九三",
@@ -275,8 +275,8 @@
   "lenses": {
     "ground": "The name is a picture: [[worms in a bowl|gu-name]]. Four lines begin with one phrase, 幹父之蠱 or 幹母之蠱; line four changes the verb to 裕. The verb is [[the trunk, the post|gan]]. In Bronze Age readings the scene is ritual. A dead parent is the source of an affliction, a child must deal with it, and the judgment gives the days for the rite, counted around [[the jia day|jia]]. The Zuozhuan shows two more early uses: a physician who cites the figure for an illness of excess ([[Physician He|physician]]), and a diviner who recites [[other verses|qin-fox]] for it.",
     "flow": "Decay comes out of ease. In [[隨, Following|pair-sui]], things were carried along. Here the wind is stopped under the mountain and the air has turned. The six lines are six ways to meet what was inherited: begin and clear the father; go gently with the mother; go too hard; go too easy; work through a good name; and stand outside. Then the count passes the jia day, and [[the end becomes a beginning|tuan-begin]]. The next hexagram is 臨, Drawing Near, where new firm lines grow from below.",
-    "inner": "Nothing in this hexagram is thrown away. The decay is the father's and the mother's, and so it is one's own. The verb is not 'remove'. It is 'be the upright for'. A habit, a belief, or a way of working was once alive in someone before, and it was handed on. It spoiled because it was kept without being lived. The lines show attention that is neither blame nor excuse. Where the firm hand would harm, [[it is not used|not-steady]]. The repair and the one who repairs are the same thing being set straight.",
-    "relating": "Every family and every team inherits something spoiled: a rule that no one remembers the reason for, a silence, a debt. The first line shows that to take it up clears the ones who came before. That is different from accusing them. [[The father's matter and the mother's|father-mother]] need different hands. Line four shows the kindness that lets the matter stand, and its cost. Line five, on our reading, shows another method: honor what was good, and through that honor change what was not.",
+    "inner": "A family may keep a custom long after the reason for it has slipped out of memory. The verb for repair takes its image from the post that keeps a wall upright. Here 'remove' would mean taking the wall down. To 'be the upright for' it is to put a sound post beside the part that can still stand. What a father or mother built may need the same care. The lines show attention that is neither blame nor excuse. Where the firm hand would harm, [[it is not used|not-steady]]. Someone who changes a family habit has to change what they themselves do the next time the old occasion comes round.",
+    "relating": "A family or a team can inherit a debt, a silence, or a rule no one remembers making. The first line shows that to take it up clears the ones who came before. That is different from accusing them. [[The father's matter and the mother's|father-mother]] need different hands. Line four shows the kindness that lets the matter stand, and its cost. Line five, on our reading, shows another method: honor what was good, and through that honor change what was not.",
     "practice": "Choose one small inherited thing that has gone stale: a shared document, a household habit, a standing meeting. Mark a day to renew it. In the three days before, look at it and ask what it was for. On the day, set one part straight. In the three days after, come back and check that it holds. This is the shape of the judgment: [[three days before, three days after|three-days]]. Notice whether your habit is the third line's or the fourth's."
   },
   "translators": [
@@ -299,12 +299,12 @@
   "questions": [
     {
       "id": "decay-is-work",
-      "claim": "What has spoiled is the place where the work is; decay opens a beginning and is not only a loss.",
+      "claim": "What has spoiled gives someone work to do, and the work can open a new beginning.",
       "prompts": [
         "Do you agree or disagree?",
         "Where does your view come from: something you repaired, or something you could not?",
-        "Hold the view of 隨, the paired hexagram: go along with things as they come. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "The paired hexagram is Following (隨). Think of a time when it suited you to go along with what came. What might you leave to take its course?",
+        "Of what you inherited, which part would you spend three days preparing to repair?"
       ]
     },
     {
@@ -312,9 +312,9 @@
       "claim": "To take up what a parent left undone clears the parent of fault; repair is not accusation.",
       "prompts": [
         "Do you agree or disagree?",
-        "Where does the view come from: your past, your shadow?",
-        "Hold the opposite view for a minute: some things must be named as faults first. What arises?",
-        "Why is it worth knowing whether you tend to go too hard or too easy?"
+        "Think of unfinished work someone handed down to you. Did taking it up change how you saw the person who left it?",
+        "What, if anything, had to be named as a fault before the repair could begin?",
+        "Where would a firm hand have helped in that repair, and where might it have done damage?"
       ]
     },
     {
@@ -322,8 +322,8 @@
       "claim": "One place in every order belongs to the person who serves no lord and holds other work high.",
       "prompts": [
         "Do you agree or disagree?",
-        "Where does the view come from: a wish to leave, or a fear of leaving?",
-        "Hold the opposite view: no one stands outside the shared work. What arises?"
+        "Recall someone who declined an official role. What work, if any, could they still do from outside it?",
+        "After someone leaves a post, which obligations can other people reasonably ask them to keep?"
       ]
     }
   ],

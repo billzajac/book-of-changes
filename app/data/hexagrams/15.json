@@ -85,7 +85,7 @@
         "comes to completion.",
         "In accord."
       ],
-      "comment": "This is [[the one firm line|one-firm]], in a firm place, at the top of the mountain trigram and under the earth. It does the work of the whole figure and does not rise above it. The words of the judgment return here: 君子有終. So this line is the hexagram in one place. The small image says the ten thousand people accept it (萬民服也). They accept the one who works and takes no height from the work."
+      "comment": "This is [[the one firm line|one-firm]], in a firm place, at the top of the mountain trigram and under the earth. It does the work of the whole figure and does not rise above it. The words of the judgment return here: 君子有終. So this line is the hexagram in one place. The small image says the ten thousand people accept it (萬民服也). The worker carries the load and claims no higher place for doing it."
     },
     {
       "label": "六四",
@@ -253,7 +253,7 @@
     "pair-full": {
       "kind": "pair",
       "title": "Full and low",
-      "body": "The partner of 謙 in [[the Tuan|tuan-full]] is 盈, full, a vessel filled to the brim. It is easy to read the hexagram as praise of the low and blame of the full. Look at the motion instead. Water runs from the full place to the low place, and so the low place fills. The modest is what is being added to. Then it is the full, and it wanes. Each side is the other at another hour, like the moon. The sequence of the book says the same: Great Having (hexagram 14) comes just before, and it is why modesty is needed. And the figure turned over is hexagram 16, Delight, where the one firm line has moved up and thunder comes out of the earth. Modesty stores what Delight lets out. A one-sided reading makes modesty a permanent virtue. The text makes it one half of a breath, and its last two lines send out an army."
+      "body": "The partner of 謙 in [[the Tuan|tuan-full]] is 盈, full, a vessel filled to the brim. The Tuan favors the low place, and the water shows what becomes of it. A hollow receives water from higher ground until it fills to the brim. From there the water runs on to a lower hollow. Each side is the other at another hour, like the moon. The sequence of the book says the same: Great Having (hexagram 14) comes just before, and it is why modesty is needed. And the figure turned over is hexagram 16, Delight, where the one firm line has moved up and thunder comes out of the earth. Modesty stores what Delight lets out. A one-sided reading makes modesty a permanent virtue. The text makes it one half of a breath, and its last two lines send out an army."
     }
   },
   "lenses": {
@@ -262,7 +262,7 @@
     "inner": "The usual idea of modesty is a self that makes itself small. That is still a self, busy with its size. The mountain in the earth is different. It has not shrunk. It is not looking at its own height. The first line calls this modest about modesty. In practice it is a turn of attention from 'how do I stand?' to 'what does the work need?'. The third line toils and finishes, and the count of credit never starts. On this reading, even a hard act, as in line five, can be free of self-display.",
     "relating": "In a team, the third line is the person who carries most of the load and does not need to be seen above the others. The text says that everyone accepts such a person. The fourth line is the one who stands between that worker and the boss, and waves the credit to where it belongs. The fifth line is a leader who is not rich and still has the neighbors' support. The Great Image gives the group rule: take from where there is much and add where there is little, in goods, in airtime, in praise.",
     "body": "Stand with the knees soft and let the weight go down through the feet. The head stays where it is; the height is not lost. This is the mountain within the earth: the center of weight is low and the form is whole. In push-hands and in judo the one who is lower and less full is harder to move, and can move the other. Try one talk today from that stance: lower the voice a little, let the breath out, and let the other person be the tall one.",
-    "practice": "Once today, do a piece of work fully and leave your name off it. Once today, do the work of the Great Image: find where there is too much (talk, food, credit, load) and move some of it to where there is too little. Do not tell anyone about either act. At night, note what the silence was like for you."
+    "practice": "Once today, do a piece of work fully and leave your name off it. Once today, do the work of the Great Image: give someone time to finish speaking, or pass a dish to the person at table who has had the least. Do not tell anyone about either act. At night, note what the silence was like for you."
   },
   "translators": [
     {
@@ -287,9 +287,9 @@
       "claim": "The one who goes lowest is the one who gets across.",
       "prompts": [
         "Do you agree or disagree?",
-        "Where does your view come from: a time lowness carried you, or a time it was used against you?",
-        "Hold the view of hexagram 10, the opposite figure: step up to the tiger. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Recall a time you let someone else set the pace or show you the way. What did it take to get across together?",
+        "In hexagram 10, the opposite figure, someone treads on a tiger's tail. When has a careful step close to danger been worth taking?",
+        "If you had to make that crossing again, where would you want to stand in relation to the others?"
       ]
     },
     {
@@ -297,17 +297,17 @@
       "claim": "This hexagram sets modesty and the use of force side by side; the two are not opposites.",
       "prompts": [
         "Do you agree or disagree?",
-        "Does the idea frighten you or free you, and why?",
-        "Hold the opposite view for a minute: once modesty attacks, it is no longer modesty. What arises?",
-        "Whose towns does your army march on: others' or your own?"
+        "Think of someone you consider modest who had the power to use force. What did you learn from what they did with it?",
+        "Could you still call the act modest from the point of view of the people it was directed against?",
+        "The last line leaves open whose towns the army marches on. Does it matter to you whether they belong to the ruler, and why?"
       ]
     },
     {
       "id": "full-is-not-wrong",
-      "claim": "Full and low are two hours of one flow; neither is the better state to be in.",
+      "claim": "A hollow gathers water until it fills and begins to overflow. There is a time to be empty and a time to be full.",
       "prompts": [
         "Do you agree or disagree?",
-        "Which do you take pride in: being full, or being modest?",
+        "When has a group needed something you had in abundance? When has its abundance come your way?",
         "Hold the Tuan's view: sky, earth, spirits, and people all favor the low. What does that view give you, and what does it hide?"
       ]
     }

@@ -13,7 +13,7 @@ export const EXPLAIN = {
   family: {
     title: 'Why a family',
     body: [
-      'The eight trigrams are not eight separate things. They come from two. The pure parents are 乾 (father) and 坤 (mother).',
+      'The Discussion of the Trigrams describes the eight figures as a family. It calls 乾 the father and 坤 the mother.',
       '乾 has three firm lines. 坤 has three open lines. Each of the six children has both kinds, in one mix.',
       'A child has one line of one parent’s kind, and two lines of the other parent’s kind. The 說卦 counts this as a “seeking” (索). The first seeking gives the eldest child, the second the middle child, the third the youngest.',
       'A figure grows from the bottom. So the first seeking puts the one different line at the bottom. The second puts it in the middle. The third puts it at the top.',
@@ -22,7 +22,7 @@ export const EXPLAIN = {
       'You can also count strokes. A firm line is one stroke. An open line is two strokes. 震 is 1 + 2 + 2 = 5, an odd number. Every son has 5. Every daughter has 4, an even number.',
       'The 繫辭 says the same: 陽卦奇，陰卦偶. “A firm trigram is odd. An open trigram is even.” This counting is one way to read the rule. It is not in the text itself.',
       'Why a family at all? It says that all eight come from two. The Master asks: 乾坤，其易之門邪. “Are 乾 and 坤 the gate of the Changes?” These two are hexagrams 1 and 2.',
-      'A family is also a way to say that every trigram is a mix of firm and open. Only the mix changes. The place of the different line is the child’s place in the order.',
+      'In each of the six children, look for the one line that differs from the other two. Its place tells us whether the child is eldest, middle, or youngest.',
     ],
     more: { href: '#/about?s=trigrams', text: 'The trigrams' },
   },

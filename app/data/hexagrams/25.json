@@ -7,7 +7,7 @@
     "literal": "without disorder; without falseness; in one old reading, \"without expectation\""
   },
   "title": "The Tethered Ox Walks Off",
-  "moment": "Thunder moves under the whole sky and each thing acts from what it is; action that carries no scheme meets what it did not plan, gain and loss alike.",
+  "moment": "Under a sky loud with thunder, a traveler finds a tethered ox and the townspeople bear the loss.",
   "judgment": {
     "zh": "元亨。利貞。其匪正有眚，不利有攸往。",
     "gloss": {
@@ -58,7 +58,7 @@
         "[[Nothing false|wuwang]].",
         "Going: [[in accord|accord]]."
       ],
-      "comment": "The first line is firm, at the foot of the thunder trigram. Movement starts here, before any plan has formed around it. The text gives four characters and no condition. Going is in accord because the going has nothing added. See [[the first place|pos-first]]. The Small Image says only 得志也: \"the aim is met.\""
+      "comment": "The first line is firm, at the foot of the thunder trigram. Movement starts here, before any plan has formed around it. The text gives four characters and no condition. In this reading, setting out fits the moment because no hidden purpose drives the first step. See [[the first place|pos-first]]. The Small Image says only 得志也: \"the aim is met.\""
     },
     {
       "label": "六二",
@@ -289,7 +289,7 @@
   "lenses": {
     "ground": "The lines hold a farmer's year and a town's bad day. Fields are cleared and worked into a third year. An ox is tied at the edge of a town and a traveler leads it away. Someone falls sick and gets well without medicine. The word [[妄|wang-char]] means disorder, and [[災|zai]] is the kind of blow that comes from the sky. A Bronze Age reader may have heard the name as \"the unexpected\", as in [[the variant note|variant-wang]]. The diviner's question is simple: when the unplanned comes, what fits?",
     "flow": "The Xugua wing places this figure after 復, Return: 復則不妄矣, \"with return, there is no falseness.\" A single firm line came back at the bottom in 24. Here it has become the mover under the whole sky. Then the moment ages. The first line goes and is in accord. The top line moves and nothing fits. After this comes [[大畜|pair-daxu]]: what moved freely is gathered and trained. So the free act is one phase, between coming back and storing up.",
-    "inner": "An act can come before the story about it. A hand moves to catch a falling cup. No one plans it and no one claims it. That is close to 无妄. The hexagram does not promise that such acts are safe. Line 3 shows loss with [[no error in it|zai]]. Line 5 shows a sickness with no error in it. The practice is not to become pure. It is to notice the moment when a second motive is added to an act, and to see what that addition brings: [[眚|sheng]], the blight that grows from inside.",
+    "inner": "An act can come before the story about it. A hand moves to catch a falling cup. No one plans it and no one claims it. That is close to 无妄. The hexagram does not promise that such acts are safe. Line 3 shows loss with [[no error in it|zai]]. Line 5 shows a sickness with no error in it. Notice when a second motive enters an act. What changes then? The judgment calls the trouble that can grow from within [[眚|sheng]], blight.",
     "relating": "In a family or a team, people look for the reason behind every loss. Often there is one. Line 3 keeps a place for the other case. The ox is gone, and the people of the town did nothing false. A group that must always find the guilty party will invent one. The same holds for gain: the traveler did not earn the ox. This hexagram asks a group to tell [[trouble that grew inside|sheng]] from trouble that arrived, and to treat only the first as an error.",
     "practice": "Take one task today and try the commentary reading of line 2: do it with [[the harvest cut off|plough]]. Wash the dishes, write the email, or walk to the shop, and drop the thought of what it gets. When the mind adds \"so that\", notice it. Do not fight it. Then look at one small trouble from this week. Ask one question about it: did this grow from inside, or did it arrive? If it arrived, and it is small and not a matter of health, borrow the shape of line 5: [[add no fix|no-medicine]] for a day."
   },
@@ -297,7 +297,7 @@
     {
       "who": "legge",
       "on": "无妄",
-      "body": "Legge leaves the name in Chinese (\"Wû Wang\") and writes \"free from all insincerity\" in the lines. He follows the Song school of Cheng Yi and Zhu Xi, in which the hexagram describes perfect sincerity, the moral ground of a person. His version sees the unity of the six lines under one quality. It hides the event side of the name. Line 3 becomes \"calamity happening to one who is free from insincerity\", and brackets supply an accusation and an arrest that the Chinese does not mention."
+      "body": "Legge leaves the name in Chinese (\"Wû Wang\") and writes \"free from all insincerity\" in the lines. He follows the Song school of Cheng Yi and Zhu Xi, in which the hexagram describes perfect sincerity, the moral ground of a person. His version sees the unity of the six lines under one quality. It leaves less room for another sense of the name, an event that takes people by surprise. Line 3 becomes \"calamity happening to one who is free from insincerity\", and brackets supply an accusation and an arrest that the Chinese does not mention."
     },
     {
       "who": "wilhelm",
@@ -322,8 +322,8 @@
       "prompts": [
         "Do you agree or disagree? Find one case from this month.",
         "Where does your view come from: your work, your family, a time when planning saved you?",
-        "Hold the view of 大畜 for a minute: power must be trained and stored before it is used. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "In hexagram 26 (Great Rearing, 大畜), horses and charioteers train before they set out. When does preparation help someone respond on the spot?",
+        "What happens to the work itself when you start thinking about the harvest?"
       ]
     },
     {
@@ -331,9 +331,9 @@
       "claim": "Some losses have no error behind them, and looking for the error adds a second loss.",
       "prompts": [
         "Do you agree or disagree?",
-        "Think of a loss you still explain to yourself. Did the trouble grow from inside, or did it arrive?",
+        "What might the townspeople have known about the missing ox? What lay beyond their control?",
         "Hold the opposite view: every loss has a cause that can be found and fixed. What does that view protect?",
-        "What changes in the body when the search for a culprit stops?"
+        "What would you say to someone in the town after the traveler had gone?"
       ]
     },
     {

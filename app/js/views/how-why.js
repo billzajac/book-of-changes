@@ -127,7 +127,7 @@ export function numbersSection() {
     mapStrip('cast'),
     h('p', {}, 'Why does a line always come out 6, 7, 8, or 9? Count the stalks and the reason shows. ', whyLink('yarrow-why')),
     h('h3', { text: 'One change, up close' }),
-    h('p', { text: 'A change divides the stalks, hangs one, and counts each heap by fours. It sets aside the hung stalk and the two remainders.' }),
+    h('p', { text: 'For one change, divide the stalks into two heaps. Hang one stalk between your fingers and count each heap by fours. Set aside the stalk between your fingers and the two remainders.' }),
     explorer(),
     h('p', {}, 'The first change always sets aside 5 or 9 stalks. ', whyLink('five-or-nine', 'why 5 or 9?')),
     h('p', {}, 'Each later change always sets aside 4 or 8. Try 44 and 40 above, then 36 and 32. ', whyLink('four-or-eight', 'why 4 or 8?')),
@@ -137,7 +137,7 @@ export function numbersSection() {
     h('p', { text: `Add the chances of the rows that give the same line. A 6 has ${odds[6] * 16}/16. A 7 has ${odds[7] * 16}/16. An 8 has ${odds[8] * 16}/16. A 9 has ${odds[9] * 16}/16. These are the classical odds for a split near the middle. The split in this app gives very nearly these.` }),
     h('h3', { text: 'The shortcut, and the coins' }),
     h('p', {}, 'The old shortcut skips the division. Count each small set-aside (5 or 4) as 3, and each large one (9 or 8) as 2. Add the three counts. The sum is the line. The last column of the table shows it. ', whyLink('odds', 'why do coins differ?')),
-    h('p', { text: 'Three coins use the same rule: a face is 3, a back is 2. The coins copy the stalks, but a coin has even chance, so the odds change.' }),
+    h('p', { text: 'With three coins we also add three values. A face counts as 3 and a back as 2. The two sides of a fair coin are equally likely.' }),
   );
 }
 

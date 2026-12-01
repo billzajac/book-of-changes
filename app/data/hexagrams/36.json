@@ -137,7 +137,7 @@
         "[[the heart of the brightness wounded|heart]] is caught",
         "in going out of gate and courtyard."
       ],
-      "comment": "The fourth line is open, the first line of the earth trigram: the place where the light has just gone under. This is the darkest text in a dark hexagram. Something goes into the inside of a body and finds the heart of the matter. Then it leaves the house. Wang Bi reads one close to the dark power who gains its mind, and so is near without danger. Later readers add: and so knows to go."
+      "comment": "The fourth line is open, the first line of the earth trigram: the place where the light has just gone under. The images are difficult to join. First comes the left side of the belly, then a heart, then a way out through the courtyard. Wang Bi sees someone who understands the mind of a dangerous ruler and can stay close in safety. Later readers add that this knowledge tells the person when to leave."
     },
     {
       "label": "六五",
@@ -331,10 +331,10 @@
   "lenses": {
     "ground": "There are two old pictures, and both may be true. In the first, the lines follow a bird, perhaps a [[pheasant|pheasant]] that calls: it flies with low wings, it is hit in the left thigh, there is a hunt in the south, and a heart is taken from a belly. In the second, the lines follow the light: it sinks, it is hurt, it is hidden by a prince named Jizi, and it goes into the earth. A traveler goes three days without food. A strong horse brings rescue. The top line is a plain statement about a thing that rose and set.",
     "flow": "The Xugua says that an advance is certain to meet injury, and so Brightness Wounded follows Advancing. The sun that rose in hexagram 35 sets here. The six lines keep some distance from the dark at the top. The first line leaves early. The second is hurt and rescued. The third acts. The fourth learns the heart of the matter and goes out. The fifth cannot leave, and it hides. The sixth is the dark itself, and it is already on its way down. The next figure is the household, where a fire is kept inside.",
-    "inner": "There are times when clarity is not welcome, and to show it does harm. The hexagram does not call for a fight with the dark, and it does not call for the light to go out. It shows a third thing: the lamp is covered and it burns. The Image joins the dark and the bright with a plain \"and\". The earth over the fire is not the fire's enemy. To be unseen for a time takes nothing from what one is.",
+    "inner": "There are times when clarity is not welcome, and to show it does harm. Think of a lamp that keeps burning under its cover. Its light is hidden from the room, yet the flame survives. The Image joins the dark and the bright with a plain \"and\". The earth over the fire is not the fire's enemy. To be unseen for a time takes nothing from what one is.",
     "relating": "In a family or a workplace where the person with power cannot bear to be seen clearly, each line is a known position. One person leaves early and pays for it. One is hurt and gets help. One learns what is really going on and walks out of the door. One stays because of a tie of blood or duty, as Jizi did, and plays the fool to keep the inner mind whole. The text does not rank these. Each fits a place.",
     "body": "When the body is hurt or tired, its brightness goes inward, and that is correct. The second line is a wound in the thigh, and the answer is to accept being carried. In practice: lower the eyes, soften the gaze, let the attention sink below the navel as the sun sinks under the ground. The low wings of the first line are also a posture: shoulders down, no display, energy kept for the flight.",
-    "practice": "For one conversation today, do not show all that you see. Do not correct, and do not prove. Keep full attention inside, and say little. Afterward, ask two things. Did your clarity grow less when it was not shown? Was the silence care, or was it fear? The hexagram asks for the first. If it was fear, note that too, and blame no one."
+    "practice": "For one conversation today, try keeping an observation to yourself for a little while. Listen to what the other person says next. When the conversation ends, see whether you still understand the matter as you did at the start. What did the silence make room for? What went unheard? Consider whether there is something you would now like to say."
   },
   "translators": [
     {
@@ -364,9 +364,9 @@
       "claim": "There are times when it is right to hide what one sees clearly.",
       "prompts": [
         "Do you agree or disagree?",
-        "Where does your view come from: a time you spoke and were hurt, or a time you were silent and regret it?",
-        "Hold the opposite view for a minute, the view of Advancing: light is made to be seen, and it must rise. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Can you think of a time when speaking openly mattered, or a time when keeping quiet did?",
+        "In Advancing (35), light comes out over the earth. What might become possible if someone spoke openly?",
+        "What would you want to know about who could hear before deciding to speak?"
       ]
     },
     {
@@ -374,18 +374,18 @@
       "claim": "The dark that covers a light also keeps it.",
       "prompts": [
         "Do you agree or disagree?",
-        "Think of a period when you were not seen. What was kept safe in that time?",
+        "Can you think of something that had time to grow in private?",
         "Hold the opposite view for a minute: what is hidden too long goes out. What arises?",
         "How do you know the difference in your own life?"
       ]
     },
     {
       "id": "leave-or-stay",
-      "claim": "In a bad situation, to leave early and to stay and endure can both be in accord.",
+      "claim": "Under a hostile ruler, leaving early and staying to endure can each fit the circumstances.",
       "prompts": [
         "Do you agree or disagree?",
-        "Which do you admire more, the one who leaves hungry or the one who stays and plays the fool? Why?",
-        "Hold the opposite view for a minute: one of the two is always the coward. What arises?"
+        "The traveler leaves hungry. The Lord of Ji conceals what he sees and stays. What does each stand to lose?",
+        "What would you want to know about each person's ties and choices before judging the decision to leave or stay?"
       ]
     }
   ],

@@ -50,7 +50,7 @@
         "[[Lame, and able to walk.|lame-one-eye]]",
         "Marching out: in accord."
       ],
-      "comment": "The firm line at the bottom. She enters the house in the second place, behind the bride. The line compares this to a lame leg that still walks. The whole judgment says that marching out is out of accord. This line alone says that it is in accord. A person who does not hold the first place and knows it can move, where the hexagram as a whole cannot. See [[what the lines favor|what-lines-favor]]."
+      "comment": "The firm line at the bottom shows the younger co-wife entering the household behind the bride. The line compares her movement to walking on a lame leg. Her rank is already assigned, yet the line calls her going in accord. The judgment gives marching out the opposite verdict. See [[what the lines favor|what-lines-favor]]."
     },
     {
       "label": "九二",
@@ -195,7 +195,7 @@
     "far-end": {
       "kind": "wings",
       "title": "To See the End From the Start",
-      "body": "永終知敝 is the Great Image. 永 is long, lasting. 終 is the end. 敝 is what is worn, torn, or spoiled. 君子, the cultivated one, was first a ruler's son and later any person of cultivation. The sentence can be read: \"makes the end last, and knows what wears out\". Or: \"from the far end, knows the flaw\". Both readings ask for a long view at the moment when feeling is strongest. The Ten Wings do not say that the feeling is wrong. They say that a bond has a time-line, and that a wise person looks along it."
+      "body": "永終知敝 is the Great Image. 永 is long, lasting. 終 is the end. 敝 is what is worn, torn, or spoiled. 君子, the cultivated one, was first a ruler's son and later any person of cultivation. The sentence can be read: \"makes the end last, and knows what wears out\". Or: \"from the far end, knows the flaw\". Both readings ask for a long view at the moment when feeling is strongest. The Ten Wings do not say that the feeling is wrong. They ask what will endure in a bond and what will wear thin with use."
     },
     "co-wife": {
       "kind": "history",
@@ -273,8 +273,8 @@
     "ground": "A noble house sends a young woman to be married. In four lines she is named with her place: as the younger co-wife, as one who waits, as one whose date has passed, as the lady whose sleeves are plain. Around her are a lame walker, a dim eye, a king of the Shang, a moon, a basket, and a sheep. The lines are a set of marriage omens from the Western Zhou. See [[the custom of the co-wife|co-wife]] and [[Di Yi|di-yi]].",
     "flow": "The moment follows Gradual Advance and reverses it. There each step waited for its place. Here joy moves first and the movement follows, as [[thunder shakes the lake|thunder-lake]]. So the hexagram begins at the point where a slow way would end: the arrival. The lines then ask what an arrival is worth. The 序卦 says that one who finds a home grows great, and so Abundance comes next. See [[the pair|pair-gradual]].",
     "inner": "The second place is hard for the part of a person that needs to be first. The lines keep finding accord in exactly that place: the lame walk, the dim sight, the shaded life, the plain sleeves, the moon before it is full. A contemplative reading does not take this as a rule to be humble. It sees that what is not full can still receive. The top line shows the reverse: the complete form, and nothing in it. See [[what the lines favor|what-lines-favor]].",
-    "relating": "Many people enter a house, a team, or a family where the main place is taken: a second marriage, a step-parent, a new hire under an old favorite. The hexagram speaks from inside that position, and it does not say that the position is just. It says that a march for the first place is out of accord, and that there is real power in the second. It also says, with [[the Tuan|great-meaning]], that the union is the root of life. A fair reading keeps the women of the text in view as persons. They are not symbols of a \"lower\" principle.",
-    "practice": "Find one place in your life where you are not first: in a family, at work, in a friendship. Today, do one thing from that place without trying to change the order. Walk as the lame one walks, inside your real range. In the evening, ask the question of the Great Image: where does this bond go in ten years, and [[what part of it wears out|far-end]]?"
+    "relating": "Many people enter a house, a team, or a family where the main place is taken: a second marriage, a step-parent, a new hire under an old favorite. The hexagram speaks from inside that position, and it does not say that the position is just. The judgment warns against marching out. Kong Yingda hears a warning about competing for favor. The first line gives the younger co-wife's own step a favorable verdict. For [[the Tuan|great-meaning]], the union is the root of life. The women in the older lines have sleeves a wedding guest could compare and different standing in a household. A symbolic reading that calls one of them \"lower\" can lose sight of both.",
+    "practice": "Think of a place you entered after others were already there, perhaps a family, a workplace, or a circle of friends. What could you decide for yourself, and what had others decided before you arrived? Consider one thing you might do from that place and one change you might ask for. Looking ahead as the Great Image does, what part of the arrangement could last, and [[what part of it wears out|far-end]]?"
   },
   "translators": [
     {
@@ -299,19 +299,19 @@
       "claim": "There is more room to act well from the second place than in a fight for the first.",
       "prompts": [
         "Agree or disagree?",
-        "Where does this view come from: your wisdom, or your fear to claim a place?",
-        "Hold the opposite view for a minute: nobody should accept a second place, and the order itself must change. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Think of a time you joined a family or group where someone else came first. What could you do from your place there?",
+        "When might someone want to challenge the order of the household? Whose agreement would they need, if anyone's?",
+        "What would help you decide whether to work within an arrangement or ask to change it?"
       ]
     },
     {
       "id": "feeling-first",
-      "claim": "A bond that begins from feeling alone must see its own end from the start, or it becomes an empty basket.",
+      "claim": "At the end of the marriage rite, the woman lifts an empty basket. A bond can keep its ceremonies and lose what filled them.",
       "prompts": [
         "Agree or disagree?",
-        "Hold the view of Gradual Advance for a minute: only form built by stages can carry feeling. What arises?",
+        "Gradual Advance gives a marriage time to take shape. What can a repeated ceremony help two people grow into?",
         "Which have you trusted more in your life, the feeling or the form?",
-        "What rite do you still perform that has nothing in it?"
+        "What still gives a familiar ceremony meaning for you? Has that changed over time?"
       ]
     }
   ],

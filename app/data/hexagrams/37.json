@@ -122,7 +122,7 @@
         "Do not worry.",
         "In accord."
       ],
-      "comment": "The fifth line is firm, central, and correct, and it answers the open second line: the ruler's place and the hearth's place meet. The largest thing in the realm arrives at the smallest unit of it. If this is a visit, the household might fear it. The text says there is no cause. The small image reads the meeting as 交相愛也, \"they love one another in exchange\". This is one of the rare places where the Wings speak of love."
+      "comment": "The fifth line is firm, central, and correct, and it answers the open second line: the ruler's place and the hearth's place meet. If the line describes a visit, the king has come to a single household, and his arrival might alarm the people inside. The text says there is no cause. The small image reads the meeting as 交相愛也, \"they love one another in exchange\". This is one of the rare places where the Wings speak of love."
     },
     {
       "label": "上九",
@@ -174,7 +174,7 @@
     "words-acts": {
       "kind": "wings",
       "title": "言有物, 行有恆",
-      "body": "The Great Image says 言有物，而行有恆. 物 is a thing, something real: the words have a thing in them. 恆 is constancy, and the name of hexagram 32: the conduct has something that lasts. Why does the Image of the household speak of speech? In a house, people hear all of one's words and see all of one's acts, each day. Empty words and uneven acts cannot be hidden there. The fire is what is true inside. The wind is what others feel of it."
+      "body": "The Great Image says 言有物，而行有恆. 物 means a thing. Here it suggests that the words refer to something real. 恆 is constancy, also the name of hexagram 32. People can rely on conduct that holds steady from one day to the next. Why does the Image turn to speech here? People who share a house hear what each person says and see what each does, day after day. Empty words and uneven acts cannot be hidden there. The fire is what is true inside. The wind is what others feel of it."
     },
     "xian": {
       "kind": "etymology",
@@ -279,7 +279,7 @@
     "flow": "The figure comes [[after the wound|sequence]]: the light that was hurt outside turns home. Inside, a form grows line by line. First an edge, then a center, then the heat of people who live close together, then plenty. At the fifth line the house is open to the largest thing outside it. The top line names what remains when the form is complete: trust. Then the figure turns over into [[Diverging|pair]], where the members of one house look in different directions. A household is a moment too, and it turns.",
     "inner": "The Great Image does not tell anyone to rule a family. It says: let the words have something in them, and let the acts be constant. The top line's small image says that dignity is a turning back to oneself. So the household begins at the innermost point, and no one else can do that part. There is not one self here that is the \"inside\" and others who are the \"outside\". The fire and the draft are one movement of air.",
     "relating": "Each group that lives or works closely has these six places. Someone sets the first limits. Someone feeds the center and does not need to chase a goal. Heat rises, and the group must find its tone between harshness and looseness. The text is honest that harshness has a cost. Resources come when the roles fit. The fifth and top lines join authority with nearness, with the words \"do not worry\", with trust, and with awe. Authority that does not frighten is a present-day hope. The text keeps the awe. A role in this hexagram is a place to stand. It is not a rank of worth.",
-    "practice": "For one day at home, or with the people nearest to you, apply the Image. Before you speak, ask: is there a thing in these words? Say less if there is not. Then choose one small act that you have promised, and do it at the time you said. In the evening, see if the air in the house moved differently."
+    "practice": "For one day at home, or with the people nearest to you, apply the Image. Before you speak, consider what the other person can rely on in your words. Can you say it plainly? Then choose one small act that you have promised, and do it at the time you said. In the evening, see if the air in the house moved differently."
   },
   "translators": [
     {
@@ -309,19 +309,19 @@
       "claim": "A household holds together when each person stands fully in a role.",
       "prompts": [
         "Do you agree or disagree?",
-        "Where does your view come from: a house where roles gave safety, or one where they were a cage?",
-        "Hold the opposite view for a minute, the view of Diverging: a household is alive only when its members differ and go their own ways. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Think of a household you know. Which jobs have people settled into, and which do they share?",
+        "Diverging shows people in one house looking in different directions. When can that difference help the household?",
+        "What would tell you that it was time for a household task to change hands?"
       ]
     },
     {
       "id": "stern-or-laughing",
-      "claim": "In close quarters, too strict is nearer the mark than too loose.",
+      "claim": "The third line finds regret and danger in sternness, yet calls it in accord. Unchecked laughter ends in a narrowing.",
       "prompts": [
         "Do you agree or disagree?",
-        "Which sound filled the house you grew up in: the harsh voice or the laughter? What did it cost?",
-        "Hold the opposite view for a minute: laughter is the measure of a house, and severity is the narrowing. What arises?",
-        "Which way do you lean when you are tired?"
+        "Picture a shared meal where someone speaks sharply. What would help you understand why they spoke that way?",
+        "When might laughter bring people back together at that table?",
+        "What would tell you how the others at the table heard it?"
       ]
     },
     {
@@ -371,7 +371,7 @@
           "m": "wood, a wooden bar"
         }
       ],
-      "story": "A wooden bar set across a two-leaf gate. The Shuowen reads the picture exactly: \"from a gate with wood in it\". The first line of the Household uses the word for the first act that makes a house: to be able to close it. The third line of hexagram 26 uses the same word for daily training with chariots. A fence makes a field, and a limit makes a skill. The sense \"leisure\" came later, by loan.",
+      "story": "A wooden bar fits across the two leaves of a gate. The Shuowen describes it as \"from a gate with wood in it\". In the first line of the Household, someone can close the gate and bar the house. In the third line of hexagram 26 the word means to train. Day after day, charioteers practice driving their teams and keeping guard. The sense \"leisure\" came later, by loan.",
       "shuowen": "闌也。从門中有木。",
       "shuowenEn": "A barrier. From \"gate\" with \"wood\" in the middle."
     },

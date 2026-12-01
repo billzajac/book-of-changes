@@ -7,7 +7,7 @@
     "literal": "to meet, to come upon; a pairing"
   },
   "title": "Wind Under the Sky",
-  "moment": "The time when one open line comes in under five firm lines, and what was absent is met again, unplanned, at the lowest place.",
+  "moment": "One open line meets five firm lines above it, as unexpectedly as a breeze under a clear sky.",
   "judgment": {
     "zh": "女壯，勿用取女。",
     "gloss": {
@@ -305,7 +305,7 @@
     "try-meet": {
       "kind": "practice",
       "title": "Notice the Arrival",
-      "body": "Something small and new has entered this week: a thought, a wish, a person, a symptom, a change in mood. Find it. Do not act on it today, and do not push it out. Give it a brake, as the first line does: write it down, name it to one trusted person, set a day to look at it again. Then notice the reaction to it. Is the urge to grasp it, to block it, or to keep a distance with horns out? Each line of the hexagram is one of these."
+      "body": "Think of a recent arrival that can wait a day, perhaps a thought, a wish, or an invitation. Try the first line's brake. Write down what caught your attention and choose a time to come back to it. What happens to your interest while you wait? When you return, you might want to draw closer, keep your distance, or let the encounter end."
     },
     "zhen-ji": {
       "kind": "gap",
@@ -344,7 +344,7 @@
     "ground": "[[The name|gou-name]] means a meeting that is not arranged. The judgment is an answer about marriage: the woman is in full vigor, and she is not to be taken as wife. The lines are a set of household images. A cart or spindle is tied to bronze. A hungry pig stamps. A fish lies in a wrap, or it is missing. Someone walks on raw skin. A melon ripens under willow, and something drops from the sky. The last image is an animal's horn.",
     "flow": "The hexagram follows [[Cutting Through|pair-guai]]. The open line that left at the top comes back at the bottom. All six places were firm for one step, and that fullness did not hold. The moment is very early: one line, the lowest place. What it turns into is shown by the calendar. After this month the open lines grow, one at a time, until the year turns again at [[Return|pair-fu]]. The first line's brake does not stop this process. It gives the process a pace.",
     "inner": "A mind that is settled, clear, and all of one kind is met by something it did not invite: a desire, a doubt, a softness. The usual reactions are in the lines. One is to grab it, and one is to resent not having it. One is to start a fight over it, and one is to hold it off with horns. The fifth line does something else. It [[holds its own pattern within|han-zhang]], gives the soft thing cover, and lets what comes from the sky come. Nothing is expelled and nothing is chased.",
-    "relating": "The hexagram is about the newcomer, and about how a set group receives one. It is also where the tradition placed some of its fear of women. The [[later reading|tuan-two]] took a strong woman as a threat to order, and [[Legge|legge-gou]] passed that on. The text itself says less and sees more. It says the one who arrives is in full vigor. It gives a plain 'no' to this marriage, with no reason. It shows that [[nearness outweighs rank|who-meets]], and that a claim made from far away fails.",
+    "relating": "One woman arrives. Five firm lines stand above her. How will they receive her? The [[later reading|tuan-two]] took a strong woman as a threat to order, and [[Legge|legge-gou]] passed that on. The marriage judgment says the one who arrives is in full vigor. It gives a plain 'no' to this marriage, with no reason. In the line statements, it is the nearest neighbor who finds the fish. Here [[nearness outweighs rank|who-meets]].",
     "practice": "Do [[Notice the Arrival|try-meet]]. For one meeting today, use the second line's rule: let the thing be private first. Do not announce the new idea, the new friend, or the new plan to the guests yet. For one thing that seems owed and has not come, read the fourth line. Then see whether the fifth line's way is open: cover what is ripening, and wait."
   },
   "translators": [
@@ -361,18 +361,18 @@
     {
       "who": "redmond",
       "on": "勿用取女",
-      "body": "Bronze Age readings, such as Redmond's and Rutt's, treat the judgment as a routine prognostication about a marriage, one of many in the Zhouyi, and they give close attention to what the text shows of women's lives in Zhou society. On this view 'strong' may be a plain description, or a reason an arranged match would not suit. These readings remove the later moral weight. They have less to say about the figure of one open line under five firm ones."
+      "body": "Bronze Age readings, such as Redmond's and Rutt's, treat the judgment as a diviner's answer about a proposed marriage. The Zhouyi gives many such answers. These readers attend closely to what they show of women's lives in Zhou society. On this view 'strong' may be a plain description, or a reason an arranged match would not suit. These readings remove the later moral weight. They have less to say about the figure of one open line under five firm ones."
     }
   ],
   "questions": [
     {
       "id": "meet-do-not-bind",
-      "claim": "What arrives by chance can be met fully without being bound into something permanent at once.",
+      "claim": "A chance meeting can matter to both people while they are still deciding whether to meet again.",
       "prompts": [
         "Agree or disagree?",
-        "Where does your view come from: a meeting you held too fast, or one you let pass?",
-        "Hold the view of Cutting Through for a minute: decide now, in the open, and settle it. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Think of someone you met by chance. What did you each want to know before making plans?",
+        "Cutting Through favors an open decision. When might both people welcome a clear answer at the first meeting?",
+        "If you were to meet again tomorrow, what would you want to settle today? What could wait?"
       ]
     },
     {
@@ -380,9 +380,9 @@
       "claim": "The one who enters alone at the lowest place can be the strongest presence in the room.",
       "prompts": [
         "Do you agree?",
-        "When you were the newcomer, how did the group respond to you: grasping, blocking, horns?",
-        "Hold the opposite: strength belongs to the many and the established. What arises?",
-        "Whose strength do you find it hard to state as a plain fact?"
+        "Think of a group you joined. Who decided how the first meeting went?",
+        "What can a group decide for a newcomer before that person has even spoken?",
+        "Whose influence was easiest to overlook in that first meeting?"
       ]
     }
   ],

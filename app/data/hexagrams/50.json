@@ -7,7 +7,7 @@
     "literal": "a bronze cooking vessel with three legs and two ears"
   },
   "title": "Yellow Ears, a Bar of Jade",
-  "moment": "After the old is stripped away, the new is cooked: raw things go into the vessel, fire works under it, and what comes out can be offered and shared.",
+  "moment": "Once the old dregs are cleared, the cauldron stands over a wood fire while a meal cooks for people and ancestors.",
   "judgment": {
     "zh": "元吉，亨。",
     "gloss": {
@@ -53,7 +53,7 @@
         "A [[secondary wife is taken, with her child|second-wife]].",
         "No fault."
       ],
-      "comment": "The open line at the bottom is the feet of the vessel. A cauldron with its feet in the air looks like a disaster. The line reads it as cleaning: the old dregs fall out before the new cooking starts. The second picture works the same way. A low position brings something of worth, the child. The line does not rank the ways by which worth arrives."
+      "comment": "The open line at the bottom is the feet of the vessel. A cauldron with its feet in the air looks like a disaster. The line reads it as cleaning: the old dregs fall out before the new cooking starts. The second picture works the same way. A secondary wife enters the household with her child. Later commentators ask what the child's place in the family might mean for the mother's standing."
     },
     {
       "label": "九二",
@@ -108,7 +108,7 @@
         "[[Rain is just coming|rain]]: regret wears thin.",
         "In the end, in accord."
       ],
-      "comment": "A firm line at the top of the lower trigram, the middle of the belly. The food is ready and rich, but the ears are being changed, so nobody can lift the vessel and carry it to the table. Worth that cannot move is not yet worth. Then the weather turns. Rain cools the fire and the tension, and the block ends without force."
+      "comment": "A firm line at the top of the lower trigram, the middle of the belly. The food is ready and rich, but the ears are being changed, so nobody can lift the vessel and carry it to the table. The pheasant goes uneaten. Then the weather turns. Rain cools the fire and the tension, and the block ends without force."
     },
     {
       "label": "九四",
@@ -293,8 +293,8 @@
     "ground": "A bronze cauldron stands on three legs over a wood fire. The lines go up the vessel: feet, belly, ears, bar. In each line something happens to it. The vessel is turned over and cleaned, it is filled, its ears are changed, its leg breaks, it gets a bronze bar, and then a bar of jade. The scene is a feast or an offering in a lord's hall. See [[the six lines draw the vessel|figure-picture]] and [[the bronze cauldron|ding-vessel]].",
     "flow": "The moment comes from the Hide, where the old form was stripped off. Now the new material is in a container, and time and fire work on it. Cooking has an order: clean, fill, wait, carry, serve. Two lines show the order broken, by ears that cannot be gripped and by a leg that is too weak. From here the sequence goes to 震, Thunder: the 序卦 says that the eldest son is the keeper of the vessels. See [[the pair|pair-hide]].",
     "inner": "The vessel does not cook. The fire cooks. The vessel holds, and by its holding the raw becomes food. A contemplative reading takes the person as the vessel: stable on its legs, empty in the ears, able to keep heat without a crack. Daoist inner alchemy later took 鼎, the cauldron, as a main term for the body in practice. The [[Great Image|settle-mandate]] says the same in two acts: stand level, and let the life gather and set. Nothing in this needs a self that stands apart and stirs.",
-    "relating": "A cauldron feeds many people, and it needs two people and a bar to lift it. The fifth line shows the point of contact: an empty ring and a firm bar. In a team, the one who holds the center is often the one with the open place, into which the strength of others can go. The fourth line shows the other case: a load taken by a leg that cannot carry it. The spill is on the whole hall.",
-    "body": "Stand on three points: the two feet and the breath low in the belly. A vessel with weight low and the top open does not fall over. Notice where the body grips to lift something heavy. The hands are hooks and the load hangs from the frame. The arms do not have to be hard. This is the bar through the ears."
+    "relating": "A cauldron feeds many people, and it needs two people and a bar to lift it. The fifth line shows the point of contact: an empty ring and a firm bar. In a group, someone who makes room for a second pair of hands can help everyone lift what one person could never carry. The fourth line shows the other case: a load taken by a leg that cannot carry it. The spill is on the whole hall.",
+    "body": "Stand with both feet on the ground and let your belly move as you breathe. Picture the heavy bowl resting on its three feet. Think of the last time you shared a load with someone. Where did your fingers close around the handle? How did you know when the other person was ready to lift? The bar through the cauldron's ears gives two people a place to take the weight together."
   },
   "translators": [
     {
@@ -316,22 +316,22 @@
   "questions": [
     {
       "id": "slow-fire",
-      "claim": "Real change is not the moment of overturning; it is the slow cooking that follows in a steady container.",
+      "claim": "A cauldron can be emptied in a moment. Some changes take the time it takes to cook a meal.",
       "prompts": [
         "Agree or disagree?",
-        "Where does this view come from: are you by habit a keeper of fires, or one who overturns?",
-        "Hold the view of the Hide for a minute: nothing new can cook until the old is stripped off. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Think of a change you lived through. What happened in one stroke, and what took tending afterward?",
+        "The Hide begins with stripping away the old. When did clearing something out do more than tending what remained?",
+        "What would make you keep the pot on the fire a little longer?"
       ]
     },
     {
       "id": "empty-ear",
-      "claim": "The part that carries the most weight is the empty part: the ring that the bar passes through.",
+      "claim": "To lift the full cauldron, the carriers need both a firm bar and room to pass it through the ears.",
       "prompts": [
         "Agree or disagree?",
         "Where in your work are you the bar, and where the ear?",
-        "Hold the opposite view: only firm things carry. What does it explain, and what does it miss?",
-        "What load are you carrying on a leg that may be too thin?"
+        "If the load grew heavier, which part would you inspect first? Why?",
+        "Who shares the weight of something you carry now?"
       ]
     }
   ],

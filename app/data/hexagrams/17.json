@@ -7,7 +7,7 @@
     "literal": "to follow, to go along with; to come after"
   },
   "title": "Thunder Rests in the Lake",
-  "moment": "Movement goes under what is glad and moves with it; the one who leads and the one who follows keep changing places as the time changes.",
+  "moment": "Thunder rests beneath the still lake until the season turns and the water that now holds it begins to move with it.",
   "judgment": {
     "zh": "元亨。利貞。无咎。",
     "gloss": {
@@ -97,7 +97,7 @@
         "Following: [[what is sought is found|sought]].",
         "Fitting to stay in place and hold steady."
       ],
-      "comment": "The mirror of the second line. This open line ties upward, to the firm fourth line beside it, and the small one below slips away. Here the text adds a result: the seeking finds. Then it adds a brake: stay in place. The line gets what it follows, and the fitting move after that is to stop reaching."
+      "comment": "The mirror of the second line. This open line ties upward, to the firm fourth line beside it, and the small one below slips away. Here the search succeeds. Once what was sought is in hand, the line favors staying where one is."
     },
     {
       "label": "九四",
@@ -267,7 +267,7 @@
   },
   "lenses": {
     "ground": "The name 隨 has the walking sign in it: feet on a road, going after. The line texts are full of cords. 係 comes three times, with 拘 and 維 at the top. There is an office that changes, a gate, a hunt's catch, a road, a feast, and a king on a western mountain. Bronze Age readings see a campaign: prisoners tied, some lost, and at last an offering on the mountain of the Zhou homeland. The commentary tradition sees ties between people. The words allow both. See [[係|tied]] and [[the western mountain|west-mountain]].",
-    "flow": "Following comes after 豫 (16), where thunder came out of the earth with gladness. Now the thunder has gone under the lake. The mover rests below the glad one. The lines climb from a change in the office, through ties that cost, to trust, and then to binding at the top. What follows too long hardens into a bond. Then the figure turns over into [[蠱, Decay|pair-gu]], where what was simply carried along must be repaired. The 彖 names the whole movement [[following the time|tuan-time]].",
+    "flow": "Following comes after 豫 (16), Delight, where thunder came out of the earth. Now the thunder has gone under the lake. The force that set the earth stirring lies quiet beneath the water. An office changes, then a tie to one person costs a tie to another. The fifth line speaks of trust. At the top someone is seized, tied, and bound fast. Then the figure turns over into [[蠱, Decay|pair-gu]], where what was simply carried along must be repaired. The 彖 names the whole movement [[following the time|tuan-time]].",
     "inner": "Following is not obedience. In the figure the firm line goes below the open ones, and the loud thunder lies under still water. There is no fixed leader and no fixed follower. There is a time, and a movement that fits it. When night comes, the body follows it into rest. When a tie forms, a loss forms with it. The lines ask for attention to what the following is tied to, and whether the tie is a rope or [[trust|trust-road]]. The one who follows and the thing followed arise together.",
     "relating": "Every team and family has this pattern. To go with one person is to move away from another: [[the small child and the grown man|little-grown]]. The fourth line shows a gain made by being followed, and the verdict on holding to it is out of accord. The positional reading sees a person who gathers followers under a leader. The answer in the line is openness: the bond on the road, in the light. The fifth line shows the tie that needs no cord. People follow what they trust, and they trust what is fine.",
     "practice": "Tonight, follow the dusk. When the light goes, lower the lights in the room with it. Stop the work of the day at that point, even if it is not done. Notice the pull to continue, and the tie it comes from. The [[Great Image|dusk]] makes this the whole teaching of the hexagram: go in, and rest. Tomorrow, notice one moment when leading would be easier than following, and follow."
@@ -276,7 +276,7 @@
     {
       "who": "legge",
       "on": "係小子，失丈夫",
-      "body": "Legge reads the two men as two kinds of company. His line two has one who 'cleaves to the little boy, and lets go the man of age and experience'. His notes, after the Song commentators, match the boy to the first line and the man to the fifth. This shows the logic of positions well: an open line must choose which firm line to go with. It hides the bare form of the Chinese, which has no chooser and no word of blame."
+      "body": "Legge reads the two men as two kinds of company. His line two has one who 'cleaves to the little boy, and lets go the man of age and experience'. His notes, after the Song commentators, match the boy to the first line and the man to the fifth. This shows the logic of positions well: an open line must choose which firm line to go with. In Legge's telling, one person chooses between two companions. The Chinese names a tie and a loss, and leaves unsaid who made the choice or what blame it carries."
     },
     {
       "who": "kunst",
@@ -296,18 +296,18 @@
       "prompts": [
         "Do you agree or disagree?",
         "Where does your view come from: a choice you made, or one made for you?",
-        "Hold the opposite view for a minute: a tie can keep everything. What arises?",
-        "Why is it worth knowing which loss you do not look at?"
+        "When has following one person brought you closer to someone else as well?",
+        "Think of a tie you chose to keep. Who became easier to reach afterward? Who was farther away?"
       ]
     },
     {
       "id": "lead-by-following",
-      "claim": "The firm goes below the open first; what leads well has first followed the time.",
+      "claim": "Thunder rests in the lake. A person taking the lead may first have to follow the pace others set.",
       "prompts": [
         "Do you agree or disagree?",
-        "Where does the view come from: your past, your shadow?",
-        "Hold the view of 蠱, the paired hexagram: going along lets things spoil. What arises?",
-        "Why is it worth knowing whether you favor leading or following?"
+        "Recall someone who took the lead partway through a job. What had they learned while following someone else?",
+        "In hexagram 18 (Decay, 蠱), going along can leave damage untended. What might have been lost if no one had stepped forward?",
+        "During that job, when would you have wanted someone else to set the pace?"
       ]
     }
   ],

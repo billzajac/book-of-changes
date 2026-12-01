@@ -141,7 +141,7 @@
         "[[first cries and wailing, then laughter|cry-laugh]].",
         "[[The great army overcomes, and there is meeting|armies]]."
       ],
-      "comment": "The fifth line is firm, central, and in the ruler's place. Its partner is the open second line, and two firm lines stand between them. The meeting is real and it is hard. First there is loud grief, then laughter. A great army has to overcome before the two meet. The small image says the first cries come from a straight center (以中直也). The text does not treat the tears as failure. They are the first half of the meeting. See [[two of one heart|xici]]."
+      "comment": "The fifth line is firm, central, and in the ruler's place. Its partner is the open second line, and two firm lines stand between them. First there is loud grief, then laughter. In this reading it takes a victory by a great army before the two can meet. The small image says the first cries come from a straight center (以中直也). Those tears are part of the meeting. See [[two of one heart|xici]]."
     },
     {
       "label": "上九",
@@ -285,7 +285,7 @@
     "ground": "A walled town of the Western Zhou and the land around it. People gather at a house gate. People gather in the hall of the ancestors. Armed men lie in the tall grass, and a scout climbs the mound. Someone gets on top of a wall and the attack does not happen. Then there is loud crying, then laughing, and a great army overcomes before the meeting. At the end, people are together out in the fields. The judgment sets the meeting farther out still, in the wild land, and speaks of fording a great river.",
     "flow": "The time before is No Passage (hexagram 12): above and below do not meet. That cannot last, and what breaks it is not an order from above. People go out of their gates. The lines show the cost of this. The first ring, the clan, is too tight. Between the rings there is fear, and arms. At the wall the attack fails, and that failure is the turn. Then the meeting comes with tears first. After this time comes Great Having (hexagram 14): where people are together, things gather.",
     "inner": "Who is 'us'? The mind draws the ring at the gate, then at the family, then at the people who think the same way. Each ring is warm and each has a wall. The hexagram walks out through the rings. It does not say that the self has to be given up. It says that the meeting is in the open country. Read inwardly, that is ground beyond every private tie. In the middle lines the fear of the other is shown without blame: the hiding, the climbing to look. Then the weapon is not used. That is where it turns.",
-    "relating": "In a team or a family, line two is the comfort of the in-group, and the text calls it a narrowing. Lines three and four are what an in-group does to the next group: it watches from cover, and it gets up on the wall. The way through is line five. There the meeting begins with what hurts, said aloud, and the laughter comes after that and not in place of it. One use of the line: ask if a group that has never cried out together has met only at the gate.",
+    "relating": "In a team or a family, line two is the comfort of the in-group, and the text calls it a narrowing. Lines three and four are what an in-group does to the next group: it watches from cover, and it gets up on the wall. Line five follows a reunion from the first cry to the laughter that comes later. Imagine two people who have waited a long time to be in one room. They might welcome each other just as warmly through tears as through laughter.",
     "practice": "Today, go one ring farther out than usual. Speak with one person who is outside your clan hall: another team, another view, another age. Do not look for sameness first. Do the work of the Great Image: note exactly how you differ. Then note the one direction in which you both move, as fire and sky do. Write both notes down."
   },
   "translators": [
@@ -311,9 +311,9 @@
       "claim": "To be together only with one's own kind is a narrowing, even when it is warm and right.",
       "prompts": [
         "Do you agree or disagree?",
-        "Where does your view come from: a clan that held you, or one that shut you in?",
-        "Hold the opposite view for a minute: loyalty to one's own is the root of all wider care. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Think of people among whom you feel at home. What can you do together that would be harder among strangers?",
+        "What did looking after your own people teach you about caring for someone outside the group?",
+        "If someone new came to your group's gate, who would be there to meet them?"
       ]
     },
     {
@@ -322,8 +322,8 @@
       "prompts": [
         "Do you agree or disagree?",
         "Which meeting in your life began with a fight or with grief?",
-        "Hold the view of hexagram 7, the opposite figure: people are joined by discipline and one command, not by feeling. What arises?",
-        "What do you avoid when you want the laughter first?"
+        "Hexagram 7, the opposite figure, brings people together under one command. What shared work could those people have begun while they still disagreed?",
+        "Can you remember a meeting where someone laughed first? What became easier or harder to say afterward?"
       ]
     }
   ],
@@ -363,7 +363,7 @@
           "m": "sound"
         }
       ],
-      "story": "The land beyond the last ring of the town. The Shuowen defines it by the ring inside it: outside the 郊. It lies past the gate, the hall, and the wall of the lines. Later the word also means 'rough', the opposite of courtly. The judgment of this hexagram puts the true meeting in that rough place.",
+      "story": "The land beyond the last ring of the town. The Shuowen locates it beyond the 郊, the fields on the outskirts of town. It lies past the gate, the hall, and the wall of the lines. Later the word also means 'rough', the opposite of courtly. The judgment of this hexagram puts the true meeting in that rough place.",
       "shuowen": "郊外也。从里予聲。",
       "shuowenEn": "What is outside the outskirts. From village; 予 gives the sound."
     },

@@ -178,7 +178,7 @@
     "accord": {
       "kind": "gap",
       "title": "吉 and 凶: with the time, against it",
-      "body": "吉, \"in accord\", says an act moves with its time. 凶, \"out of accord\", says it moves against. They are not luck and not reward. The second line shows it in three characters: 凶，居吉. One line holds both words. The stirring in the calf is not bad. Running with it is against the moment, and staying with it is with the moment. The feeling is the same in both cases. This is the only 凶 in the hexagram."
+      "body": "吉, \"in accord\", says an act moves with its time. 凶, \"out of accord\", says it moves against. They are not luck and not reward. The second line shows it in three characters: 凶，居吉. One line holds both words. The calf stirs in either case. Running with that first impulse is out of accord here. Staying is in accord. This is the only 凶 in the hexagram."
     },
     "image-lake": {
       "kind": "image",
@@ -212,7 +212,7 @@
     "stay": {
       "kind": "position",
       "title": "居吉: staying, in the mountain",
-      "body": "The lower trigram is the mountain, whose quality is stopping. Its three lines are the three parts of the leg. A leg is made to walk, and a mountain stays. So each lower line has a pull in it. Line 1 has no verdict. Line 2 says staying is in accord. Line 3 says going narrows. The text does not forbid the feeling. It notes that at the leg stage, the stirring is not yet the whole body's, and action taken from a part goes wrong."
+      "body": "The lower trigram is the mountain, whose quality is stopping. Its three lines are the three parts of the leg. A leg is made to walk, and a mountain stays. So each lower line has a pull in it. Line 1 has no verdict. Line 2 says staying is in accord. Line 3 says going narrows. The calf can stir while the rest of the body stays still. On this reading, the danger comes when a single part moves the whole person."
     },
     "follow": {
       "kind": "gap",
@@ -283,8 +283,8 @@
   },
   "lenses": {
     "ground": "The lines name a body from the ground up: [[toe|toe]], [[calf|calf]], thigh, back, jaws, cheeks, tongue. The judgment speaks of [[taking a wife|qu-nu]]. Many readers see a courtship, or a touch that travels up a body. Some Bronze Age readings see [[something else|xian-cut]]: a list of wounds, or the parts of an offering. Either way the text is unusually physical. There is no weather, no animal, no journey in the lines. There is one body and what happens in it, part by part.",
-    "flow": "[[The Lower Canon opens here.|canon-turn]] Thirty hexagrams have set out sky, earth, and their forces, ending in fire. Now two people stand near each other. Inside the figure the stirring rises. It begins where it cannot be seen, in a toe. It passes the legs, where it wants to run. It crosses the heart, which wavers. It rests in the back and leaves by the mouth. Then the figure turns over and becomes [[恆|pair-heng]], Lasting. The quick thing, if it continues, becomes the long thing.",
-    "inner": "A contemplative reading starts from [[the missing heart|xian-name]]: feeling arrives before the one who feels. The graph does not prove this. It is an application. A toe stirs, a calf tightens, and only later a mind says \"I am drawn to this\". The fourth line shows the mind's part: [[wavering, going and coming|chong]]. The Great Image shows what makes any of it possible: [[an empty place|empty]]. Nothing in the hexagram tells a person to produce a feeling or to stop one. It shows the order in which a response rises, so that it can be watched from the first step.",
+    "flow": "[[The Lower Canon opens here.|canon-turn]] Thirty hexagrams have set out sky, earth, and their forces, ending in fire. Now two people stand near each other. Inside the figure the stirring rises. It begins where it cannot be seen, in a toe. It passes the legs, where it wants to run. It crosses the heart, which wavers. It rests in the back and leaves by the mouth. Then the figure turns over and becomes [[恆|pair-heng]], Lasting. What begins as a quick response between two people can grow into an enduring bond.",
+    "inner": "A contemplative reading starts from [[the missing heart|xian-name]]: a feeling can begin before anyone recognizes it as their own. This is one way to put the image to use. A toe stirs, a calf tightens, and only later a mind says \"I am drawn to this\". The fourth line shows the mind's part: [[wavering, going and coming|chong]]. The Great Image shows what makes any of it possible: [[an empty place|empty]]. Nothing in the hexagram tells a person to produce a feeling or to stop one. It shows the order in which a response rises, so that it can be watched from the first step.",
     "relating": "In this figure the influence runs both ways. The Tuan's phrase is 感應以相與, \"they stir and answer, and so give to each other\", and it adds that [[the firm places itself below|tuan]]. The Tuan also keeps directed influence: the sage stirs people's hearts (聖人感人心). In a family or a team this is the moment of real contact, which cannot be ordered. What can be done is on the mountain's side: stay, and make room. The top line marks the point where contact turns into [[talk|mouth]]. Talk is the last step of a meeting and the easiest one to fake.",
     "body": "Stand barefoot. Press the big toe into the floor and feel the arch and the calf answer. Let the response climb: knee, thigh, hip. Do not help it. Now find [[the back|back]], the area between the shoulder blades, and breathe into it. This is the part of the body that feels and cannot reach. Many people live in the front of the body, in the face and the hands. For a trial with another person, see [[the first stirring|practice-toe]]."
   },
@@ -317,27 +317,27 @@
       "prompts": [
         "Do you agree or disagree?",
         "Recall the last time you were moved by someone. Where in the body did it start?",
-        "Hold the view of 恆 for a minute: what matters in a bond is what stays the same over years. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Hexagram 32 (Lasting, 恆) follows a bond over time. What can time reveal that you might miss at the first meeting?",
+        "What, if anything, could you tell about the other person's response?"
       ]
     },
     {
       "id": "empty-to-receive",
-      "claim": "Only a person with empty room inside can be reached by another.",
+      "claim": "Listening leaves room for the other person to say something unexpected.",
       "prompts": [
-        "Do you agree, or does a full and firm person reach others better?",
+        "Does an open question help you listen? When does a clear opinion help more?",
         "Who in your life has room for you? What is that like?",
-        "Hold the opposite for a minute: emptiness is absence, and nobody meets an absent person. What arises?"
+        "How can you tell when someone is listening quietly and when their attention has drifted?"
       ]
     },
     {
       "id": "stay-with-stirring",
-      "claim": "A strong feeling is in accord when stayed with, and out of accord when it moves the legs.",
+      "claim": "When the calf stirs, it fits the moment to stay in place. The line calls following the urge to move out of accord.",
       "prompts": [
         "Do you agree or disagree?",
         "Where does your view come from: a time you ran toward something, or did not?",
         "Hold the opposite: feeling that is not acted on at once goes stale. What arises?",
-        "What stirring are you staying with now?"
+        "What can you notice in the pause before you move?"
       ]
     }
   ],

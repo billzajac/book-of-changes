@@ -176,7 +176,7 @@
     "clouds": {
       "kind": "image",
       "title": "Dense clouds, no rain",
-      "body": "密雲不雨: four characters, no verb of time. The clouds are thick. Rain has not fallen. The Chinese does not say 'not yet' or 'never'. The picture is a farmer's sky in a dry season. The force for rain is there, and something holds it up. The same four characters come back at hexagram 62, line five. In this hexagram the top line answers them: [[already rain, already rest|rain-comes]]. The judgment and the top line are the two ends of one weather."
+      "body": "密雲不雨: four characters, no verb of time. The clouds are thick. Rain has not fallen. The Chinese does not say 'not yet' or 'never'. The picture is a farmer's sky in a dry season. The force for rain is there, and something holds it up. The same four characters come back at hexagram 62, line five. In this hexagram the top line answers them: [[already rain, already rest|rain-comes]]. The judgment lets us stand under those clouds. The top line lets us feel the rain they held."
     },
     "west": {
       "kind": "history",
@@ -302,8 +302,8 @@
     "ground": "A dry season in the Wei River country. Thick cloud comes up from the west, from the fields outside the town, and no rain falls. Under that sky the lines show small scenes of a farm world: a traveler turns back on the road, an ox comes back on its rope, a cart sheds its spokes, a married pair quarrel, neighbors tie their trust and share their grain. At the end the rain falls and people stay in. A wife divines, the moon is near the full, and a lord is told that this is no time to march.",
     "flow": "The moment before this one is 比 (hexagram 8): people gather around a center. A gathering has to be fed, and so a store builds up; the Xugua, a Ten Wings text, makes this link. The holding here is small. One open line cannot stop five firm ones. It can slow them, turn them back, and tie them with trust. Force gathers as cloud. At the top the hold lets go as rain, and the figure turns over into Treading (hexagram 10), where the same open line has to walk among the firm.",
     "inner": "There is a strong push to act, and something small holds it back: a doubt, a word from another person, a sense that the time is not ripe. The usual view makes the push the self and the hold an obstacle. The hexagram shows one sky. The cloud and the thing that keeps it from raining are the same weather. To see this is to stop fighting the hold. The lines that return are in accord. The line that pushes breaks its wheel. Nothing is added to make the rain come.",
-    "relating": "The fourth and fifth lines show how a small voice holds a strong group. It does not out-shout the group. It has trust, and trust removes the fear of blood. Then the firm line next to it ties in, and wealth moves to the neighbors. The third line shows the other case: two who share a house and pull against each other, and the cart that carries both stops. In a family or a team, look for the one quiet hold that the others can answer. Then check if the group answers it or fights it.",
-    "practice": "Find one thing today that is 'dense cloud, no rain': a message not yet sent, a decision that is nearly ripe. Do not force it and do not drop it. Do one small act of 懿文德 in its place: tidy the words, the desk, the plan. At the end of the day, note what changed in the thing that was held."
+    "relating": "The fourth and fifth lines show how a small voice holds a strong group. It does not out-shout the group. It has trust, and trust removes the fear of blood. The firm fifth line stands beside it. The image widens from two people bound by trust to neighbors sharing what they have. The third line shows the other case: two who share a house and pull against each other, and the cart that carries both stops. Think of a group on the point of moving too fast. Whose quiet request to wait would they take seriously?",
+    "practice": "Find one thing today that is 'dense cloud, no rain': a message not yet sent, a decision that is nearly ripe. Do not force it and do not drop it. Try the small work the Great Image calls 懿文德. If it is a message, read it once more and choose a word that says what you mean. At the end of the day, note what changed in the thing that was held."
   },
   "translators": [
     {
@@ -329,17 +329,17 @@
       "prompts": [
         "Do you agree or disagree?",
         "Where does your view come from: a time you were held back, or a time you held someone?",
-        "Hold the opposite view for a minute: the hold is only delay, and release is what counts. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Think of a time a delay cost you a real chance. What could have happened if you had gone ahead?",
+        "What needed more time in the decision you remember, and what was ready already?"
       ]
     },
     {
       "id": "small-holds-great",
-      "claim": "A small, open thing can hold many strong ones, if there is trust between them.",
+      "claim": "One quiet voice can hold a whole group back when the others trust the person speaking.",
       "prompts": [
         "Do you agree or disagree?",
         "Who has held you this way, without force?",
-        "Hold the opposite view: only strength holds strength. What does that view protect?",
+        "When has a group needed someone with the authority to call a halt? What difference did that authority make?",
         "What would the third line, the broken wheel, say about your answer?"
       ]
     }

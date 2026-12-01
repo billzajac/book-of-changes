@@ -7,7 +7,7 @@
     "literal": "the small goes past; a small excess; a small overstep"
   },
   "title": "The Flying Bird Leaves Its Call",
-  "moment": "A time when the small side has the weight, and a slight overstep in small things fits, while height and large undertakings move against the moment.",
+  "moment": "As a bird flies past and leaves its call behind, the judgment favors small undertakings and points down toward the ground.",
   "judgment": {
     "zh": "亨。利貞。可小事，不可大事。飛鳥遺之音，不宜上宜下，大吉。",
     "gloss": {
@@ -113,7 +113,7 @@
         "From behind, someone may strike it down.",
         "Out of accord."
       ],
-      "comment": "The third line is firm in a firm place, at the top of the mountain. It is one of the two firm lines, [[the body of the bird|bird-shape]], with open lines around it. The small image only sighs: 凶如何也, \"out of accord: how bad?\" Wang Bi reads one phrase: the firm line does not go far enough in guarding, and if it follows the small ones, harm comes. We read two phrases, parallel to line four. In each reading the firm is exposed when the small has the weight."
+      "comment": "The third line is firm in a firm place, at the top of the mountain. It is one of the two firm lines, [[the body of the bird|bird-shape]], with open lines around it. The small image only sighs: 凶如何也, \"out of accord: how bad?\" Wang Bi reads one phrase: the firm line does not go far enough in guarding, and if it follows the small ones, harm comes. We read two phrases, parallel to line four. Both readings leave the firm lines exposed among four open ones."
     },
     {
       "label": "九四",
@@ -166,7 +166,7 @@
         "The duke [[shoots with a corded arrow|corded-arrow]]",
         "and takes the one in the hole."
       ],
-      "comment": "The fifth line is open in the ruler's place, central but not in a correct position. The clouds are thick and nothing falls: the small can gather, and it cannot complete the large thing. The small image says 已上也, \"already too high\". So the duke aims low. The duke shoots with an arrow on a cord, and takes a creature that is in its hole, not one in flight. The line gives no verdict. It shows the ruler's place doing a small thing well."
+      "comment": "The fifth line is open in the ruler's place, central but not in a correct position. The clouds have gathered overhead, thick enough to see from the fields, yet the ground still waits for rain. The small image says 已上也, \"already too high\". So the duke aims low. The duke shoots with an arrow on a cord, and takes a creature that is in its hole, not one in flight. The line gives no verdict. It shows the ruler's place doing a small thing well."
     },
     {
       "label": "上六",
@@ -310,7 +310,7 @@
   "lenses": {
     "ground": "Much of this text is about birds. A bird flies over and leaves its cry; a bird flies and the omen is bad; at the end a bird is caught or lost. Watching birds was a common way of reading the moment in the early world, and Bronze Age readings take these lines as such omens. Between them are a visit to the ancestral hall, a warning of attack from behind, [[rainless clouds from the west|clouds]], and a duke fowling with a corded arrow. The [[name|guo-name]] means going past: an excess, or a fault, of the small kind.",
     "flow": "The Xugua says that one who has trust acts on it, and acting goes a little past. So 小過 follows [[中孚|pair-xiaoguo-zhongfu]]: the egg has hatched, and the small bird flies. The lines begin with a flight that is too early (1), find the fitting near-miss (2), expose the firm (3), learn to meet and not to fix (4), aim low from a high place (5), and end with the flight that goes past meeting (6). The Xugua continues: 有過物者必濟, what goes past things must get across. The next figure is 既濟, Already Across.",
-    "inner": "There is a wish to do the large thing: to settle a matter for good, to rise above it. This figure says the moment is small, and it asks for no heroics. The call of the bird comes down; attention follows it down, to what is near. In practice this is care for details with no claim attached. [[Meeting, not passing|guo-yu]], is the heart of it: being met by this cup, this step, this sentence. The top line shows the cost of the other way, which is not punishment. It is only no longer meeting anything.",
+    "inner": "There is a wish to do the large thing: to settle a matter for good, to rise above it. This figure says the moment is small, and it asks for no heroics. The call of the bird comes down; attention follows it down, to what is near. [[Meeting, not passing|guo-yu]] can begin as simply as noticing the cup in your hand or hearing a sentence through to its end. The top line gives the flight a harsher ending. The bird flies on past what it might have met and is caught.",
     "relating": "In a small time, large gestures between people misfire. The grand apology, the full reorganization, the final talk go over the other person's head like the bird. The second line gives the model: aim for one person, meet another, and let that be enough. The [[Great Image|three-excess]] gives the direction of error: a little too courteous, a little too moved, a little too sparing. The third line is for the strong one in the group. Strength and correctness do not protect when the weight is elsewhere, and the back is open.",
     "body": "The judgment says down suits. Stand and let the weight go down: out of the raised shoulders, out of the chest, into the soles. The mountain is the lower trigram; the legs keep still. The thunder is above; the arms and voice can move. Small movements only: a finger, a wrist, the eyes. Notice how much is felt in a small range once the large effort stops. A bird lands by lowering itself onto the branch, and it does not need to stop flying first.",
     "practice": "Today, choose the small version of one thing you had planned large. Send three lines, not the long letter. Take one drawer, not the whole room. In one meeting, err a little toward courtesy. Also notice one moment of going past without meeting: eating without tasting, answering without hearing. Go back and meet it. And if a matter keeps gathering like cloud and will not rain, leave it. Take the small thing that is within reach."
@@ -335,12 +335,12 @@
   "questions": [
     {
       "id": "small-time-small-things",
-      "claim": "Some times fit only small things, and doing a small thing well is then the whole of right action.",
+      "claim": "The judgment favors small undertakings at this moment. A task within reach may deserve one's full attention.",
       "prompts": [
         "Agree or disagree?",
         "Where does your view come from: praise for large achievement, or a time when a small act mattered most?",
-        "Hold the opposite view for a minute, the view of Great Exceeding: some moments need the ridgepole lifted, whatever the risk. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Great Exceeding shows a sagging ridgepole. When would tending only to a small repair leave the house at risk?",
+        "What tells you how much of a job you can take on today?"
       ]
     },
     {
@@ -349,7 +349,7 @@
       "prompts": [
         "Agree or disagree?",
         "Which way do you usually overstep: toward more display or toward less?",
-        "Hold the opposite view: modest errors are a way of hiding. What arises?",
+        "When might additional courtesy stand in the way of a conversation that needs to happen?",
         "Where did you pass by something today without meeting it?"
       ]
     }

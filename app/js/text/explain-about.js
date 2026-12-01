@@ -6,14 +6,14 @@ export const EXPLAIN = {
       'Everything starts with one line. A line is firm or open: two kinds.',
       'Two lines give four figures, and three lines give eight: the trigrams. Put one trigram on top of another, and there are 8 × 8 = 64 hexagrams.',
       'The Great Commentary says it this way: 易有太極，是生兩儀，兩儀生四象，四象生八卦. “Change has the great ridgepole. It gives birth to the two forms; the two forms give birth to the four images; the four images give birth to the eight trigrams.”',
-      'A cast picks one of the 64 for your question: the moment. Its moving lines turn, and the moment becomes a second hexagram.',
+      'A cast gives one of the 64 hexagrams for the moment of the question. If a line moves, it changes from firm to open or from open to firm. The changed lines give a second hexagram.',
     ],
     more: { href: '#/about?s=big-picture', text: 'The big picture' },
   },
   binary: {
     title: 'Lines as binary numbers',
     body: [
-      'Read a firm line as 1 and an open line as 0. Read the bottom line as the highest place. Then each hexagram is a six-place binary number.',
+      'Read a firm line as 1 and an open line as 0. Write the digits from left to right, starting at the bottom of the figure. That gives a six-digit binary number.',
       '坤, all open, is 000000 = 0. 乾, all firm, is 111111 = 63. The 64 hexagrams are the 64 numbers from 0 to 63, because 2⁶ = 64.',
       'In 1701 Joachim Bouvet sent a diagram of the hexagrams to Leibniz, the mathematician who invented calculus at the same time as Isaac Newton. It reached him in 1703, and he saw in it the binary numbers he had worked out.',
     ],

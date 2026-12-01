@@ -1,9 +1,9 @@
 {
   "_about": "Profiles of the English translators that the hexagram notes compare. Our own descriptions; no modern translation is quoted. Dates are first publication. Where a detail is uncertain, the profile says so.",
   "schools": {
-    "song": { "name": "The commentary tradition", "short": "Reads the Zhouyi through the Ten Wings and the Song Neo-Confucian masters Cheng Yi and Zhu Xi: a book of moral cosmology for the cultivated person." },
+    "song": { "name": "The commentary tradition", "short": "Cheng Yi and Zhu Xi, two scholars of the Song dynasty, read the Zhouyi through the Ten Wings. They ask what the patterns of change can teach a person about how to live." },
     "wangbi": { "name": "Wang Bi's reading", "short": "Wang Bi (226–249) read each hexagram as a time and each line as a position in it, and set aside omens and number lore. The base of the 'meaning and principle' (義理) school." },
-    "bronze": { "name": "Bronze Age readings", "short": "Since the 1980s, scholars read the Zhouyi as a Western Zhou divination manual: omens, sacrifices, captives, hunts, and rhymed folk sayings, before the Ten Wings moralized it." },
+    "bronze": { "name": "Bronze Age readings", "short": "Since the 1980s scholars in this school have read the Zhouyi as a Western Zhou diviner’s book. They look to its omens, sacrifices, captives, hunts, and rhymed sayings for the sense of the lines before the Ten Wings gave them an ethical reading." },
     "excavated": { "name": "Excavated texts", "short": "Translations built on manuscripts found in tombs: the Mawangdui silk text (buried 168 BCE), the Shanghai Museum bamboo slips (c. 300 BCE), and the Fuyang slips." },
     "depth": { "name": "Depth psychology and oracle use", "short": "Reads the book as a mirror of the psyche and a tool for consultation, after Jung's foreword to Wilhelm (1950) and the Eranos circle." },
     "dao": { "name": "Daoist and Buddhist readings", "short": "Reads the book as a map of inner alchemy, emptiness, or the Dao's movement, following commentators such as Liu Yiming (Daoist) and Ouyi Zhixu (Buddhist)." }
@@ -12,8 +12,8 @@
     "legge": {
       "name": "James Legge", "year": 1882, "work": "The Yî King (Sacred Books of the East, vol. 16)", "school": "song", "pd": true,
       "frame": "A Scottish missionary and Oxford's first professor of Chinese. Legge worked from the imperial-era commentary consensus, which follows Cheng Yi and Zhu Xi. He fills the terse Chinese with words in round brackets so that every line reads as a full English sentence, and he prints the Ten Wings apart from the text as 'Appendices'.",
-      "sees": "Legge is careful and literal under his brackets. His brackets show you exactly where English needed words that the Chinese does not have.",
-      "hides": "His Victorian moral vocabulary: 'the superior man', 'firm and correct', 'evil', 'good fortune'. A line about a scene becomes a sermon about a man's duty.",
+      "sees": "Legge’s round brackets let us see which words he supplied to complete an English sentence.",
+      "hides": "Legge uses 'the superior man', 'firm and correct', 'evil', and 'good fortune'. His choice of words can turn a scene in the Chinese into a judgment about the person in it.",
       "story": "His preface tells it: he wrote a full translation in 1854–55 and knew 'very little about the scope and method of the book'. In 1870 the manuscript was soaked for more than a month in the water of the Red Sea. Only in 1874 did he find his clue: read the Text apart from the Appendixes. His first draft had tried to be as concise as the Chinese, and he judged it 'all but unintelligible'. So the brackets were his answer to the terseness.",
       "terms": { "貞": "firm and correct", "君子": "the superior man", "吉": "good fortune", "凶": "evil" }
     },
@@ -28,43 +28,43 @@
       "name": "John Blofeld", "year": 1965, "work": "I Ching: The Book of Change", "school": "dao",
       "frame": "A British writer who lived in China and practiced Buddhism. His version is made for consultation, with practical guidance on how to use the oracle.",
       "sees": "The book as a tool you use, with attention to the state of mind of the person who asks.",
-      "hides": "It is a reader's version, not a philological one; the history of the text stays in the background."
+      "hides": "Blofeld gives more space to how a person casts and reads the answer than to how the wording changed over time."
     },
     "kunst": {
       "name": "Richard Kunst", "year": 1985, "work": "The Original 'Yijing' (doctoral dissertation, UC Berkeley)", "school": "bronze",
       "frame": "A philological study that reads the Zhouyi as Western Zhou language, using bronze inscriptions and oracle bones, and sets the Ten Wings aside.",
-      "sees": "The omens, the sacrifices, the rhymes, and the sense of words in their own time. 貞 as a divining, 孚 as captives taken in war.",
+      "sees": "Bronze inscriptions and oracle bones help Kunst read the language of omens and sacrifice. In this reading 貞 can describe an act of divination, and 孚 can refer to captives taken in war.",
       "hides": "By design, the two thousand years in which China read the book as philosophy."
     },
     "whincup": {
       "name": "Greg Whincup", "year": 1986, "work": "Rediscovering the I Ching", "school": "bronze",
       "frame": "An early popular version that draws on the new philology to make plain, concrete English.",
       "sees": "The scenes in the lines: concrete people and events.",
-      "hides": "Some of the commentary tradition's depth."
+      "hides": "Whincup gives less space to how later commentators understood the scenes."
     },
     "cleary": {
       "name": "Thomas Cleary", "year": 1986, "work": "The Taoist I Ching (from Liu Yiming); The Buddhist I Ching (1987, from Ouyi Zhixu)", "school": "dao",
       "frame": "Cleary translated whole commentaries: the Qing Daoist Liu Yiming's inner-alchemy reading, and the Ming Buddhist Ouyi Zhixu's reading.",
-      "sees": "That 'the I Ching' has many Chinese readings, not one. The Daoist and Buddhist ones are as old as the Confucian one Legge followed.",
+      "sees": "Liu Yiming and Ouyi Zhixu show how a Daoist and a Buddhist reader could find different kinds of practice in the same lines.",
       "hides": "A reader can take one commentator's map for the text itself."
     },
     "lynn": {
       "name": "Richard John Lynn", "year": 1994, "work": "The Classic of Changes: A New Translation of the I Ching as Interpreted by Wang Bi", "school": "wangbi",
-      "frame": "A full scholarly translation of the text together with Wang Bi's third-century commentary, so that the English follows one Chinese reader's reading consistently.",
-      "sees": "The time-and-position reading: each hexagram a situation, each line a place in it, the relations of lines to one another.",
+      "frame": "Lynn translates the text alongside Wang Bi’s third-century commentary. A reader can follow the same commentator from one hexagram to the next.",
+      "sees": "Wang Bi asks why a line can act from one place in the figure and why it might have to wait in another. He reads neighboring and corresponding lines together.",
       "hides": "Readings that Wang Bi did not hold, including the Bronze Age ones."
     },
     "ritsema": {
       "name": "Rudolf Ritsema and Stephen Karcher", "year": 1994, "work": "I Ching: The Classic Chinese Oracle of Change (Eranos)", "school": "depth",
       "frame": "A concordance method: each Chinese word gets one English word wherever it occurs, with a full listing of its field of meaning. The result is deliberately strange English that keeps the Chinese structure visible.",
       "sees": "Repetition and cross-reference: the same word in many hexagrams. The book as an oracle for the psyche, from the Eranos circle around Jung.",
-      "hides": "Readability. And one fixed English word cannot follow a Chinese word as its sense shifts."
+      "hides": "A recurring English word can be hard to follow when the Chinese word means something different in its next sentence."
     },
     "shaughnessy": {
       "name": "Edward L. Shaughnessy", "year": 1996, "work": "I Ching: The Classic of Changes (the Mawangdui text); Unearthing the Changes (2014, the Shanghai and Fuyang manuscripts)", "school": "excavated",
       "frame": "A historian of early China who translates the silk manuscript from Mawangdui, with its different hexagram order and variant characters, and later the bamboo manuscripts.",
       "sees": "That the text had other forms: other names, other characters, another order. Bronze Age sense for key terms.",
-      "hides": "The received text, on which all later Chinese commentary rests, is not his base in the 1996 book."
+      "hides": "Shaughnessy follows the silk manuscript in his 1996 book. Its wording and the order of its hexagrams sometimes differ from the received text that later commentators knew."
     },
     "rutt": {
       "name": "Richard Rutt", "year": 1996, "work": "Zhouyi: The Book of Changes", "school": "bronze",
@@ -75,14 +75,14 @@
     "huang": {
       "name": "Alfred Huang", "year": 1998, "work": "The Complete I Ching", "school": "song",
       "frame": "A Chinese-born teacher who learned the book in the traditional way. He explains the characters and the traditional commentary for Western readers.",
-      "sees": "The Chinese reader's experience of the characters and of the traditional reading.",
+      "sees": "Huang shows how he learned to read the characters alongside the traditional commentaries.",
       "hides": "Critical history of the text."
     },
     "minford": {
       "name": "John Minford", "year": 2014, "work": "I Ching: The Essential Translation of the Ancient Chinese Oracle and Book of Wisdom", "school": "song",
       "frame": "Two translations in one book: the 'Book of Wisdom' with the commentary tradition, and the 'Bronze Age Oracle' read as the early text.",
-      "sees": "That both readings are true of the book, at different times. Rich in Chinese commentary from many centuries.",
-      "hides": "Little; it is long, and the reader must keep the two books apart."
+      "sees": "Readers can see what an omen meant in an early divination reading and how Chinese commentators understood the same words centuries later.",
+      "hides": "To compare two readings of one line, a reader has to move between the two parts of the book."
     },
     "hinton": {
       "name": "David Hinton", "year": 2015, "work": "I Ching: The Book of Change", "school": "dao",
@@ -105,8 +105,8 @@
   },
   "ours": {
     "name": "This translation", "year": 2026,
-    "frame": "Written new from the Chinese. Each hexagram reads as a moment in a process, and the person and the situation are one field. Firm and open lines are not ranked. 吉 and 凶 say whether an act moves with the time, not whether it is rewarded. The Bronze Age scene and the Ten Wings reading are both shown, and kept apart.",
-    "sees": "What the moral and archetype frames add, and what the characters themselves hold.",
+    "frame": "We translate from the Chinese. Each hexagram describes a situation as it changes. Firm and open lines can each suit the moment. 吉 and 凶 tell us how an act fits that moment. We show what happens in the Bronze Age text and how the Ten Wings read the same words centuries later.",
+    "sees": "In the lines about the well, we can see the water, the rope, and the jar. A note explores what later readers found in that scene.",
     "hides": "Every rendering chooses. The notes say where."
   }
 }

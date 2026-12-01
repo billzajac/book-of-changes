@@ -309,9 +309,9 @@
   "lenses": {
     "ground": "A thunderstorm breaks during a rite. People jump and cry out, and then they laugh. The sound rolls over the whole domain. The one who holds the [[ladle and the wine|ladle-wine]] does not lose them. The lines then show six things that a shock does: it wakes, it takes property, it unsettles, it is mired in mud, it comes again and again, and it strikes the house next door. The old text is a list of thunder omens with their readings.",
     "flow": "The moment follows the Cauldron. The vessel is set, and now the [[one who keeps it|eldest-son]] is tested. Thunder is the start of movement: the firm line at the bottom that pushes up. But the hexagram is two thunders, so the question is what happens between the first shock and the second. The lower trigram wakes up. The upper trigram tires. From here the book turns the figure over into [[Stilling|pair-mountain]], where movement stops.",
-    "inner": "A sudden sound comes, and for an instant there is only the sound. No one is there yet who is afraid. Then the story starts: what was it, what have I lost. A contemplative reading takes this hexagram for the instant before the story. The shock breaks the ordinary frame, and it can be an opening. The judgment does not say that the heart is unmoved. It says that the hands keep the offering. Stillness here is found inside the jolt.",
+    "inner": "Think of the instant a clap of thunder makes you jump. You may feel the jolt before you can tell where the sound came from or what it means. A contemplative reading begins in that instant. The judgment gives you something to look at while the noise is still rolling across the country. The hands that were holding the offering when the thunder broke still have the ladle and the fragrant wine.",
     "body": "The startle reflex is fast: the shoulders rise, the breath stops, the eyes go wide. The body does this before any choice. Then comes the long breath out, and often a laugh. That laugh is the body letting go of the charge. The hexagram shows the complete wave in the first line. In the top line the wave does not complete: the breath stays high and the eyes dart. After a fright, breathe out longer than in, and let the legs shake.",
-    "practice": "Today, at the next small shock (a loud noise, a hard message, a near miss), do nothing for three breaths. Feel the jolt in the body. Notice what the hands are holding, and keep holding it. Then ask the question of line two: is there something here that I do not need to chase? Write the answer down, and look at it again in seven days."
+    "practice": "After a small shock today, take three breaths when you have a moment to pause. Feel the jolt in the body. Notice what the hands are holding, and keep holding it. Then ask the question of line two: is there something here that I do not need to chase? Write the answer down, and look at it again in seven days."
   },
   "translators": [
     {
@@ -333,22 +333,22 @@
   "questions": [
     {
       "id": "shock-opens",
-      "claim": "A shock is useful: fear shows what is loose, and what is loose can then be mended.",
+      "claim": "A shock can reveal something that needs mending, even while the hands still hold the offering.",
       "prompts": [
         "Agree or disagree?",
-        "Where does this view come from: a shock that woke you, or one that only broke something?",
-        "Hold the view of Stilling for a minute: nothing is learned until the shaking stops. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Think of a time you were startled. What did you notice in the moment, and what became clearer afterward?",
+        "Stilling follows Thunder. When has waiting for the shaking to pass helped you see what happened?",
+        "In the middle of the noise, what mattered enough for you to keep hold of it?"
       ]
     },
     {
       "id": "do-not-chase",
-      "claim": "What a sudden upheaval takes away returns by itself, if it is not chased.",
+      "claim": "The lost cowries can return while their owner seeks high ground. A loss can sometimes wait.",
       "prompts": [
         "Agree or disagree?",
-        "What did you chase after a loss, and what did the chase cost?",
-        "Hold the opposite view: what is not pursued at once is gone for good. When was that true?",
-        "What are you chasing this week?"
+        "After a sudden loss, what helped you decide whether to look for what was missing?",
+        "When has starting the search at once made a difference?",
+        "What would count as reaching high ground in a situation you know?"
       ]
     }
   ],

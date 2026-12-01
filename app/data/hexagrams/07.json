@@ -159,7 +159,7 @@
         "[[states opened, houses carried on|kaiguo]].",
         "[[The small person: do not use.|xiaoren]]"
       ],
-      "comment": "The top line is open and at the end of the earth trigram. The war is over. The line shows what follows a victory: the ruler gives out domains and confirms families in their lands. The army goes back into the earth, as land and households. The last four characters are a direct instruction, one of the few in the Zhouyi. The power to fight and the power to hold a domain are treated as two matters."
+      "comment": "The top line is open and at the end of the earth trigram. The war is over. The line shows what follows a victory: the ruler gives out domains and confirms families in their lands. The people who made up the army now have fields and households to return to. The last four characters are a direct instruction, one of the few in the Zhouyi. The power to fight and the power to hold a domain are treated as two matters."
     }
   ],
   "notes": {
@@ -305,7 +305,7 @@
   "lenses": {
     "ground": "This is the Zhou army as the diviners knew it. Farmers are called up from the fields under their lords. The host sets out to the sound of the [[pitch-pipes|lv]]. A commander stands in the middle of it, and the king sends him a charge, three times. Carts bring back the dead. The army halts and camps for some days. There is game in the fields, and captives are taken. One son leads and one comes home with corpses. At the end the great lord hands out domains. The judgment is a divination before a campaign: it accords, if the leader is a person of weight. [[Legge's version|legge-note]] has no corpses in it.",
     "flow": "The moment follows Dispute. A claim that words could not settle has become a matter for arms. The process in the lines is a whole campaign, from first order to last settlement. It begins with tuning. It finds its center in line two. It passes through the worst outcome in line three and a halt in line four. In line five the cause is named, and one appointment fits and one does not. In line six the army is dissolved into land and households. The Great Image shows the before and the after as one state: water in the earth. The army rises from the people and goes back into them. Turned over, it becomes its [[pair|pair]], hexagram 8.",
-    "inner": "A person has an army too: many drives, fears, and skills that do not move as one. The hexagram does not say to defeat them. It asks what stands in the middle. The second line is a center that is firm, placed low, and in contact with all the rest. The fifth line is the open place that gives the charge and does not do the fighting. When the center is lost, the line says 'carts corpses': effort that returns with dead weight. The [[Great Image|rongmin]] gives the daily practice, which is not discipline. It is to hold and to feed the many in oneself, so that there is water when it is needed.",
+    "inner": "A person has an army too: many drives, fears, and skills that do not move as one. The hexagram does not say to defeat them. It asks what stands in the middle. The second line is a center that is firm, placed low, and in contact with all the rest. The fifth line is the open place that gives the charge and does not do the fighting. In the third line the army 'carts corpses'. Even a campaign that began in order can come to this. Read inwardly, that image raises a hard question about a sustained effort and what it has cost. The [[Great Image|rongmin]] looks further back. What did you give those different parts of yourself to live on before you called on them?",
     "relating": "The hexagram is a study of delegated authority. The one who decides and the one who acts are two people, and both must know it. The king confers the charge clearly and more than once, and then leaves the commander in the middle of the work. Line five shows the failure: a task given to a person it does not fit. A later reading sees two people sent to lead one task. The first line gives the rule for any shared effort. Agree on the order before setting out. The last line gives the rule for the end. The qualities that win a hard fight are not the ones to build on afterward. Reward them, and do not make them the foundation. The [[彖|tuan]] calls even a just campaign a poison.",
     "practice": "Take one task that involves several people or several parts of your week. Before you start, do what the first line says: set the pitch. Write down, in two lines, the order of work and who decides. Check that there is one center and not two. Midway, stop for a set time, as the fourth line camps, and look at the cost so far. When the task is done, give thanks to whatever drove it hard, and decide what will hold the result in ordinary days."
   },
@@ -329,12 +329,12 @@
   "questions": [
     {
       "id": "one-center",
-      "claim": "Many people can act as one only when there is a single center that stands in the middle of them.",
+      "claim": "For many people to move together, someone has to stand among them and give the order.",
       "prompts": [
         "Do you agree or disagree? Find one case from your own life.",
-        "Where does your view come from: a good leader you followed, or a bad one you had to obey?",
-        "Hold the opposite view for a minute, in the voice of hexagram 8: people hold together by standing side by side, and no one needs to command. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Think of people who had to act together at short notice. Whose word did they listen for?",
+        "Hexagram 8 pictures people standing side by side. Which part of the job could this group have managed with no one giving orders?",
+        "If that same group had to act again tomorrow, whose word would you wait for?"
       ]
     },
     {
@@ -343,8 +343,8 @@
       "prompts": [
         "Do you agree or disagree?",
         "Recall a time you used force of some kind: a hard decision, a raised voice, a rule imposed. Was it without fault?",
-        "Hold the opposite view for a minute: some fights are good, and winning them is in accord at the source. What arises?",
-        "What in your history makes force feel safe to you, or never safe?"
+        "Can you think of a fight worth winning even after everyone has counted the cost?",
+        "Who bore the consequences of the decision you remember? How might it look from where they stood?"
       ]
     },
     {
@@ -353,8 +353,8 @@
       "prompts": [
         "Do you agree or disagree?",
         "Which part of you gets things done under pressure? What happens when it runs the quiet days too?",
-        "Hold the opposite view for a minute: those who fought have earned the right to rule. What arises?",
-        "After your last hard effort, what did you put in charge?"
+        "What say in the peace have the people who bore the fighting earned?",
+        "After your last hard effort, which habits served you well when the pressure lifted?"
       ]
     }
   ],
@@ -411,7 +411,7 @@
           "m": "a single form: a body lying or seated"
         }
       ],
-      "story": "The Shuowen says the form shows a lying body. In Zhou ancestral rites a living descendant sat motionless in the place of the dead ancestor and received the offerings; that person was also called the 尸. The word for the dead and the word for the one who represents them are the same. In this hexagram the carts carry it.",
+      "story": "The Shuowen says the form shows a lying body. In Zhou ancestral rites a living descendant sat motionless in the place of the dead ancestor and received the offerings; that person was also called the 尸. The word for the dead and the word for the one who represents them are the same. Which sense we give the word changes what we see in the carts returning from war.",
       "shuowen": "陳也。象臥之形。",
       "shuowenEn": "Laid out. It shows the form of one lying down."
     },

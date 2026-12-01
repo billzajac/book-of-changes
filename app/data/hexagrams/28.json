@@ -7,7 +7,7 @@
     "literal": "the great + to pass, to go past the mark, to exceed"
   },
   "title": "The Ridgepole Sags",
-  "moment": "Four firm lines crowd the middle and the two ends are open; the load is past what the beam bears, and it is a time to have somewhere to go.",
+  "moment": "With four firm lines pressing on two open ends, the ridgepole sags, and the judgment favors having somewhere to go.",
   "judgment": {
     "zh": "棟橈，利有攸往，亨。",
     "gloss": {
@@ -214,7 +214,7 @@
     "sag-arch": {
       "kind": "position",
       "title": "Lines 3 and 4: sagging and arching",
-      "body": "The two middle lines carry the beam image. Line 3 is firm in a firm place, and its partner is the open top line. It sags. Line 4 is firm in an open place, and its partner is the open first line. It arches. The tradition explains it by place: firm on firm is rigid and breaks downward, and firm on open has spring. The figure is the same top to bottom, so the two lines mirror each other. One beam bends both ways. Which way it bends depends on what the firmness rests in."
+      "body": "The two middle lines carry the beam image. Line 3 is firm in a firm place, and its partner is the open top line. It sags. Line 4 is firm in an open place, and its partner is the open first line. It arches. Commentators explain the difference by the line positions. A firm line in a firm place bears down rigidly. A firm line in an open place has room to spring back. The figure is the same top to bottom, so the two lines mirror each other. One beam bends both ways. Which way it bends depends on what the firmness rests in."
     },
     "other": {
       "kind": "gap",
@@ -268,7 +268,7 @@
   "lenses": {
     "ground": "A house, a tree, and a river. [[The ridgepole|ridgepole]] is the highest timber of a Zhou house, and when it bends the roof comes down. A [[poplar|poplar]] by the water is nearly dead and grows again. Two marriages cross the usual ages. Grass is laid under ritual vessels. Someone wades a ford and the water goes over the head. The diviner's world is close: building, marrying, sacrificing, crossing. Each scene has something past its normal measure, which is the plain sense of [[過|daguo]].",
     "flow": "The Xugua wing sets the order: 不養則不可動，故受之以大過. After the feeding of 27 comes movement, and too much of it. Inside the figure the weight builds toward the center and the lines answer in pairs. The bottom lays grass. Line 2 regrows from the root. Line 3 sags, and line 4 arches. Line 5 flowers. The top goes under. Then the figure falls into [[the Pit|pair-yi]], hexagram 29: water over the head becomes water on every side. The excess was a crest, and a crest does not stay.",
-    "inner": "There are times when the usual measure does not apply, and a person knows it. The grief is larger than the day. The task is larger than the strength. The hexagram does not say to restore balance first. It says that it is fitting to [[go|go]]. The Great Image gives the inner posture: [[alone and not afraid|alone]], out of step with the age and not sour about it. The top line adds the hard part. The act can be without fault and still go under. Not needing the result to prove the act is the freedom in this figure.",
+    "inner": "There are times when the usual measure does not apply, and a person knows it. The grief is larger than the day. The task is larger than the strength. The hexagram does not say to restore balance first. It says that it is fitting to [[go|go]]. The Great Image gives the inner posture: [[alone and not afraid|alone]], out of step with the age and not sour about it. The top line adds the hard part. The person who wades goes under. The line calls the crossing out of accord and still finds no fault in the person who tried it.",
     "relating": "In a family or a team, this is the time when the strong middle has outgrown its supports. Four capable people and nobody at the edges. Or one person who carries the roof. Lines 3 and 4 give [[the test|sag-arch]]: does the strength rest on something with give in it? The two marriages show another answer. Uneven pairings, old with young, are how a tired structure gets new growth. The text approves one fully and gives the other neither fault nor praise. The later Small Image adds [[shame|two-marriages]].",
     "body": "Stand and let the spine be the beam. The middle of the body, the chest and belly, is heavy. The two ends are the feet and the crown of the head. Notice whether the middle sags onto the low back, as in line 3. Now soften the soles of the feet, as if they stood on [[a mat of grass|white-grass]], and let the crown rise a little. The middle arches without effort, as in line 4. For a trial outside the body, see [[the two ends|practice-ends]]."
   },
@@ -286,7 +286,7 @@
     {
       "who": "lynn",
       "on": "lines 2 and 5",
-      "body": "In Wang Bi's reading, which Lynn translates, the two marriage lines turn on the place of each firm line. The second is a firm line in an open place, so it can go past its own nature and help what is weak: the old tree shoots. The fifth is a firm line in a firm place. It holds the honored place and does not sag, but it cannot rescue the danger: there are only flowers. This explains the two verdicts from the structure alone. It keeps the reading inside the diagram. The village scene behind the sayings is not its subject."
+      "body": "In Wang Bi's reading, which Lynn translates, the two marriage lines turn on the place of each firm line. The second is a firm line in an open place, so it can go past its own nature and help what is weak: the old tree shoots. The fifth is a firm line in a firm place. It holds the place of honor and bears its weight. Yet the old tree puts out only flowers, and the danger remains. This explains the two verdicts from the structure alone. It keeps the reading inside the diagram. The village scene behind the sayings is not its subject."
     },
     {
       "who": "rutt",
@@ -301,8 +301,8 @@
       "prompts": [
         "Do you agree or disagree?",
         "When did you last go well past your usual limit? Was it a beam arching or a beam sagging?",
-        "Hold the view of 頤 for a minute: measure what goes in and what comes out, every day. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "The paired hexagram 頤, The Jaws, measures what goes in and out each day. When might small daily changes ease the load on the beam?",
+        "How would you recognize a load that called for an unusual response?"
       ]
     },
     {
@@ -310,9 +310,9 @@
       "claim": "An act can fail completely and still carry no fault.",
       "prompts": [
         "Do you agree, or does failure always show an error somewhere?",
-        "Think of someone who went under doing what had to be done. How do you speak of that person?",
+        "The water closes over the person who tries the ford. How much does the outcome tell you about the decision to cross?",
         "Hold the opposite: results are the only honest judge. What does that view protect?",
-        "Where does your view come from?"
+        "Can you recall changing your mind about a failed attempt after you learned what was at stake?"
       ]
     },
     {

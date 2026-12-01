@@ -54,7 +54,7 @@
         "[[Going: limping|wang-lai]].",
         "Coming: [[praise|yu]]."
       ],
-      "comment": "The beginning line is open, at the foot of the mountain, the farthest from the water. It is the first to meet the question of the whole figure: go on, or come back? Four characters give the answer. The small image adds three more: 宜待也, \"it is right to wait\". Praise here is not a prize for doing nothing. It is the name that comes to one who reads the ground correctly."
+      "comment": "The beginning line is open, at the foot of the mountain, the farthest from the water. It is the first to meet the question of the whole figure: go on, or come back? Four characters give the answer. The small image adds three more: 宜待也, \"it is right to wait\". The praise goes to the walker who reads the ground well enough to turn back."
     },
     {
       "label": "六二",
@@ -278,9 +278,9 @@
   "lenses": {
     "ground": "[[The name|name]] is a lame leg. The judgment gives compass bearings and says to see a great person. Then a chant: going is limping, coming is praise; going is limping, coming is a turning back; a joining; something great. Between the verses stand two figures outside the chant. One is a king's servant who limps on and on, for a cause that is not the servant's own. One is someone in great hardship to whom friends come. The scene could be a campaign in hard country, or any journey that the land has stopped.",
     "flow": "The Xugua says that divergence is certain to bring difficulty, and so Limping follows hexagram 38. People who look apart cannot move a load together. The road closes. Within the figure, the movement is a series of returns. The four things that come are different: a good name, a homecoming, a joining, something great. They can be read as support that gathers. The stop gathers what the divergence scattered. When enough has gathered, the figure turns over, and thunder and rain break the block in [[Release|pair]].",
-    "inner": "The usual response to a block is to locate it outside and push. The Great Image locates nothing. It turns the attention around, to the one who walks. This is not a hunt for a guilty self. Lame leg and steep road are one event. When the push stops, there is at once more room: the water on the mountain is a still pool. The lines say that things come to a person who can stop. Stopping is a form of movement in this figure.",
-    "relating": "A team that hits a wall usually splits into those who say \"push on\" and those who say \"give up\". The hexagram has a third position, and it has several versions. Come back and be thought well of. Come back to the people who rely on you. Come back and link up. And it has two lines outside the refrain: the servant who limps on for a cause that is not the servant's own, and the one in great hardship to whom friends come. Ask for help from someone larger than the problem.",
-    "body": "Walk slowly and let one leg be \"lame\": shorten its step and feel how the whole body arranges itself around the limit. Hurry makes the limp worse. Attention makes the limp a rhythm. In sitting practice, when the knee or the back says stop, the Image applies: turn back to the body and tend it. The mountain trigram is the still legs and seat. The water trigram is the breath that pools above them and gets deep.",
+    "inner": "The usual response to a block is to locate it outside and push. The Great Image turns attention to the walker. The same leg moves differently on a steep road and on level ground. What happens when the walker pauses to feel the slope? When the push stops, there is at once more room: the water on the mountain is a still pool. The lines say that things come to a person who can stop. Stopping is a form of movement in this figure.",
+    "relating": "A team that hits a wall usually splits into those who say \"push on\" and those who say \"give up\". The hexagram has a third position, and it has several versions. Come back and be thought well of. Come back to the people who rely on you. Come back and link up. And it has two lines outside the refrain: the servant who limps on for a cause that is not the servant's own, and the one in great hardship to whom friends come. Who knows this stretch of road well enough to help?",
+    "body": "The old word is often translated as \"lame\". As you walk slowly, notice how the rest of the body adjusts to each step. What changes in your rhythm if one step is shorter than the last? In sitting practice, when the knee or the back says stop, the Image applies: turn back to the body and tend it. The mountain trigram is the still legs and seat. The water trigram is the breath that pools above them and gets deep.",
     "practice": "Find one thing today that does not move when it is pushed. Stop the push for one full day. In that day, do three small things from the lines. Ask one person with a wider view for a meeting. Join one ally who has the same block. And ask one question, with no blame in it: what in my way of walking is part of this?"
   },
   "translators": [
@@ -303,12 +303,12 @@
   "questions": [
     {
       "id": "stop-is-knowing",
-      "claim": "To see a danger and be able to stop is a kind of knowing; it is not weakness.",
+      "claim": "It takes judgment to recognize danger ahead and stop in time.",
       "prompts": [
         "Do you agree or disagree?",
         "Where does your view come from: a time when stopping saved you, or a time when it cost you a chance?",
-        "Hold the opposite view for a minute, the view of Release: when there is somewhere to go, an early start is in accord. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "In Release, an early start fits once there is somewhere to go. What might be gained by setting out promptly?",
+        "What sign on the road would make you reconsider your first decision?"
       ]
     },
     {
@@ -316,7 +316,7 @@
       "claim": "When the way is blocked, the first place to look is at the one who walks.",
       "prompts": [
         "Do you agree or disagree?",
-        "When you turn back to yourself, do you find care or blame? Where did you learn that?",
+        "When a road is hard going, what can you learn from the way you are walking?",
         "Hold the opposite view for a minute: some roads are simply blocked, and to look inward is a way to avoid the fight. What arises?"
       ]
     },
@@ -326,7 +326,7 @@
       "prompts": [
         "Do you agree or disagree?",
         "Have you been the one who stayed in the middle? Who came?",
-        "Hold the opposite view for a minute: no one comes, and each person must get out alone. What arises?",
+        "What can someone do while waiting for help that may never come?",
         "What does each view do to the way you ask for help?"
       ]
     }

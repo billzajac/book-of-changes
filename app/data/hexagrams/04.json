@@ -7,7 +7,7 @@
     "literal": "covered, dim; a twining plant; the young who do not yet know"
   },
   "title": "A Spring Under the Mountain",
-  "moment": "Water comes out under a mountain and does not yet know its course: not-knowing asks, an answer comes once, and the cover lifts in its own time.",
+  "moment": "As a spring emerges at the foot of a mountain, a young learner approaches the oracle, and the oracle answers the first casting.",
   "judgment": {
     "zh": "亨。匪我求童蒙，童蒙求我。初筮告，再三瀆，瀆則不告。利貞。",
     "gloss": {
@@ -102,7 +102,7 @@
         "Taking in a wife: in accord.",
         "[[The child can carry the household.|kejia]]"
       ],
-      "comment": "The second line is firm and at the center of the lower trigram. It is the one firm line among the lower places, and all the open lines turn toward it. Its act is to wrap: to hold not-knowing as a womb holds what is unformed. Three scenes follow one after another: holding, receiving a wife, a child who is able to carry the house. The line says 'in accord' twice. The firm line teaches from below and [[answers the fifth|fifth]]."
+      "comment": "The second line is firm and at the center of the lower trigram. It is the one firm line among the lower places, and all the open lines turn toward it. It wraps the learner in much the way a womb holds a child who is still growing. Three scenes follow one after another: holding, receiving a wife, a child who is able to carry the house. The line says 'in accord' twice. The firm line teaches from below and [[answers the fifth|fifth]]."
     },
     {
       "label": "六三",
@@ -128,7 +128,7 @@
         "[[the body is not kept|bugong]].",
         "Nowhere is it fitting."
       ],
-      "comment": "The third place is the top of the water trigram, an open line in a firm place and off center. The line is a marriage omen with a direct instruction. The woman of the first clause is the natural one who sees a man of bronze, of wealth and shine, and who no longer keeps herself. The Chinese leaves that subject unstated. Read with the hexagram, not-knowing here is not an empty space. It is attention that has been caught by something bright."
+      "comment": "The third place is the top of the water trigram, an open line in a firm place and off center. The line is a marriage omen with a direct instruction. The woman just mentioned is the likeliest person to see the man of bronze and lose hold of herself. The Chinese leaves the subject unstated. One way to read the bronze here is as a glint of wealth that catches someone's whole attention."
     },
     {
       "label": "六四",
@@ -210,7 +210,7 @@
     "shi": {
       "kind": "history",
       "title": "筮: The Stalks",
-      "body": "The Shuowen defines 筮 as 《易》卦用蓍也: 'for the hexagrams of the Changes, one uses yarrow'. The character has bamboo (竹) above and, as the Shuowen says, an old form of 巫, a spirit-medium, below. The Zhou divined in two ways: by cracks in heated bone or shell (卜), and by counting stalks to get a hexagram (筮). This is one of two judgments in the book that name the stalk casting; hexagram 8 is the other. The text speaks here about its own use. The first casting is answered. To cast again and again on the same question is treated as an offense against the asking.",
+      "body": "The Shuowen defines 筮 as 《易》卦用蓍也: 'for the hexagrams of the Changes, one uses yarrow'. The character has bamboo (竹) above and, as the Shuowen says, an old form of 巫, a spirit-medium, below. The Zhou divined in two ways: by cracks in heated bone or shell (卜), and by counting stalks to get a hexagram (筮). This is one of two judgments in the book that name the stalk casting; hexagram 8 is the other. The text speaks here about its own use. The first casting is answered. The judgment treats casting again and again on the same question as an abuse of the oracle.",
       "src": [
         "Shuowen Jiezi, 竹部"
       ]
@@ -218,7 +218,7 @@
     "du": {
       "kind": "etymology",
       "title": "瀆: Muddying the Water",
-      "body": "The Shuowen defines 瀆 as 溝也: a ditch, a drain. With the water radical, the word is a channel of standing or dirty water. As a verb it means to foul, and to treat something without respect. So the judgment's word for the repeated question is a water word: the second and third asking stir up mud. This fits the [[Great Image|spring]], where a clear spring comes out under the mountain. Legge writes 'that is troublesome', which puts the fault in the teacher's patience. The Chinese puts it in the water. A question asked again does not get a second answer. It clouds the first.",
+      "body": "The Shuowen defines 瀆 as 溝也: a ditch, a drain. With the water radical, the word is a channel of standing or dirty water. As a verb it means to foul, and to treat something without respect. The judgment uses that water word for the second and third castings of the stalks on the same question. This fits the [[Great Image|spring]], where a clear spring comes out under the mountain. Legge writes 'that is troublesome', which puts the fault in the teacher's patience. The Chinese puts it in the water. Casting the stalks again on the same question stirs up what the first casting had made clear.",
       "src": [
         "Shuowen Jiezi, 水部"
       ]
@@ -355,11 +355,11 @@
     }
   },
   "lenses": {
-    "ground": "The oldest sense of the name is a plant, a vine that covers what it grows on. The judgment is a diviner's rule, spoken as 'I': those who do not know come to me; I answer the first casting of the stalks; ask again and the answer is spoiled. The lines list household matters of a Western Zhou town. A punishment and the removal of fetters. A wife brought in. A child who can run the house. A marriage that should not be made. A blow, and raiders at the wall. [[Five lines|five-verbs]] hang on one word. The scene is a settlement where the young, the servants, and the newly arrived must be brought into the order of the house.",
+    "ground": "The oldest sense of the name is a plant, a vine that covers what it grows on. The judgment is a diviner's rule, spoken as 'I': someone comes to me with a question. I answer the first casting of the stalks. Cast again on the same question and the water clouds. The lines list household matters of a Western Zhou town. A punishment and the removal of fetters. A wife brought in. A child who can run the house. A marriage that should not be made. A blow, and raiders at the wall. [[Five lines|five-verbs]] hang on one word. The scene is a settlement where the young, the servants, and the newly arrived must be brought into the order of the house.",
     "flow": "The moment follows hexagram 3. Something has been born, and now it does not know where it is. The process in the lines moves from hard to soft and back to hard. First the cover is lifted by a sharp act, and the line says not to continue so. Then not-knowing is wrapped and held. It can be drawn off by a bright thing, or shut in with nothing to touch. At the fifth place it simply asks, and that is in accord. At the top it is struck. The spring of the Great Image goes on to become a river: the next hexagram is about waiting at a river. See the [[pair|pair]].",
-    "inner": "The judgment gives a precise account of asking. A real question is asked once, from not-knowing, and it receives. The judgment treats a second and a third casting as [[muddying the water|du]]. It does not say why the asker casts again. A contemplative reader can watch one possible reason in the mind: the first clear seeing, and then the stirring that wants a different result. The fifth line gives the other half. Not-knowing, with nothing added, is in accord. It is the state in which anything can be learned. [[The Wings|tuan]] make the scene a school. The text's 'I' and its 'young unknowing' can also be read as two movements in one mind.",
-    "relating": "Read as teaching, the hexagram sets one condition: the learner comes to the teacher. Help that is pushed on someone who has not asked does not flow through. Read from the learner's side, it says: ask once, and work with what was said. Line two is the teacher's main skill, to hold what is unformed without haste. Line one and the top line are the hard means, and each is limited at once: punishment that goes on is a narrowing; a blow that takes is a raid. Line four is the person nobody reaches. [[Legge's third line|legge-note]] shows how easily a reading blames the one who does not know.",
-    "practice": "Choose one question you have asked more than once this month: of a friend, of a search engine, of this book. Find the first answer you received. Write it down as it was given. Do not ask again today. Notice the pull to ask a second and a third time, and what you hoped the new answer would say. Then find one thing you truly do not know, and say so aloud to one person, as the fifth line does, with nothing added."
+    "inner": "Someone approaches the oracle with a question and receives an answer. The judgment treats a second and a third casting on that question as [[muddying the water|du]]. It leaves the asker's reason open. A reader might recognize the moment when an answer seems clear and a different answer begins to look more inviting. The fifth line names the young learner and says only that this is in accord. [[The Wings|tuan]] make the scene a school. The text's 'I' and its 'young unknowing' can also be read as two movements in one mind.",
+    "relating": "Read as teaching, the hexagram sets one condition: the learner comes to the teacher. Help that is pushed on someone who has not asked does not flow through. From the learner's side, the pause after the first answer gives time to try what the teacher said and discover what still needs asking. Line two is the teacher's main skill, to hold what is unformed without haste. Line one and the top line are the hard means, and each is limited at once: punishment that goes on is a narrowing; a blow that takes is a raid. Line four is the person nobody reaches. [[Legge's third line|legge-note]] shows how easily a reading blames the one who does not know.",
+    "practice": "Recall a question you asked more than once this month. Write down the first answer as you remember it. What did it settle? Put the later question beside it. Were you asking about the same thing, or had trying the answer brought something new to light? Then think of one thing you would like to learn from someone. Try telling them plainly what you still want to know."
   },
   "translators": [
     {
@@ -386,12 +386,12 @@
   "questions": [
     {
       "id": "ask-once",
-      "claim": "A question asked once in real not-knowing is answered; asked again and again, it clouds its own answer.",
+      "claim": "The oracle answers the first casting. Repeated castings muddy the question, and once it is muddied the oracle refuses to answer.",
       "prompts": [
         "Do you agree or disagree? Find one case from your own life.",
-        "Where does your view come from: a teacher, a parent who would not repeat, a habit of checking?",
-        "Hold the opposite view for a minute: a first answer is only a first draft, and asking again is how one learns. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Think of a first answer you wanted time to sit with. What did you make of it later?",
+        "When has asking again brought out something you and the person answering had both missed?",
+        "What would you want to ask differently the next time? What part of the first answer would you keep?"
       ]
     },
     {
@@ -400,8 +400,8 @@
       "prompts": [
         "Do you agree or disagree?",
         "Think of a time you taught, and a time you were taught. Who had the power in each?",
-        "Hold the opposite view for a minute, in the voice of hexagram 3: before anyone asks, someone must set up order. What arises?",
-        "Do you offer help that was not asked for? What does that protect in you?"
+        "Hexagram 3 speaks of setting things in order at the start. What did someone need to show you before you knew what to ask?",
+        "When did it help for the teacher to speak first? When did a question from the learner change the lesson?"
       ]
     },
     {
@@ -410,8 +410,8 @@
       "prompts": [
         "Do you agree or disagree?",
         "Recall a hard word you gave or received. Was it a raid, or a wall against raiders?",
-        "Hold the opposite view for a minute: no blow teaches, and wrapping is the only way. What arises?",
-        "How do you tell, in the moment, which one you are doing?"
+        "Line two pictures a learner held like a child in the womb. What might gentleness have made possible in that encounter?",
+        "How did the words land with the person who heard them?"
       ]
     }
   ],
@@ -472,7 +472,7 @@
           "m": "an unborn child"
         }
       ],
-      "story": "The Shuowen reads the character as a pregnant person with the child inside, not yet fully formed. That is the picture behind the second line. To wrap not-knowing is to give it a place to grow, and not to correct it. The Changes uses this word for holding melons, fish, and wasteland, as well as the young.",
+      "story": "The Shuowen reads the character as a pregnant person with the child inside, not yet fully formed. That is the picture behind the second line. Read as an image of teaching, it gives the learner time to grow in another person's care. The Changes uses this word for holding melons, fish, and wasteland, as well as the young.",
       "shuowen": "象人褢妊，巳在中，象子未成形也。",
       "shuowenEn": "It shows a person pregnant. 巳 is in the middle, and shows a child whose form is not yet complete."
     },

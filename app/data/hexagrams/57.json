@@ -176,7 +176,7 @@
     "direction": {
       "kind": "gap",
       "title": "Somewhere to go",
-      "body": "有攸往 is a stock phrase of the Zhouyi: \"there is a place to go\". In this hexagram it carries weight. Wind with no direction is only weather. The judgment sets the yielding of 巽 next to two things that give it a line: a place to go, and a person to appear before. English \"goal\" drags in ambition and a self that plans. The Chinese only says that the movement has a where."
+      "body": "有攸往 is a stock phrase of the Zhouyi: \"there is a place to go\". In this hexagram it carries weight. Wind with no direction is only weather. The judgment sets the yielding of 巽 next to two things that give it a line: a place to go, and a person to appear before. English \"goal\" drags in ambition and a self that plans. The Chinese gives the journey a destination and leaves the traveler unnamed."
     },
     "great-person": {
       "kind": "gap",
@@ -281,8 +281,8 @@
     "ground": "The lines show a house and a court. Someone goes back and forth at the door. Something is done under a bed, with scribes and spirit mediums in a crowd around it: commonly explained as a rite to find and drive out what harms the sleeper. A hunt brings in three kinds of game. A change is fixed by the calendar, three days each side of the day geng. At the end the travel goods and the axe are lost. The name 巽 may first have meant [[to kneel and set out offerings|xun-name]]. Wind and wood come from the trigram lore of the Ten Wings.",
     "flow": "Entering comes after the Traveler (56). The Xugua, a Ten Wings text, says the traveler has nowhere to be received, and so there is 巽, which it glosses as \"to enter\". The moment starts as wavering, goes low, repeats, and then finds its catch in the fourth line and its turning day in the fifth. Past that, yielding has nothing left to yield. The figure then turns over into [[兌|pair-xun-dui]]: what went in comes out as speech and joy. Each line is a point on that curve, not a kind of person.",
     "inner": "Attention can work as wind works. It does not push at a thought. It keeps coming from the same quarter, and the thought gives way. The second line goes under the bed: to the low, unlit part of the mind, with every helper it has. The danger the lines name is not softness. It is softness with no direction, which the third line repeats and the top line completes. There is no separate self here that chooses to yield. Yielding and resolve are one movement, as the beginning line shows with its [[warrior|warrior]].",
-    "relating": "Influence in a family or a team is rarely one strong statement. It is the same thing said again, in the same direction, until it is simply how things are. The Great Image calls this [[giving the command again|repeat-command]]. The lines add the other side: the one who yields to everyone enters nothing. Line 2 asks many voices and stays central. Line 6 has agreed so far down that the means to decide are gone. To go along and to hold a direction need each other.",
-    "body": "Wind does not strike. It leans. In the body this is slow, even pressure: a stretch held for a long breath, a hand that rests on a tight muscle and waits. Force meets resistance at the surface. Steady light pressure enters, because the tissue has time to let it in. Notice also the moment the third line names: pressing, letting go, pressing again without rest, which only tires both sides.",
+    "relating": "Influence in a family or a team is rarely one strong statement. It is the same thing said again, in the same direction, until it is simply how things are. The Great Image calls this [[giving the command again|repeat-command]]. Look at the two visits under the bed. In line two, scribes and mediums lend their help. By the top line, the money and the axe are lost. Someone trying to accommodate others can still ask what they need to keep in their own hands.",
+    "body": "Picture grass bending in a steady wind. Rest a hand on your shoulder and give it the length of a breath. What can you feel under your palm as it rests there? Now lift the hand and put it down a few times. How does the repeated touch feel beside the steady one? In the third line, repeating a movement narrows what it can do.",
     "practice": "Choose one small thing that has not worked when said or done once. Today, do it again, quietly, the same way: the same request, the same ten minutes of work, the same walk. Do not add force. Then look at the fifth line. Is there something that began badly and needs a change of course, not a new start? Name the day for the change, and give yourself three days before it and three days after."
   },
   "translators": [
@@ -299,18 +299,18 @@
     {
       "who": "kunst",
       "on": "巽在牀下",
-      "body": "Bronze Age readings, such as Kunst's and Rutt's, set the wind aside, because the wind belongs to the later trigram lore. They read 巽 in lines 2 and 6 as something done at the bed: crouching, or laying out food offerings, in a rite where scribes and mediums attend, perhaps for a sick person. This recovers a real scene from Western Zhou life and explains why the mediums are there. It leaves out why Chinese readers for two thousand years found in the same lines a teaching about influence."
+      "body": "Bronze Age readings, such as Kunst's and Rutt's, set the wind aside, because the wind belongs to the later trigram lore. They read 巽 in lines 2 and 6 as something done at the bed: crouching, or laying out food offerings, in a rite where scribes and mediums attend, perhaps for a sick person. This gives the mediums a part to play in a possible household rite. It leaves out why Chinese readers for two thousand years found in the same lines a teaching about influence."
     }
   ],
   "questions": [
     {
       "id": "soft-enters",
-      "claim": "A soft pressure that keeps one direction enters where force is stopped at the surface.",
+      "claim": "Wind can work through a narrow gap. A quiet, repeated request may reach someone who would resist a push.",
       "prompts": [
         "Agree or disagree? Think of one case from your own life.",
         "Where does your view come from: a parent, a teacher, a time when you pushed or were pushed?",
-        "Hold the opposite view for a minute, the view of Thunder: some things move only by a shock. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Thunder comes in a clap. When has one clear interruption done what many quiet reminders could not?",
+        "If someone has yet to answer, what would help you decide whether to ask again or let the matter rest?"
       ]
     },
     {
@@ -318,8 +318,8 @@
       "claim": "Yielding has a limit: past it, the one who yields has lost the means to decide anything.",
       "prompts": [
         "Agree or disagree?",
-        "Is there a place where you have gone under the bed a second time?",
-        "Hold the opposite view: there is no such thing as too much yielding. What arises?",
+        "When has accommodating someone given you more help or left you with fewer choices?",
+        "When has handing a decision over to someone else been a choice you wanted to make?",
         "How do you tell the yielding of line 2 from the yielding of line 6 while it is happening?"
       ]
     }

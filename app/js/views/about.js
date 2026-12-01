@@ -23,12 +23,12 @@ import { ART_CREDITS } from '../text/art.js';
 const ext = (text, href) => h('a', { href, text, target: '_blank', rel: 'noopener noreferrer' });
 
 const TERMS = [
-  ['吉', 'in accord', 'good fortune', 'Whether an act moves with the time. Not luck, not reward.'],
-  ['凶', 'out of accord', 'misfortune, evil', 'The act goes against the grain of the moment. Not sin, not punishment.'],
+  ['吉', 'in accord', 'good fortune', 'The act fits the moment. What fits can change as the situation changes.'],
+  ['凶', 'out of accord', 'misfortune, evil', 'The act runs against what the moment calls for. It can carry a warning about going on.'],
   ['貞', 'holding steady', 'firm and correct; perseverance', 'In the oldest inscriptions the word means “to divine, to test”. Later it became a virtue.'],
   ['亨', 'flowing through', 'success, penetrating', '亨 and 享 (“to offer, to be received”) were one word. The offering goes through.'],
-  ['君子', 'the cultivated one', 'the superior man', 'Once a lord’s son; then a person of cultivation. Not gendered, not a rank of souls.'],
-  ['陽 / 陰 lines', 'firm / open', 'strong / weak; male / female', 'Two ways of moving, each turning into the other. Neither is better.'],
+  ['君子', 'the cultivated one', 'the superior man', 'The term once meant a lord’s son. Later it came to describe anyone who took care with how they lived.'],
+  ['陽 / 陰 lines', 'firm / open', 'strong / weak; male / female', 'An open line can turn firm, and a firm line can open. The place of the line helps us read what each can do.'],
 ];
 
 const CHAPTERS = [
@@ -45,7 +45,7 @@ export async function aboutView(sectionId) {
     h('h1', { text: 'About the Yi Jing' }),
     h('p', { class: 'subtitle', text: 'Book of Changes · 易經' }),
     brushMark(PAGE_BRUSH.about),
-    h('p', { class: 'intro', text: 'This is a book of moments. Each hexagram names a time, a configuration of forces already turning into the next. This rendering tries to keep it that way.' }),
+    h('p', { class: 'intro', text: 'This is a book of moments. Underfoot there is frost, and hard ice is on its way. A town may move and its well still stands. Each hexagram asks us to notice what is happening and what may come next.' }),
     h('section', { id: 'library' }, h('h2', { text: 'Part of the Tensor Group Library' }),
       h('p', {}, 'This app is one book in ', ext('the Tensor Group Library', 'https://library.tensor.group/'),
         ': old texts, read slowly. Each text gets a small app of its own, built the same way: the source language first, a new English translation made from it, and the depth one tap away. Each one is a website, with nothing to install and no account.'),
@@ -74,8 +74,8 @@ export async function aboutView(sectionId) {
       h('p', {}, 'The ', ext('Atlas', 'https://library.tensor.group/atlas/#when'), ' sets this history beside the Tao Te Jing’s, age by age, with what happened elsewhere in the world.')),
     h('section', { id: 'this-tool' }, h('h2', { text: 'Why use this site' }),
       h('ul', {},
-        h('li', { text: 'Cast with 49 yarrow stalks, the oldest method we know, step by step and with its true odds, or with three coins.' }),
-        h('li', { text: 'Read a new English rendering made from the Chinese, without the moral frame that older versions brought in. Tap a word to open its note.' }),
+        h('li', { text: 'Follow the traditional cast one step at a time with 49 yarrow stalks, or try the quicker three-coin method.' }),
+        h('li', { text: 'Read an English rendering written from the Chinese. Tap a marked phrase to explore the image or read about a translation choice.' }),
         h('li', { text: 'See which lines move and what the moment becomes.' }),
         h('li', { text: 'Hear the Chinese and the English read aloud, and open any character for its meaning and sound.' }),
         h('li', { text: `See how ${Object.keys(tr.translators).length} translators, from Legge to today, read selected words and lines in each hexagram.` }),
@@ -92,9 +92,9 @@ export async function aboutView(sectionId) {
     h('section', { id: 'trigrams', class: 'chapter trigrams' }, chapterKicker(5, 'The trigrams'), ...trigramsContent('h2'),
       h('p', {}, 'Why a father, a mother, and six children? ', whyLink('family'))),
     h('section', { id: 'translation', class: 'chapter' }, chapterKicker(6, 'The translation'),
-    h('section', {}, h('h2', { text: 'The frame we leave out' }),
-      h('p', { text: 'Most English versions were made inside a frame that is not in the Chinese: a moral contest of good and evil, a soul that stands apart from the world and is judged, a fate that is fixed, a God who rewards. Legge was a Victorian missionary and a careful scholar. Wilhelm wove the book into Song-dynasty moral philosophy, and Jung read it as a mirror of the psyche. Each frame sees something real. Each also adds words that the Chinese does not have.' }),
-      h('p', { text: 'Here, the person and the situation are one field. The lines often have no subject, so we add none. Firm and open lines are not ranked. The words for “in accord” and “out of accord” say whether an act moves with the time. Where English forces a choice, a note says so.' })),
+    h('section', {}, h('h2', { text: 'How we read a line' }),
+      h('p', { text: 'Legge, a Victorian missionary and scholar, often asks what duty a person has. Wilhelm draws on Song-dynasty moral philosophy. Jung asks what a reader might recognize in their own mind. Each brings a different question to the same lines.' }),
+      h('p', { text: 'When the Chinese leaves open who acts, we keep that room in the English where we can. We call the lines firm and open. An action can be “in accord” at one moment and “out of accord” at another. Tap a marked phrase to see what else the Chinese might mean.' })),
     h('section', {}, h('h2', { text: 'Six words, two ways' }),
       h('div', { class: 'scroll-x' }, h('table', { class: 'terms' },
         h('thead', {}, h('tr', {}, h('th', { text: 'Chinese' }), h('th', { text: 'Here' }), h('th', { text: 'Often' }), h('th', { text: 'Why' }))),

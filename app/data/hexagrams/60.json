@@ -190,7 +190,7 @@
     "sweet": {
       "kind": "image",
       "title": "Measure has a taste",
-      "body": "The lines give measure verdicts, and they also give it tastes: 甘, sweet, and 苦, bitter. These are two of the five flavors of Chinese cooking and medicine. The Shuowen defines 甘 as 美也, \"fine-tasting\", and explains the graph as a mouth holding something. To judge by taste is to judge by the body of the one who has to swallow. A sweet limit is one that the whole situation takes in gladly. The words come from the kitchen, and they keep the hexagram on the ground.",
+      "body": "The lines give measure verdicts, and they also give it tastes: 甘, sweet, and 苦, bitter. These are two of the five flavors of Chinese cooking and medicine. The Shuowen defines 甘 as 美也, \"fine-tasting\", and explains the graph as a mouth holding something. To judge by taste is to judge by the body of the one who has to swallow. A limit can taste sweet to the people who have to live with it. The words come from the kitchen, and they keep the hexagram on the ground.",
       "src": [
         "說文解字 甘部"
       ]
@@ -241,7 +241,7 @@
     }
   },
   "lenses": {
-    "ground": "The [[name|jie-name]] is a bamboo joint. The judgment says the offering goes through, and that a \"bitter\" joint or restriction will not serve for a steady divining. The lines are spare. Someone does not go out of the inner door; someone does not go out of the outer gate, and that is wrong. Someone keeps no measure and then sighs. Then three kinds of measure follow: settled, sweet, and bitter. Some Bronze Age readings take 節 here as a festival or a rule of rite. What is sure is the method: the same act is judged twice, and the difference is the time.",
+    "ground": "The [[name|jie-name]] is a bamboo joint. The judgment says the offering goes through, and that a \"bitter\" joint or restriction will not serve for a steady divining. The lines are spare. Someone stays inside the inner door, without fault. Someone else stays inside the outer gate. The verdict changes, and the Small Image says the moment to go has passed. Someone keeps no measure and then sighs. Then three kinds of measure follow: settled, sweet, and bitter. Some Bronze Age readings take 節 here as a festival or a rule of rite. What is sure is the method: the same act is judged twice, and the difference is the time.",
     "flow": "The Xugua says: 物不可以終離，故受之以節. Things cannot go on parting to the end, so there is Measure. The spreading water of [[渙|pair-jie-huan]] finds a basin. Inside the figure the limit ripens: it is kept by staying in (1), kept too long (2), missed and felt (3), lived in (4), enjoyed and moved from (5), and hardened into bitterness (6). The Xugua goes on: 節而信之, \"with measure there is trust in it\", and so 中孚, Inner Trust, follows. A limit that is kept is what makes a word reliable.",
     "inner": "A limit is usually felt as something set against \"me\": a wall around a self that would otherwise be free. The fourth line shows another way to be in it. The riverbed is not against the river. The joint is not against the bamboo; it is the bamboo, at the place where it gathers strength. When a limit is [[at rest|at-rest]], there is no one inside it pushing out. Then the question of freedom changes. The line that is most at home in its measure is the only line that flows through.",
     "relating": "Every shared life runs on measures: hours, money, what is said and what is kept back. The lines give a test for them, and it is [[taste|sweet]]. A sweet measure is one that the person who sets it also keeps, and that those who live under it can swallow. The text favors the sweet measure: it gives 吉 to the sweet and 貞凶 to the bitter. Wang Bi says why: people cannot bear a measure that is too bitter. The third line names the lapse and the sigh, and its small image asks who else is to blame.",
@@ -271,9 +271,9 @@
       "claim": "A limit is what gives a flowing thing its form; without banks there is no river.",
       "prompts": [
         "Agree or disagree?",
-        "Where does your view of limits come from: a strict house, a loose one, a rule that saved you or hurt you?",
-        "Hold the opposite view for a minute, the view of Dispersing: the best thing is to let the banks dissolve. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Think of a rule you lived under. What did it make possible, and for whom?",
+        "In Dispersing, water spreads out. When has loosening a limit given something room to grow?",
+        "If you could move one boundary in your day, who else would feel the change?"
       ]
     },
     {
@@ -281,8 +281,8 @@
       "claim": "A harsh discipline cannot be kept for long, however right its aim.",
       "prompts": [
         "Agree or disagree? Think of a discipline you have kept or dropped.",
-        "Is there a bitter measure in your life now that you are holding as if it were permanent?",
-        "Hold the opposite view: what is worth doing is bitter, and sweetness is a sign of going soft. What arises?",
+        "What has it been like to keep a demanding rule? How long did you expect to live by it?",
+        "When might you choose a difficult limit for a time? What would make the effort worthwhile?",
         "How would you know the moment when medicine has done its work?"
       ]
     },
@@ -292,7 +292,7 @@
       "prompts": [
         "Agree or disagree?",
         "Where are you still behind the inner door, and where are you waiting at the outer gate?",
-        "Hold the opposite view: a good rule holds at all times. What arises?"
+        "When has keeping the same rule made sense at both the inner door and the outer gate?"
       ]
     }
   ],

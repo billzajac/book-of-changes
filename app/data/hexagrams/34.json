@@ -87,7 +87,7 @@
         "[[A ram butts the hedge|ram]]",
         "and [[tangles its horns|lei]]."
       ],
-      "comment": "The third line is firm in a firm place, at the top of the sky trigram: force on force. The text shows two ways to use this place and then calls the place itself dangerous. The ram is the picture of the first way. The ram is not wrong to be strong. It is caught because the horns and the hedge are of one kind: the harder the push, the tighter the hold."
+      "comment": "The third line is firm in a firm place, at the top of the sky trigram: force on force. The text shows two ways to use this place and then calls the place itself dangerous. The ram is the picture of the first way. A horn hooks a branch. The harder the ram pushes, the tighter the branches hold it."
     },
     {
       "label": "九四",
@@ -201,7 +201,7 @@
     "ji": {
       "kind": "gap",
       "title": "In Accord (吉)",
-      "body": "吉 is usually \"good fortune\" in English. That makes it a thing a person receives. Here it says that an act moves with the time. This hexagram shows the difference well. Its force is the same in all four firm lines. The first line marches and is out of accord. The second line stays in the center and is in accord. The quantity of strength does not decide. The fit decides."
+      "body": "吉 is usually \"good fortune\" in English. That makes it a thing a person receives. Here it says that an act moves with the time. This hexagram shows the difference well. Its force is the same in all four firm lines. The first line marches and is out of accord. The second line stays in the center and is in accord. The verdict depends on how that strength is used at each moment."
     },
     "line-two": {
       "kind": "position",
@@ -284,7 +284,7 @@
     "ground": "The old text is a farm and a road. A foot that wants to march. A ram with its horns in a hedge. A hedge that breaks open. A great cart, strong where the box sits on the axle. Sheep lost at a place called Yi. And the ram again, stuck. [[The word 壯|name]] is in three of the line statements. The verdict words change from line to line, and the same force does not get the same result in two places. Some Bronze Age readings take 壯 as \"injure\", and then the foot and the cart are damaged and not strong.",
     "flow": "Great Vigor comes after [[Withdrawing|pair]]. The Xugua, a Ten Wings text, says that things cannot withdraw forever. Force that was kept whole comes back in spring, and thunder is heard. But the figure does not end in triumph. It ends with a ram that cannot move. The firm lines have reached the fourth place, and after that the ground is open and force has nothing to push against. [[The second month|months]] passes. Vigor is one part of a turn, and it is not the purpose of the turn.",
     "inner": "There is a strength that pushes and a strength that is simply present. The second line has two words and no image, and it is the calm middle of the figure. The ram shows what happens when force takes itself for a self that must win. The ram is not punished. The ram and the hedge make one knot. The top line says only: hardship, then in accord. One way to practice it is to stop the push and to know the difficulty as difficulty. The text does not promise that this frees the horns.",
-    "relating": "In a team, the person with the most energy can become the ram: correct on the facts, loud, and stuck in the hedge of the resistance of the others. On one reading the third line sets a net beside a charge, and it calls the place at the edge in both cases. As an application: set up conditions, and let things come. The fourth line shows force put into a cart, where it carries something for many people. The fifth line shows that some hardness can simply be lost, and no one misses it.",
+    "relating": "Someone can be right about the facts and still get caught like the ram. The harder they press their point, the more the rest of the group digs in. On one reading the third line sets a net beside a charge, and it calls the place at the edge in both cases. In a disagreement, that might mean arranging a time to hear everyone before asking the group to decide. The fourth line shows force put into a cart, where it carries something for many people. The fifth line shows that some hardness can simply be lost, and no one misses it.",
     "body": "Stand and push hard against a wall. The shoulders lock and the breath stops: the ram's horns. Now keep the feet, let the force go down into the legs, and soften the arms. The strength is still there, and it is under the load like an axle and not at the point of contact. In martial practice this is the difference between stiff force and rooted force. The toes that grip to march are the first sign of the stiff type.",
     "practice": "Today, catch one moment when the push meets a hedge: a door that does not open, a person who does not agree, a task that fights back. Before the second push, stop. Name it: this is hard. Feel where the body is locked. Then find out if there is a gap to the side, or a load to carry and not a wall to break."
   },
@@ -311,9 +311,9 @@
       "claim": "Great strength is safe only when it has a form to move in.",
       "prompts": [
         "Do you agree or disagree?",
-        "Where does your view come from: a time when your force did harm, or a time when rules made you smaller?",
-        "Hold the opposite view for a minute, the view of Withdrawing: strength is kept whole when one steps back, and form does not keep it. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "What has helped a group put someone's strength to good use?",
+        "In Withdrawing, taking a step back preserves strength. When might that serve the group?",
+        "The axle carries a load that many people need. Where could the group put its strength to work that way?"
       ]
     },
     {
@@ -331,7 +331,7 @@
       "claim": "Some strengths can be lost with no regret, because the moment no longer needs them.",
       "prompts": [
         "Do you agree or disagree?",
-        "What hardness did you lose with age or ease? Do you miss it?",
+        "Can you think of a strength you once needed more than you do now? How do you feel about the change?",
         "Hold the opposite view for a minute: each loss of force is a decline. What arises?"
       ]
     }

@@ -80,16 +80,18 @@ test('titles and keys name the hexagram, the line, the reflection, and the trans
 
 test('bodies hold the renderings and the commentary; snippets come from the plan', () => {
   const h1 = find('hexagram', 1);
-  for (const part of ['Dragon Hidden, Dragon Flying', 'a power rises from deep water', 'Source. Flowing through.', 'The sky moves, unflagging.']) assert.ok(h1.body.includes(part), part);
+  for (const part of ['Dragon Hidden, Dragon Flying', hexagrams[0].moment, 'Source. Flowing through.', 'The sky moves, unflagging.']) assert.ok(h1.body.includes(part), part);
   const l1 = find('line', [1, 1]);
   assert.ok(l1.body.startsWith('Dragon under water. / Do not use.'), l1.body.slice(0, 60));
   assert.ok(l1.body.includes('The first firm line lies at the bottom'));
   const q = find('question', [1, 'hidden-is-not-less']);
-  assert.equal(q.snippet, 'Do you agree or disagree? Find one case from your own life.');
-  assert.ok(q.body.startsWith(`${q.title} Do you agree`));
+  const firstPrompt = hexagrams[0].questions.find((question) => question.id === 'hidden-is-not-less').prompts[0];
+  assert.equal(q.snippet, firstPrompt);
+  assert.ok(q.body.startsWith(`${q.title} ${firstPrompt}`));
   const legge = find('translator', 'legge');
   assert.equal(legge.snippet, translators.translators.legge.frame);
-  for (const part of ['Sacred Books of the East', 'The commentary tradition', 'Cheng Yi and Zhu Xi', 'Red Sea', 'careful and literal', 'Victorian moral vocabulary']) assert.ok(legge.body.includes(part), part);
+  const profile = translators.translators.legge;
+  for (const part of ['Sacred Books of the East', 'The commentary tradition', 'Cheng Yi and Zhu Xi', 'Red Sea', profile.sees, profile.hides]) assert.ok(legge.body.includes(part), part);
   // A Chinese doc is the Chinese text alone, as the page shows it; its snippet comes from it too.
   assert.equal(find('zh-judgment', 1).body, '元亨。利貞。');
   assert.equal(find('zh-image', 1).body, '天行健，君子以自強不息。');

@@ -157,7 +157,7 @@
         "There is celebration, there is praise.",
         "In accord."
       ],
-      "comment": "The open line in the center of the upper trigram, the place of the ruler. After three lines of darkness, light arrives, and it arrives as 來, a coming. We read the brightness as what comes, and the open center as the place that receives it. Wang Bi reads the other way: the open line comes to the honored place and makes its own brightness plain. Each reading has celebration and praise at the center."
+      "comment": "The open line in the center of the upper trigram, the place of the ruler. After three lines of darkness, the key word is 來, to come. We read the brightness as what comes, and the open center as the place that receives it. Wang Bi reads the other way: the open line comes to the honored place and makes its own brightness plain. Each reading has celebration and praise at the center."
     },
     {
       "label": "上六",
@@ -258,7 +258,7 @@
     "doubt": {
       "kind": "gap",
       "title": "Doubt and Affliction",
-      "body": "往得疑疾: going, one gets 疑 and 疾. 疑 is doubt or suspicion. 疾 is illness, and also hatred. So the phrase can mean \"a sickness of doubt\" in the one who goes, or \"suspicion and hatred\" from those who are met. Then 有孚發若: there is 孚, trust, and it 發, shoots forth, like an arrow or a bud. Bronze Age readings take 孚 as captives. We keep the term-table word. The line names no agent. We read the trust as what breaks forth. The Small Image reads 信以發志: by good faith a person brings the intent out."
+      "body": "往得疑疾: going, one gets 疑 and 疾. 疑 is doubt or suspicion. 疾 is illness, and also hatred. So the phrase can mean \"a sickness of doubt\" in the one who goes, or \"suspicion and hatred\" from those who are met. Then 有孚發若: there is 孚, trust, and it 發, shoots forth, like an arrow or a bud. Bronze Age readings take 孚 as captives. On the trust reading, what breaks through the darkness is the bond itself. The line leaves the people unnamed. The Small Image reads 信以發志: by good faith a person brings the intent out."
     },
     "curtains": {
       "kind": "variant",
@@ -304,7 +304,7 @@
   "lenses": {
     "ground": "The name is a dish heaped full for an offering. The judgment has a king, and the sun at the middle of the sky. Then the lines go dark. Screens and curtains grow great, the Dipper and then the faint stars are seen at noon, an arm is broken, two lords are met. Light comes at line five, and at the top a great house stands silent. See [[the vessel|feng-name]], [[the Dipper|dipper]], and [[the eclipse question|eclipse]].",
     "flow": "The moment follows the arrival of the last hexagram: the 序卦 says that one who finds a home grows great. Greatness then goes to its noon. The hexagram does not treat the height and the decline as two times. The lines of fullness are the lines of cover. [[The Tuan says it directly|midday]]: the sun at the middle starts to slant. From the silent house at the top the figure turns over into [[the Traveler|pair-traveler]].",
-    "inner": "At the height, a quiet fear comes: this cannot last. The judgment answers in two words, do not grieve. This is not comfort. It is an instruction about attention. Noon is complete as noon. The mind that holds on to it has already left it. A contemplative reading goes one step more: fullness and emptying are not two events that happen to a self. They are how everything is, sky and earth included. The one who sees this is not outside the turn, and has no need to be.",
+    "inner": "At noon, the sun is high enough to cast the shortest shadows of the day. The judgment gives a direct instruction for that hour, do not grieve. There may be something at its height that you can enjoy now, even as you see how it will change. In the Tuan, sky and earth fill and empty with time. You can watch a shadow grow longer and still feel the afternoon sun on your skin.",
     "relating": "Success builds screens. A full calendar, a large house, a title, a staff: each is abundance, and each stands between a person and the plain light. Lines two and four show what gets through the screen: a bond of [[trust|doubt]], and a meeting with an [[equal|two-lords]]. The top line shows a family that is hidden inside its own greatness. In a group at its peak, ask who can still look through the door and find somebody there.",
     "practice": "Find the thing in your life that is at its noon now: a skill, a friendship, a child at a certain age, the strength of your body. Today, give it the full attention of midday for ten minutes. Do not photograph it. Do not plan how to keep it. Then name one screen that your abundance has built, and open it by a hand's width."
   },
@@ -312,7 +312,7 @@
     {
       "who": "legge",
       "on": "豐其蔀，日中見斗",
-      "body": "Legge reads the middle lines as court politics. His subject is \"surrounded by screens so large and thick that at midday he can see from them the constellation of the Bushel\", and the screens stand for a ruler whose mind is dark. He follows the Song commentators closely. The reading gives the hexagram a human plot of minister and king. It treats the most exact sky report in the Zhouyi as a metaphor only."
+      "body": "Legge reads the middle lines as court politics. His subject is \"surrounded by screens so large and thick that at midday he can see from them the constellation of the Bushel\", and the screens stand for a ruler whose mind is dark. He follows the Song commentators closely. The reading gives the hexagram a human plot of minister and king. In that account the stars belong to the story at court. The line also leaves room for someone who looked up at noon and saw the sky darken."
     },
     {
       "who": "wilhelm",
@@ -328,22 +328,22 @@
   "questions": [
     {
       "id": "noon-no-grief",
-      "claim": "Fullness is to be met fully, without grief that it must pass.",
+      "claim": "The judgment points to noon and says, \"Do not grieve.\" The Tuan sees the sun begin to sink as soon as it reaches its height.",
       "prompts": [
         "Agree or disagree?",
-        "Where does this view come from: have you lost a noon by mourning it early?",
-        "Hold the view of the Traveler for a minute: it is wiser to hold little and keep moving. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Think of a time when something you loved was at its height. How did knowing it would change affect the day?",
+        "The Traveler carries only what can go onward. When has preparing to leave helped you enjoy the time you had?",
+        "What would you like to give your attention to while the light is still high?"
       ]
     },
     {
       "id": "screens",
-      "claim": "What grows greatest at the height is the screen: abundance itself shuts out the light.",
+      "claim": "A house can grow so large and well screened that a visitor at the door can scarcely tell who lives there.",
       "prompts": [
         "Agree or disagree?",
-        "Which of your successes has made you harder to reach?",
+        "Has having more of something changed who can reach you, or how readily you can answer?",
         "Hold the opposite view: abundance is what lets a person be generous and open. When was that true for you?",
-        "Who looked through your door this year and found nobody there?"
+        "If someone came to your door this week, what would help you hear the knock?"
       ]
     }
   ],

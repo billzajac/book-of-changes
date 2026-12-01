@@ -7,7 +7,7 @@
     "literal": "a sprout that pushes through soil with difficulty; (read tún) to gather, to store, to station troops. As the hexagram name it is read zhūn"
   },
   "title": "The Horse Team Wheels About",
-  "moment": "Firm and open have just met, and what begins is crowded and tangled: thunder moves under water, nothing runs straight yet, and order is being laid out.",
+  "moment": "As firm and open first meet, thunder stirs under rain-heavy clouds and a team of horses wheels about on the road.",
   "judgment": {
     "zh": "元亨，利貞。勿用有攸往，利建侯。",
     "gloss": {
@@ -94,7 +94,7 @@
         "The young woman holds steady and [[bears no child|zi]].",
         "Ten years: then a child."
       ],
-      "comment": "The second place is the center of the lower trigram. An open line here sits directly on the firm line below it, and the small image calls that the difficulty. The scene is a road. Horses arrive and mill about, and for a moment they look like an attack. They are a wedding party. Then the time scale opens: nothing comes of it for ten years. The line does not call the delay a failure. It gives the length."
+      "comment": "The second place is the center of the lower trigram. An open line here sits directly on the firm line below it, and the small image calls that the difficulty. The scene is a road. Horses arrive and mill about, and for a moment they look like an attack. They are a wedding party. Ten years pass before the woman bears a child. The line gives the length of that wait and leaves the reason open."
     },
     {
       "label": "六三",
@@ -347,9 +347,9 @@
   },
   "lenses": {
     "ground": "The character 屯 is a shoot that bends under a crust of soil. The lines show a rough country in its first days. Horses arrive and mill about. A marriage party is taken for raiders. A woman has no child for ten years. A noble chases a deer into forest with no guide. Fat is stored and not shared. Someone weeps blood. The judgment gives the Zhou answer to such a country: do not march through it; [[set up lords|jianhou]] at fixed points. The refrain of the horses and the [[repeated 如|ru]] sound like a song. This old layer has no theory of beginnings. It has a frontier.",
-    "flow": "The moment comes straight from the first pair. Sky and earth were pure, and here [[their lines first mix|tuan]]. The [[序卦|xugua]] calls the result fullness: everything arrives at once and nothing has its place. The process in the six lines is slow sorting. The root stays. Arrivals are misread, then understood. A chase is dropped. One going succeeds. Richness gathers and is not yet given. At the top, circling with no outcome ends in tears, and the figure turns over into its [[pair|pair]], hexagram 4. The beginning does not get solved. It gets lived through until it is a different question.",
+    "flow": "The moment comes straight from the first pair. Sky and earth were pure, and here [[their lines first mix|tuan]]. The [[序卦|xugua]] calls the result fullness: everything arrives at once and nothing has its place. The process in the six lines is slow sorting. The root stays. Arrivals are misread, then understood. A chase is dropped. The horses wheel again, and this time the party goes in search of a marriage alliance. The fat in the next line stays in store. At the top, circling with no outcome ends in tears, and the figure turns over into its [[pair|pair]], hexagram 4. The beginning does not get solved. It gets lived through until it is a different question.",
     "inner": "A beginning feels like being stuck. The mind wants to read this as a fault: in the plan, in the self, in the world. The hexagram reads it as the normal state of something newly alive. The practice it shows is not force and not waiting for clarity. It is the cultivated one of line three, who notices the first small sign and lets the deer go. And it is the Great Image: threads sorted by hand. There is no one outside the tangle who sorts it. The sorting is the tangle becoming cloth. [[Legge's version|legge-note]] adds owners and motives that the lines do not have.",
-    "relating": "Line two is a lesson in first impressions. The party at the gate looks like a raid and is an offer of alliance. In a new team, a new marriage, or a new post, most early signals are hard to read, and fear reads them first. The line also gives the time scale: ten years. Bonds formed in a hard beginning are slow. Line five shows the other side. Someone holds the resources and they do not flow yet. The text does not accuse. Its verdict is for holding steady in small matters and against holding steady in great ones. Line four is the invitation: when the alliance is sought, go.",
+    "relating": "Line two is a lesson in first impressions. The party at the gate looks like a raid and is an offer of alliance. Those inside can see the horses long before the riders are close enough to say why they have come. The line also gives the time scale: ten years. Bonds formed in a hard beginning are slow. Line five shows the other side. Someone holds the resources and they do not flow yet. The text does not accuse. Its verdict is for holding steady in small matters and against holding steady in great ones. Line four is the invitation: when the alliance is sought, go.",
     "practice": "Take one thing that is new and tangled: a project, a move, a relationship in its first months. Write down each thread of it on its own line, as the image says: one thread, one line. Do not solve any of them. Then mark one fixed point that can be set up this week, a small 'lord': a regular hour, a named person, a single rule. Leave the rest circling. Note which thread you most want to chase into the forest."
   },
   "translators": [
@@ -377,12 +377,12 @@
   "questions": [
     {
       "id": "stuck-is-alive",
-      "claim": "Being stuck at the start is a sign that something real is being born, not that something is wrong.",
+      "claim": "A shoot straining against the soil is already growing. A difficult start can be a sign of life.",
       "prompts": [
         "Do you agree or disagree? Find one case from your own life.",
         "Where does your view come from: a hard start that ended well, or one that should have been dropped?",
-        "Hold the opposite view for a minute, in the voice of hexagram 4: the trouble is not birth, it is that I do not yet see. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Hexagram 4 shows how little someone just starting out may know. What did you still need to learn about that beginning?",
+        "If you faced that difficulty again, what would be worth waiting for, and what would send you looking for help?"
       ]
     },
     {
@@ -390,9 +390,9 @@
       "claim": "It takes more skill to drop a chase at the first sign than to finish it.",
       "prompts": [
         "Do you agree or disagree?",
-        "What deer are you following now without a forester?",
-        "Hold the opposite view for a minute: line four says that going is in accord. When is letting go only fear? What arises?",
-        "Do you tend to quit too early or too late? Where did you learn that?"
+        "Recall a pursuit that took you into unfamiliar country. What did you know about the way ahead?",
+        "Line four finds the journey to seek a marriage in accord. What can make it worth going on when you are unsure of the way?",
+        "Can you remember a detail that helped you decide whether to turn back?"
       ]
     }
   ],

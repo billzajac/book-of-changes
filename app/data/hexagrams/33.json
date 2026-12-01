@@ -7,7 +7,7 @@
     "literal": "to slip away, to withdraw, to hide; in an early reading, a young pig"
   },
   "title": "Below the Sky, a Mountain",
-  "moment": "Two open lines rise from below and the four firm lines step back in time: a withdrawing that still flows and that is not a defeat.",
+  "moment": "As two open lines rise from below, the four firm lines step back while they still have room to move.",
   "judgment": {
     "zh": "亨。小利貞。",
     "gloss": {
@@ -173,7 +173,7 @@
     "no-hatred": {
       "kind": "wings",
       "title": "不惡而嚴: Distance without Hatred",
-      "body": "The Great Image ends with four characters: 不惡而嚴. 惡 here is the verb \"to hate\", read wù. 嚴 is strict, grave, dignified. So: not hating, and yet grave. This is the Ten Wings layer, an ethic for officials at court. It refuses the easy course, which is to despise what one leaves. Hatred is a tie. The image asks for a distance that has no heat in it."
+      "body": "The Great Image ends with four characters: 不惡而嚴. 惡 here is the verb \"to hate\", read wù. 嚴 is strict, grave, dignified. Taken together, the words describe someone who keeps a dignified distance without contempt. This is the Ten Wings layer, an ethic for officials at court. It refuses the easy course, which is to despise what one leaves. Hatred is a tie. The image asks for a distance that has no heat in it."
     },
     "tail": {
       "kind": "image",
@@ -284,7 +284,7 @@
   "lenses": {
     "ground": "The old text gives six short scenes with one repeated word. If the word is \"withdraw\", the scenes are: the tail of a column in danger, something tied fast with oxhide, a leaving that is held back, and then three leavings that go well. If the word is \"young pig\", as some Bronze Age readings have it, the scenes are a pig's tail, a tied animal, and good, fine, and fat pigs for the rite. The household with its bondmen and bondwomen is the same in the two readings. So is the hide of the yellow ox.",
     "flow": "The figure before this one is 恆, Lasting. The Xugua, a Ten Wings text, says that things cannot stay long in one place, and so Withdrawing follows. The two open lines at the bottom are a tide that comes in. The firm lines do not fight the tide and do not wait to be pushed. They move while movement is still free. The withdrawing is complete at the top line, and there the figure turns over into Great Vigor. To step back and to push forward are two halves of one breath.",
-    "inner": "Withdrawing is not a move from a bad place to a safe place. The one who withdraws and the thing left behind are in one field. The Great Image asks for distance without hatred because hatred is a form of holding on. Attention can step back from a thought, a quarrel, or a role, and nothing has to be pushed away. Then there is room. The top line calls this room \"fat\". No one is left out when it is done in this way.",
+    "inner": "You can take a step back from a quarrel while the other person is still in the room. The Great Image asks for distance without hatred. A quarrel can go on in your mind long after you leave. What happens when you give the argument a rest as well? The top line calls the room this opens \"fat\". Even with some distance between them, both people have a place.",
     "relating": "In a family or a team there are times when pressure from one side grows and to answer it would feed it. This hexagram shows a third way between fight and surrender: more distance, with the same warmth, and without contempt. The third line is honest about ties. Some people cannot leave, because others depend on them. For them the text makes the task smaller: look after the household. The fourth line adds that the same step does not suit all persons.",
     "body": "Step back in walking or in push-hands practice, and feel the difference between a retreat that collapses and a withdrawal that keeps its form. The mountain trigram is below: the legs and the base stay still and heavy. The sky trigram is above: the chest and the head stay light and can move. Weight moves to the back foot before the front foot lifts. The partner's push finds no wall and is not answered with force.",
     "practice": "Today, find one small pull that grows when it gets attention: an argument, a feed, a worry that returns. Do not fight the pull, and do not give in to it. Step back from it one pace, in fact or in attention. Then look for any heat of dislike in the stepping back. If there is heat, the tie is still there. Step back from the heat too."
@@ -314,12 +314,12 @@
   "questions": [
     {
       "id": "stepping-back-flows",
-      "claim": "To step back at the right time keeps things flowing; it is not a loss.",
+      "claim": "Stepping back while there is still room to move can keep a way open.",
       "prompts": [
         "Do you agree or disagree?",
         "Where does your view come from: a time when you left, or a time when you stayed too long?",
-        "Hold the opposite view for a minute, the view of Great Vigor: to push forward keeps things flowing. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Great Vigor looks at the moment for pushing ahead. When has a firm push opened a way?",
+        "What helps you recognize the moment to step back?"
       ]
     },
     {
@@ -327,14 +327,14 @@
       "claim": "It is possible to keep a distance from someone and not despise that person.",
       "prompts": [
         "Do you agree or disagree?",
-        "Is there a person or a group that you keep far away with heat? What does the heat do for you?",
+        "When you choose to keep your distance from someone, what feelings go with that choice?",
         "Hold the opposite view for a minute: real distance needs a judgment against the other. What arises?",
-        "What is different in the body when the distance is cool?"
+        "What would respect look like if you still chose to stay apart?"
       ]
     },
     {
       "id": "ties-that-hold",
-      "claim": "Some ties are correct to keep, even when all other things say leave.",
+      "claim": "A tie can still be worth keeping when there are good reasons to leave.",
       "prompts": [
         "Do you agree or disagree?",
         "What holds you now as the oxhide strap holds: a duty, a person, a purpose?",
@@ -396,7 +396,7 @@
           "m": "in the Shuowen analysis 卪, a joint or measure"
         }
       ],
-      "story": "The Shuowen says \"much flesh\". In an old farming society fat is a good word: a fat animal, a fat field, a fat year. So the top line's 肥遯 is a withdrawing with plenty in it, a life that lacks nothing because it has left the contest. Some early citations are reported to write \"flying\" in this place. The received character keeps the image on the ground and well fed.",
+      "story": "The Shuowen says \"much flesh\". For a farmer the word can suggest plenty, whether in a well-fed animal, fertile soil, or a year of good harvests. So the top line's 肥遯 is a withdrawing with plenty in it, a life that lacks nothing because it has left the contest. Some early citations are reported to write \"flying\" in this place. The received character keeps the image on the ground and well fed.",
       "shuowen": "多肉也。从肉从卪。",
       "shuowenEn": "Much flesh. From \"flesh\" and from \"joint\"."
     }

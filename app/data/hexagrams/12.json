@@ -82,7 +82,7 @@
         "For the small person, in accord.",
         "[[For the great person, no passage. Flowing through|pi-heng]]."
       ],
-      "comment": "The second line is open, central, and in its right place. It answers the firm fifth line above. In a blocked time the center of the lower trigram takes what comes from above and bears it. For the one with a small charge that is in accord. For the one with a great charge the same bearing is a blockage. The small image says that the great person does not confuse the flock (不亂羣也). Then the line says 亨."
+      "comment": "The second line is open, central, and in its right place. It answers the firm fifth line above. In a blocked time the center of the lower trigram takes what comes from above and bears it. For someone with little authority, following the order is in accord. Someone who has a wider responsibility may find the same order stands in the way. The small image says that the great person does not confuse the flock (不亂羣也). Then the line says 亨."
     },
     {
       "label": "六三",
@@ -276,10 +276,10 @@
     }
   },
   "lenses": {
-    "ground": "否 is a mouth and the word 'not'. The scenes are close to those of hexagram 11, and the mood has turned. Grass comes up with its roots, and this time the word is: stay. Something is wrapped and borne. Something is wrapped that brings shame, or it is a dish of food. A command comes. Then a voice cries twice that all may be lost, and someone ties a thing to a mulberry tree, the tree of every village. At the end the blockage leans and falls, and there is joy.",
+    "ground": "否 is a mouth and the word 'not'. The scenes are close to those of hexagram 11, and the mood has turned. Grass comes up with its roots, and this time the word is: stay. Something is wrapped and borne. Something is wrapped that brings shame, or it is a dish of food. A command comes. Then comes the double cry that all may be lost, and the picture of something tied to the village mulberry. At the end the blockage leans and falls, and there is joy.",
     "flow": "The time before is Open Passage (hexagram 11), and its last picture is a wall that returns to its moat. So this time starts with the passage closed. It does not stay closed. The three open lines below hold together, bear, and carry. At line four a command comes and the firm lines begin. At line five the blockage rests. At line six it tips over. Then the Xugua, a Ten Wings text, says: things can not stay blocked to the end, and so People Together (hexagram 13) follows, people who meet in the open country.",
     "inner": "There are days when nothing gets through. Words do not reach the other person. Effort does not reach the work. The first move of the mind is to push harder. The judgment does not speak of pushing. It says that in this time the cultivated one's steadiness is not fitting. The Image says: draw the power in. This is not defeat and it is not a moral test. Sky and earth have moved apart for a time. To see that is already less blocked. Line three does not fix its shame. It holds it, and the next line opens.",
-    "relating": "In a group, 否 is the time when the top and the base stop talking. Each side is in its proper place and each is sure of the other's bad will. The lines give work to each place. The base keeps together, like roots. The middle bears what comes down and does not confuse the others. The one near the top waits for a real mandate, and then acts with companions. The one at the top, when it eases, stays afraid of losing it and ties things to what is common and alive.",
+    "relating": "In a group, 否, No Passage, can be as ordinary as a decision made upstairs that nobody downstairs hears about. The people doing the work may have news that never travels back up. Below, the people who work together hold on to one another like roots. Higher up, a command gives someone and their companions the authority to act. Even as the obstruction eases in the fifth line, the double cry of alarm is still audible. What might hold people together through that moment, as firmly as a tie to a living tree?",
     "practice": "Name one place where nothing passes today: a talk, a task, a door. For one day do not push it. Do the act of line one in its place: stay close to the people who share your roots. If the block eases, do the act of line five. Say 'it may be lost', and tie the new opening to one plain daily habit."
   },
   "translators": [
@@ -306,8 +306,8 @@
       "prompts": [
         "Do you agree or disagree?",
         "Where does your view come from: a time you held on too long, or let go too soon?",
-        "Hold the opposite view for a minute: steadiness is always right, and more so when times are hard. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Who was counting on you to hold steady while things were difficult?",
+        "In the situation you remember, what depended on your keeping your word, and what depended on your being willing to change course?"
       ]
     },
     {
@@ -315,9 +315,9 @@
       "claim": "A blocked time is not a punishment; it is what an open time becomes when it is full.",
       "prompts": [
         "Do you agree or disagree?",
-        "Whom or what do you blame when nothing passes?",
+        "Recall a time you and someone else stopped being able to reach each other. What had changed between you?",
         "Hold the view of hexagram 11, line three, in a good time: 'no level without a slope'. Is it the same thought or a different one?",
-        "What changes in the body when the blame is set down?"
+        "Which part of that impasse could either of you do something about? Which part did you have to live through?"
       ]
     },
     {
@@ -325,8 +325,8 @@
       "claim": "The moment when a hard time eases needs more care than the hard time did.",
       "prompts": [
         "Do you agree or disagree?",
-        "What did you lose once, just as things got better?",
-        "Hold the opposite view: when it eases, rest. What does each view fear?"
+        "When a difficult stretch eased, what felt secure again, and what still seemed easy to lose?",
+        "If the first quiet day gave you a chance to rest, what might taking it make possible?"
       ]
     }
   ],

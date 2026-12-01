@@ -105,7 +105,7 @@
         "In accord.",
         "No fault."
       ],
-      "comment": "An open line in an open place, at the bottom of the upper trigram, next below the ruler's place. The rising pauses here for a rite. A mountain is height already there, and the king goes up it to give. The 小象 calls this 順事, 'service that goes along'. In the middle of a climb, the line turns the climb into an offering. Nothing is taken at this height."
+      "comment": "An open line in an open place, at the bottom of the upper trigram, next below the ruler's place. The rising pauses here for a rite. The king climbs Mount Qi to make an offering. The 小象 calls this 順事, 'service that goes along'. On the way up, there is a moment to stop and give."
     },
     {
       "label": "六五",
@@ -224,7 +224,7 @@
     "bu-xi": {
       "kind": "gap",
       "title": "不息之貞: steadiness without rest",
-      "body": "息 is to rest and to cease. It also means to breathe, and in some texts to grow. 不息之貞 is 'a steadiness that does not cease', or in the older sense of 貞, 'a divining that is not ended'. The Great Image of 乾 (1) uses the same two words: 自強不息, 'strengthening oneself without cease'. Here they belong to an open line. The sentence can be read as praise of effort. Wang Bi reads it as a limit. The unceasing fits when it is applied to steadiness (施於不息之正則可), and it brings loss when it is used to rule over others. On his reading, only the steadiness continues, and the climbing stops."
+      "body": "息 is to rest and to cease. It also means to breathe, and in some texts to grow. 不息之貞 is 'a steadiness that does not cease', or in the older sense of 貞, 'a divining that is not ended'. The Great Image of 乾 (1) uses the same two words: 自強不息, 'strengthening oneself without cease'. Here they belong to an open line. The sentence can be read as praise of effort. Wang Bi places a limit on that praise. A person can keep holding steady (施於不息之正則可). Persisting in the effort to rule others brings loss. On his reading, only the steadiness continues, and the climbing stops."
     },
     "no-warning": {
       "kind": "position",
@@ -259,15 +259,15 @@
     "try-step": {
       "kind": "practice",
       "title": "One Step, Both Feet",
-      "body": "Choose one thing that is growing: a skill, a savings, a piece of work, a recovery. Today add one small unit to it and stop. Do it as a guest climbed a Zhou stair: one step, then both feet together on that step, before the next. Do not look up to see how far the top is. Tomorrow, the same. At the end of a week, ask the top line's question: is there still a step under the foot, or has the climbing gone on in the dark?"
+      "body": "Choose one thing that is growing: a skill, your savings, a piece of work, a recovery. Today add one small unit to it and stop. Do it as a guest climbed a Zhou stair: one step, then both feet together on that step, before the next. Do not look up to see how far the top is. Tomorrow, the same. At the end of a week, ask the top line's question: is there still a step under the foot, or has the climbing gone on in the dark?"
     }
   },
   "lenses": {
     "ground": "[[The name|sheng-name]] is a grain scoop borrowed for 'going up'. The judgment is brisk. Things flow from the source, a visit to a person of weight is in season, there is no cause for worry, and a march to the south is in accord. The lines are a climb through real places. There is a rite with a plain offering, an open town, the king's offering on the home mountain of the Zhou, and the steps of a hall. At the end the going up continues at night. [[Legge|legge-sheng]] makes of these a career.",
     "flow": "The 序卦 says that what has gathered and goes up is called Rising. So the moment grows out of [[Gathering|pair-cui]]: the mass is there, and now it moves upward. Inside the hexagram the movement is from root to stair. Trust comes at the base, then an offering, then free passage, a pause for a rite, and the steps. Then the top is passed. [[What comes next is being hemmed in|sheng-kun]]. The rise is one half of a wave, and it [[carries no warning|no-warning]] of its crest.",
-    "inner": "A seed does not decide to grow, and the soil does not decide to let it. The 彖 says [[the open rises by the time|tuan-shi]]. Seen this way, progress is not a self that overcomes resistance. There is a season, a root that agrees, and ground that gives. The third line is the test of this view. When nothing resists at all, is anyone there to be pleased? The [[complement, 无妄|pair-wuwang]], drops even the aim.",
+    "inner": "A seed does not decide to grow, and the soil does not decide to let it. The 彖 says [[the open rises by the time|tuan-shi]]. In its season the shoot puts out a root, and the ground gives it room. In the third line a whole city lies open. How do you judge a step forward when you can walk in that easily? The [[complement, 无妄|pair-wuwang]], drops even the aim.",
     "body": "Stand and feel the feet first, as the first line does: the root [[agrees|yun]] before anything lifts. Let the spine lengthen from below, with the weight still sinking into the ground. This is wood within earth: the upward line and the downward give are one event. On a stair today, take each step fully. Notice the moment on the top step when the leg reaches for one more that is not there.",
-    "practice": "Do [[One Step, Both Feet|try-step]] for a week. Use the judgment once: there is a person of weight whom it would be right to see, and the worry about asking is the only obstacle. The Chinese says 'do not worry'. Go and see them. And at one high point this week, do as the king does at [[Mount Qi|qishan]]. Stop climbing and give something."
+    "practice": "Do [[One Step, Both Feet|try-step]] for a week. Think of someone whose judgment you value and whose company you have missed. What would it take to arrange a visit? If what holds you back is worry about asking, try the judgment's words, 'do not worry'. And at one high point this week, do as the king does at [[Mount Qi|qishan]]. Stop climbing and give something."
   },
   "translators": [
     {
@@ -289,12 +289,12 @@
   "questions": [
     {
       "id": "small-steps",
-      "claim": "What is high and great is made of small things added in season, with no leap.",
+      "claim": "A tree grows a ring at a time. A person's work can reach a great height by steps just as small.",
       "prompts": [
         "Agree or disagree?",
-        "Where does your view come from: something you built slowly, or a sudden change that made you?",
-        "Hold the view of Gathering for a minute: stop going up, and come back to the center with the others. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Think of something you learned. How much came by practice, and what came in a leap?",
+        "Gathering draws people back together. When would you pause on the steps and see who else is there?",
+        "What helps you judge the size of the next step?"
       ]
     },
     {
@@ -302,8 +302,8 @@
       "claim": "When nothing resists a rise, the ease itself gives no sign of where the rise should end.",
       "prompts": [
         "Do you agree?",
-        "Recall an empty city you walked into. What did you find there?",
-        "Hold the opposite: lack of resistance is the clearest sign of a right path. What arises?",
+        "When has a door opened more easily than you expected? What did you find on the other side?",
+        "When has an easy passage been a good reason to keep going?",
         "What would tell you that you are on the top step?"
       ]
     }

@@ -7,7 +7,7 @@
     "literal": "to lessen, to take away from; loss"
   },
   "title": "Two Bowls Are Enough",
-  "moment": "The time when something below is taken away and given upward, and the simple offering proves to be enough for the rite.",
+  "moment": "A gift passes from those below to those above, and in a lean time two bowls of grain are enough for the rite.",
   "judgment": {
     "zh": "有孚，元吉。无咎，可貞，利有攸往。曷之用？二簋可用享。",
     "gloss": {
@@ -69,7 +69,7 @@
         "no fault.",
         "Lessening it [[by measure|zhuo]]."
       ],
-      "comment": "A firm line at the beginning, in its correct place. It answers the open fourth line above, whose sickness wants quick help. Its task ended, the line goes. Then it adds a limit: pour the decrease by measure, as wine is poured into a cup. Giving has a right amount. The 小象 says the two lines 'join their aims'. See [[how the six lines answer|answering]] one another in this figure."
+      "comment": "A firm line at the beginning, in its correct place. It answers the open fourth line above, where someone is ill and needs help soon. As soon as the task at hand is done, the first line goes to help. The image of pouring wine into a cup puts a limit on how much to give. Giving has a right amount. The 小象 says the two lines 'join their aims'. See [[how the six lines answer|answering]] one another in this figure."
     },
     {
       "label": "九二",
@@ -329,9 +329,9 @@
   "lenses": {
     "ground": "The scene is a rite in a lean time. Someone asks what can be used for the offering, and the answer is two bowls of grain. Around this stand small events of giving. A task is ended, and someone goes quickly. A sickness is reduced. A party of three becomes two. A costly turtle shell arrives as a gift. At the end, servants are gained and no estate is built. The judgment gives the time its strongest approval: [[in accord at the source|yuanji]]. See [[Take One Thing Away|try-less]] for a way to test it.",
     "flow": "Decrease follows Release (40) in the sequence, and the 序卦 says that what is loosened is sure to lose something. Then it says 損而不已必益: decrease that does not stop must turn to increase. The lines show the turn. Lines one and three give by losing. Lines two and six give [[without losing|fu-sun]]. By the top line the flow has changed direction. The 彖 names the rule: [[filling and emptying go with the time|with-time]]. The moment is a transfer, and the transfer is already on its way back.",
-    "inner": "Loss is frightening when there is a separate self that owns things. A contemplative reading starts from another view. The lake and the mountain are one piece of land. When the low part gives to the high part, in this reading nothing leaves the whole. The Great Image applies this to [[anger and desire|cheng-fen]]: two movements that insist on 'mine'. When they are made less, the text does not promise a prize. There is only more room, and the same field.",
+    "inner": "A loss can look different depending on where you stand. The lake and the mountain are one piece of land. When the low part gives to the high part, in this reading nothing leaves the whole. The Great Image applies this to [[anger and desire|cheng-fen]]: two movements that insist on 'mine'. When they are made less, the text does not promise a prize. There is only more room, and the same field.",
     "relating": "In a family or a team, someone is always giving up time, credit, or comfort for another. The hexagram asks for [[trust|fu]] first, because a transfer without trust is only a taking. It also asks for measure: line one gives quickly and then weighs how much. Line three gives numbers: three walk and are lessened by one, and one walks and finds a friend. The Xici reads a rule of pairs in this. That is a reading of one image of travel. It is not a size for every group.",
-    "practice": "Before the next act of giving, ask the question of the judgment: what to use? Name the smallest form that would still be a real offering. Two bowls, not eight. Then give that, on time, and stop. Afterward, check the fourth line: did the decrease reduce a sickness, or did it only reduce the giver? Adjust the measure the next time."
+    "practice": "Before the next act of giving, ask the question of the judgment: what to use? Name the smallest form that would still be a real offering. Two bowls, not eight. Then give that, on time, and stop. Afterward, think of the sickness easing in the fourth line. What difference did your gift make for the person who received it, and what did it cost you? Adjust the measure the next time."
   },
   "translators": [
     {
@@ -355,10 +355,10 @@
       "id": "less-is-enough",
       "claim": "When there is little, the small and honest offering is enough, and it is fully in accord.",
       "prompts": [
-        "Do you agree, or does a small offering feel like a failure to you?",
-        "Where does that view come from: your family, your work, an old shame about not having enough?",
-        "Hold the view of Increase for a minute: more is the right gift when more is there. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Does the size of a gift tell you how well it fits the occasion?",
+        "What makes a simple offering feel generous to the person receiving it?",
+        "Increase pictures a time when there is more to give. When would a larger gift better suit the occasion?",
+        "If you were setting the table, how would you decide how much to bring?"
       ]
     },
     {
@@ -367,7 +367,7 @@
       "prompts": [
         "Agree or disagree?",
         "Think of one recent loss. Where did the time, money, or attention go?",
-        "Hold the opposite: some losses arrive nowhere. What arises in the body?",
+        "Can you think of a loss for which there was no corresponding gain?",
         "What would change today if both views were allowed to be true?"
       ]
     }

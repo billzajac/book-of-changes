@@ -280,11 +280,11 @@
     }
   },
   "lenses": {
-    "ground": "The judgment is a king's business: found domains, send out the army. The lines are short scenes. A voice cries out its pleasure. Someone is up against stone and is through with it inside a day. Someone stares, and is late. From one person gladness spreads, and friends gather like hair in a pin. A sick person is divined about and lives on. Revels go on in the dark, and something done is changed. The old dictionary says the name is a large elephant. The Great Image says thunder, music, and offerings to the powers above.",
+    "ground": "The judgment is a king's business: found domains, send out the army. The lines are short scenes. A voice cries out its pleasure. Someone is up against stone and is through with it inside a day. Someone stares, and is late. From one person gladness spreads, and friends gather like hair in a pin. Someone asks the oracle about an illness. The sick person lives on. Revelers stay into the night, and even then the course of the evening can change. The old dictionary says the name is a large elephant. The Great Image says thunder, music, and offerings to the powers above.",
     "flow": "The time before is Modesty (hexagram 15): the mountain under the earth, much evened out with little. The Xugua, a Ten Wings text, says that one who has much and can be modest must come to delight. The stored force comes out. Inside the hexagram the gladness spreads from the fourth line to all the others, and each open line takes it in a different way: too loud, just right and brief, too slow, long ill, too dark. At the top the complete thing changes. Then comes Following (hexagram 17): where there is delight, people follow.",
     "inner": "Delight is not a thing that the self has. It comes out, like thunder from the ground, when nothing holds it. The lines show what the mind then does with it. It announces it. It stares at where it came from and waits for more. It keeps it going in the dark. Each time the gladness is made into a possession, it turns. The stone line does not hold on, and does not push away. It knows the first sign and is done within the day. Then there is room for the next thunder.",
-    "relating": "A group moves when people are glad to move. This is why the judgment speaks of lords and armies in a hexagram of delight: nothing large is done by order alone. The fourth line is the person from whom the gladness comes, and who must not start to doubt it. The fifth line is the formal head who rides on that person's energy and is a little ill with it. Around them are the loud one, the starer, the one who cannot stop. And the second line: the member who enjoys the feast and knows when to go home.",
-    "body": "Put on music with a clear beat and let the body move for one song. Note the moment when the movement starts from below, in the feet and belly, before any plan. That is thunder out of the earth. Then note the moment, some time later, when the body has had enough and the mind wants to go on. That is the edge of stone. Stop there, within the day. Rest in the stillness after the music. It is part of the delight."
+    "relating": "A group moves when people are glad to move. This is why the judgment speaks of lords and armies in a hexagram of delight: nothing large is done by order alone. The fourth line is the person from whom the gladness comes, and who must not start to doubt it. In the fifth line the ruler is chronically ill while the power to move the others rests with the person below. Around them some people call out their delight, some look up expectantly, and some keep celebrating into the dark. The second line might be the guest who enjoys the feast and senses when it is time to leave.",
+    "body": "Put on music with a clear beat and let the body move for one song. Note the moment when the movement starts from below, in the feet and belly, before any plan. That is thunder out of the earth. When the song ends, feel where the last beat leaves you. If your feet have had enough before the rest of you wants to stop, try staying still for a moment. That difference is an edge you can feel, like the stone. Rest in the stillness after the music. It is part of the delight."
   },
   "translators": [
     {
@@ -309,9 +309,9 @@
       "claim": "Nothing large is done among people unless they are glad to move.",
       "prompts": [
         "Do you agree or disagree?",
-        "Where does your view come from: a time gladness carried a group, or a time it carried a group off?",
-        "Hold the view of hexagram 9, the opposite figure: the small hold, the cloud that does not rain. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Remember a moment when an entire group started moving together. What got the first few people moving?",
+        "Hexagram 9, the opposite figure, holds the rain in a cloud. What might come of a group holding back even as excitement builds?",
+        "If you had been the one setting the beat that day, when would you have started?"
       ]
     },
     {
@@ -319,8 +319,8 @@
       "claim": "The one who most enjoys a glad time is the one who can leave it before the day ends.",
       "prompts": [
         "Do you agree or disagree?",
-        "Which line are you at a feast: the loud one, the starer, the stone, or the one in the dark?",
-        "Hold the opposite view for a minute: to keep an edge in joy is to miss the joy. What arises?",
+        "Recall a feast you enjoyed. What did you notice about the evening when the first guests left?",
+        "When has staying for one more song given you part of the evening you would otherwise have missed?",
         "What is the first small sign, for you, that a delight has begun to turn?"
       ]
     }

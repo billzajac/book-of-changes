@@ -57,7 +57,7 @@
         "[[Delight in trust.|trust-delight]]",
         "In accord. Regret falls away."
       ],
-      "comment": "The second line is firm in the center of the lower lake. Just above it is the open third line, the mouth of the lake, where delight starts to pull. Regret was possible here, and it falls away, because the center holds. The small image says 信志也: \"the aim is true\". Trust is the firm thing inside the delight. A joy that can be relied on, and that relies on something, is not shaken by the nearer and easier one."
+      "comment": "The second line is firm in the center of the lower lake. Just above it is the open third line, the mouth of the lake, where delight starts to pull. Regret was possible here, and it falls away, because the center holds. The small image says 信志也: \"the aim is true\". On this reading, the firm line already has a joy it can trust. It can feel the pull of the neighboring line without needing to follow."
     },
     {
       "label": "六三",
@@ -125,7 +125,7 @@
     "formula": {
       "kind": "gap",
       "title": "亨利貞, without 元",
-      "body": "Hexagram 1 opens with the full formula 元亨利貞. This judgment has three of the four words. 元, \"source\", is missing. Whether that is meaningful is uncertain; the formulas vary across the book. The Tuan reads the three words as one thought: 說以利貞, \"delight, by means of which it is fitting to hold steady\". Delight flows through by its nature. What it needs said about it is the steadiness. In the oldest layer the words may be plainer still: the offering is received; a favorable divining."
+      "body": "Hexagram 1 opens with the full formula 元亨利貞. This judgment has three of the four words. 元, \"source\", is missing. Whether that is meaningful is uncertain; the formulas vary across the book. The Tuan reads the three words as one thought: 說以利貞, \"delight, by means of which it is fitting to hold steady\". Delight flows through by its nature. The Tuan asks what keeps that delight steady. In the oldest layer the words may be plainer still: the offering is received; a favorable divining."
     },
     "joined-lakes": {
       "kind": "image",
@@ -249,9 +249,9 @@
       "claim": "Delight lasts when something steady lies under it, and thins when it must be brought in from outside.",
       "prompts": [
         "Agree or disagree?",
-        "Where does your view of pleasure come from: your family, a teaching, a time of excess or of lack?",
-        "Hold the opposite view for a minute: every joy comes from outside, and that is fine. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Recall an occasion when a pleasure lasted beyond the moment. What kept it with you?",
+        "Think of the two lakes feeding each other. When has joy arrived as a gift from someone else and stayed?",
+        "How do you recognize the pleasures you can return to, alone or with a friend?"
       ]
     },
     {
@@ -259,8 +259,8 @@
       "claim": "Joy and stillness depend on each other: the open lake and the closed mountain are one landscape.",
       "prompts": [
         "Agree or disagree?",
-        "Which do you trust less in yourself, delight or stillness? Where does that come from?",
-        "Take the side of Stilling, the mountain, for a minute: keep the mouth closed and want nothing. What arises?",
+        "How does delight feel to you in a quiet room? How does it feel among friends?",
+        "Stilling brings a pause at the jaw before speech. When might listening quietly change what you enjoy about a conversation?",
         "What would a joy with stillness inside it look like today?"
       ]
     }
@@ -306,7 +306,7 @@
           "m": "open mouth; sound and sense"
         }
       ],
-      "story": "One written character served several spoken words in early texts; three of them matter here. The Ten Wings use it for the quality of this hexagram: 兌，說也. A reader of classical Chinese cannot see 說 without these three: to explain a thing is to untie it, and to have it untied is a pleasure.",
+      "story": "Early texts use 說 for speaking, taking pleasure, and letting something loose. The Ten Wings use it to describe this hexagram, 兌，說也. The three readings can echo each other in a conversation. An explanation may untie a knot between the speakers, to the delight of both.",
       "shuowen": "說，釋也。从言、兌。一曰談說。",
       "shuowenEn": "說 is to release, to explain. From 言 (speech) and 兌. Another sense: to talk."
     },

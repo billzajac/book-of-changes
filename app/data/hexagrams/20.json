@@ -7,7 +7,7 @@
     "literal": "to look at with care; a sight; a watchtower; classically also read guàn"
   },
   "title": "Hands Washed, Offering Not Made",
-  "moment": "Wind moves over the earth and everything is seen and is seeing; the rite is held at the breath between the washing and the offering.",
+  "moment": "Wind moves across the earth as people gather at an ancestral rite, watching the washed hands and the altar where no offering lies.",
   "judgment": {
     "zh": "盥而不薦，有孚顒若。",
     "gloss": {
@@ -54,7 +54,7 @@
         "[[For the small person, no fault.|small-cultivated]]",
         "For the cultivated one, a narrowing."
       ],
-      "comment": "The open line at the bottom is the farthest from the two firm lines at the top. It sees from a long way off, as a child sees a rite: the colors and the movement, and not what they are for. The line does not blame this. For one whose life is near the ground, the seeing is enough. For one who must act on what is seen, the same seeing is narrow."
+      "comment": "The open line at the bottom is the farthest from the two firm lines at the top. It sees from a long way off, as a child sees a rite: the colors and the movement, and not what they are for. The line gives two verdicts for that same view. A commoner watching from a distance is without fault. A noble who will have to conduct the rite needs to see more."
     },
     {
       "label": "六二",
@@ -124,7 +124,7 @@
         "Beholding my life.",
         "For the cultivated one, no fault."
       ],
-      "comment": "The firm line in the ruler's place, central and correct. Four open lines look up at it. Its own words are the same as the third line's: it looks at its own life. The 小象 explains: 觀民也, 'this is to behold the people'. The one who is seen by all sees itself in them. What the people have become is what this life has brought forth."
+      "comment": "The firm line in the ruler's place, central and correct. Four open lines look up at it. Its own words are the same as the third line's: it looks at its own life. The 小象 explains: 觀民也, 'this is to behold the people'. In this reading, a ruler looking for the effects of a lifetime in office can see them in the lives the people lead."
     },
     {
       "label": "上九",
@@ -272,7 +272,7 @@
   },
   "lenses": {
     "ground": "The scene of the judgment is an ancestral rite, stopped at its first act: [[hands washed|wash]], food not set out, the company [[still and tall|trust-face]]. The lines then give kinds of looking. The first two put one word before [[觀|guan-name]]: a child's look, a look through a gap. The last four put 觀 first and then what is beheld: my life, the light of the realm, my life again, that life. The Zuozhuan shows [[line four in use|light-realm]] in a divination for a lord's son. The shape of the six lines is commonly seen as [[a gate tower|tower]], which was also called a 觀.",
-    "flow": "In [[臨|pair-lin]] the firm lines were at the bottom and nearness grew. Turned over, they are at the top, and only two are left. In the month scheme this is the eighth month, autumn, and the next figure is 剝 (23), where one firm line remains. So Beholding comes at a time when force is going out of things. What remains is to be seen and to see. The lines climb from far sight to near sight, turn inward at line three, and end with a life beheld as [[that life|their-life]].",
+    "flow": "In [[臨|pair-lin]], Drawing Near, two firm lines rose from the bottom. Turn the figure over and those same two lines now stand at the top. In the month scheme this is the eighth month, autumn. In the next figure, 剝 (23), Stripping Away, just one firm line remains. As the number of firm lines dwindles, the ways of looking multiply. There is the view from a distance, the look inward at line three, and at the top a life beheld as [[that life|their-life]].",
     "inner": "The hexagram holds attention before action: the washed hands. Nothing is offered, and nothing is asked. In that pause the rite is fully present. The lines then turn the gaze around, from the scene to [[my life|my-life]], and from my life to that life. The watcher at the top is not outside. The 小象 says its aim is not at rest. There is looking, and there is what is looked at, and [[they make each other|seer-seen]]. This is why later meditators took 觀 as their word for clear seeing.",
     "relating": "A team or a family watches the ones at its head more than it listens to them. The 彖 says that [[those below behold and are changed|spirit-way]]. This works [[as wind works on grass|wind-earth]], not as an order works. So the fifth line, the one most watched, looks at what its own life brings forth in the others. For the ones who watch, the lines are frank about frames: the far view, the view through a gap, and the near view of a guest. Each is fitting somewhere. Each has an edge.",
     "practice": "Before the next task that matters today, wash your hands. Then wait for three breaths before you begin, with the hands still wet. Do not plan in those breaths. Look at what is in front of you. This is the judgment: washed, and not offering. Later, pick one thing you watched today from a distance or through a gap, a meeting or a person. Name the frame you saw it through, [[the child's|child]] or [[the door's|peep]]."
@@ -305,19 +305,19 @@
       "claim": "The moment of full attention before the act is worth more than the act that follows it.",
       "prompts": [
         "Do you agree or disagree?",
-        "Where does your view come from: your past, your shadow?",
-        "Hold the opposite view for a minute: attention that never acts is empty. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Recall watching someone prepare to do something important. What, if anything, did the preparations let you see?",
+        "Which part could you understand only when they went ahead and did it?",
+        "If you had seen just the washed hands at this rite, what would you still want to stay for?"
       ]
     },
     {
       "id": "seen-and-seeing",
-      "claim": "The one who is watched by many learns about its own life by looking at what they have become.",
+      "claim": "Someone others look up to can learn about their own life from the lives of those who have watched them.",
       "prompts": [
         "Do you agree or disagree?",
-        "Where does the view come from: a time you were watched, or a time you watched?",
-        "Hold the view of 臨, the paired hexagram: come down and draw near, and do not stand to be seen. What arises?",
-        "Why is it worth knowing which you favor, being near or being seen?"
+        "Whose example did you watch closely when you were young? Can you still see it in something you do?",
+        "In hexagram 19 (Drawing Near, 臨), the person above comes down. What might that person have learned by coming to sit beside you?",
+        "When someone is watching you now, what about your life can they actually see?"
       ]
     },
     {
@@ -325,8 +325,8 @@
       "claim": "A view through a gap is fitting for some places in life and a narrowing for others.",
       "prompts": [
         "Do you agree or disagree?",
-        "Where does the view come from: a frame you were given?",
-        "Hold the opposite view: a narrow view is always a lack. What arises?"
+        "Recall a scene you saw only through a doorway or from the back of a room. What detail has stayed with you?",
+        "If a decision about the people in that room had been yours to make, what more would you have needed to see?"
       ]
     }
   ],

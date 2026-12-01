@@ -95,7 +95,7 @@
         "this [[causes raiders to arrive|zhi-kou]].",
         "Holding steady: [[a narrowing|lin]]."
       ],
-      "comment": "The third line is open in a firm place, at the top of the water trigram, between two firm lines. It sits on one and under the other. The picture is of someone who has gone up in the world and still holds the pack, or someone who shows what should be put away. In a time of release, a thing that is held tight and shown is an invitation. The small image says: \"I myself brought the fighters. Who else is to blame?\""
+      "comment": "The third line is open in a firm place, at the top of the water trigram, between two firm lines. It sits on one and under the other. One reading sees a porter in a carriage associated with higher rank. Another sees someone displaying a load that could have been put away. The line says the sight brings raiders. The small image says: \"I myself brought the fighters. Who else is to blame?\""
     },
     {
       "label": "九四",
@@ -251,7 +251,7 @@
     "lin": {
       "kind": "gap",
       "title": "A Narrowing (吝)",
-      "body": "吝 is a tight place: meanness, a small shame, a way that closes in. 貞吝 says that to hold steady in this position is a narrowing. Elsewhere in the hexagram 貞 goes with 吉. Here the thing that is held is the wrong thing: a load and a seat that do not go together. Steadiness has no fixed value in the Changes. Legge's \"However firm and correct he may (try to) be, there will be cause for regret\" shows the turn, but \"regret\" is his word for 悔 too."
+      "body": "吝 is a tight place: meanness, a small shame, a way that closes in. 貞吝 says that to hold steady in this position is a narrowing. Elsewhere in the hexagram 貞 goes with 吉. Here a porter keeps the load even while riding in a carriage. In this scene, continuing as before leaves the rider fewer options. Steadiness has no fixed value in the Changes. Legge's \"However firm and correct he may (try to) be, there will be cause for regret\" shows the turn, but \"regret\" is his word for 悔 too."
     },
     "mu": {
       "kind": "gap",
@@ -317,11 +317,11 @@
     }
   },
   "lenses": {
-    "ground": "[[The name|name]] is a butcher's and a weaver's word: to cut apart at the joints, to undo a knot. The judgment gives a direction and two plain rules about travel. Two lines are hunts. Three foxes are taken in the field, and a bronze-colored arrow is found. A hawk is shot from a high wall by a duke. Between the hunts, there is a porter who rides in a carriage and draws robbers, a big toe that is told to let go, and a lord who releases. The first line says only: no fault.",
-    "flow": "The Xugua says that things cannot stay in difficulty to the end, and so Release follows [[Limping|pair]]. The pool on the mountain becomes rain. The movement of the figure is quick, and it is over quickly. First nothing is owed. Then that which still hides is cleared, that which is still carried is named as a risk, and a small grip is opened. The center lets go. The last line removes the last predator with one shot. After the loosening comes hexagram 41, Decrease: the giving up of something. The [[two hunts|catch]] frame the whole.",
+    "ground": "[[The name|name]] is a butcher's and a weaver's word: to cut apart at the joints, to undo a knot. The judgment gives a direction and two plain rules about travel. Two lines are hunts. Three foxes are taken in the field, and a bronze-colored arrow is found. A hawk is shot from a high wall by a duke. Between the hunts, there is a porter who rides in a carriage and draws robbers, someone told to loosen their big toe, and a lord who releases. The first line says only: no fault.",
+    "flow": "The Xugua says that things cannot stay in difficulty to the end, and so Release follows [[Limping|pair]]. The pool on the mountain becomes rain. The movement of the figure is quick, and it is over quickly. First nothing is owed. Then a hunter catches the foxes and a rider's pack draws raiders. The fourth line gives a direct instruction to loosen the big toe. The center lets go. The last line removes the last predator with one shot. After the loosening comes hexagram 41, Decrease: the giving up of something. The [[two hunts|catch]] frame the whole.",
     "inner": "A tension that has lasted a long time becomes a habit of the body and of thought. When the cause ends, the habit goes on. The hexagram is about that second release. The judgment says that if nothing is left to do, the correct act is to come back to the ordinary. The third line shows the person who is free and still carries the pack. To pardon, in the Image, is the same act as to loosen the toe. The one who lets the other go is also released.",
     "relating": "After a conflict ends, a group has a short time in which things can be made easy again. The Image is direct: pardon the errors, and go lightly on the offenses. Do not keep the ledger of the hard time open. The fourth line adds that a real ally arrives only when a convenient small attachment is dropped. The fifth sets release by the one in charge beside trust in the small person, and the small image adds that those who opposed step back. Finish what must be finished early, and then stop.",
-    "body": "Stand barefoot and grip the floor hard with the toes for ten breaths. Then let go, and see that the toes stay partly curled. The big toe is the last to lie flat. Loosen it on purpose. Release in the body has two steps: the effort ends, and then the leftover hold is found and loosened. After hard work, shake the limbs as rain shakes a tree. Breathe out with sound, like distant thunder, and let the belly be soft.",
+    "body": "Stand barefoot and grip the floor hard with the toes for ten breaths. Then let go. Do any toes stay curled? Notice how it feels when the big toe rests on the floor again. Release in the body has two steps: the effort ends, and then the leftover hold is found and loosened. After hard work, shake the limbs as rain shakes a tree. Breathe out with sound, like distant thunder, and let the belly be soft.",
     "practice": "Choose one old matter that is in fact over: a quarrel, a debt of blame, a watchfulness that was once needed. Today, close its account. Say or write one sentence of pardon, to the other person or only to yourself. If one last step truly remains, do it this morning. If none remains, go back to ordinary work. In the evening, look for what you still carry on your back."
   },
   "translators": [
@@ -352,19 +352,19 @@
       "claim": "When a hard time ends, the best act is to pardon and return to ordinary life.",
       "prompts": [
         "Do you agree or disagree?",
-        "Where does your view come from: a pardon that freed you, or a wrong that was never answered?",
-        "Hold the opposite view for a minute, the view of Limping: the difficulty is not over, and to relax now is the danger. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "What can a pardon change for the people who have to live together afterward?",
+        "Limping pictures a road that is still blocked. What could tell you that a difficulty needs more attention?",
+        "How would you recognize the first ordinary day after a conflict?"
       ]
     },
     {
       "id": "carried-load",
-      "claim": "What I still carry after I am free is what draws new trouble to me.",
+      "claim": "The pack on the carriage rider's back draws raiders. If the rider carries on as before, there is little room to act.",
       "prompts": [
-        "Do you agree or disagree?",
-        "What is the pack on your back while you ride: a grievance, a caution, a role?",
-        "Hold the opposite view for a minute: to keep the load is prudence, and trouble comes to the careless. What arises?",
-        "What does the big toe still grip?"
+        "What do you see when you picture the rider and the pack?",
+        "What reasons might the rider have for keeping the pack close?",
+        "When might keeping something that was once a burden be a sensible precaution?",
+        "What would help the rider decide whether the pack was still needed?"
       ]
     },
     {

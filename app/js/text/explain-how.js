@@ -20,7 +20,7 @@ export const EXPLAIN = {
     body: [
       'The first change starts with 49 stalks. You hang one stalk between the fingers. That leaves 48, a multiple of four, in the two heaps.',
       'Count each heap by fours. Each heap keeps a remainder of 1, 2, 3, or 4. A heap that divides evenly keeps 4, not 0.',
-      'The two remainders must make a number that 48 minus them divides by four. So their sum is a multiple of four. The sum is 4 or 8.',
+      'We started with 48 and counted off whole groups of four. The leftover stalks, taken together, also make a whole number of fours. There can be 4 or 8 of them.',
       'Four pairs of remainders are possible. The pairs (1, 3), (2, 2), and (3, 1) add to 4. The pair (4, 4) adds to 8.',
       'Add the hung stalk. The change sets aside 5 or 9. If each pair is equally likely, 5 comes 3 times in 4, and 9 comes 1 time in 4.',
     ],
@@ -41,8 +41,8 @@ export const EXPLAIN = {
     title: 'Why the stalks and the coins differ',
     body: [
       'Count a small set-aside (5 or 4) as 3. Count a large one (9 or 8) as 2. Add the three counts. The sum is the line: 6, 7, 8, or 9.',
-      'Three coins follow the same rule: a face is 3, a back is 2. The coin method copies the stalks. It does not copy their odds.',
-      'A coin falls face or back with equal chance. The first change of the stalks does not: it is small 3 times in 4.',
+      'With coins we also add three values. A face counts as 3 and a back as 2.',
+      'Either side of a fair coin is equally likely. With stalks, the first change sets aside the smaller number about 3 times in 4.',
       'Coins give 6, 7, 8, 9 with chances 1, 3, 3, 1 in 8. The classical odds for stalks, with a split near the middle, are 1, 5, 7, 3 in 16. The split in this app gives very nearly these.',
       'So the stalks give an old firm line (9) three times as often as an old open line (6). Coins give both equally. Both methods move a line 1 time in 4.',
     ],
@@ -77,7 +77,7 @@ export const EXPLAIN = {
       'A 6 or a 9 is a moving line. The stalks leave 24 or 36 for it, or the coins give three backs or three faces.',
       'Such a line has gone as far as it can go, so it turns. The Great Commentary (繫辭下, chapter 2) says: 易窮則變，變則通，通則久. “When change comes to its end, it changes. Changing, it flows through. Flowing through, it lasts.”',
       'The lines speak of change (繫辭上, chapter 3: 爻者，言乎變者也). A moving line is the place where the moment is changing.',
-      'Read the text of each moving line. A line that stays (7 or 8) is part of the figure, but it does not turn.',
+      'Read the text of each moving line. A 7 or an 8 keeps its place and shape in both figures.',
     ],
     more: MOMENT,
   },

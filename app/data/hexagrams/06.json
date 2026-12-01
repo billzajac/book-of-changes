@@ -7,7 +7,7 @@
     "literal": "to argue a case before an authority; to contend in words"
   },
   "title": "Sky and Water Part Ways",
-  "moment": "Sky rises and water falls: a trust is blocked, a claim is pressed before a judge, and the pressing fits only as far as the middle.",
+  "moment": "When trust meets an obstacle, the judgment favors seeing the great person who can hear the dispute and stopping midway through the case.",
   "judgment": {
     "zh": "有孚，窒，惕，中吉，終凶。利見大人，不利涉大川。",
     "gloss": {
@@ -143,7 +143,7 @@
         "[[Turning back, taking up the command, changing.|ming-yu]]",
         "Settled, holding steady: in accord."
       ],
-      "comment": "The fourth line is firm, and it stands in an open place, at the bottom of the sky trigram. It begins with [[the same three characters|buke]] as line two. The response is different. Line two goes home and hides. Line four turns around inside itself: it returns, it takes up what is given, and it changes. This is the only line in the hexagram that uses the word 'change'. The accord here comes from a turn, and not from a result."
+      "comment": "The fourth line is firm, and it stands in an open place, at the bottom of the sky trigram. It begins with [[the same three characters|buke]] as line two. The response is different. Line two goes home and hides. In line four, the person who brought the dispute turns back. A ruling and a change follow, though the words leave open just what changes. This is the only line in the hexagram that uses the word 'change'. The accord here comes from a turn, and not from a result."
     },
     {
       "label": "九五",
@@ -345,7 +345,7 @@
   "lenses": {
     "ground": "The scene is a hearing. In the Western Zhou a noble with a grievance took it to a greater noble, and the two sides spoke. The judgment is the diviner's answer to someone who asks about such a case: a bond has been blocked; stay alert; it accords halfway and not to the end; go before the great person; do not start a river crossing now. The lines show the outcomes. A matter dropped early. A small lord who cannot win and goes home, so that his [[three hundred households|sanbai]] are spared. A family that lives on its old grant. A change of heart. The judge. And a belt of honor that is given and stripped in one morning.",
     "flow": "The moment follows Waiting and is its [[inverse|pair]]. The need that was given time now presses. The process in the lines is a rise through the two trigrams. In the water below, the lines step back: one drops the matter, one retreats, one lives on what it has. In the sky above, the lines are firm: one turns and changes, one stands in the center, and one goes to the limit. Only the last carries the dispute to its end, and the end does not hold. What grows from a dispute carried through is larger than a dispute. The next hexagram is the army. The [[彖|tuan]] reads the whole as a fact of structure.",
-    "inner": "A dispute begins inside, before any word is said: a trust that met a wall. The judgment's third word is 'alert'. It does not say 'calm' or 'right'. A person who is alert in a quarrel can notice the middle: the point where enough has been said, and where more would be said only to win. The fourth line shows the turn from inside. Nothing outside has changed. The case is not won. There is a return, an acceptance, and a change, and then rest. The contemplative reading does not make the self wrong for having contended. It watches for the place where the claim and the one who claims become one hard thing. [[Legge|legge-note]] makes it a warning to a litigant.",
+    "inner": "A dispute begins inside, before any word is said: a trust that met a wall. The judgment's third word is 'alert'. It does not say 'calm' or 'right'. A person who is alert in a quarrel can notice the middle: the point where enough has been said, and where more would be said only to win. The fourth line can be read from inside the quarrel. Even after losing the case, a person can accept the ruling and find some rest. In a quarrel, it can be hard to hear someone question what you claim without hearing them question you. Can you remember the moment when those two began to sound alike? [[Legge|legge-note]] makes it a warning to a litigant.",
     "relating": "The hexagram is practical about conflict in families and teams. First: a dispute needs a third party whom both can see. Second: stop at the middle. A point made once and heard is in accord. The same point pressed until the other gives in is out of accord, even if it was correct. Third: count the households. Others pay for a quarrel between two. Line two withdraws for their sake. Fourth: an honor won by out-arguing someone does not stay on. The Great Image adds the long view. Most disputes were written into the beginning, in terms that nobody made clear.",
     "practice": "Take one disagreement that is alive now. Write the beginning: what was agreed, and what was only assumed. That is the Great Image. Then find the middle. Ask what would count as having been heard, short of winning. If you can reach it, say your point once to the person, or before someone you both trust, and stop there. Notice the urge to go on to the end. As an exercise, hold off this week on any large shared undertaking with that person."
   },
@@ -377,9 +377,9 @@
       "claim": "A just claim is in accord when pressed halfway and out of accord when pressed to the end.",
       "prompts": [
         "Do you agree or disagree? Find one case from your own life.",
-        "Where does your view come from: a fight you won at a cost, or one you dropped and still resent?",
-        "Hold the opposite view for a minute: some wrongs must be pursued to the end, or they repeat. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Recall a disagreement you saw through or let drop. What did that decision settle, and for whom?",
+        "Who might need a ruling that stands after the parties have gone home?",
+        "In the case you remember, what would have counted as being heard? What still called for a ruling?"
       ]
     },
     {
@@ -387,8 +387,8 @@
       "claim": "To leave a dispute one cannot win is a clean act, and others are spared by it.",
       "prompts": [
         "Do you agree or disagree?",
-        "Who are the three hundred households in a quarrel of yours: the people who pay for it without a voice?",
-        "Hold the opposite view for a minute, in the voice of hexagram 5: do not flee, wait; the river can be crossed in time. What arises?",
+        "The line counts three hundred households whose lord goes home. Who else would feel the effects if a quarrel of yours continued or stopped?",
+        "Hexagram 5 leaves time for a river to become passable. Could waiting have given the people in this dispute a better chance to be heard?",
         "What does 'losing' mean to you, and who taught you that?"
       ]
     },
@@ -397,9 +397,9 @@
       "claim": "Most disputes are made at the beginning, in what was left unclear, and not at the moment they break out.",
       "prompts": [
         "Do you agree or disagree?",
-        "Think of a current tension. What was assumed at the start and never said?",
-        "Hold the opposite view for a minute: no beginning can foresee how people change. What arises?",
-        "Do you prefer clear terms or trust? What does each protect you from?"
+        "Recall a disagreement. What was clear to each person at the start, and what was still unclear?",
+        "Looking back, was there anything that might have surprised either person as events unfolded?",
+        "At the start of a similar undertaking, what would you want to clarify? What could wait?"
       ]
     }
   ],
@@ -419,7 +419,7 @@
           "m": "sound; as a word: public, a lord"
         }
       ],
-      "story": "Speech on the left and, for the sound, the word for 'public' and for 'lord'. A reader cannot help seeing both parts as meaning: words spoken where all can hear, before the one who decides. The Shuowen gives the plain sense, to contend. The modern word for a lawsuit, 訴訟, still uses the character.",
+      "story": "Speech on the left and, for the sound, the word for 'public' and for 'lord'. Read together, the two parts suggest words spoken where all can hear, before the person who decides. The Shuowen gives the plain sense, to contend. The modern word for a lawsuit, 訴訟, still uses the character.",
       "shuowen": "爭也。从言公聲。",
       "shuowenEn": "To contend. From 言; 公 gives the sound."
     },

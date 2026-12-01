@@ -7,7 +7,7 @@
     "literal": "the center; trust (a bird brooding on eggs; a bond)"
   },
   "title": "A Crane Calls in the Shade",
-  "moment": "A time when the center is open and empty, and what is true in one place is answered from another without being seen or pushed.",
+  "moment": "A crane calls from the shade, its chick answers, and someone offers to share a fine cup.",
   "judgment": {
     "zh": "豚魚吉，利涉大川，利貞。",
     "gloss": {
@@ -81,7 +81,7 @@
         "[[I have|i-you]] a [[fine cup|cup]]:",
         "with you I share it."
       ],
-      "comment": "The second line is firm in the center of the lower trigram, under the two open lines. It is hidden, and it does not come out to be seen. It calls, and the call is answered. The small image says 中心願也: \"it is the wish of the inmost heart\". [[The Xici|xici-crane]] uses this line to show how far a true word carries. Then the song turns to a cup and an offer. Nothing is argued. Call and answer, cup and guest, are one movement with two ends."
+      "comment": "The second line is firm in the center of the lower trigram, under the two open lines. The crane calls from cover and the chick answers. The small image says 中心願也: \"it is the wish of the inmost heart\". [[The Xici|xici-crane]] uses this line to show how far a true word carries. Then someone offers to share a cup. The song gives the birds two voices and leaves the guest's answer to the imagination."
     },
     {
       "label": "六三",
@@ -203,7 +203,7 @@
     "crane": {
       "kind": "image",
       "title": "The crane",
-      "body": "鶴 names a crane, a tall marsh bird with a call that carries far. It is often pictured as the red-crowned crane; the line does not name a kind. The Shuowen does not describe the bird. It quotes a song: 鳴九臯，聲聞于天, \"it calls in the nine marshes, and its voice is heard in the sky\". That is from the Book of Songs, where the hidden crane is a figure for worth that is heard though unseen. Cranes also call in pairs, one bird answering the other so closely that it sounds like one voice. The line needs no more than that. A call goes out, and its answer is already part of it.",
+      "body": "鶴 names a crane, a tall marsh bird with a call that carries far. It is often pictured as the red-crowned crane; the line does not name a kind. The Shuowen does not describe the bird. It quotes a song: 鳴九臯，聲聞于天, \"it calls in the nine marshes, and its voice is heard in the sky\". That is from the Book of Songs, where the hidden crane is a figure for worth that is heard though unseen. Cranes also call in pairs, one bird answering the other so closely that it sounds like one voice. The line needs no more than that. The adult calls from the shade. The next sound comes from its young.",
       "src": [
         "說文解字 鳥部",
         "詩經 小雅 鶴鳴"
@@ -217,7 +217,7 @@
     "crane-music": {
       "kind": "wordplay",
       "title": "The music of the crane line",
-      "body": "The line is a small song of four phrases, four characters each: 鳴鶴在陰 / 其子和之 / 我有好爵 / 吾與爾靡之 (the last has five). Lines two and four end on the same unstressed word, 之 \"it\", and the words before it, 和 and 靡, are placed in the same rhyme group in the usual reconstructions of Old Chinese. The form is that of the Book of Songs: an image from nature, then a human scene. Our English keeps four short lines and ends two of them on \"it\", \"answers it\" and \"share it\", to carry the echo of 和之 and 靡之."
+      "body": "The line is a short song in four phrases, the first three of four characters each and the last of five. 鳴鶴在陰 / 其子和之 / 我有好爵 / 吾與爾靡之. Lines two and four end on the same unstressed word, 之 \"it\", and the words before it, 和 and 靡, are placed in the same rhyme group in the usual reconstructions of Old Chinese. The form is that of the Book of Songs: an image from nature, then a human scene. Our English keeps four short lines and ends two of them on \"it\", \"answers it\" and \"share it\", to carry the echo of 和之 and 靡之."
     },
     "i-you": {
       "kind": "gap",
@@ -294,8 +294,8 @@
   "lenses": {
     "ground": "The lines read like a set of old songs and omens. Piglets and fish: in accord, perhaps as an offering. Someone is settled, or performs a rite of repose. A crane calls from cover and its chick answers; a host offers a cup. Someone meets a match, and there is drumming and weeping. The moon is close to full and a team horse is lost. Things or people are bound together. A cock crows at the sky. The [[name|fu-name]] may first have meant a brooding bird, or captives. \"Inner trust\" is the reading the Ten Wings made of it.",
     "flow": "The Xugua says 節而信之: where there is measure, there is trust in it. The bamboo joint of the last figure becomes the tally that can be relied on. The lines go from settled trust (1) to trust answered (2), then to trust thrown about by another (3), trust that lets its mate go (4), and trust as a bond at the center (5). At the top it becomes sound without substance. Then every line changes and the figure becomes [[小過|pair-zhongfu-xiaoguo]], the small bird that has left the egg.",
-    "inner": "The figure is [[hollow in the middle|hollow-center]]. That is its teaching. Trust is not a strong belief held at the center. It is the center left open. The crane does not project its voice at a target or check whether the young one heard. It calls from where it is, and the answer comes. When nothing in the middle is being defended, there is room for a response. The top line shows the reverse: a voice aimed at the sky, full of itself, with no hollow for an answer to land in.",
-    "relating": "Between people, trust is the [[call and the answer|crane-music]], not a judgment about the other's character. A parent's tone is picked up by a child in another room. A friend's offer of a drink is the whole of the message. The third line shows what happens when the center moves into the other person: every beat of the drum depends on them. The fourth line shows the cost of a wider trust: one's fellow is left behind. The fifth binds. Each of these is a real form of trust, and each belongs to its place.",
+    "inner": "The figure is [[hollow in the middle|hollow-center]]. Picture the space between the crane in the shade and the young bird that hears it. First comes a call, then a voice the caller could never supply on its own. You might recognize that pause in a conversation, when you have said what you needed to say and it is the other person's turn. At the top of the figure the cock crows to the sky. This time the line records no answer.",
+    "relating": "Listen to the [[call and the answer|crane-music]]. A child in another room can recognize a parent's voice and call back. The verse then turns from the two birds to someone offering to share a drink. The third line has a different rhythm. Someone meets a match and swings from drumming to silence, from tears to song. What is it like to answer someone freely? What is it like to hang on their every word?",
     "body": "The chest is the hollow of this figure: firm ribs outside, open space within. Sit and feel the space behind the breastbone. Make a low hum on the out-breath and notice where it resounds. A voice carries from resonance, not from force; the crane's call travels because its long windpipe is coiled like a horn. Then listen for a moment without trying to hear anything. The young one's part is the same hollow, turned the other way.",
     "practice": "Today, make one true, small offer to one person, and do not manage the answer: \"I have this; share it with me.\" Say it from where you are. Then watch what comes back, and when. Later, notice one place where you are crowing at the sky: a message sent to impress, a statement made for no one who could answer. Let that one go quiet."
   },
@@ -319,21 +319,21 @@
   "questions": [
     {
       "id": "open-center",
-      "claim": "Trust is an open center that lets a response arrive, more than a firm belief about another person.",
+      "claim": "A call leaves the next sound to the one who hears it. An offer can leave room for that kind of trust.",
       "prompts": [
         "Agree or disagree?",
-        "Where does your view of trust come from: someone who answered your call, or someone who did not?",
-        "Hold the opposite view for a minute, the view of Small Passing: trust is shown by the small act that goes a little too far. What arises?",
-        "Why is it worth knowing which side you favor?"
+        "Think of an offer you felt free to accept or decline. What gave you that freedom?",
+        "Small Passing turns to the deed. When has a small act, like setting out a cup, told you more than words?",
+        "When you make an offer yourself, how much of the answer do you leave to the other person?"
       ]
     },
     {
       "id": "unseen-carries",
-      "claim": "A true thing said quietly from a hidden place carries farther than a loud thing said to the sky.",
+      "claim": "A crane in the shade can reach its chick by sound. Even a quiet voice can carry when someone knows it.",
       "prompts": [
         "Agree or disagree? Think of one voice that reached you.",
-        "When do you call from the shade, and when do you crow?",
-        "Hold the opposite view: what is not proclaimed is not heard. What arises?",
+        "When has a quiet voice carried across a crowded room for you?",
+        "When have you needed someone to speak loudly or publicly enough for others to hear?",
         "What would you say today if you did not need to see who answers?"
       ]
     }
@@ -393,7 +393,7 @@
           "m": "feathers"
         }
       ],
-      "story": "The feather that lifts. 翰 also came to name the writing brush, and then writing; the imperial Hanlin academy is the \"forest of brushes\". In 翰音 it names the fowl by its wing-sound. The top line has the sound of height without the flight.",
+      "story": "翰 can mean a long flight feather. In hexagram 22 the white horse seems to fly as if it had wings. The feather also gave its name to the writing brush and then to writing itself. The imperial Hanlin academy is the \"forest of brushes\". In 翰音 the bird is a cock, named for the sound of its wings. Its cry reaches the sky while the bird stays on the ground.",
       "shuowen": "天雞赤羽也。从羽倝聲。",
       "shuowenEn": "The red feathers of the sky fowl. From feathers; 倝 gives the sound."
     }
