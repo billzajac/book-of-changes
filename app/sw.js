@@ -3,9 +3,10 @@
 importScripts('js/core/sw-range.js'); // swRange: Range (206) answers for cached audio, and the recordings to keep
 // <precache>
 const APP = 'changes';
-const VERSION = 'cb935ae9b588';
+const VERSION = 'a6473e28cb1b';
 const MODEL_VERSION = 'a31ada72';
-const SEARCH_VERSION = 'e30076b4';
+const BGE_VERSION = '0295ce0d94c263ed';
+const SEARCH_VERSION = 'ed0e49cd';
 const AUDIO_VERSION = '58ae80ee';
 const ART_VERSION = '0b7220f2';
 const FILES = [
@@ -174,6 +175,7 @@ const FILES = [
  "js/app.js",
  "js/core/audio.js",
  "js/core/brush.js",
+ "js/core/deep.js",
  "js/core/drafts.js",
  "js/core/journal.js",
  "js/core/listen.js",
@@ -234,6 +236,8 @@ const CACHE = `${APP}-${VERSION}`;
 // Cached on first use, never at install: the search model (4 MB), the search index, the syllable recordings,
 // the Listen recordings, and the large pictures. Each has its own cache, so a new build refreshes only what changed.
 const MODEL_CACHE = `${APP}-model-${MODEL_VERSION}`;
+// Chapter search (model/bge/ and its runtime ort/, about 37 MB): loaded only after the reader taps Download.
+const BGE_CACHE = `${APP}-bge-${BGE_VERSION}`;
 const SEARCH_CACHE = `${APP}-search-${SEARCH_VERSION}`;
 const AUDIO_CACHE = `${APP}-audio-${AUDIO_VERSION}`;
 // Large pictures (art/lazy/): a new or changed picture changes ART_VERSION, so the next release fetches them again.
@@ -241,8 +245,8 @@ const ART_CACHE = `${APP}-art-${ART_VERSION}`;
 // Listen recordings: not versioned (each file name carries a hash of what it reads); activate prunes the
 // files that data/listen.json no longer names.
 const LISTEN_CACHE = `${APP}-listen`;
-// The first match wins, so '/audio/listen/' comes before '/audio/'.
-const LAZY = [['/audio/listen/', LISTEN_CACHE], ['/model/', MODEL_CACHE], ['/data/search/', SEARCH_CACHE], ['/audio/', AUDIO_CACHE], ['/art/lazy/', ART_CACHE]];
+// The first match wins, so '/audio/listen/' comes before '/audio/', and '/model/bge/' before '/model/'.
+const LAZY = [['/audio/listen/', LISTEN_CACHE], ['/model/bge/', BGE_CACHE], ['/ort/', BGE_CACHE], ['/model/', MODEL_CACHE], ['/data/search/', SEARCH_CACHE], ['/audio/', AUDIO_CACHE], ['/art/lazy/', ART_CACHE]];
 
 // A surviving document keeps the lazy cache names it opened with. A navigation gets a new client ID.
 const WINDOW_CACHE = `${APP}-windows`;

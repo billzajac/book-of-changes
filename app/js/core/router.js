@@ -1,7 +1,7 @@
 // Hash router and service-worker update flow. (Core.)
 import { h, fill, toast } from './ui.js';
 import { closeAll } from './sheet.js';
-import { searchFiles, searchUsed } from './search.js';
+import { searchFiles, searchUsed, deepFilesUsed } from './search.js';
 
 /**
  * routes: [[RegExp, (match) => Promise<Node>|Node, navKey?]]
@@ -52,7 +52,7 @@ export function registerServiceWorker(sw = navigator.serviceWorker) {
     sw.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
   }
   if (!sw.controller) sw.addEventListener('controllerchange', () => {
-    for (const url of lazyToWarm(searchUsed(), searchFiles(), document.baseURI)) fetch(url).catch(() => {});
+    for (const url of lazyToWarm(searchUsed(), [...searchFiles(), ...deepFilesUsed()], document.baseURI)) fetch(url).catch(() => {});
   }, { once: true });
   sw.addEventListener('message', (event) => {
     if (event.data === 'incomplete') toast('Offline copy incomplete. It will retry next time.', { warn: true });

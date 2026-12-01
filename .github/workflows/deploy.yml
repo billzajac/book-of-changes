@@ -2,6 +2,9 @@
 # The generated files (text.json, strokes, search index, sw.js) are committed, because
 # `npm run build` needs sources/raw (git-ignored). So CI does not build; it only checks
 # that the precache in sw.js matches the files, so no phone keeps a stale cache.
+# Chapter search: the model chunks and the runtime are git-ignored. vendor-bge.mjs makes them from the pinned
+# model (Hugging Face, SHA-256 checked, cached between runs) and the pinned npm package, and checks them
+# against the committed manifest.json, before the tests and before the precache check.
 # Needs the repository secret CLOUDFLARE_API_TOKEN (Workers edit on the account and the
 # tensor.group zone). Without it, the job says so and deploys nothing.
 name: Deploy
@@ -28,6 +31,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/bge-small-en-v1.5
+          key: bge-small-en-v1.5-ea104dac
+      - run: node scripts/core/vendor-bge.mjs
       - run: npm test
       - run: npm run check
       - name: sw.js precache is current

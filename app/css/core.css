@@ -156,6 +156,12 @@ button.crumb { text-decoration: underline dotted var(--ink-3); text-underline-of
 .search-clear[hidden] { display: none; }
 .results-label { margin: 0 0 .3rem; font: inherit; font-size: .9rem; font-weight: 400; color: var(--ink-3); letter-spacing: .04em; }
 .results-label[hidden], .results[hidden] { display: none; }
+/* The offer of chapter search (search-view.js): under a query it can answer, until the reader taps Download. */
+.deep-card { margin: .2rem 0 .8rem; padding: .6rem .75rem; border: 1px solid var(--rule); border-radius: 8px; }
+.deep-card[hidden] { display: none; }
+.deep-card p { margin: 0 0 .45rem; }
+.deep-card p:last-child { margin-bottom: 0; }
+.deep-card .pill { min-height: 44px; }
 .search-status { min-height: 1.2em; }
 .suggest .pill { margin: .3rem .3rem 0 0; }
 .results { list-style: none; padding: 0; margin: .5rem 0 2rem; }

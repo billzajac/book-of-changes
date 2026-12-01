@@ -8,8 +8,9 @@ import { fileURLToPath } from 'node:url';
 const APP_DIR = fileURLToPath(new URL('../app/', import.meta.url));
 // Never precached: the service worker itself, the page (precached as './'), the dev phone frame, icon sources.
 const SKIP = [/^sw\.js$/, /^index\.html$/, /^phone\.(html|js)$/, /^icons\/src\//, /^_headers$/];
-// Cached on first use, never at install: the search model, the search index, audio, and large pictures (sw.js keeps a cache for each).
-export const LAZY = ['model/', 'data/search/', 'audio/', 'art/lazy/'];
+// Cached on first use, never at install: the search model, the chapter-search model and its runtime (ort/), the
+// search index, audio, and large pictures (sw.js keeps a cache for each).
+export const LAZY = ['model/', 'ort/', 'data/search/', 'audio/', 'art/lazy/'];
 const MARKERS = /\/\/ <precache>[\s\S]*?\/\/ <\/precache>/;
 const posixRel = (from, p) => relative(from, p).split(sep).join('/');
 
@@ -54,12 +55,13 @@ export function listFiles(dir = APP_DIR) {
   return out.sort();
 }
 
-export function precacheBlock({ app, version, model, search, audio, art, files }) {
+export function precacheBlock({ app, version, model, bge, search, audio, art, files }) {
   return [
     '// <precache>',
     `const APP = '${app}';`,
     `const VERSION = '${version}';`,
     `const MODEL_VERSION = '${model}';`,
+    `const BGE_VERSION = '${bge}';`,
     `const SEARCH_VERSION = '${search}';`,
     `const AUDIO_VERSION = '${audio}';`,
     `const ART_VERSION = '${art}';`,
@@ -76,7 +78,10 @@ export function build(dir = APP_DIR) {
   const version = h.digest('hex').slice(0, 12);
   const block = precacheBlock({
     app, version,
-    model: hashDir(dir, 'model'), search: hashDir(dir, 'data/search'),
+    // The chapter-search model (model/bge/, 34 MB) and its runtime (ort/) share one cache, apart from the 4 MB
+    // search model: a change to one does not fetch the other again.
+    model: hashDir(dir, 'model', ['bge']), bge: hashDir(dir, 'model/bge') + hashDir(dir, 'ort'),
+    search: hashDir(dir, 'data/search'),
     audio: hashDir(dir, 'audio', ['listen']), // Listen recordings have their own cache, pruned by data/listen.json
     art: hashDir(dir, 'art/lazy'),
     files: ['./', ...files],

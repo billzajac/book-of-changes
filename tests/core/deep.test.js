@@ -1,0 +1,121 @@
+// Chapter search (app/js/core/deep.js): tokenizer parity, routing, chapter ranking, the Library merge, the
+// off-topic filter, and the checks on the files it loads.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { tokenize, keywords, knowsAWord, loadModel, loadIndex, bytesHash } from '../../app/js/core/search.js';
+import {
+  DEEP_DIM, bgeIds, routeDeep, chapterRank, mergeChapters, gateDirection, gateCutoff, gateAccepts, bestScore,
+  loadDeep, loadChunks, fnv, unitOfKey, deepUnit, toInt8, normalize, MAX_IDS,
+} from '../../app/js/core/deep.js';
+
+const root = new URL('../../', import.meta.url);
+const vocabPath = new URL('app/model/bge/vocab.json', root);
+
+test('bgeIds equals Hugging Face tokenizers on the fixture (needs npm run build for the vocab)', (t) => {
+  if (!existsSync(vocabPath)) return t.skip('app/model/bge/vocab.json is missing: run scripts/core/vendor-bge.mjs');
+  const vocab = new Map(JSON.parse(readFileSync(vocabPath, 'utf8')).map((w, i) => [w, i]));
+  const { cases } = JSON.parse(readFileSync(new URL('tests/core/fixtures/bge-ids.json', root), 'utf8'));
+  assert.ok(cases.length >= 30);
+  assert.ok(cases.some(([, ids]) => ids.length === MAX_IDS), 'a truncated case');
+  assert.ok(cases.some(([text]) => /\p{Script=Han}/u.test(text)), 'a case with Han');
+  for (const [text, ids] of cases) assert.deepEqual(bgeIds(text, vocab, tokenize), ids, text.slice(0, 60));
+});
+
+test('unitOfKey and deepUnit: the chapter of a doc, only for English text', () => {
+  assert.equal(unitOfKey(35), 35);
+  assert.equal(unitOfKey([36, 'n4']), 36);
+  assert.equal(unitOfKey('bada-fish'), 0);
+  assert.equal(unitOfKey(0), 0);
+  assert.equal(deepUnit({ key: 35 }, 'advancing'), 35);
+  assert.equal(deepUnit({ key: 35 }, '晉。康侯用錫馬'), 0);
+  assert.equal(deepUnit({ key: 'story' }, 'a story'), 0);
+});
+
+// A small static model and index for the router.
+const bin = readFileSync(new URL('app/model/potion-r29k-256-q4.bin', root));
+const model = loadModel(JSON.parse(readFileSync(new URL('app/model/potion-r29k-256-q4.json', root), 'utf8')), bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.byteLength));
+const texts = ['the lord is received three times in one day', 'the brightness is wounded', 'the cultivated one'];
+const vecs = new Int8Array(texts.length * model.dim);
+const index = loadIndex({ dim: model.dim, count: 3, text: texts, vecsHash: bytesHash(vecs.buffer),
+  docs: [{ type: 'line', key: 35, title: 'Advancing', names: ['Advancing'] }, { type: 'line', key: 36, title: 'Brightness Wounded' }, { type: 'note', key: 1, title: 'x' }] }, vecs.buffer);
+const s = { keywords, knowsAWord };
+
+test('routeDeep: concept questions go to chapter search; quotes, names, single words, and Chinese do not', () => {
+  assert.equal(routeDeep('how can I get my talent noticed?', index, s, model), true);
+  assert.equal(routeDeep('hiding my talent in a bad situation', index, s, model), true);
+  assert.equal(routeDeep('The brightness is wounded.', index, s, model), false, 'a quote of a text');
+  assert.equal(routeDeep('advancing', index, s, model), false, 'one keyword');
+  assert.equal(routeDeep('Advancing', index, s, model), false, 'a name');
+  assert.equal(routeDeep('明夷 晉', index, s, model), false, 'Chinese only');
+  assert.equal(routeDeep('zzqxv qwzzk', index, s, model), false, 'no word the model knows');
+  assert.equal(routeDeep('how can I get my talent noticed?', index, s, null), false, 'no static model yet');
+});
+
+/** A deep index where doc d has the vector at angle a[d] in the first two dimensions. */
+function deepOf(angles, units) {
+  const v = new Int8Array(angles.length * DEEP_DIM);
+  angles.forEach((a, d) => { const row = new Float32Array(DEEP_DIM); row[0] = Math.cos(a); row[1] = Math.sin(a); v.set(toInt8(row), d * DEEP_DIM); });
+  return { vecs: v, units };
+}
+const qOf = (a) => { const q = new Float32Array(DEEP_DIM); q[0] = Math.cos(a); q[1] = Math.sin(a); return q; };
+
+test('chapterRank: the mean of a chapter\'s 3 best docs, the best doc first, docs without a chapter left out', () => {
+  // Chapter 1: one very close doc and three far ones. Chapter 2: three fairly close docs. Doc 7 has no chapter.
+  const deep = deepOf([0, 1.4, 1.4, 1.4, 0.3, 0.3, 0.3, 0], [1, 1, 1, 1, 2, 2, 2, 0]);
+  const rows = chapterRank(qOf(0), deep);
+  assert.deepEqual(rows.map((r) => deep.units[r[0]]), [2, 1], 'three good docs beat one great one');
+  assert.equal(rows[1][0], 0, 'chapter 1 shows its best doc');
+  assert.ok(Math.abs(rows[1][2] - 1) < 0.01);
+  assert.ok(!rows.some((r) => r[0] === 7));
+  assert.deepEqual(chapterRank(qOf(0), deep, { filter: (d) => d < 4 }).map((r) => deep.units[r[0]]), [1]);
+});
+
+test('chapterRank: a tie puts the higher doc first, as the reference (rank.py) did', () => {
+  const deep = deepOf([0.5, 0.5], [1, 2]);
+  assert.deepEqual(chapterRank(qOf(0), deep).map((r) => r[0]), [1, 0]);
+});
+
+test('mergeChapters: each book keeps its reserve, the rest go by score, at most the limit', () => {
+  const a = Array.from({ length: 30 }, (_, i) => [i, 0.9 - i * 0.001, 0]);
+  const b = Array.from({ length: 30 }, (_, i) => [100 + i, 0.5 - i * 0.001, 0]);
+  const out = mergeChapters([['a', a], ['b', b]], { limit: 40, reserved: 10 });
+  assert.equal(out.length, 40);
+  assert.equal(out.filter((r) => r[0] >= 100).length, 10, 'b keeps 10 places');
+  assert.deepEqual(out.slice(0, 30).map((r) => r[0]), a.map((r) => r[0]), 'shown by score');
+});
+
+test('the off-topic filter: the answerable side shows; the other side shows only past the cut-off', () => {
+  const deep = deepOf([0, 0.2], [1, 2]);
+  const dir = gateDirection([qOf(0), qOf(0.1)], [qOf(Math.PI / 2), qOf(1.7)]);
+  const cutoff = gateCutoff([qOf(Math.PI / 2), qOf(1.7)], deep);
+  assert.equal(gateAccepts(qOf(0.05), dir, bestScore(qOf(0.05), deep), cutoff), true);
+  assert.equal(gateAccepts(qOf(1.6), dir, bestScore(qOf(1.6), deep), cutoff), false);
+  assert.equal(gateAccepts(qOf(1.6), dir, cutoff + 0.01, cutoff), true, 'a very close doc still shows');
+  assert.ok(Math.abs(normalize(Float32Array.from([3, 4]))[1] - 0.8) < 1e-6);
+});
+
+test('loadDeep refuses vectors of another index, another model, a changed file, or a turned-off book', () => {
+  const ix = { count: 2, vecsHash: 'aaaa0000' };
+  const buf = new Int8Array(2 * DEEP_DIM).buffer;
+  const dj = { v: 1, dim: DEEP_DIM, count: 2, vecsHash: 'aaaa0000', deepHash: fnv(buf), modelSha: 'm1', units: [1, 2], cutoff: 0.5, enabled: true };
+  assert.deepEqual(loadDeep(dj, buf, ix, 'm1').units, [1, 2]);
+  const bad = (change, sha = 'm1') => assert.throws(() => loadDeep({ ...dj, ...change }, buf, ix, sha), (e) => e.code === 'deep-mismatch');
+  bad({ vecsHash: 'bbbb0000' });
+  bad({}, 'm2');
+  bad({ deepHash: '00000000' });
+  bad({ enabled: false });
+  bad({ v: 2 });
+  bad({ units: [1] });
+});
+
+test('loadChunks joins the model and refuses a changed or short chunk', async () => {
+  const parts = [new Uint8Array([1, 2, 3]), new Uint8Array([4, 5])];
+  const manifest = { total: 5, chunks: parts.map((p, i) => ({ file: `m.${i}`, bytes: p.length, fnv: fnv(p) })) };
+  const got = (m) => (f) => Promise.resolve(m[Number(f.slice(2))].buffer);
+  const seen = [];
+  assert.deepEqual([...await loadChunks(manifest, got(parts), (n) => seen.push(n))], [1, 2, 3, 4, 5]);
+  assert.deepEqual(seen, [3, 5]);
+  await assert.rejects(loadChunks(manifest, got([parts[0], new Uint8Array([4, 6])])), (e) => e.code === 'deep-mismatch');
+  await assert.rejects(loadChunks({ ...manifest, total: 6 }, got(parts)), (e) => e.code === 'deep-mismatch');
+});

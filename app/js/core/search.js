@@ -2,7 +2,8 @@
 // A text's vector is the mean of its tokens' vectors, normalized. No neural network runs here: the
 // model is a table of 4-bit token vectors (app/model/). Pure functions, used by the browser and by
 // scripts/core/search-index.mjs, so queries and documents share one code path. makeSearchData()
-// loads the model and the index in the browser.
+// loads the model and the index in the browser, and the chapter search (deep.js) when the reader asks for it.
+import { loadChunks, makeEncoder, loadDeep } from './deep.js';
 
 export const MODEL = 'potion-r29k-256-q4';
 
@@ -226,6 +227,9 @@ export const searchFiles = ({ model = MODEL, modelDir = 'model/', indexDir = 'da
 let used = false;
 /** True once this page started to load a search file (the router warms them for the offline copy). */
 export const searchUsed = () => used;
+let deepFiles = [];
+/** The chapter-search files this page loaded (the router warms them too, after a first visit). */
+export const deepFilesUsed = () => deepFiles;
 
 /**
  * The browser side: fetch the index (index.json + vecs.bin) and the model (.json + .bin) from this site.
@@ -240,9 +244,12 @@ export function makeSearchData({ model = MODEL, modelDir = 'model/', indexDir = 
   });
   const [ixJson, ixBin, modelJson, modelBin] = searchFiles({ model, modelDir, indexDir });
   const files = [ixJson, ixBin];
-  const loadPair = (init) => Promise.all([get(files[0], 'json', init), get(files[1], 'arrayBuffer', init)]).then(([ix, buf]) => loadIndex(ix, buf));
+  let raw = null; // index.json of the loaded pair: the chapter-search vectors must pair with it
+  const loadPair = (init) => Promise.all([get(files[0], 'json', init), get(files[1], 'arrayBuffer', init)])
+    .then(([ix, buf]) => { const idx = loadIndex(ix, buf); raw = ix; return idx; });
   let indexP = null;
   let modelP = null;
+  let deepP = null;
   return {
     fetchIndex() {
       used = true;
@@ -262,6 +269,34 @@ export function makeSearchData({ model = MODEL, modelDir = 'model/', indexDir = 
         .then(([meta, buf]) => loadModel(meta, buf))
         .catch((e) => { modelP = null; throw e; });
       return modelP;
+    },
+    /**
+     * Chapter search (deep.js), only after the reader asked for it: the runtime (ortDir), the model in chunks
+     * (bgeDir/manifest.json), and the vectors of this index (indexDir deep.json + deep.bin). onBytes(n, total)
+     * reports the model download. Resolves to { encode, deep, direction }; a failed load is forgotten.
+     */
+    fetchDeep({ onBytes = () => {}, ortDir = 'ort/', bgeDir = `${modelDir}bge/` } = {}) {
+      deepP ||= (async () => {
+        await this.fetchIndex();
+        // deep.json first: a book that turned chapter search off (or a pair from another build) costs no download.
+        const dj = await get(`${indexDir}deep.json`, 'json');
+        loadDeep(dj, new ArrayBuffer(0), raw, null, { header: true });
+        const base = globalThis.document?.baseURI ?? globalThis.location?.href;
+        const ort = await import(new URL(`${ortDir}ort.wasm.min.mjs`, base).href);
+        // Same origin only: without wasmPaths the runtime looks for its wasm next to its own URL or on a CDN.
+        ort.env.wasm.wasmPaths = new URL(ortDir, base).href;
+        ort.env.wasm.numThreads = 1;
+        ort.env.wasm.proxy = false;
+        const manifest = await get(`${bgeDir}manifest.json`, 'json');
+        const runtime = Object.keys(manifest.ort.files).map((f) => `${ortDir}${f}`);
+        deepFiles = [`${bgeDir}manifest.json`, `${bgeDir}${manifest.vocab.file}`, ...manifest.chunks.map((c) => `${bgeDir}${c.file}`), ...runtime, `${indexDir}deep.json`, `${indexDir}deep.bin`];
+        const modelBytes = await loadChunks(manifest, (f) => get(`${bgeDir}${f}`, 'arrayBuffer'), (n) => onBytes(n, manifest.total));
+        const vocab = new Map((await get(`${bgeDir}${manifest.vocab.file}`, 'json')).map((t, i) => [t, i]));
+        const enc = await makeEncoder(ort, modelBytes, vocab, tokenize);
+        const deep = loadDeep(dj, await get(`${indexDir}deep.bin`, 'arrayBuffer'), raw, manifest.sha256);
+        return { encode: enc.encode, deep, direction: Float32Array.from(manifest.direction) };
+      })().catch((e) => { deepP = null; throw e; });
+      return deepP;
     },
   };
 }

@@ -3,7 +3,8 @@
 // The pack passes its words (intro, suggest, filters), how one result looks (renderResult), and the data
 // (makeSearchData() from search.js).
 import { h, s, fill, reducedMotion } from './ui.js';
-import { rank, knowsAWord } from './search.js';
+import { rank, knowsAWord, keywords } from './search.js';
+import { routeDeep, chapterRank, gateAccepts, deepSupported, QUERY_PREFIX, DEEP_LIMIT } from './deep.js';
 import { track as coreTrack } from './track.js';
 
 /** A meaning-only result (no query word in it) never shows under this score. */
@@ -59,6 +60,32 @@ export function searchResults(model, q, index, { filter = null, limit = MAX_RESU
 }
 
 /**
+ * The results for q with chapter search (deep.js) when it can answer: { mode, rows }.
+ * - 'deep': the closest chapters, one row each (its best doc), [doc, score, 'chapter'], at most DEEP_LIMIT.
+ * - 'empty': the query reads as off-topic (gateAccepts), so nothing shows.
+ * - 'static': searchResults() as before: no chapter search loaded (ds null), a filter is on, or routeDeep()
+ *   sends the query to word search (a quote, a name, one keyword, Chinese only).
+ * ds: { encode, deep, direction } from makeSearchData().fetchDeep().
+ */
+export async function searchDeep(model, q, index, ds, { filter = null, limit = MAX_RESULTS } = {}) {
+  if (!ds || filter || !routeDeep(q, index, { keywords, knowsAWord }, model)) {
+    return { mode: 'static', rows: searchResults(model, q, index, { filter, limit }) };
+  }
+  const qv = await ds.encode(QUERY_PREFIX + q.trim());
+  const chapters = chapterRank(qv, ds.deep);
+  const best = chapters.reduce((m, r) => Math.max(m, r[2]), -Infinity);
+  if (!gateAccepts(qv, ds.direction, best, ds.deep.cutoff)) return { mode: 'empty', rows: [] };
+  return { mode: 'deep', rows: chapters.slice(0, Math.min(DEEP_LIMIT, limit)).map(([d, sc]) => [d, sc, 'chapter']) };
+}
+
+/** The download of chapter search, rounded, for the offer (model chunks + runtime, as served). */
+export const DEEP_MB = 37;
+/** localStorage: 'on' once the reader asked for chapter search; it then loads on its own. */
+export const DEEP_KEY = 'search.deep';
+const deepWanted = () => { try { return localStorage.getItem(DEEP_KEY) === 'on'; } catch { return false; } };
+const wantDeep = () => { try { localStorage.setItem(DEEP_KEY, 'on'); } catch { /* private mode: this visit only */ } };
+
+/**
  * filters: [[key, label, document types | null]], the first one selected; suggest: string[];
  * renderResult(doc) → li.result; data: { fetchIndex(), fetchModel() }; track: the analytics call (default
  * core/track.js; tests pass their own). The page sends track('search', filter) 1.5 s after the last search
@@ -86,6 +113,33 @@ export function searchPage({ initial = '', intro, suggest = [], filters, renderR
   // Meaning-only results (no query word in them) come after the word matches, in their own list under a heading:
   // a label inside the first list would be read as one more result.
   const ideasLabel = h('h2', { class: 'results-label', text: 'Close in meaning', hidden: true });
+  // Chapter search: 'off' (not asked for), 'loading', 'ready', 'failed'. The card offers it under a query it can answer.
+  let deep = null;
+  let deepState = 'off';
+  let deepNote = '';
+  const chaptersLabel = h('h2', { class: 'results-label chapters', text: 'Closest chapters', hidden: true });
+  const deepCard = h('div', { class: 'deep-card', hidden: true });
+  const loadDeep = () => {
+    if (!data.fetchDeep || deepState === 'loading' || deepState === 'ready') return;
+    deepState = 'loading';
+    deepNote = 'Downloading search by meaning…';
+    const mb = (n) => Math.round(n / 1e6);
+    data.fetchDeep({ onBytes: (n, total) => { deepNote = `Downloading search by meaning: ${mb(n)} of ${mb(total)} MB`; drawCard(); } })
+      .then((ds) => { deep = ds; deepState = 'ready'; setTimeout(run, 0); })
+      .catch(() => { deepState = 'failed'; setTimeout(run, 0); });
+    drawCard();
+  };
+  let cardShown = false; // the last run: a query that chapter search can answer, without its results
+  const drawCard = () => {
+    deepCard.hidden = !cardShown;
+    if (!cardShown) return fill(deepCard);
+    if (deepState === 'loading') return fill(deepCard, h('p', { class: 'muted small', role: 'status', text: deepNote }));
+    const tryAgain = deepState === 'failed';
+    fill(deepCard,
+      h('p', { class: 'small', text: tryAgain ? 'Search by meaning could not load. Showing word matches.'
+        : `Search by meaning finds the closest chapters. It downloads once (about ${DEEP_MB} MB), then works offline.` }),
+      h('button', { type: 'button', class: 'pill', text: tryAgain ? 'Try again' : 'Download', onclick: () => { wantDeep(); loadDeep(); } }));
+  };
   const ideasList = h('ol', { class: 'results', hidden: true });
   const clearBtn = h('button', {
     type: 'button', class: 'search-clear', 'aria-label': 'Clear the search', hidden: !initial,
@@ -105,7 +159,9 @@ export function searchPage({ initial = '', intro, suggest = [], filters, renderR
     else status.textContent = '';
   };
   const onSearch = () => location.hash.startsWith('#/search');
-  const run = () => {
+  let runs = 0; // each run takes the next number; a chapter search that comes back to an older one is dropped
+  const run = async () => {
+    const mine = ++runs;
     if (!input.isConnected || !onSearch()) return; // the reader has left Search
     const q = input.value.trim();
     history.replaceState(null, '', q ? `#/search?q=${encodeURIComponent(q)}` : '#/search');
@@ -114,10 +170,32 @@ export function searchPage({ initial = '', intro, suggest = [], filters, renderR
     const scroll = reveal;
     reveal = false;
     fill(ideasList);
-    ideasList.hidden = ideasLabel.hidden = true;
+    ideasList.hidden = ideasLabel.hidden = chaptersLabel.hidden = true;
+    cardShown = false;
+    drawCard();
     if (!q) { fill(results); setStatus(); return; } // no "2 results" over an empty list
     if (!index) { fill(results); return; }
     const types = filters.find(([k]) => k === filter)[2];
+    const routed = !types && routeDeep(q, index, { keywords, knowsAWord }, model);
+    let found = null;
+    if (routed && deep) {
+      try { found = await searchDeep(model, q, index, deep); } catch { deep = null; deepState = 'failed'; } // word search answers
+      if (mine !== runs || !input.isConnected) return; // a newer search ran meanwhile
+    }
+    if (found) {
+      const { mode, rows } = found;
+      chaptersLabel.hidden = !rows.length;
+      fill(results, ...rows.map(([d]) => renderResult(index.docs[d])));
+      if (!rows.length) results.append(h('li', { class: 'muted', text: 'Nothing close. Try other words, or fewer.' }));
+      status.textContent = mode === 'empty' ? 'No close matches.' : `${rows.length} chapter${rows.length === 1 ? '' : 's'}`;
+      if (scroll && rows.length) boxToTop(form);
+      return;
+    }
+    if (routed && data.fetchDeep && deepSupported()) {
+      cardShown = true;
+      if (deepState === 'off' && deepWanted()) loadDeep();
+      drawCard();
+    }
     const shown = searchResults(model, q, index, { filter: types ? (d) => types.includes(index.docs[d].type) : null });
     const ideas = shown.filter(([, , exact]) => exact === false);
     fill(results, ...shown.filter(([, , exact]) => exact !== false).map(([d]) => renderResult(index.docs[d])));
@@ -160,6 +238,7 @@ export function searchPage({ initial = '', intro, suggest = [], filters, renderR
     .catch(() => { failed.index = true; setStatus(); });
   data.fetchModel().then((m) => { model = m; setTimeout(() => { setStatus(); run(); }, 0); })
     .catch(() => { failed.model = true; setStatus(); });
+  if (deepWanted() && deepSupported()) loadDeep(); // asked for on an earlier visit: from the offline copy, or downloaded again
 
   // After the router has put the page in the document and focused it.
   setTimeout(() => {
@@ -173,7 +252,7 @@ export function searchPage({ initial = '', intro, suggest = [], filters, renderR
     h('h1', { text: 'Search' }),
     intro ? h('p', { class: 'muted', text: intro }) : null,
     form,
-    pills, status, tryRow, results, ideasLabel, ideasList);
+    pills, status, tryRow, deepCard, chaptersLabel, results, ideasLabel, ideasList);
 }
 
 /** The clear button's glyph: a thin ×. */

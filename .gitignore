@@ -6,3 +6,7 @@ sources/raw
 .listen.lock
 .listen.lock.d
 app/data/.strokes-new/
+# Chapter search: the model chunks and the runtime are made by scripts/core/vendor-bge.mjs (CI too);
+# manifest.json and vocab.json are committed.
+app/model/bge/model.*.bin
+app/ort/

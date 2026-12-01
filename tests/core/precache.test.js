@@ -9,7 +9,9 @@ import { LAZY, listFiles, readApp, precacheBlock, build } from '../../scripts/bu
 
 const root = new URL('../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
-const blockValues = (src) => new Function(`${src}\nreturn { APP, VERSION, MODEL_VERSION, SEARCH_VERSION, AUDIO_VERSION, ART_VERSION, FILES };`)();
+// build() over a test tree, then the block it wrote into that tree's sw.js.
+const read2 = (dir) => { build(dir); return readFileSync(join(dir, 'sw.js'), 'utf8').match(/\/\/ <precache>[\s\S]*?\/\/ <\/precache>/)[0]; };
+const blockValues = (src) => new Function(`${src}\nreturn { APP, VERSION, MODEL_VERSION, BGE_VERSION, SEARCH_VERSION, AUDIO_VERSION, ART_VERSION, FILES };`)();
 
 function tree(files) {
   const dir = mkdtempSync(join(tmpdir(), 'precache-'));
@@ -48,11 +50,11 @@ test('readApp reads data-app and refuses a page without it', () => {
 });
 
 test('the block names the app, the versions, and the files', () => {
-  const b = precacheBlock({ app: 'x', version: 'v', model: 'm', search: 's', audio: 'a', art: 'p', files: ['./'] });
+  const b = precacheBlock({ app: 'x', version: 'v', model: 'm', bge: 'g', search: 's', audio: 'a', art: 'p', files: ['./'] });
   assert.ok(b.startsWith('// <precache>\n'));
   assert.ok(b.endsWith('// </precache>'));
   for (const s of ["const APP = 'x';", "const MODEL_VERSION = 'm';", 'const FILES = [']) assert.ok(b.includes(s), s);
-  assert.deepEqual(blockValues(b), { APP: 'x', VERSION: 'v', MODEL_VERSION: 'm', SEARCH_VERSION: 's', AUDIO_VERSION: 'a', ART_VERSION: 'p', FILES: ['./'] });
+  assert.deepEqual(blockValues(b), { APP: 'x', VERSION: 'v', MODEL_VERSION: 'm', BGE_VERSION: 'g', SEARCH_VERSION: 's', AUDIO_VERSION: 'a', ART_VERSION: 'p', FILES: ['./'] });
 });
 
 test('build writes the block; the version follows the page and the precached files, each lazy folder has its own', () => {
@@ -92,6 +94,22 @@ test('the listen cache comes before the syllable cache', () => {
   const listen = src.indexOf("['/audio/listen/'");
   assert.ok(listen > 0 && listen < src.indexOf("['/audio/'"), 'the /audio/listen/ entry comes first');
   assert.match(src, /^importScripts\('js\/core\/sw-range\.js'\);/m);
+});
+
+test('chapter search has its own cache, apart from the search model', () => {
+  // '/model/' would also match '/model/bge/': the BGE entries come first, and both its folders share one cache.
+  const src = read('app/sw.js');
+  const bge = src.indexOf("['/model/bge/', BGE_CACHE]");
+  assert.ok(bge > 0 && bge < src.indexOf("['/model/', MODEL_CACHE]"), '/model/bge/ comes before /model/');
+  assert.ok(src.includes("['/ort/', BGE_CACHE]"));
+  assert.ok(LAZY.includes('ort/'), 'ort/ is never precached');
+  const dir = tree({ 'index.html': '<html data-app="myapp">', 'sw.js': '// <precache>\n// </precache>\n', 'model/m.json': 'm', 'model/bge/model.000.bin': 'b', 'ort/o.wasm': 'w' });
+  const v1 = blockValues(read2(dir));
+  writeFileSync(join(dir, 'model/bge/model.000.bin'), 'c');
+  const v2 = blockValues(read2(dir));
+  assert.equal(v1.MODEL_VERSION, v2.MODEL_VERSION, 'a new chapter-search model keeps the search model cache');
+  assert.notEqual(v1.BGE_VERSION, v2.BGE_VERSION);
+  assert.ok(!v2.FILES.some((f) => f.startsWith('ort/') || f.startsWith('model/')));
 });
 
 test('sw.js never answers /api/ and names caches by APP only', () => {
