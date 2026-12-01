@@ -3,7 +3,7 @@
 // model is a table of 4-bit token vectors (app/model/). Pure functions, used by the browser and by
 // scripts/core/search-index.mjs, so queries and documents share one code path. makeSearchData()
 // loads the model and the index in the browser, and the chapter search (deep.js) when the reader asks for it.
-import { loadChunks, makeEncoder, loadDeep } from './deep.js';
+import { loadChunks, makeEncoder, loadDeep, fnv } from './deep.js';
 
 export const MODEL = 'potion-r29k-256-q4';
 
@@ -271,32 +271,52 @@ export function makeSearchData({ model = MODEL, modelDir = 'model/', indexDir = 
       return modelP;
     },
     /**
-     * Chapter search (deep.js), only after the reader asked for it: the runtime (ortDir), the model in chunks
-     * (bgeDir/manifest.json), and the vectors of this index (indexDir deep.json + deep.bin). onBytes(n, total)
-     * reports the model download. Resolves to { encode, deep, direction }; a failed load is forgotten.
+     * Chapter search (deep.js), only after the reader asked for it: the vectors of this index (indexDir deep.json +
+     * deep.bin), the runtime (ortDir), and the model in chunks (bgeDir/manifest.json). The small files come first and
+     * are checked before any model byte loads: a pair from another build is fetched once more from the server, and
+     * a site that turned chapter search off rejects with code 'deep-off'. onBytes(n, total) reports the model
+     * download. Resolves to { encode, deep, direction }; a failed load is forgotten (resetDeep() forgets a loaded one).
      */
     fetchDeep({ onBytes = () => {}, ortDir = 'ort/', bgeDir = `${modelDir}bge/` } = {}) {
       deepP ||= (async () => {
         await this.fetchIndex();
-        // deep.json first: a book that turned chapter search off (or a pair from another build) costs no download.
-        const dj = await get(`${indexDir}deep.json`, 'json');
-        loadDeep(dj, new ArrayBuffer(0), raw, null, { header: true });
+        const pair = (init) => Promise.all([get(`${indexDir}deep.json`, 'json', init), get(`${indexDir}deep.bin`, 'arrayBuffer', init)])
+          .then(([dj, buf]) => { loadDeep(dj, buf, raw, null, { anyModel: true }); return [dj, buf]; });
+        const [dj, buf] = await pair().catch((e) => (e?.code === 'deep-mismatch' ? pair({ cache: 'reload' }) : Promise.reject(e)));
+        const manifest = await get(`${bgeDir}manifest.json`, 'json');
+        const deep = loadDeep(dj, buf, raw, manifest.sha256); // vectors of this model, before the 34 MB
         const base = globalThis.document?.baseURI ?? globalThis.location?.href;
         const ort = await import(new URL(`${ortDir}ort.wasm.min.mjs`, base).href);
         // Same origin only: without wasmPaths the runtime looks for its wasm next to its own URL or on a CDN.
         ort.env.wasm.wasmPaths = new URL(ortDir, base).href;
         ort.env.wasm.numThreads = 1;
         ort.env.wasm.proxy = false;
-        const manifest = await get(`${bgeDir}manifest.json`, 'json');
         const runtime = Object.keys(manifest.ort.files).map((f) => `${ortDir}${f}`);
         deepFiles = [`${bgeDir}manifest.json`, `${bgeDir}${manifest.vocab.file}`, ...manifest.chunks.map((c) => `${bgeDir}${c.file}`), ...runtime, `${indexDir}deep.json`, `${indexDir}deep.bin`];
         const modelBytes = await loadChunks(manifest, (f) => get(`${bgeDir}${f}`, 'arrayBuffer'), (n) => onBytes(n, manifest.total));
-        const vocab = new Map((await get(`${bgeDir}${manifest.vocab.file}`, 'json')).map((t, i) => [t, i]));
+        const vocabText = await get(`${bgeDir}${manifest.vocab.file}`, 'text');
+        if (fnv(new TextEncoder().encode(vocabText)) !== manifest.vocab.fnv) throw Object.assign(new Error('vocab.json is not the one the manifest names'), { code: 'deep-mismatch' });
+        const vocab = new Map(JSON.parse(vocabText).map((t, i) => [t, i]));
         const enc = await makeEncoder(ort, modelBytes, vocab, tokenize);
-        const deep = loadDeep(dj, await get(`${indexDir}deep.bin`, 'arrayBuffer'), raw, manifest.sha256);
         return { encode: enc.encode, deep, direction: Float32Array.from(manifest.direction) };
       })().catch((e) => { deepP = null; throw e; });
       return deepP;
+    },
+    /** Forget a loaded chapter search (after it failed on a query): the next fetchDeep() starts again. */
+    resetDeep() { deepP = null; },
+    /**
+     * True when this browser already holds the chapter-search model (the service worker's cache): then a reader who
+     * asked for it once gets it with no new download. False without CacheStorage.
+     */
+    async deepCached({ bgeDir = `${modelDir}bge/` } = {}) {
+      try {
+        const base = globalThis.document?.baseURI ?? globalThis.location?.href;
+        const m = await caches.match(new URL(`${bgeDir}manifest.json`, base).href);
+        if (!m) return false;
+        const manifest = await m.json();
+        for (const c of manifest.chunks) if (!(await caches.match(new URL(`${bgeDir}${c.file}`, base).href))) return false;
+        return true;
+      } catch { return false; }
     },
   };
 }

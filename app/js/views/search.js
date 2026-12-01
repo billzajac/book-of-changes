@@ -33,5 +33,5 @@ function renderResult(d) {
 }
 
 export async function searchView(initial = '') {
-  return searchPage({ initial, intro: INTRO, suggest: SUGGEST, filters: FILTERS, renderResult, data });
+  return searchPage({ initial, intro: INTRO, suggest: SUGGEST, filters: FILTERS, renderResult, data, deepWords: { name: 'Hexagram search', many: 'hexagrams' } });
 }

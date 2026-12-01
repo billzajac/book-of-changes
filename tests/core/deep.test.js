@@ -49,6 +49,9 @@ test('routeDeep: concept questions go to chapter search; quotes, names, single w
   assert.equal(routeDeep('Advancing', index, s, model), false, 'a name');
   assert.equal(routeDeep('明夷 晉', index, s, model), false, 'Chinese only');
   assert.equal(routeDeep('zzqxv qwzzk', index, s, model), false, 'no word the model knows');
+  // A quote typed on a phone: curly quotes, quote marks around it, a double space, accents, a capital.
+  assert.equal(routeDeep('“The brightness  is woundéd”', index, s, model), false, 'a quote with quote marks and a double space');
+  assert.equal(routeDeep('The lord is received three times in one day!', index, s, model), false);
   assert.equal(routeDeep('how can I get my talent noticed?', index, s, null), false, 'no static model yet');
 });
 
@@ -76,6 +79,13 @@ test('chapterRank: a tie puts the higher doc first, as the reference (rank.py) d
   assert.deepEqual(chapterRank(qOf(0), deep).map((r) => r[0]), [1, 0]);
 });
 
+test('mergeChapters: with many books, the reserves never pass the limit', () => {
+  const lists = Array.from({ length: 6 }, (_, b) => [`b${b}`, Array.from({ length: 20 }, (_, i) => [b * 100 + i, 0.9 - i * 0.01 - b * 0.001, 0])]);
+  const out = mergeChapters(lists, { limit: 40, reserved: 10 });
+  assert.equal(out.length, 40);
+  for (let b = 0; b < 6; b++) assert.ok(out.filter((r) => Math.floor(r[0] / 100) === b).length >= 6, `book ${b} keeps its share`);
+});
+
 test('mergeChapters: each book keeps its reserve, the rest go by score, at most the limit', () => {
   const a = Array.from({ length: 30 }, (_, i) => [i, 0.9 - i * 0.001, 0]);
   const b = Array.from({ length: 30 }, (_, i) => [100 + i, 0.5 - i * 0.001, 0]);
@@ -95,7 +105,7 @@ test('the off-topic filter: the answerable side shows; the other side shows only
   assert.ok(Math.abs(normalize(Float32Array.from([3, 4]))[1] - 0.8) < 1e-6);
 });
 
-test('loadDeep refuses vectors of another index, another model, a changed file, or a turned-off book', () => {
+test('loadDeep refuses vectors of another index, another model, or a changed file; turned off is deep-off', () => {
   const ix = { count: 2, vecsHash: 'aaaa0000' };
   const buf = new Int8Array(2 * DEEP_DIM).buffer;
   const dj = { v: 1, dim: DEEP_DIM, count: 2, vecsHash: 'aaaa0000', deepHash: fnv(buf), modelSha: 'm1', units: [1, 2], cutoff: 0.5, enabled: true };
@@ -104,8 +114,10 @@ test('loadDeep refuses vectors of another index, another model, a changed file, 
   bad({ vecsHash: 'bbbb0000' });
   bad({}, 'm2');
   bad({ deepHash: '00000000' });
-  bad({ enabled: false });
   bad({ v: 2 });
+  bad({}, null); // the model check is not skipped by a missing hash
+  assert.throws(() => loadDeep({ ...dj, enabled: false }, buf, ix, 'm1'), (e) => e.code === 'deep-off', 'turned off has its own code');
+  assert.equal(loadDeep({ ...dj, modelSha: 'other' }, buf, ix, null, { anyModel: true }).units.length, 2, 'anyModel: before the manifest');
   bad({ units: [1] });
 });
 
