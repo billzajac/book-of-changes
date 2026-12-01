@@ -228,4 +228,18 @@ once in its first three seconds. Later updates take effect on the next open or r
   (`npm run audio -- N`) or drop it (`npm run audio -- --drop N`). It also fails
   on a missing `seq`: `npm run audio -- N` on an up-to-date recording writes
   only the `seq`, with no API call.
+- **Trail** (`app/js/core/trail.js`, the same bytes in the Tao app and the Library;
+  drift tests there). A tapped link, note phrase, or character (`TARGETS`) blinks; a
+  drawer or page it opens shows 160 ms later (none for a keyboard or reduced motion).
+  No click is stopped or replayed: the wait is in `openSheet` and `route()`. A drawer
+  level slides in from the right; Back slides the old level in from the left (no slide
+  after a finger swipe), at its old scroll, and blinks and focuses what was tapped.
+  Close blinks and focuses the page element that opened the drawer
+  (`closeAll({ leaving: true })` skips that: the router and "Read more"). Before a link
+  leaves a page, `leave()` writes `trail: { y, rec }` into `history.state`; Back with
+  a real hashchange to that page brings the link back to its old height (`makeReturns`,
+  `bringBack`; `scrollSoon` gives way while it runs). A code that awaits before
+  `openSheet` reads `takeTap()` first and passes it as `origin`. Writers of
+  `history.state` keep the fields they do not own. `scrollRestoration` is manual.
+  `scripts/dev/drive.mjs` has trusted `tap` and failing `assert` steps for this.
 - **Template.** The list of future texts is in `docs/TODO.md` (Meditations is next).
