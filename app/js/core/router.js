@@ -1,7 +1,7 @@
 // Hash router and service-worker update flow. (Core.)
 import { h, fill, toast } from './ui.js';
 import { closeAll } from './sheet.js';
-import { makeReturns, lastTap, waitLeft, bringBack, placeOnLoad } from './trail.js';
+import { makeReturns, lastTap, waitLeft, bringBack, placeOnLoad, returnPlace, findRecord, blink, focusQuiet } from './trail.js';
 import { searchFiles, searchUsed, deepFilesUsed } from './search.js';
 
 /**
@@ -13,11 +13,19 @@ export function startRouter(routes, { notFound = () => h('p', {}, 'Nothing here.
   const returns = makeReturns();
   addEventListener('popstate', (e) => returns.pop(e.state, location.hash));
   let seq = 0; // only the newest route fills the view
-  let here = placeOnLoad(); // a reload: the place the page was at when it hid
+  // The first route: Back from another site brings the link left by (or the noted place); a reload, the place.
+  const navType = globalThis.performance?.getEntriesByType?.('navigation')?.[0]?.type;
+  let firstPlace = navType === 'back_forward' ? returnPlace(history.state) : placeOnLoad() != null ? { rec: null, y: placeOnLoad() } : null;
+  // Back to a page the browser kept whole (back-forward cache): its scroll is kept; the link left by blinks.
+  addEventListener('pageshow', (e) => {
+    const p = e.persisted ? returnPlace(history.state) : null;
+    const el = p?.rec ? findRecord(document.getElementById('view'), p.rec) : null;
+    if (el) { blink(el); focusQuiet(el); }
+  });
   async function route(e) {
     closeAll({ leaving: true });
     const mine = ++seq;
-    const reloadY = here; here = null;
+    const first = firstPlace; firstPlace = null;
     const back = returns.take(location.hash, Boolean(e?.oldURL)); // code that dispatches hashchange sends no oldURL
     // The old page stays a moment, so the link just tapped is seen to blink. Before the view runs: a view's
     // scrollSoon() must find the new page in place.
@@ -47,7 +55,7 @@ export function startRouter(routes, { notFound = () => h('p', {}, 'Nothing here.
     }
     view.focus({ preventScroll: true });
     if (back) bringBack(back.rec, { root: view, y: back.y }); // scroll, then the tapped link blinks and has focus
-    else if (reloadY != null) bringBack(null, { root: view, y: reloadY }); // the same page again, at its place
+    else if (first) bringBack(first.rec, { root: view, y: first.y }); // a reload or a return from another site
     else window.scrollTo(0, 0);
   }
   addEventListener('hashchange', route);

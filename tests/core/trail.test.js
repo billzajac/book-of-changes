@@ -1,7 +1,7 @@
 // Trail (app/js/core/trail.js): finding a tapped element again, the wait after a tap, and the return rule.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { findRecord, waitLeft, makeReturns, leaves, placeOnLoad, RECORDS } from '../../app/js/core/trail.js';
+import { findRecord, waitLeft, makeReturns, returnPlace, leaves, placeOnLoad, RECORDS } from '../../app/js/core/trail.js';
 
 // A fake element: text, optional href, always laid out.
 const el = (text, href = null) => ({ textContent: text, getAttribute: (n) => (n === 'href' ? href : null), matches: () => false, getClientRects: () => [1] });
@@ -60,30 +60,39 @@ test('waitLeft: what is left of 160 ms, none for keyboard or reduced motion', ()
 
 test('makeReturns: Back from a page that a nested sheet link opened', () => {
   const r = makeReturns();
-  const trail = { y: 300, rec: null };
-  r.pop({ sheet: 2, trail }, '#/h/1'); // Back lands on the sheet entry that holds the trail
-  assert.equal(r.take('#/h/1', true), trail); // its hashchange routes
+  const trail = { y: 300, rec: null, at: 10 };
+  r.pop({ sheet: 2, trail, here: 300, hereAt: 10 }, '#/h/1'); // Back lands on the sheet entry that holds the trail
+  assert.deepEqual(r.take('#/h/1', true), { rec: null, y: 300 }); // its hashchange routes
   r.pop(null, '#/h/1'); // the sheet's go(-2) lands on the page entry: same hash, no route
   assert.equal(r.take('#/h/1', true), null, 'taken once');
 });
 
 test('makeReturns: a hashchange that code dispatched never restores', () => {
   const r = makeReturns();
-  r.pop({ trail: { y: 1 } }, '#/');
+  r.pop({ trail: { y: 1, at: 1 } }, '#/');
   assert.equal(r.take('#/', false), null); // Cast again: new HashChangeEvent('hashchange'), no oldURL
 });
 
-test('makeReturns: a trail left from a sheet step on one page is not used for another page', () => {
+test('makeReturns: a place left from a sheet step on one page is not used for another page', () => {
   const r = makeReturns();
-  r.pop({ sheet: 1, trail: { y: 5 } }, '#/search?q=x'); // Forward onto a stale sheet entry; the sheet steps back
+  r.pop({ sheet: 1, trail: { y: 5, at: 1 } }, '#/search?q=x'); // Forward onto a stale sheet entry; the sheet steps back
   assert.equal(r.take('#/h/3', true), null); // the next route is a link to another page
 });
 
-test('makeReturns: a move with no trail returns nothing', () => {
+test('makeReturns: a history step with nothing noted clears what waits', () => {
   const r = makeReturns();
-  r.pop({ sheet: 1 }, '#/h/1');
-  r.pop(null, '#/h/2');
-  assert.equal(r.take('#/h/2', true), null);
+  r.pop({ trail: { y: 5, at: 1 } }, '#/about');
+  r.pop({ sheet: 1 }, '#/about');
+  assert.equal(r.take('#/about', true), null);
+});
+
+test('returnPlace: the link left by, unless the reader scrolled on after coming back', () => {
+  const rec = { idx: 3, text: 'L' };
+  assert.deepEqual(returnPlace({ trail: { y: 900, rec, at: 100 }, here: 900, hereAt: 100 }), { rec, y: 900 });
+  assert.deepEqual(returnPlace({ trail: { y: 900, rec, at: 100 }, here: 4000, hereAt: 200 }), { rec: null, y: 4000 }, 'scrolled on, then left by Back');
+  assert.deepEqual(returnPlace({ here: 120, hereAt: 5 }), { rec: null, y: 120 }, 'left by code (Cast again) or a gesture');
+  assert.equal(returnPlace({ sheet: 1 }), null);
+  assert.equal(returnPlace(null), null);
 });
 
 // A fake link: its attributes and the URL parts a browser gives an <a>.

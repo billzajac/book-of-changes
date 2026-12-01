@@ -239,7 +239,16 @@ once in its first three seconds. Later updates take effect on the next open or r
   leaves a page, `leave()` writes `trail: { y, rec }` into `history.state`; Back with
   a real hashchange to that page brings the link back to its old height (`makeReturns`,
   `bringBack`; `scrollSoon` gives way while it runs). A code that awaits before
-  `openSheet` reads `takeTap()` first and passes it as `origin`. Writers of
-  `history.state` keep the fields they do not own. `scrollRestoration` is manual.
-  `scripts/dev/drive.mjs` has trusted `tap` and failing `assert` steps for this.
+  `openSheet` reads `takeTap()` first and passes it as `origin` (else `openSheet`
+  claims the last tap of the past 2 s, `claimTap`); a late origin from another page
+  (`pageOf()`) opens nothing. `RECORDS` (links and every button) is what a return can
+  find; `TARGETS` is what blinks on a tap (other drawer openers blink when the drawer
+  opens). `history.state` fields: `sheet` (sheet.js), `trail: { y, rec, at }` (the
+  link left by), `here`/`hereAt` (the scroll, noted when a scroll settles, the page
+  hides, or a link leaves), `searchFilter`. `returnPlace()` takes the newer of
+  `trail` and `here`: a reload, Back from another site, and Back to a page left by
+  code use it too. Writers of `history.state` keep the fields they do not own.
+  `scrollRestoration` is manual. `openSheet({ focus })` names what gets focus when the
+  first level shows. `scripts/dev/drive.mjs` has trusted `tap` and failing `assert`
+  steps for this.
 - **Template.** The list of future texts is in `docs/TODO.md` (Meditations is next).

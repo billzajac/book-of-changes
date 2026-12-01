@@ -2,13 +2,13 @@
 // Each level also pushes a browser history entry, so the phone's back gesture
 // steps back through the notes and then closes the sheet, and never leaves the page.
 import { h, clear } from './ui.js';
-import { TARGETS, takeTap, claimTap, useTap, recordOf, findRecord, alignTo, onScreen, blink, focusQuiet, waitLeft, reducedMotion, configureTrail } from './trail.js';
+import { TARGETS, pageOf, takeTap, claimTap, useTap, recordOf, findRecord, alignTo, onScreen, blink, focusQuiet, waitLeft, reducedMotion, configureTrail } from './trail.js';
 
 let stack = [];
 let root, scrim, panel, titleEl, kindEl, ttlEl, crumbsEl, bodyEl, backBtn, lastFocus, closeTimer;
 // Trail: the page element that opened the sheet ({ el, rec, top }), the timers that show what a tap opened
 // after its blink, and whether the last back came from a finger swipe (the finger already moved the panel).
-let origin = null, inTimer = 0, fwdTimer = 0, gestureBack = false, closes = 0;
+let origin = null, inTimer = 0, fwdTimer = 0, gestureBack = false, closes = 0, firstFocus = null;
 
 // True when the current history entry is the one we pushed for the top level.
 const ownsHistory = () => stack.length > 0 && history.state?.sheet === stack.length;
@@ -220,14 +220,14 @@ function pulse(msg) {
  * key: names what the sheet shows (e.g. "char:道"). Opening a key that is already open does not nest:
  * the current sheet blinks and says so; a key deeper in the trail jumps back to that level.
  */
-export function openSheet({ title, kind, build, key, origin: from }) {
+export function openSheet({ title, kind, build, key, origin: from, focus }) {
   ensure();
   clearTimeout(closeTimer);
   // from: the tap that opened this ({ el, at, kb }, read before any await), an element, or null. Default: this click's tap.
   const tap = from === undefined ? takeTap() || claimTap() : from;
   // Opened late (after an await) for a tap on another page: the reader has moved on. On the same page the
   // tapped element may have been built again (search results): the drawer opens, with no origin.
-  if (from?.page && from.page !== location.pathname + location.hash) return;
+  if (from?.page && from.page !== pageOf()) return;
   const el0 = tap?.nodeType ? tap : tap?.el || null;
   const el = el0?.isConnected ? el0 : null;
   useTap(tap);
@@ -242,6 +242,15 @@ export function openSheet({ title, kind, build, key, origin: from }) {
     const top = stack.at(-1);
     fwdTimer = setTimeout(() => { fwdTimer = 0; if (stack.at(-1) === top) render('fwd'); }, waitLeft(tap?.at, tap?.kb));
     return;
+  }
+  // A second tap on the page while the sheet its first tap opened still waits to show: that sheet is replaced.
+  if (inTimer && stack.length === 1 && el && !panel.contains(el)) {
+    stack[0] = { title, kind, build, key };
+    const view = document.getElementById('view');
+    origin = { el, rec: view?.contains(el) ? recordOf(view, el) : null, top: el.getBoundingClientRect().top };
+    firstFocus = focus || null;
+    render();
+    return; // the waiting timer shows it
   }
   // A level that waits to show (after its tap's blink) shows now: the reader moved on.
   if (fwdTimer) { clearTimeout(fwdTimer); fwdTimer = 0; render('fwd'); }
@@ -265,10 +274,13 @@ export function openSheet({ title, kind, build, key, origin: from }) {
     lastFocus = document.activeElement;
     root.append(scrim, panel);
     // Focus moves into the sheet when it shows, so a screen reader does not announce it early.
+    firstFocus = focus || null;
     const show = () => requestAnimationFrame(() => {
+      inTimer = 0;
       if (!stack.length) return; // closed meanwhile
       scrim.classList.add('in'); panel.classList.add('in');
-      panel.querySelector('.icon-btn[aria-label="Close"]').focus({ preventScroll: true });
+      const f = typeof firstFocus === 'function' ? firstFocus() : firstFocus;
+      (f?.isConnected ? f : panel.querySelector('.icon-btn[aria-label="Close"]')).focus({ preventScroll: true });
     });
     clearTimeout(inTimer);
     if (wait) inTimer = setTimeout(show, wait); else show();
@@ -296,7 +308,7 @@ function back() { jumpTo(stack.length - 1); }
 // leaving: the page is changing (a route, or code that scrolls elsewhere): do not bring the origin back.
 function hide({ leaving = false } = {}) {
   clearHint();
-  clearTimeout(inTimer); clearTimeout(fwdTimer); fwdTimer = 0;
+  clearTimeout(inTimer); inTimer = 0; clearTimeout(fwdTimer); fwdTimer = 0;
   const from = origin;
   origin = null;
   stack = []; queued = 0;
