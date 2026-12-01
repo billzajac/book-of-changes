@@ -39,7 +39,7 @@ function onMore(e, href) {
   const el = document.getElementById(t.id);
   if (!el) return;
   e.preventDefault();
-  closeAll();
+  closeAll({ leaving: true }); // the page scrolls to the section: the note's origin does not come back
   // closeAll steps history back; scroll after that step, so the browser's own scroll restore cannot undo it.
   let done = false;
   const go = () => { if (done) return; done = true;

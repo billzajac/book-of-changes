@@ -1,6 +1,7 @@
 // The eight trigrams, the two arrangements (Earlier Heaven, Later Heaven), and the household of the 說卦.
 // trigramsContent() builds the content once; the #/trigrams page and the About section both use it.
 import { h, s, fill } from '../core/ui.js';
+import { takeTap } from '../core/trail.js';
 import { TRIGRAMS, TRIGRAM_ORDER, TRIGRAM_LINES, FAMILY_CLAUSES, familyLine } from '../text/hexagram.js';
 import { figure, triFigure, picto } from '../text/figure.js';
 import { brushMark } from '../core/brush.js';
@@ -209,10 +210,12 @@ export function trigramsContent(level = 'h1') {
 /** A drawer for one trigram: its lines and picture, name, image, quality, family, season, places, and its character. */
 export async function openTrigram(name) {
   const t = TRIGRAMS[name];
+  const origin = takeTap(); // before the await: the tap belongs to this click only
   const lex = await getLexicon().catch(() => ({}));
   const e = lex[name] || {};
   const dir = (d) => DIR_WORDS.find(([k]) => k === d)?.[1] || d;
   openSheet({
+    origin,
     key: `trigram:${name}`,
     kind: 'Trigram',
     title: `${name}  ${t.py} · ${t.imageEn}`,

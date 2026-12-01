@@ -1,6 +1,7 @@
 // Hash router and service-worker update flow. (Core.)
 import { h, fill, toast } from './ui.js';
 import { closeAll } from './sheet.js';
+import { makeReturns, lastTap, waitLeft, bringBack } from './trail.js';
 import { searchFiles, searchUsed, deepFilesUsed } from './search.js';
 
 /**
@@ -8,8 +9,20 @@ import { searchFiles, searchUsed, deepFilesUsed } from './search.js';
  * nav links carry data-nav="<navKey>"; the matching one gets aria-current.
  */
 export function startRouter(routes, { notFound = () => h('p', {}, 'Nothing here. ', h('a', { href: '#/', text: 'Go to the start.' })) } = {}) {
-  async function route() {
-    closeAll();
+  // Trail: Back or Forward to a page brings back the place the reader left it at (trail.js).
+  const returns = makeReturns();
+  addEventListener('popstate', (e) => returns.pop(e.state, location.hash));
+  let seq = 0; // only the newest route fills the view
+  async function route(e) {
+    closeAll({ leaving: true });
+    const mine = ++seq;
+    const back = returns.take(location.hash, Boolean(e?.oldURL)); // code that dispatches hashchange sends no oldURL
+    // The old page stays a moment, so the link just tapped is seen to blink. Before the view runs: a view's
+    // scrollSoon() must find the new page in place.
+    const t = lastTap();
+    const wait = back ? 0 : waitLeft(t?.at, t?.kb);
+    if (wait) await new Promise((r) => setTimeout(r, wait));
+    if (mine !== seq) return;
     const view = document.getElementById('view');
     const hash = location.hash || '#/';
     let node, nav = null;
@@ -19,16 +32,18 @@ export function startRouter(routes, { notFound = () => h('p', {}, 'Nothing here.
         if (m) { node = await fn(m); nav = key ?? null; break; }
       }
       if (!node) node = notFound();
-    } catch (e) {
-      console.error(e);
-      node = h('div', { class: 'pending' }, h('p', { text: 'This page could not load. If you are offline, the offline copy may be incomplete.' }), h('p', { class: 'small', text: String(e.message || e) }));
+    } catch (err) {
+      console.error(err);
+      node = h('div', { class: 'pending' }, h('p', { text: 'This page could not load. If you are offline, the offline copy may be incomplete.' }), h('p', { class: 'small', text: String(err.message || err) }));
     }
+    if (mine !== seq) return;
     fill(view, node);
     for (const a of document.querySelectorAll('[data-nav]')) {
       if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     }
-    window.scrollTo(0, 0);
     view.focus({ preventScroll: true });
+    if (back) bringBack(back.rec, { root: view, y: back.y }); // scroll, then the tapped link blinks and has focus
+    else window.scrollTo(0, 0);
   }
   addEventListener('hashchange', route);
   route();

@@ -188,7 +188,7 @@ export function searchPage({ initial = '', intro, suggest = [], filters, renderR
     const mine = ++runs;
     if (!input.isConnected || !onSearch()) return; // the reader has left Search
     const q = input.value.trim();
-    history.replaceState(null, '', q ? `#/search?q=${encodeURIComponent(q)}` : '#/search');
+    history.replaceState(history.state, '', q ? `#/search?q=${encodeURIComponent(q)}` : '#/search'); // keeps the trail (trail.js)
     tryRow.hidden = !!q;
     clearBtn.hidden = !input.value;
     const scroll = reveal;

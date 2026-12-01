@@ -1,0 +1,87 @@
+// Trail (app/js/core/trail.js): finding a tapped element again, the wait after a tap, and the return rule.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { findRecord, waitLeft, makeReturns, TARGETS } from '../../app/js/core/trail.js';
+
+// A fake element: text, optional href, always laid out.
+const el = (text, href = null) => ({ textContent: text, getAttribute: (n) => (n === 'href' ? href : null), matches: () => false, getClientRects: () => [1] });
+const root = (list) => ({ querySelectorAll: (sel) => { assert.equal(sel, TARGETS); return list; } });
+const rec = (list, i) => ({ idx: i, text: list[i].textContent, href: list[i].getAttribute('href'), before: list[i - 1]?.textContent || '', after: list[i + 1]?.textContent || '', top: 100 });
+
+test('findRecord: same index and text', () => {
+  const list = [el('a'), el('道'), el('b')];
+  assert.equal(findRecord(root(list), rec(list, 1)), list[1]);
+});
+
+test('findRecord: the index moved, the text is unique', () => {
+  const list = [el('Listen'), el('Lines'), el('constant'), el('道')];
+  const r = rec(list, 2);
+  const after = [el('x'), el('y'), ...list];
+  assert.equal(findRecord(root(after), r), list[2]);
+});
+
+test('findRecord: a repeated character is chosen by its neighbours', () => {
+  const list = [el('可'), el('道'), el('非'), el('常'), el('道'), el('名')];
+  const r = rec(list, 4); // the second 道: before 常, after 名
+  const moved = [el('new'), ...list];
+  assert.equal(findRecord(root(moved), r), list[4]);
+});
+
+test('findRecord: a repeated character with no neighbour match gives null', () => {
+  const list = [el('a'), el('道'), el('b'), el('c'), el('道'), el('d')];
+  const r = { ...rec(list, 1), idx: 9, before: 'x', after: 'y' };
+  assert.equal(findRecord(root(list), r), null);
+});
+
+test('findRecord: a target with no layout box is skipped', () => {
+  const hidden = { ...el('Note'), getClientRects: () => [] };
+  const list = [el('a'), hidden];
+  assert.equal(findRecord(root(list), { idx: 1, text: 'Note', href: null, before: 'a', after: '', top: 0 }), null);
+});
+
+test('findRecord: href must match too', () => {
+  const list = [el('Read', '#/h/1'), el('Read', '#/h/2')];
+  assert.equal(findRecord(root(list), { idx: 5, text: 'Read', href: '#/h/2', before: '', after: '', top: 0 }), list[1]);
+});
+
+test('findRecord: no record or no root gives null', () => {
+  assert.equal(findRecord(null, { idx: 0 }), null);
+  assert.equal(findRecord(root([]), null), null);
+});
+
+test('waitLeft: what is left of 160 ms, none for keyboard or reduced motion', () => {
+  assert.equal(waitLeft(1000, false, 1100, false), 60);
+  assert.equal(waitLeft(1000, false, 1500, false), 0);
+  assert.equal(waitLeft(1000, false, 1000, false), 160);
+  assert.equal(waitLeft(1000, true, 1000, false), 0);
+  assert.equal(waitLeft(1000, false, 1000, true), 0);
+  assert.equal(waitLeft(null, false, 1000, false), 0);
+});
+
+test('makeReturns: Back from a page that a nested sheet link opened', () => {
+  const r = makeReturns();
+  const trail = { y: 300, rec: null };
+  r.pop({ sheet: 2, trail }, '#/h/1'); // Back lands on the sheet entry that holds the trail
+  assert.equal(r.take('#/h/1', true), trail); // its hashchange routes
+  r.pop(null, '#/h/1'); // the sheet's go(-2) lands on the page entry: same hash, no route
+  assert.equal(r.take('#/h/1', true), null, 'taken once');
+});
+
+test('makeReturns: a hashchange that code dispatched never restores', () => {
+  const r = makeReturns();
+  r.pop({ trail: { y: 1 } }, '#/');
+  assert.equal(r.take('#/', false), null); // Cast again: new HashChangeEvent('hashchange'), no oldURL
+});
+
+test('makeReturns: a trail left from a sheet step on one page is not used for another page', () => {
+  const r = makeReturns();
+  r.pop({ sheet: 1, trail: { y: 5 } }, '#/search?q=x'); // Forward onto a stale sheet entry; the sheet steps back
+  assert.equal(r.take('#/h/3', true), null); // the next route is a link to another page
+});
+
+test('makeReturns: a move with no trail returns nothing', () => {
+  const r = makeReturns();
+  r.pop({ sheet: 1 }, '#/h/1');
+  r.pop(null, '#/h/2');
+  assert.equal(r.take('#/h/2', true), null);
+});

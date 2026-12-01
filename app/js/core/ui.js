@@ -1,4 +1,5 @@
 // Small DOM helpers. Text always goes in via textContent — never innerHTML. (Core: no text-specific code.)
+import { restoring } from './trail.js';
 
 export function h(tag, attrs = {}, ...children) {
   const el = tag === 'svg' || attrs.svg
@@ -79,7 +80,8 @@ export function toast(msg, { action, onAction, warn = false, ms = 3500 } = {}) {
 export function scrollSoon(find) {
   const inputs = ['touchstart', 'wheel', 'keydown'];
   const done = () => { clearTimeout(timer); for (const e of inputs) removeEventListener(e, done, true); };
-  const timer = setTimeout(() => { done(); find()?.scrollIntoView({ block: 'start' }); }, 0);
+  // A return by Back puts the reader where they were (trail.js): that wins over the address's own place.
+  const timer = setTimeout(() => { done(); if (!restoring()) find()?.scrollIntoView({ block: 'start' }); }, 0);
   for (const e of inputs) addEventListener(e, done, { capture: true, passive: true });
 }
 

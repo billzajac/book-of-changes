@@ -121,6 +121,21 @@ button.crumb { text-decoration: underline dotted var(--ink-3); text-underline-of
 .sheet h2.pulse { animation: here-pulse .9s ease 2; }
 @keyframes here-pulse { 50% { color: var(--seal); background: var(--wash); } }
 
+/* Trail (core/trail.js): the thing tapped blinks, and blinks again when the reader comes back to it.
+   A drawer level that opens slides in from the right; Back slides the earlier level in from the left. */
+.trail-blink { animation: trail-blink .7s ease 1; border-radius: 3px; }
+@keyframes trail-blink {
+  0%, 50%, 100% { background-color: transparent; outline: 2px solid transparent; }
+  25%, 75% { background-color: var(--wash); outline: 2px solid var(--seal); outline-offset: 1px; }
+}
+.trail-mark { background-color: var(--wash); outline: 2px solid var(--seal); outline-offset: 1px; border-radius: 3px; }
+.sheet .slide-from-right { animation: slide-from-right .22s ease-out; }
+.sheet .slide-from-left { animation: slide-from-left .22s ease-out; }
+@keyframes slide-from-right { from { transform: translateX(40%); opacity: 0; } }
+@keyframes slide-from-left { from { transform: translateX(-40%); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sheet .slide-from-right, .sheet .slide-from-left { animation: none; } }
+@media (forced-colors: active) { .trail-blink, .trail-mark { outline: 2px solid Highlight; } }
+
 /* Toast and update banner */
 /* left + right + auto margins: a long message wraps at the full width and stays centred; a small radius keeps a tall box a box. */
 #toast { position: fixed; left: 1rem; right: 1rem; margin: 0 auto; width: fit-content; bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 30; background: var(--ink); color: var(--paper); padding: .7rem 1.1rem; border-radius: 1.2rem; font-size: .95rem; line-height: 1.4; box-shadow: 0 6px 24px rgba(0,0,0,.25); max-width: 34rem; }

@@ -7,6 +7,7 @@
 import { h } from './ui.js';
 import { parseMarked, isHan } from './markup.js';
 import { openSheet } from './sheet.js';
+import { takeTap } from './trail.js';
 
 let CFG = { kindLabel: {}, getLexicon: async () => ({}), charLinks: () => [], extraCharRows: null, charHead: null, linkRefs: null };
 export function configureNotes(cfg) { CFG = { ...CFG, ...cfg }; }
@@ -85,9 +86,11 @@ export function openNote(id, ctx) {
 }
 
 export async function openChar(c, occurrence, ctx = {}) {
+  const origin = takeTap(); // before the await: the tap belongs to this click only
   const lex = await CFG.getLexicon().catch(() => ({}));
   const e = lex[c] || {};
   openSheet({
+    origin,
     key: `char:${c}`,
     kind: 'Character',
     title: `${c}  ${(e.py || []).join(' / ')}`,

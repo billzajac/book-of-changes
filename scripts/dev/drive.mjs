@@ -1,7 +1,9 @@
 // Dev only: drive headless Chrome over CDP at phone size. Usage:
 //   node scripts/dev/drive.mjs <url> <outdir> '<json steps>' [width]
 // width: CSS pixels, default 390 (an iPhone); 320 checks the narrowest phones.
-// steps: [{"eval":"js"}, {"wait":ms}, {"shot":"name"}]
+// steps: [{"eval":"js"}, {"wait":ms}, {"shot":"name"}, {"tap":"css selector"}, {"assert":"js", "msg":"..."}]
+// tap: a real (trusted) touch at the centre of the first match, scrolled into view first when it is off screen.
+// assert: a js expression that must be true; a false or a throw prints FAIL and the run exits 1.
 import { spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
 
@@ -35,8 +37,30 @@ await send('Emulation.setTouchEmulationEnabled', { enabled: true });
 await send('Page.enable');
 await send('Page.navigate', { url });
 await sleep(1500);
+let failed = 0;
 for (const s of steps) {
   if (s.wait) await sleep(s.wait);
+  if (s.tap) {
+    const sel = JSON.stringify(s.tap);
+    const r = await send('Runtime.evaluate', { returnByValue: true, expression: `(() => { const el = document.querySelector(${sel}); if (!el) return null;
+      let b = el.getBoundingClientRect(); if (b.top < 60 || b.bottom > innerHeight - 10) { el.scrollIntoView({ block: 'center' }); b = el.getBoundingClientRect(); }
+      return { x: b.left + Math.min(b.width / 2, 12), y: b.top + b.height / 2 }; })()` });
+    const pt = r.result?.result?.value;
+    if (!pt) { console.log('tap: no element', s.tap); failed++; } else {
+      await sleep(50);
+      const tp = [{ x: pt.x, y: pt.y, id: 1 }];
+      await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: tp });
+      await sleep(40);
+      await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      console.log('tap', s.tap);
+    }
+  }
+  if (s.assert) {
+    const r = await send('Runtime.evaluate', { expression: s.assert, awaitPromise: true, returnByValue: true });
+    const ok = r.result?.result?.value === true;
+    if (!ok) { failed++; console.log('FAIL', s.msg || s.assert, r.result?.exceptionDetails?.exception?.description || JSON.stringify(r.result?.result?.value)); }
+    else console.log('ok', s.msg || s.assert);
+  }
   if (s.eval) { const r = await send('Runtime.evaluate', { expression: s.eval, awaitPromise: true, returnByValue: true }); if (r.result?.result?.value !== undefined) console.log('eval →', JSON.stringify(r.result.result.value)); if (r.result?.exceptionDetails) console.log('eval error', r.result.exceptionDetails.exception?.description); }
   if (s.shot) {
     const full = s.full !== false;
@@ -51,3 +75,4 @@ const ov = await send('Runtime.evaluate', { expression: 'document.documentElemen
 console.log('scrollWidth', ov.result.result.value, `(viewport ${W})`);
 if (logs.length) console.log(logs.join('\n'));
 ws.close(); proc.kill();
+if (failed) process.exit(1);

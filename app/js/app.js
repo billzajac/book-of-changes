@@ -1,6 +1,7 @@
 // Entry: app state, optional passkey sync, and routes for the Book of Changes.
 import { toast, scrollSoon } from './core/ui.js';
 import { startRouter, registerServiceWorker } from './core/router.js';
+import { startTrail } from './core/trail.js';
 import { trackView, track } from './core/track.js';
 import { mountShareMenu } from './core/share-menu.js';
 import { h } from './core/ui.js';
@@ -18,6 +19,10 @@ import { howView } from './views/how.js';
 import { searchView } from './views/search.js';
 
 registerServiceWorker();
+// Trail: taps blink, and Back brings the reader to the place they left (core/trail.js). The router scrolls on
+// a return, so the browser does not.
+startTrail();
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
 /**
  * The journal in memory. change(mutate) changes it and saves (makeSave in core/sync.js); it resolves false when
