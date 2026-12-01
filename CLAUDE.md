@@ -167,6 +167,22 @@ once in its first three seconds. Later updates take effect on the next open or r
   index are cached on first use by `sw.js`, never precached. Rebuild the index
   after content changes. A search query never reaches analytics: the route
   drops `?q=`, and the `search` event carries only the filter.
+- **Chapter search** (`app/js/core/deep.js`, opt-in): after the reader taps
+  Download (about 37 MB, once; `localStorage` `search.deep`), a question in
+  everyday words is answered by chapter. BGE-small-en-v1.5 (int8 ONNX,
+  onnxruntime-web 1.23.2, wasm, one thread; CSP `'wasm-unsafe-eval'`) encodes
+  the query; each chapter scores the mean of its 3 best docs against
+  `app/data/search/deep.bin` (`scripts/core/deep-index.mjs`, same code in
+  Node). `routeDeep` keeps quotes, names, one-keyword, and Chinese queries on
+  word search, and any filter but "All" too. An off-topic filter (direction
+  in `app/model/bge/manifest.json`, cut-off in `deep.json`, from
+  `scripts/core/deep-calibration.json`) shows nothing for a question such as
+  a password reset. `scripts/core/vendor-bge.mjs` makes the git-ignored model
+  chunks and `app/ort/` from the pinned Hugging Face revision and npm package
+  (SHA-256 checked; CI runs it); `--manifest` rewrites the committed manifest.
+  `sw.js` keeps them in their own cache (`BGE_VERSION`). `deep.json`
+  `enabled:false` turns it off (it survives a rebuild). The Library eval
+  (`npm run eval -- --check` in ../library) calls `searchDeep()`.
 - **Pronunciation**: `app/audio/<syllable>.mp3` (audio-cmn by Chen Wang, CC BY-SA;
   `app/audio/LICENSE.txt`) for the readings in the lexicon. `python3 -I
   scripts/core/vendor-audio.py` adds new ones and rewrites `app/audio/index.json`;
