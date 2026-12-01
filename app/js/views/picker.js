@@ -55,7 +55,7 @@ export function attachPicker(root, { at, show, links, move }) {
   let press = null;    // { x, y, n, before, timer, sliding }
   const draw = (n, opts = {}) => { shown = n; show(n, opts); };
   const settle = (n) => { active = n; draw(n); };
-  const open = (n) => { opened(n); blink(links.get(n)); leave(links.get(n)); location.hash = `#/h/${n}`; };
+  const open = (n) => { opened(n); blink(links.get(n), { tap: true }); leave(links.get(n)); location.hash = `#/h/${n}`; };
 
   // One finger only: the touch is tracked by its id, and a second finger anywhere cancels the press.
   const mine = (list) => [...list].find((t) => t.identifier === press?.id);

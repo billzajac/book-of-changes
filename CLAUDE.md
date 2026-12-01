@@ -230,7 +230,7 @@ once in its first three seconds. Later updates take effect on the next open or r
   only the `seq`, with no API call.
 - **Trail** (`app/js/core/trail.js`, the same bytes in the Tao app and the Library;
   drift tests there). A tapped link, note phrase, or character (`TARGETS`) blinks; a
-  drawer or page it opens shows 160 ms later (none for a keyboard or reduced motion).
+  drawer or page it opens shows 340 ms later, after two quick pulses (none for a keyboard or reduced motion); a return blinks three slow pulses.
   No click is stopped or replayed: the wait is in `openSheet` and `route()`. A drawer
   level slides in from the right; Back slides the old level in from the left (no slide
   after a finger swipe), at its old scroll, and blinks and focuses what was tapped.

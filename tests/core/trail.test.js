@@ -49,10 +49,10 @@ test('findRecord: no record or no root gives null', () => {
   assert.equal(findRecord(root([]), null), null);
 });
 
-test('waitLeft: what is left of 160 ms, none for keyboard or reduced motion', () => {
-  assert.equal(waitLeft(1000, false, 1100, false), 60);
+test('waitLeft: what is left of 340 ms, none for keyboard or reduced motion', () => {
+  assert.equal(waitLeft(1000, false, 1100, false), 240);
   assert.equal(waitLeft(1000, false, 1500, false), 0);
-  assert.equal(waitLeft(1000, false, 1000, false), 160);
+  assert.equal(waitLeft(1000, false, 1000, false), 340);
   assert.equal(waitLeft(1000, true, 1000, false), 0);
   assert.equal(waitLeft(1000, false, 1000, true), 0);
   assert.equal(waitLeft(null, false, 1000, false), 0);
