@@ -251,4 +251,7 @@ once in its first three seconds. Later updates take effect on the next open or r
   `scrollRestoration` is manual. `openSheet({ focus })` names what gets focus when the
   first level shows. `scripts/dev/drive.mjs` has trusted `tap` and failing `assert`
   steps for this.
+- **Build in the footer** (`app/js/core/build-stamp.js`, the same bytes in the Tao app and
+  the Library): CI writes `app/build.json` (`{ sha }`, git-ignored, never precached) before
+  `wrangler deploy`; the footer links that commit. Locally there is none, so no build shows.
 - **Template.** The list of future texts is in `docs/TODO.md` (Meditations is next).

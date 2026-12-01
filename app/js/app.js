@@ -2,6 +2,7 @@
 import { toast, scrollSoon } from './core/ui.js';
 import { startRouter, registerServiceWorker } from './core/router.js';
 import { startTrail } from './core/trail.js';
+import { showBuild } from './core/build-stamp.js';
 import { trackView, track } from './core/track.js';
 import { mountShareMenu } from './core/share-menu.js';
 import { h } from './core/ui.js';
@@ -22,6 +23,7 @@ registerServiceWorker();
 // Trail: taps blink, and Back brings the reader to the place they left (core/trail.js). The router scrolls on
 // a return, so the browser does not.
 startTrail();
+showBuild(); // the commit in the footer
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
 /**

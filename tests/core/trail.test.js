@@ -131,3 +131,12 @@ test('returnPlace: a hide with no scroll since the link left keeps the link (not
   // leave() wrote trail and here together; a later hide at the same scroll does not write again.
   assert.deepEqual(returnPlace({ trail: { y: 900, rec, at: 100 }, here: 900, hereAt: 100 }), { rec, y: 900 });
 });
+
+test('buildSha: a commit from build.json, or nothing', async () => {
+  const { buildSha } = await import('../../app/js/core/build-stamp.js');
+  assert.equal(buildSha({ sha: 'fa2e93b0123456789abcdef0123456789abcdef0' }), 'fa2e93b0123456789abcdef0123456789abcdef0');
+  assert.equal(buildSha({ sha: 'abc1234' }), 'abc1234');
+  assert.equal(buildSha({ sha: 'main' }), null);
+  assert.equal(buildSha({ sha: '<script>' }), null);
+  assert.equal(buildSha(null), null);
+});
