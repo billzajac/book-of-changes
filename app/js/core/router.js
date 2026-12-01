@@ -1,7 +1,7 @@
 // Hash router and service-worker update flow. (Core.)
 import { h, fill, toast } from './ui.js';
 import { closeAll } from './sheet.js';
-import { makeReturns, lastTap, waitLeft, bringBack } from './trail.js';
+import { makeReturns, lastTap, waitLeft, bringBack, placeOnLoad } from './trail.js';
 import { searchFiles, searchUsed, deepFilesUsed } from './search.js';
 
 /**
@@ -13,9 +13,11 @@ export function startRouter(routes, { notFound = () => h('p', {}, 'Nothing here.
   const returns = makeReturns();
   addEventListener('popstate', (e) => returns.pop(e.state, location.hash));
   let seq = 0; // only the newest route fills the view
+  let here = placeOnLoad(); // a reload: the place the page was at when it hid
   async function route(e) {
     closeAll({ leaving: true });
     const mine = ++seq;
+    const reloadY = here; here = null;
     const back = returns.take(location.hash, Boolean(e?.oldURL)); // code that dispatches hashchange sends no oldURL
     // The old page stays a moment, so the link just tapped is seen to blink. Before the view runs: a view's
     // scrollSoon() must find the new page in place.
@@ -23,6 +25,7 @@ export function startRouter(routes, { notFound = () => h('p', {}, 'Nothing here.
     const wait = back ? 0 : waitLeft(t?.at, t?.kb);
     if (wait) await new Promise((r) => setTimeout(r, wait));
     if (mine !== seq) return;
+    if (wait) closeAll({ leaving: true }); // a note tapped on the old page during the wait
     const view = document.getElementById('view');
     const hash = location.hash || '#/';
     let node, nav = null;
@@ -43,6 +46,7 @@ export function startRouter(routes, { notFound = () => h('p', {}, 'Nothing here.
     }
     view.focus({ preventScroll: true });
     if (back) bringBack(back.rec, { root: view, y: back.y }); // scroll, then the tapped link blinks and has focus
+    else if (reloadY != null) bringBack(null, { root: view, y: reloadY }); // the same page again, at its place
     else window.scrollTo(0, 0);
   }
   addEventListener('hashchange', route);

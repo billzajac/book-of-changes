@@ -1,7 +1,7 @@
 // Trail (app/js/core/trail.js): finding a tapped element again, the wait after a tap, and the return rule.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { findRecord, waitLeft, makeReturns, TARGETS } from '../../app/js/core/trail.js';
+import { findRecord, waitLeft, makeReturns, leaves, placeOnLoad, TARGETS } from '../../app/js/core/trail.js';
 
 // A fake element: text, optional href, always laid out.
 const el = (text, href = null) => ({ textContent: text, getAttribute: (n) => (n === 'href' ? href : null), matches: () => false, getClientRects: () => [1] });
@@ -84,4 +84,35 @@ test('makeReturns: a move with no trail returns nothing', () => {
   r.pop({ sheet: 1 }, '#/h/1');
   r.pop(null, '#/h/2');
   assert.equal(r.take('#/h/2', true), null);
+});
+
+// A fake link: its attributes and the URL parts a browser gives an <a>.
+const link = (href, { target = '', download = false, base = 'https://app.example/' } = {}) => {
+  const u = new URL(href, base);
+  return { target, getAttribute: (n) => (n === 'href' ? href : null), hasAttribute: (n) => n === 'download' && download,
+    protocol: u.protocol, origin: u.origin, pathname: u.pathname, search: u.search };
+};
+const here = { hash: '#/h/1', origin: 'https://app.example', pathname: '/', search: '' };
+
+test('leaves: an in-app link to another page leaves; the page already shown (a second tap) does not', () => {
+  assert.equal(leaves(link('#/h/2'), here), true);
+  assert.equal(leaves(link('#/h/1'), here), false);
+  assert.equal(leaves(link('#/'), { ...here, hash: '' }), false);
+  assert.equal(leaves(link('#section'), here), false, 'a section on the same page');
+});
+
+test('leaves: new tabs, downloads, and other schemes stay; another page or site in this tab leaves', () => {
+  assert.equal(leaves(link('#/h/2', { target: '_blank' }), here), false);
+  assert.equal(leaves(link('journal.json', { download: true }), here), false);
+  assert.equal(leaves(link('mailto:a@b.example'), here), false);
+  assert.equal(leaves(link('/atlas/'), here), true);
+  assert.equal(leaves(link('https://other.example/'), here), true);
+  assert.equal(leaves(link('/?q=1'), here), true);
+});
+
+test('placeOnLoad: the scroll noted in this entry, or null', () => {
+  assert.equal(placeOnLoad({ here: 3000, sheet: 1 }), 3000);
+  assert.equal(placeOnLoad({ here: 0 }), 0);
+  assert.equal(placeOnLoad({ trail: { y: 1 } }), null);
+  assert.equal(placeOnLoad(null), null);
 });
