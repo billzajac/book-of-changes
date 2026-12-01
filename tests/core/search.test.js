@@ -263,3 +263,24 @@ test('a failed load is tried again on the next call', async () => {
   // One retry each: two rounds of two files per fetcher.
   assert.equal(f.asked.length, 8);
 });
+
+test('a failed index refresh can retry online and preserves other readers’ cached pairs', async (t) => {
+  const deleted = [];
+  const saved = Object.getOwnPropertyDescriptor(globalThis, 'caches');
+  Object.defineProperty(globalThis, 'caches', { configurable: true, value: {
+    keys: async () => ['other-reader'], open: async () => ({ delete: async (path) => deleted.push(path) }),
+  } });
+  t.after(() => { if (saved) Object.defineProperty(globalThis, 'caches', saved); else delete globalThis.caches; });
+  let online = false;
+  const fetchFn = async (path, init) => {
+    const reload = init?.cache === 'reload';
+    if (reload && !online) throw new TypeError('offline');
+    const index = reload ? INDEX : { ...INDEX, vecsHash: '16fa09bc' };
+    return new Response(path.endsWith('.json') ? JSON.stringify(index) : new Int8Array([1, -2, 3, -4]));
+  };
+  const load = makeSearchData({ fetchFn }).fetchIndex;
+  await assert.rejects(load(), /offline/);
+  online = true;
+  assert.deepEqual([...(await load()).vecs], [1, -2, 3, -4]);
+  assert.deepEqual(deleted, []);
+});

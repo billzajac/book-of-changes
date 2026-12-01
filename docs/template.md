@@ -24,16 +24,17 @@ generated block of `sw.js`, so cache names start with it. Core tests in
 
 ## What the core gives you
 
-- `core/ui.js`: `h()` (text only through `textContent`), `fill()` (skips null), toasts, the update banner, `keepAboveKeyboard()`,
+- `core/ui.js`: `h()` (text only through `textContent`), `fill()` (skips null), toasts, `keepAboveKeyboard()`,
   `scrollSoon(find)`. A view that scrolls to a part of its page calls `scrollSoon()` after its last await: its
   timer runs after the router puts the page in and scrolls to the top, and any reader input first (touch,
   wheel, key) cancels it for good.
-- `core/router.js`: `startRouter(routes)` and `registerServiceWorker()`. On a first visit the worker takes
+- `core/router.js`: `startRouter(routes)` and `registerServiceWorker()`. The head script `core/sw-update.js`
+  registers the worker. On a first visit the worker takes
   control only after its install. When the visit used search (`searchUsed()` in `core/search.js`), the page
   then fetches every search file (`searchFiles()`: model and index; `lazyToWarm()`) once more through the
-  worker, which caches them; a download still under way counts. A later `controllerchange` (an update's
-  Refresh) reloads only the tab that tapped Refresh (`onControllerChange()`). Other tabs show "A new version
-  is ready. Reload when you are done." (`offerReload()` in `core/ui.js`); with text in a box, Reload asks first.
+  worker, which caches them; a download still under way counts. On open or reload, a ready update can
+  refresh the new page automatically. If the reader has started interacting or the download takes longer,
+  the current page stays in place and the new edition opens on the next visit.
 - `core/sheet.js`: the bottom sheet with a back stack, breadcrumbs, browser-history steps, pull-down and swipe-back. Pass a `key`; opening a key that is already open does not nest (the sheet blinks and says so), and a key deeper in the trail jumps back to it.
 - `core/markup.js` + `core/notes.js`: `[[visible text|noteId]]` marks, tappable Han characters with occurrence glosses, note and character sheets. Configure with `configureNotes({ kindLabel, getLexicon, charLinks, charHead })`; `charHead(c, entry)` returns a node for the character sheet, right under the big character (this app: the pronunciation buttons), or null.
 - `core/journal.js`: `makeJournal({ app, isUnit })`: entries, draws, tombstones, a merge that every device agrees on, export and import, `putBack()` (the Undo of `remove()`, stamped after the tombstone), and the parts sync uses (`syncCore`, `sameCore`, `snapshot`, `wipeLocal`).

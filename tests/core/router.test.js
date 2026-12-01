@@ -1,8 +1,9 @@
 // The service-worker glue in core/router.js: the search files to warm after the worker takes control, and the
 // controllerchange handler.
 import { test } from 'node:test';
+import { fakeBrowser } from './helpers/fake-browser.js';
 import assert from 'node:assert/strict';
-import { lazyToWarm, onControllerChange } from '../../app/js/core/router.js';
+import { lazyToWarm, registerServiceWorker } from '../../app/js/core/router.js';
 import { makeSearchData, searchFiles, searchUsed } from '../../app/js/core/search.js';
 
 test('lazyToWarm: every known search file when this visit used search (a download under way too), else none', () => {
@@ -24,19 +25,19 @@ test('searchFiles lists the model and the index; searchUsed() turns true when th
   assert.equal(searchUsed(), true);
 });
 
-test('controllerchange: the first claim on a first visit warms; a later one reloads, once, only in the tab that tapped Refresh', () => {
-  const calls = [];
-  let tapped = false;
-  const fn = onControllerChange({ hadController: false, warm: () => calls.push('warm'), reload: () => calls.push('reload'), tapped: () => tapped, offer: () => calls.push('offer') });
-  fn();
-  fn();
-  assert.deepEqual(calls, ['warm', 'offer'], 'another tab tapped Refresh: offer a reload, do not reload');
-  tapped = true;
-  fn();
-  fn();
-  assert.deepEqual(calls, ['warm', 'offer', 'reload']);
-  const calls2 = [];
-  const fn2 = onControllerChange({ hadController: true, warm: () => calls2.push('warm'), reload: () => calls2.push('reload'), tapped: () => true, offer: () => calls2.push('offer') });
-  fn2();
-  assert.deepEqual(calls2, ['reload'], 'a visit the worker already controlled: this tab tapped Refresh, so reload at once');
+test('only a first claim warms search downloads that started before the worker controlled this visit', (t) => {
+  const urls = [];
+  t.mock.method(globalThis, 'fetch', async (url) => { urls.push(url); });
+  const browser = fakeBrowser();
+  t.after(browser.restore);
+  browser.location.protocol = 'https:';
+  browser.document.baseURI = 'https://app.example/';
+  makeSearchData({ model: 'm', fetchFn: () => new Promise(() => {}) }).fetchModel();
+  for (const controller of [null, {}]) {
+    const sw = Object.assign(new EventTarget(), { controller, register: async () => {} });
+    registerServiceWorker(sw);
+    sw.dispatchEvent(new Event('controllerchange'));
+    sw.dispatchEvent(new Event('controllerchange'));
+  }
+  assert.deepEqual(urls, searchFiles().map((f) => new URL(f, 'https://app.example/').href));
 });

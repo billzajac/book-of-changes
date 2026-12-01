@@ -17,6 +17,8 @@ import { aboutView } from './views/about.js';
 import { howView } from './views/how.js';
 import { searchView } from './views/search.js';
 
+registerServiceWorker();
+
 /**
  * The journal in memory. change(mutate) changes it and saves (makeSave in core/sync.js); it resolves false when
  * nothing was saved. An editor passes the syncer.stamp() of the time it opened: a save under another account
@@ -142,5 +144,3 @@ if (passkeysAvailable() || syncer.record()) {
   document.addEventListener('visibilitychange', () => syncer.syncNow({ keepalive: document.visibilityState === 'hidden' }));
   addEventListener('online', () => syncer.syncNow());
 }
-
-registerServiceWorker();

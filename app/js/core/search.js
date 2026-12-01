@@ -219,16 +219,6 @@ export function loadIndex(ix, buf) {
   };
 }
 
-/** Delete these files from every cache of this site (sw.js keeps the search files in one of them). */
-async function forgetCached(paths) {
-  try {
-    for (const name of await caches.keys()) {
-      const c = await caches.open(name);
-      for (const p of paths) await c.delete(p);
-    }
-  } catch { /* no CacheStorage here (or blocked): the fetch with cache 'reload' still asks the server */ }
-}
-
 /** The search files that load on first use (never precached): the index pair, then the model pair. */
 export const searchFiles = ({ model = MODEL, modelDir = 'model/', indexDir = 'data/search/' } = {}) =>
   [`${indexDir}index.json`, `${indexDir}vecs.bin`, `${modelDir}${model}.json`, `${modelDir}${model}.bin`];
@@ -240,10 +230,10 @@ export const searchUsed = () => used;
 /**
  * The browser side: fetch the index (index.json + vecs.bin) and the model (.json + .bin) from this site.
  * Each loads once; a failed load is forgotten, so the next call tries again (for example, back online).
- * When the two index files do not pair (loadIndex), forget(paths) drops both from the cache and both are
+ * When the two index files do not pair (loadIndex), both files are
  * fetched once more from the server; only a second mismatch is an error.
  */
-export function makeSearchData({ model = MODEL, modelDir = 'model/', indexDir = 'data/search/', fetchFn = (...a) => fetch(...a), forget = forgetCached } = {}) {
+export function makeSearchData({ model = MODEL, modelDir = 'model/', indexDir = 'data/search/', fetchFn = (...a) => fetch(...a), forget } = {}) {
   const get = (path, as, init) => fetchFn(path, init).then((r) => {
     if (!r.ok) throw new Error(`${path}: ${r.status}`);
     return r[as]();
@@ -259,7 +249,8 @@ export function makeSearchData({ model = MODEL, modelDir = 'model/', indexDir = 
       indexP ||= loadPair()
         .catch(async (e) => {
           if (e?.code !== 'index-mismatch') throw e;
-          await forget(files);
+          // The worker replaces the active generation on reload. Other windows keep their cached pairs.
+          await forget?.(files);
           return loadPair({ cache: 'reload' });
         })
         .catch((e) => { indexP = null; throw e; });

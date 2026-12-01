@@ -32,8 +32,8 @@ node scripts/dev/drive.mjs <url> <outdir> '<steps json>'   # headless Chrome at 
 
 Run `npm test` and `npm run check` before you say a change is done. Run
 `npm run build` after any change under `app/` or `app/data/hexagrams/`.
-After a deploy, only the tab that taps Refresh reloads; other open tabs
-offer a Reload button and ask first when a text box holds text.
+Opening or reloading checks for updates. A visible, untouched page can reload
+once in its first three seconds. Later updates take effect on the next open or reload.
 
 ## Layout
 
@@ -161,7 +161,7 @@ offer a Reload button and ask first when a text box holds text.
   embeds them into `app/data/search/` with the same code that embeds a query.
   `tests/core/fixtures/wordpiece.json` pins tokenizer parity. `index.json`
   names the hash of its `vecs.bin` (`vecsHash`): the page refuses a pair from
-  two builds, drops both from the cache, and fetches them once more. The page is
+  two builds and fetches both files from the server once more. Other open tabs keep their cached pairs. The page is
   `core/search-view.js` with this app's words in `text/search.js` and its links
   in `views/search.js`; a line result opens `#/h/N?l=P` at that line. Model and
   index are cached on first use by `sw.js`, never precached. Rebuild the index

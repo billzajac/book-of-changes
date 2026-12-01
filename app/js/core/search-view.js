@@ -162,7 +162,13 @@ export function searchPage({ initial = '', intro, suggest = [], filters, renderR
     .catch(() => { failed.model = true; setStatus(); });
 
   // After the router has put the page in the document and focused it.
-  setTimeout(() => { if (!initial && input.isConnected) input.focus({ preventScroll: true }); }, 0);
+  setTimeout(() => {
+    if (initial || !input.isConnected) return;
+    // The update listener distinguishes this initial focus from a reader moving to the field.
+    input.setAttribute('data-startup-focus', '');
+    input.focus({ preventScroll: true });
+    input.removeAttribute('data-startup-focus');
+  }, 0);
   return h('section', { class: 'search' },
     h('h1', { text: 'Search' }),
     intro ? h('p', { class: 'muted', text: intro }) : null,
