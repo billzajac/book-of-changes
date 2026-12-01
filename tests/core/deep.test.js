@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { tokenize, keywords, knowsAWord, loadModel, loadIndex, bytesHash } from '../../app/js/core/search.js';
 import {
   DEEP_DIM, bgeIds, routeDeep, chapterRank, mergeChapters, gateDirection, gateCutoff, gateAccepts, bestScore,
-  loadDeep, loadChunks, fnv, unitOfKey, deepUnit, toInt8, normalize, MAX_IDS,
+  loadDeep, loadChunks, fnv, textHash, unitOfKey, deepUnit, toInt8, normalize, MAX_IDS,
 } from '../../app/js/core/deep.js';
 
 const root = new URL('../../', import.meta.url);
@@ -106,15 +106,16 @@ test('the off-topic filter: the answerable side shows; the other side shows only
 });
 
 test('loadDeep refuses vectors of another index, another model, or a changed file; turned off is deep-off', () => {
-  const ix = { count: 2, vecsHash: 'aaaa0000' };
+  const ix = { count: 2, vecsHash: 'aaaa0000', docs: [{ key: 1 }, { key: 2 }], text: ['fear follows hope', 'calm'] };
   const buf = new Int8Array(2 * DEEP_DIM).buffer;
-  const dj = { v: 1, dim: DEEP_DIM, count: 2, vecsHash: 'aaaa0000', deepHash: fnv(buf), modelSha: 'm1', units: [1, 2], cutoff: 0.5, enabled: true };
+  const dj = { v: 1, dim: DEEP_DIM, count: 2, vecsHash: 'aaaa0000', textHash: textHash(ix), deepHash: fnv(buf), modelSha: 'm1', units: [1, 2], cutoff: 0.5, enabled: true };
   assert.deepEqual(loadDeep(dj, buf, ix, 'm1').units, [1, 2]);
   const bad = (change, sha = 'm1') => assert.throws(() => loadDeep({ ...dj, ...change }, buf, ix, sha), (e) => e.code === 'deep-mismatch');
   bad({ vecsHash: 'bbbb0000' });
   bad({}, 'm2');
   bad({ deepHash: '00000000' });
   bad({ v: 2 });
+  assert.throws(() => loadDeep(dj, buf, { ...ix, text: ['hope follows fear', 'calm'] }, 'm1'), (e) => e.code === 'deep-mismatch', 'same words, another order');
   bad({}, null); // the model check is not skipped by a missing hash
   assert.throws(() => loadDeep({ ...dj, enabled: false }, buf, ix, 'm1'), (e) => e.code === 'deep-off', 'turned off has its own code');
   assert.equal(loadDeep({ ...dj, modelSha: 'other' }, buf, ix, null, { anyModel: true }).units.length, 2, 'anyModel: before the manifest');
