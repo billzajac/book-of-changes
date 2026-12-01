@@ -39,7 +39,8 @@ export function startRouter(routes, { notFound = () => h('p', {}, 'Nothing here.
       console.error(err);
       node = h('div', { class: 'pending' }, h('p', { text: 'This page could not load. If you are offline, the offline copy may be incomplete.' }), h('p', { class: 'small', text: String(err.message || err) }));
     }
-    if (mine !== seq) return;
+    // A route that ends after a newer one still fills, as before this change: its view has already taken the
+    // page's editors (journal drafts), so dropping it would leave the shown page without them.
     fill(view, node);
     for (const a of document.querySelectorAll('[data-nav]')) {
       if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');

@@ -1,11 +1,11 @@
 // Trail (app/js/core/trail.js): finding a tapped element again, the wait after a tap, and the return rule.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { findRecord, waitLeft, makeReturns, leaves, placeOnLoad, TARGETS } from '../../app/js/core/trail.js';
+import { findRecord, waitLeft, makeReturns, leaves, placeOnLoad, RECORDS } from '../../app/js/core/trail.js';
 
 // A fake element: text, optional href, always laid out.
 const el = (text, href = null) => ({ textContent: text, getAttribute: (n) => (n === 'href' ? href : null), matches: () => false, getClientRects: () => [1] });
-const root = (list) => ({ querySelectorAll: (sel) => { assert.equal(sel, TARGETS); return list; } });
+const root = (list) => ({ querySelectorAll: (sel) => { assert.equal(sel, RECORDS); return list; } });
 const rec = (list, i) => ({ idx: i, text: list[i].textContent, href: list[i].getAttribute('href'), before: list[i - 1]?.textContent || '', after: list[i + 1]?.textContent || '', top: 100 });
 
 test('findRecord: same index and text', () => {
@@ -89,7 +89,7 @@ test('makeReturns: a move with no trail returns nothing', () => {
 // A fake link: its attributes and the URL parts a browser gives an <a>.
 const link = (href, { target = '', download = false, base = 'https://app.example/' } = {}) => {
   const u = new URL(href, base);
-  return { target, getAttribute: (n) => (n === 'href' ? href : null), hasAttribute: (n) => n === 'download' && download,
+  return { getAttribute: (n) => (n === 'href' ? href : n === 'target' ? target || null : null), hasAttribute: (n) => n === 'download' && download,
     protocol: u.protocol, origin: u.origin, pathname: u.pathname, search: u.search };
 };
 const here = { hash: '#/h/1', origin: 'https://app.example', pathname: '/', search: '' };

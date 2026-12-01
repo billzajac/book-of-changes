@@ -95,7 +95,9 @@ const wantDeep = () => { try { localStorage.setItem(DEEP_KEY, 'on'); } catch { /
  * and its units ({ name: 'Passage search', many: 'passages' }).
  */
 export function searchPage({ initial = '', intro, suggest = [], filters, renderResult, data, track = coreTrack, deepWords = { name: 'Chapter search', many: 'chapters' } }) {
-  let filter = filters[0][0];
+  // The filter is kept in the history entry, so Back to Search shows the same results (trail.js finds the link).
+  const kept = globalThis.history?.state?.searchFilter;
+  let filter = filters.some(([k]) => k === kept) ? kept : filters[0][0];
   let index = null;
   let model = null;
   const failed = { index: false, model: false }; // a load failed: keep saying so when the other one arrives
@@ -253,7 +255,7 @@ export function searchPage({ initial = '', intro, suggest = [], filters, renderR
   };
   const search = () => { reveal = true; run(); count(); };
   const drawPills = () => fill(pills, ...filters.map(([k, label]) => h('button', {
-    type: 'button', class: 'pill', 'aria-pressed': String(filter === k), text: label, onclick: () => { filter = k; drawPills(); search(); },
+    type: 'button', class: 'pill', 'aria-pressed': String(filter === k), text: label, onclick: () => { filter = k; globalThis.history?.replaceState({ ...(history.state || {}), searchFilter: k }, '', location.hash); drawPills(); search(); },
   })));
   drawPills();
   input.addEventListener('input', () => {
