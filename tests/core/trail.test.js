@@ -125,3 +125,9 @@ test('placeOnLoad: the scroll noted in this entry, or null', () => {
   assert.equal(placeOnLoad({ trail: { y: 1 } }), null);
   assert.equal(placeOnLoad(null), null);
 });
+
+test('returnPlace: a hide with no scroll since the link left keeps the link (notePlace writes nothing then)', () => {
+  const rec = { idx: 3, text: 'L' };
+  // leave() wrote trail and here together; a later hide at the same scroll does not write again.
+  assert.deepEqual(returnPlace({ trail: { y: 900, rec, at: 100 }, here: 900, hereAt: 100 }), { rec, y: 900 });
+});

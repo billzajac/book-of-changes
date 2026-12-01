@@ -12,7 +12,7 @@ export function startRouter(routes, { notFound = () => h('p', {}, 'Nothing here.
   // Trail: Back or Forward to a page brings back the place the reader left it at (trail.js).
   const returns = makeReturns();
   addEventListener('popstate', (e) => returns.pop(e.state, location.hash));
-  let seq = 0; // only the newest route fills the view
+  let seq = 0, filled = 0; // routes in the order they started; the newest one shown
   // The first route: Back from another site brings the link left by (or the noted place); a reload, the place.
   const navType = globalThis.performance?.getEntriesByType?.('navigation')?.[0]?.type;
   let firstPlace = navType === 'back_forward' ? returnPlace(history.state) : placeOnLoad() != null ? { rec: null, y: placeOnLoad() } : null;
@@ -47,8 +47,10 @@ export function startRouter(routes, { notFound = () => h('p', {}, 'Nothing here.
       console.error(err);
       node = h('div', { class: 'pending' }, h('p', { text: 'This page could not load. If you are offline, the offline copy may be incomplete.' }), h('p', { class: 'small', text: String(err.message || err) }));
     }
-    // A route that ends after a newer one still fills, as before this change: its view has already taken the
-    // page's editors (journal drafts), so dropping it would leave the shown page without them.
+    // A route that ends after a newer one was shown: its view took the page's editors (journal drafts) as it was
+    // built, so the newest page is built again (and gets them back) in place of showing this one.
+    if (mine < filled) { route(); return; }
+    filled = mine;
     fill(view, node);
     for (const a of document.querySelectorAll('[data-nav]')) {
       if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
