@@ -6,7 +6,7 @@
 # model (Hugging Face, SHA-256 checked, cached between runs) and the pinned npm package, and checks them
 # against the committed manifest.json, before the tests and before the precache check.
 # Needs the repository secret CLOUDFLARE_API_TOKEN (Workers edit on the account and the
-# tensor.group zone). Without it, the job says so and deploys nothing.
+# windupworkshop.com zone). Without it, the job says so and deploys nothing.
 name: Deploy
 
 on:

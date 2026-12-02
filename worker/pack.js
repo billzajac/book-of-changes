@@ -14,14 +14,9 @@ export const ROUTE = /^\/(?:h\/(?:[1-9]|[1-5]\d|6[0-4])|search|browse|trigrams|j
 
 const worker = makeWorker({ events: EVENTS, journal: journalStore, ...SYNC, route: ROUTE });
 
-// Keep the old origin's passkeys usable while new readers use the Windup Workshop origin.
 export default {
   fetch(request, env) {
-    const { origin } = new URL(request.url);
-    if (origin === env.ORIGIN) return worker.fetch(request, env);
-    if (origin === env.LEGACY_ORIGIN) {
-      return worker.fetch(request, { ...env, ORIGIN: origin, RP_ID: new URL(origin).hostname });
-    }
-    return new Response(null, { status: 403 });
+    if (new URL(request.url).origin !== env.ORIGIN) return new Response(null, { status: 403 });
+    return worker.fetch(request, env);
   },
 };

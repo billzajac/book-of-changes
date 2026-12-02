@@ -10,7 +10,7 @@ import { openLimits } from './core/helpers/limits.js';
 
 const SCHEMA = new URL('../worker/sync-schema.sql', import.meta.url);
 const ORIGIN = 'https://yijing.windupworkshop.com';
-const LEGACY_ORIGIN = 'https://yijing.tensor.group';
+const OTHER = 'https://other.example';
 const cfg = readJsonc(new URL('../wrangler.jsonc', import.meta.url));
 const ASSETS = { fetch: async () => new Response('asset') };
 
@@ -73,23 +73,20 @@ function readJsonc(url) {
   return JSON.parse(out.replace(/,(\s*[}\]])/g, '$1'));
 }
 
-test('the Worker serves both production domains with origin-specific passkeys', async () => {
+test('the Worker serves only the Windup Workshop domain with matching passkeys', async () => {
   assert.equal(cfg.workers_dev, false);
   assert.equal(cfg.preview_urls, false);
-  assert.deepEqual(cfg.routes.map(r => r.pattern).sort(), [new URL(ORIGIN).hostname, new URL(LEGACY_ORIGIN).hostname].sort());
-  assert.ok(cfg.routes.every(r => r.custom_domain));
+  assert.deepEqual(cfg.routes, [{ pattern: new URL(ORIGIN).hostname, custom_domain: true }]);
   const env = { ...cfg.vars, SYNC_DB: fakeD1(SCHEMA), ...openLimits(), ASSETS };
   const login = (url, origin, bindings = env) => worker.fetch(new Request(url + '/api/auth/login/options', {
     method: 'POST', headers: { origin },
   }), bindings);
-  for (const origin of [ORIGIN, LEGACY_ORIGIN]) {
-    const res = await login(origin, origin);
-    assert.equal(res.status, 200, origin);
-    assert.equal((await res.json()).options.rpId, new URL(origin).hostname);
-  }
-  assert.equal((await login(ORIGIN, LEGACY_ORIGIN)).status, 403);
-  assert.equal((await login(LEGACY_ORIGIN, ORIGIN)).status, 403);
-  assert.equal((await login('https://unknown.example', ORIGIN)).status, 403);
+  const res = await login(ORIGIN, ORIGIN);
+  assert.equal(res.status, 200);
+  assert.equal((await res.json()).options.rpId, new URL(ORIGIN).hostname);
+  assert.equal((await login(ORIGIN, OTHER)).status, 403);
+  assert.equal((await login(OTHER, ORIGIN)).status, 403);
+  assert.equal((await login(OTHER, OTHER)).status, 403);
   const local = 'http://localhost:8787';
   const dev = await login(local, local, { ...env, RP_ID: 'localhost', ORIGIN: local });
   assert.equal(dev.status, 200);

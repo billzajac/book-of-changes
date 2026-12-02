@@ -135,7 +135,6 @@ trackView(location.hash, ROUTES);
 mountShareMenu(document.getElementById('share-slot'), {
   url: () => { // a shared link drops the private cast id (#/h/12?d=…)
     const u = new URL(location.href);
-    if (u.origin === 'https://yijing.tensor.group') u.hostname = 'yijing.windupworkshop.com';
     const [path, query = ''] = u.hash.split('?');
     const q = new URLSearchParams(query);
     q.delete('d');
