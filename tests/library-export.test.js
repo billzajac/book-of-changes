@@ -20,7 +20,7 @@ const english = (n) => read(`app/data/hexagrams/${String(n).padStart(2, '0')}.js
 test('library.json and excerpts.json describe the same build as index.json', () => {
   assert.equal(lib.v, 1);
   assert.equal(exc.v, 1);
-  assert.deepEqual(lib.book, { id: 'yijing', title: 'Yi Jing', origin: 'https://yijing.tensor.group' });
+  assert.deepEqual(lib.book, { id: 'yijing', title: 'Yi Jing', origin: 'https://yijing.windupworkshop.com' });
   assert.equal(lib.vecsHash, index.vecsHash);
   assert.equal(exc.vecsHash, index.vecsHash);
   assert.equal(lib.docs.length, index.count);

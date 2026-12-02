@@ -9,7 +9,9 @@ import { fakeD1 } from './core/helpers/fake-d1.js';
 import { openLimits } from './core/helpers/limits.js';
 
 const SCHEMA = new URL('../worker/sync-schema.sql', import.meta.url);
-const ORIGIN = 'https://yijing.tensor.group';
+const ORIGIN = 'https://yijing.windupworkshop.com';
+const LEGACY_ORIGIN = 'https://yijing.tensor.group';
+const cfg = readJsonc(new URL('../wrangler.jsonc', import.meta.url));
 const ASSETS = { fetch: async () => new Response('asset') };
 
 const stub = {
@@ -20,7 +22,7 @@ const stub = {
 };
 
 test('the pack worker answers a session check from its sync database', async () => {
-  const res = await worker.fetch(new Request(`${ORIGIN}/api/session`), { SYNC_DB: fakeD1(SCHEMA), ASSETS });
+  const res = await worker.fetch(new Request(`${ORIGIN}/api/session`), { ...cfg.vars, SYNC_DB: fakeD1(SCHEMA), ASSETS });
   assert.equal(res.status, 200);
   assert.deepEqual(await res.json(), { account: null });
 });
@@ -31,7 +33,7 @@ test('the pack sync config is the documented one', () => {
 
 test('the pack journal refuses a unit outside 1–64', async () => {
   const w = makeWorker({ events: EVENTS, journal: journalStore, ...SYNC, lib: stub });
-  const env = { SYNC_DB: fakeD1(SCHEMA), RP_ID: 'yijing.tensor.group', ORIGIN, ...openLimits(), ASSETS };
+  const env = { SYNC_DB: fakeD1(SCHEMA), RP_ID: 'yijing.windupworkshop.com', ORIGIN, ...openLimits(), ASSETS };
   const post = (path, body, cookie) => w.fetch(new Request(`${ORIGIN}${path}`, {
     method: 'POST', body: JSON.stringify(body), headers: { origin: ORIGIN, ...(cookie ? { cookie: `__Host-changes_s=${cookie}` } : {}) },
   }), env);
@@ -71,14 +73,27 @@ function readJsonc(url) {
   return JSON.parse(out.replace(/,(\s*[}\]])/g, '$1'));
 }
 
-test('the Worker answers only on its own domain: no workers.dev or preview URLs', () => {
-  // Passkeys are bound to RP_ID; on a *.workers.dev or preview origin they fail, and that copy of the
-  // site would keep a separate journal in the browser.
-  const cfg = readJsonc(new URL('../wrangler.jsonc', import.meta.url));
+test('the Worker serves both production domains with origin-specific passkeys', async () => {
   assert.equal(cfg.workers_dev, false);
   assert.equal(cfg.preview_urls, false);
-  assert.deepEqual(cfg.routes, [{ pattern: 'yijing.tensor.group', custom_domain: true }]);
-  assert.equal(cfg.vars.RP_ID, 'yijing.tensor.group');
+  assert.deepEqual(cfg.routes.map(r => r.pattern).sort(), [new URL(ORIGIN).hostname, new URL(LEGACY_ORIGIN).hostname].sort());
+  assert.ok(cfg.routes.every(r => r.custom_domain));
+  const env = { ...cfg.vars, SYNC_DB: fakeD1(SCHEMA), ...openLimits(), ASSETS };
+  const login = (url, origin, bindings = env) => worker.fetch(new Request(url + '/api/auth/login/options', {
+    method: 'POST', headers: { origin },
+  }), bindings);
+  for (const origin of [ORIGIN, LEGACY_ORIGIN]) {
+    const res = await login(origin, origin);
+    assert.equal(res.status, 200, origin);
+    assert.equal((await res.json()).options.rpId, new URL(origin).hostname);
+  }
+  assert.equal((await login(ORIGIN, LEGACY_ORIGIN)).status, 403);
+  assert.equal((await login(LEGACY_ORIGIN, ORIGIN)).status, 403);
+  assert.equal((await login('https://unknown.example', ORIGIN)).status, 403);
+  const local = 'http://localhost:8787';
+  const dev = await login(local, local, { ...env, RP_ID: 'localhost', ORIGIN: local });
+  assert.equal(dev.status, 200);
+  assert.equal((await dev.json()).options.rpId, 'localhost');
 });
 
 test('every rate limit the Worker reads is bound, with a namespace id of this app (4201-4204), none shared', () => {
@@ -94,7 +109,7 @@ test('every rate limit the Worker reads is bound, with a namespace id of this ap
 
 test('the pack Worker keeps only real routes in analytics; any other path is "unknown"', async () => {
   const ANALYTICS = new URL('../worker/analytics-schema.sql', import.meta.url);
-  const env = { ANALYTICS_DB: fakeD1(ANALYTICS), ASSETS };
+  const env = { ...cfg.vars, ANALYTICS_DB: fakeD1(ANALYTICS), ASSETS };
   const real = ['/', '/h/1', '/h/9', '/h/10', '/h/64', '/search', '/browse', '/trigrams', '/journal', '/about', '/how'];
   const fake = ['/diary', '/h/0', '/h/65', '/h/07', '/h', '/journal/2', '/about/1'];
   const events = [...real, ...fake].map((path) => ({ ev: 'view', path }));

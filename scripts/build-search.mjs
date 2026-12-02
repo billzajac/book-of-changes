@@ -76,7 +76,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const context = new Map(read('app/data/text.json').map((t) => [t.n, `Hexagram ${t.n} ${t.name} · ${hexagrams.find((r) => r.n === t.n)?.name.en}`]));
   writeLibraryExport({
     docs, root, labels: LABEL,
-    book: { id: 'yijing', title: 'Yi Jing', origin: 'https://yijing.tensor.group' },
+    book: { id: 'yijing', title: 'Yi Jing', origin: 'https://yijing.windupworkshop.com' },
     hrefOf: (d) => ((d.units || []).length ? resultHref(d) : `#/search?q=${encodeURIComponent(d.title)}`),
     contextOf: (d) => ((d.units || []).length ? context.get(d.units[0]) : ''),
   });
