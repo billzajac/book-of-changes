@@ -227,7 +227,7 @@ async function reveal(stage, field, build, status, r, values, text, d, wait) {
     picto(tri.upper, { size: 22 }), ` ${TRIGRAMS[tri.upper].imageEn} above, `, picto(tri.lower, { size: 22 }), ` ${TRIGRAMS[tri.lower].imageEn} below. `,
     r.moving.length ? `${r.moving.length} moving line${r.moving.length > 1 ? 's' : ''}: the moment is turning. ` : 'No line moves: the moment stands as it is. ',
     r.moving.length ? whyLink('becomes', 'what it becomes?') : whyLink('moving', 'why do lines move?'));
-  fill(stage.querySelector('.strip-box'), mapStrip(r.relating ? 'becomes' : 'moment', { from: r.primary, to: r.relating }));
+  fill(stage.querySelector('.strip-box'), mapStrip('moment', { from: r.primary, to: r.relating }));
   if (r.relating) {
     await wait(900);
     turn.append(h('span', { class: 'turn-arrow', 'aria-hidden': 'true', text: '→' }));
