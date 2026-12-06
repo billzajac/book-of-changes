@@ -483,3 +483,13 @@ a.ref.ext::after { content: "\2197"; font-size: .7em; margin-left: .12em; vertic
 .hh-strokes { margin: .3rem 0; }
 .work { color: var(--ink-2); }
 .strip-box { margin-top: .8rem; }
+
+/* The journal browser (journal-browser.css) in this app's tokens. Its search bar sticks under the site bar. */
+.jb {
+  --jb-ink: var(--ink); --jb-muted: var(--ink-3); --jb-line: var(--rule); --jb-bg: var(--paper); --jb-surface: var(--paper-2);
+  --jb-accent: var(--seal); --jb-accent-ink: var(--seal-ink); --jb-wash: var(--wash); --jb-radius: 12px; --jb-tap: var(--tap);
+  --jb-font: var(--serif); --jb-top: calc(var(--tap) + .7rem + 1px);
+}
+.jb .jb-list > .entry:first-child { border-top: 0; }
+.jb .jb-unit { font-size: 1.35rem; } /* the hexagram signs */
+html:has(.jb) { scroll-padding-top: calc(var(--tap) + .7rem + 1px + 4.5rem); }

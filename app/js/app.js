@@ -120,7 +120,7 @@ const ROUTES = [
   [/^#\/search(?:\?q=([^&]*))?$/, (m) => searchView(m[1] ? safeDecode(m[1]) : ''), 'search'],
   [/^#\/browse(?:\?v=(\w+))?$/, (m) => browseView(m[1]), 'browse'],
   [/^#\/trigrams$/, () => trigramsView(), 'browse'],
-  [/^#\/journal$/, () => journalView(), 'journal'],
+  [/^#\/journal$/, (m, { back }) => journalView({ restore: back }), 'journal'], // Back brings back the search and filters
   [/^#\/about(?:\?s=([\w-]+))?$/, (m) => aboutView(m[1]), 'about'],
   // ?s= a section to scroll to, as on About (a "Read more" from a why? sheet).
   [/^#\/how(?:\?s=([\w-]+))?$/, async (m) => {

@@ -10,53 +10,74 @@ import { brushMark } from '../core/brush.js';
 import { PAGE_BRUSH } from '../text/calligraphy.js';
 import { picture } from './picture.js';
 import { JOURNAL_ART } from '../text/art.js';
+import { journalBrowser } from '../core/journal-browser.js';
+import { toItems, hexUnits, KINDS } from '../text/journal-items.js';
+import { journalMeaning } from './search-data.js';
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
-export async function journalView() {
+/** @param {{ restore?: boolean }} o  restore: Back to this page brings back the search and the filters */
+export async function journalView({ restore = false } = {}) {
   const text = await getText();
   const root = h('section', { class: 'journal' });
+  const top = h('div', {});
+  const below = h('div', {});
   const mark = brushMark(PAGE_BRUSH.journal); // kept across renders: it writes once
   const art = picture(JOURNAL_ART, { cls: 'journal-art' });
+  // The browser is made once per view, between the two parts render() fills: its search box keeps focus and its
+  // rows (a confirm box) live on through every render.
+  const jb = journalBrowser({
+    app: 'journal',
+    noun: { one: 'entry', many: 'entries' },
+    units: { one: 'hexagram', many: 'hexagrams', layout: 'grid', sortable: true, list: hexUnits(text) },
+    kinds: KINDS,
+    meaning: journalMeaning,
+    busy: (li) => !!li.querySelector('.confirm'),
+    empty: () => h('p', { class: 'muted', text: 'Nothing written yet. Each hexagram page has a journal box at the end.' }),
+    onEvent: (name, detail) => track(name === 'search' ? 'journal-search' : 'journal-filter', detail),
+    restore,
+  });
   const render = () => {
     const j = state.journal;
-    const byDay = new Map();
-    for (const e of [...j.entries].reverse()) {
-      const day = new Date(e.createdAt).toDateString();
-      if (!byDay.has(day)) byDay.set(day, []);
-      byDay.get(day).push(e);
-    }
     const file = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, onchange: () => importFile(file, render) });
     const exportBtn = h('button', { class: 'btn quiet', type: 'button', text: 'Export', onclick: exportIt });
     // Wang Xizhi at the water: a wide band at the top once the page holds writing, the whole painting while it is empty.
     art.classList.toggle('band', j.entries.length > 0 || j.draws.length > 0);
     const local = !syncer.record(); // sync is off: the export is the only copy, so Export stays in view (About says to export often)
-    fill(root,
+    fill(top,
       h('h1', { text: 'Journal' }),
       mark,
       art,
       local ? h('p', { class: 'muted small', text: 'The journal lives in this browser. Export it now and then, or turn on sync. Import merges a file with what is here; nothing is lost.' }) : null,
       local ? h('div', { class: 'row' }, exportBtn) : null,
+      restoreBox(render));
+    // The entries, newest first, with search and filters. The key names the account of this moment: a change of
+    // account drops the view.
+    jb.update(toItems(j, text), { renderItem: (x) => entryRow(x.src, text, render), key: JSON.stringify(syncer.stamp()) });
+    // Below the entries: the Sync section (a setting, once it is on) and the casts.
+    fill(below,
       syncUi.syncSection(render, { more: [
         local ? null : exportBtn,
         h('button', { class: 'btn quiet', type: 'button', text: 'Import', onclick: () => file.click() }),
         file,
       ] }),
-      restoreBox(render),
-      j.entries.length ? null : h('p', { class: 'muted', text: 'Nothing written yet. Each hexagram page has a journal box at the end.' }),
-      [...byDay].map(([day, list]) => h('div', { class: 'day' }, h('h2', { class: 'small muted', text: day }),
-        list.map((e) => h('div', { class: 'entry' },
-          h('a', { href: `#/h/${e.unit}`, class: 'entry-hex' }, hexFigure(e.unit, { size: 22 }), h('span', { lang: 'zh-Hant', text: `${e.unit} ${text[e.unit - 1].name}` })),
-          e.q ? h('p', { class: 'muted small', text: e.q.claim }) : null,
-          h('p', { class: 'entry-text', text: e.text }),
-          h('p', { class: 'row' }, h('span', { class: 'muted small', text: fmtDate(e.createdAt) }),
-            h('button', { class: 'link-btn small', type: 'button', text: 'Remove', onclick: () => removeEntry(e.id, render) })))))),
       j.draws.length ? h('div', { class: 'casts' }, h('h2', { text: 'Casts' }), h('ul', {}, [...j.draws].reverse().map((d) => castItem(d, text, render)))) : null);
   };
+  fill(root, top, jb.el, below);
   render();
   // A status-only sync must not close an open confirm box. A save in another tab re-renders the page.
   syncUi.onSyncNews(root, render, { onlyWhenChanged: true, journalKey: journalStore.KEY });
   return root;
+}
+
+/** One entry as a row of the journal browser: the words in [data-jb-text] get the search highlight. */
+function entryRow(e, text, render) {
+  return h('li', { class: 'entry' },
+    h('a', { href: `#/h/${e.unit}`, class: 'entry-hex' }, hexFigure(e.unit, { size: 22 }), h('span', { lang: 'zh-Hant', text: `${e.unit} ${text[e.unit - 1].name}` })),
+    e.q ? h('p', { class: 'muted small', 'data-jb-text': '', text: e.q.claim }) : null,
+    h('p', { class: 'entry-text', 'data-jb-text': '', text: e.text }),
+    h('p', { class: 'row' }, h('span', { class: 'muted small', text: fmtDate(e.createdAt) }),
+      h('button', { class: 'link-btn small', type: 'button', text: 'Remove', onclick: () => removeEntry(e.id, render) })));
 }
 
 /** The journal that "Use only this account's journal" kept aside here, with a button to merge it back (none when it is empty: keptJournal). */

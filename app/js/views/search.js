@@ -1,6 +1,6 @@
 // Search: the core page (core/search-view.js) with this text's words, and where each result leads.
 import { h } from '../core/ui.js';
-import { makeSearchData } from '../core/search.js';
+import { searchData } from './search-data.js';
 import { searchPage } from '../core/search-view.js';
 import { openNote } from '../core/notes.js';
 import { getHexagram, getTranslators } from '../text/data.js';
@@ -8,7 +8,7 @@ import { LABEL, FILTERS, SUGGEST, INTRO, resultHref } from '../text/search.js';
 import { openTranslator } from './hexagram.js';
 import { takeTap } from '../core/trail.js';
 
-const data = makeSearchData();
+const data = searchData;
 
 /** Han runs (with their punctuation) get lang="zh-Hant", so they use the Han font and a screen reader reads them as Chinese. */
 const mixed = (s) => String(s).split(/([\p{Script=Han}\u3000-\u303F\uFF00-\uFFEF]+)/u)
