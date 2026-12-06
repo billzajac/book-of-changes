@@ -354,6 +354,8 @@ export function journalBrowser(o) {
     meaningWrap.hidden = !ranked.length;
     if (ranked.length && !sent.has('meaning')) { sent.add('meaning'); onEvent('search', 'meaning'); }
     placeRows(meaningList, ranked.map((r) => r.item));
+    meaningCount = ranked.length;
+    drawCount(lastCount.shown, lastCount.total, lastCount.active);
     highlight();
     if (!currentWordIds.length && ranked.length) none.hidden = true;
   }
@@ -457,9 +459,13 @@ export function journalBrowser(o) {
     onState({ active, shown: word.length, total });
   }
   let countTimer = 0;
+  let meaningCount = 0; // rows in the meaning group now
+  let lastCount = { shown: 0, total: 0, active: false };
   function drawCount(shown, total, active) {
     clearTimeout(countTimer);
-    const put = () => { count.textContent = active ? `${shown} of ${plural(total)}` : ''; count.hidden = !active; };
+    lastCount = { shown, total, active };
+    const close = st.q.trim() && !meaningWrap.hidden && meaningCount ? ` · ${meaningCount} close in meaning` : '';
+    const put = () => { count.textContent = active ? `${shown} of ${plural(total)}${close}` : ''; count.hidden = !active; };
     if (document.activeElement === input) countTimer = setTimeout(put, 400); else put();
   }
   function drawControls(now, shown) {
