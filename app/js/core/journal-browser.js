@@ -150,6 +150,7 @@ export function hiddenNew(prevIds, items, shownIds) {
 const PAGE = 30;
 const KEEP_MS = 30 * 60 * 1000; // a saved view older than this starts fresh
 const memory = new Map(); // app → { st, panel, pages, at, key, seen, meaningOk }: the view a Back returns to (never storage: the query is typed text)
+const owner = new Map(); // app → the newest browser of that app: only it writes the memory (an older one, off the page, may still get a blur or a late result)
 let uid = 0;
 
 const SVG = 'http://www.w3.org/2000/svg';
@@ -231,7 +232,9 @@ export function journalBrowser(o) {
   const kindById = new Map(kinds.map((k) => [k.id, k]));
   const plural = (n) => `${n} ${n === 1 ? noun.one : noun.many}`;
 
-  const remember = () => memory.set(app, { st: copyState(st), panel: panelOpen, pages, at: Date.now(), key, seen: seen ? [...seen] : null, pending: [...pendingNew], meaningOk });
+  const me = {};
+  owner.set(app, me);
+  const remember = () => owner.get(app) === me && memory.set(app, { st: copyState(st), panel: panelOpen, pages, at: Date.now(), key, seen: seen ? [...seen] : null, pending: [...pendingNew], meaningOk });
 
   // --- the toolbar
   const input = ctl('input', {

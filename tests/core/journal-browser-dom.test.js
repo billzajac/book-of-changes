@@ -97,3 +97,22 @@ test('a busy row in "Close in meaning" stays in that group when the ranking or t
   assert.ok(li.classList.contains('jb-kept'));
   b.restore();
 });
+
+test('an older browser of the same app, off the page, does not overwrite the view a Back returns to', async () => {
+  const { b, jb: old, renderItem } = await setup();
+  const app = `t${n}`;
+  const { journalBrowser } = await import('../../app/js/core/journal-browser.js');
+  const items = [mk('a', 'alpha'), mk('b', 'beta')];
+  old.update(items, { renderItem, key: 'k' });
+  old.el.remove();
+  const now = journalBrowser({ app, noun: { one: 'entry', many: 'entries' }, restore: false });
+  document.body.append(now.el);
+  now.update(items, { renderItem, key: 'k' });
+  const input = now.el.querySelector('input');
+  input.value = 'alpha'; input.dispatchEvent({ type: 'input' }); b.tick(500);
+  old.el.querySelector('input').value = 'stale'; old.el.querySelector('input').dispatchEvent({ type: 'blur' }); // the old box loses focus late
+  now.el.remove();
+  const back = journalBrowser({ app, noun: { one: 'entry', many: 'entries' }, restore: true });
+  assert.equal(back.state().q, 'alpha');
+  b.restore();
+});
