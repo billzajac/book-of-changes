@@ -18,6 +18,7 @@ test('fold: lower case, no accents', () => {
   assert.equal(fold('道可道'), '道可道');
   // Final sigma: the whole text and one character at a time fold alike (the highlight folds by character).
   assert.equal(fold('ΟΣ'), [...'ΟΣ'].map(fold).join(''));
+  assert.equal(fold('It’s'), "it's");
   assert.equal(fold('λόγος'), [...'λόγος'].map(fold).join(''));
 });
 

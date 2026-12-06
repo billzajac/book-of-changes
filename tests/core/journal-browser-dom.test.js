@@ -116,3 +116,34 @@ test('an older browser of the same app, off the page, does not overwrite the vie
   assert.equal(back.state().q, 'alpha');
   b.restore();
 });
+
+test('a row kept while busy goes once its box closes (a click), when the view leaves it out', async () => {
+  const { b, jb, renderItem, type } = await setup();
+  jb.update([mk('a', 'alpha'), mk('b', 'beta')], { renderItem, key: 'k' });
+  const { li, ta } = type('a');
+  const input = jb.el.querySelector('input');
+  input.value = 'beta'; input.dispatchEvent({ type: 'input' }); b.tick(500);
+  assert.ok(li.isConnected && li.classList.contains('jb-kept'));
+  ta.remove(); // Keep / Cancel closes the box
+  jb.el.dispatchEvent({ type: 'click' }); b.tick(1);
+  assert.equal(li.isConnected, false);
+  b.restore();
+});
+
+test("'groups' shows only the units with entries, and all of them on request", async () => {
+  const b = fakeBrowser({ hash: '#/journal' });
+  const { journalBrowser } = await import('../../app/js/core/journal-browser.js');
+  const list = [{ id: 1, short: 'One', label: 'One', group: 'A' }, { id: 2, short: 'Two', label: 'Two', group: 'A' }, { id: 3, short: 'Three', label: 'Three', group: 'B' }];
+  const jb = journalBrowser({ app: `g${++n}`, noun: { one: 'entry', many: 'entries' }, units: { one: 'unit', many: 'units', layout: 'groups', list } });
+  document.body.append(jb.el);
+  jb.update([{ ...mk('a', 'alpha'), units: [1] }], { renderItem: (x) => { const li = document.createElement('li'); li.append(x.text); return li; }, key: 'k' });
+  const btns = jb.el.querySelectorAll('.jb-unit');
+  assert.deepEqual(btns.map((x) => !!x.hidden), [false, true, true]);
+  assert.deepEqual(jb.el.querySelectorAll('.jb-unit-group').map((g) => !!g.hidden), [false, true]);
+  const all = jb.el.querySelector('.jb-all');
+  assert.equal(all.textContent, 'Show all 3 units');
+  all.click();
+  assert.deepEqual(btns.map((x) => !!x.hidden), [false, false, false]);
+  assert.equal(all.textContent, 'Show only units with entries');
+  b.restore();
+});

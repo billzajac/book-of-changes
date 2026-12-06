@@ -14,7 +14,8 @@ test('toItems: ids, times, the hexagram, and the kinds an entry has', () => {
   assert.deepEqual([a.id, a.time, a.units, a.tags], ['a', t0, [1], []]);
   assert.deepEqual([b.units, b.tags], [[2], ['question', 'draw']]);
   assert.match(b.text, /What do I hold\?/);
-  assert.match(b.text, /坤/);
+  assert.match(b.text, /2 坤/); // the number as the rows show it
+  assert.match(b.text, /December 2026/);
   assert.equal(b.meaningText, 'Receiving.');
   assert.deepEqual(KINDS.map((k) => k.id), ['question', 'draw']);
 });

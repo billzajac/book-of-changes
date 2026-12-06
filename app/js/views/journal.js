@@ -25,16 +25,21 @@ export async function journalView({ restore = false } = {}) {
   const mark = brushMark(PAGE_BRUSH.journal); // kept across renders: it writes once
   const art = picture(JOURNAL_ART, { cls: 'journal-art' });
   // The browser is made once per view, between the two parts render() fills: its search box keeps focus and its
-  // rows (a confirm box) live on through every render.
+  // rows live on through every render. (Entry rows have no confirm box today: Remove has Undo. The busy rule is
+  // there for one, as in the other apps.)
+  const sent = new Set();
   const jb = journalBrowser({
     app: 'journal',
     noun: { one: 'entry', many: 'entries' },
-    units: { one: 'hexagram', many: 'hexagrams', layout: 'grid', sortable: true, list: hexUnits(text) },
+    // Each button: the app's own figure of the hexagram (as on every other page) over its number.
+    units: { one: 'hexagram', many: 'hexagrams', layout: 'grid', sortable: true, list: hexUnits(text),
+      render: (u) => h('span', { class: 'jb-hex' }, hexFigure(u.id, { size: 24 }), h('span', { class: 'jb-hex-n', text: String(u.id) })) },
     kinds: KINDS,
     meaning: journalMeaning,
     busy: (li) => !!li.querySelector('.confirm'),
     empty: () => h('p', { class: 'muted', text: 'Nothing written yet. Each hexagram page has a journal box at the end.' }),
-    onEvent: (name, detail) => track(name === 'search' ? 'journal-search' : 'journal-filter', detail),
+    // Each event and detail once per visit: a reader who taps through filters stays under the events limit.
+    onEvent: (name, detail) => { const k = `${name}:${detail}`; if (!sent.has(k)) { sent.add(k); track(name === 'search' ? 'journal-search' : 'journal-filter', detail); } },
     restore,
   });
   const render = () => {
@@ -121,7 +126,11 @@ function castItem(d, text, render) {
       h('span', { class: 'muted small', text: fmtDate(d.at) })),
     h('button', { class: 'link-btn small', type: 'button', text: 'Remove', 'aria-label': `Remove the cast of ${fmtDate(d.at)} from the history`, onclick: ask }));
   const ask = () => {
-    const keep = h('button', { class: 'btn quiet small', type: 'button', text: 'Keep', onclick: () => { view(); li.querySelector('.link-btn')?.focus(); } });
+    const keep = h('button', { class: 'btn quiet small', type: 'button', text: 'Keep', onclick: () => {
+      // While the box was open, a save in another tab did not redraw the page (a confirm box holds it): draw it all now.
+      render();
+      document.querySelector(`.casts button[aria-label="${CSS.escape(`Remove the cast of ${fmtDate(d.at)} from the history`)}"]`)?.focus();
+    } });
     fill(li, h('div', { class: 'confirm', role: 'alertdialog', 'aria-label': 'Remove a cast' },
       h('span', { text: 'Remove this cast from the history?' }),
       h('button', { class: 'btn primary small', type: 'button', text: 'Remove', onclick: async () => {
