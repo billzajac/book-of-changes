@@ -7,7 +7,8 @@ import { track } from './track.js';
 const PRIVACY = 'Sync is optional. When it is on, your journal is stored on our server so your other devices can get it. It is not end-to-end encrypted. “Delete synced copy” removes it; database backups expire within 30 days.';
 // The reader is in the middle of something: typed text, an open confirm box, or a passkey ceremony (a box
 // marked aria-busy). (A file input holds nothing typed.)
-const BUSY = 'textarea, input:not([type="file"]), .confirm, [aria-busy="true"]';
+// The journal browser's own controls (data-jb: its search box) hold no unsaved writing, so they do not count.
+const BUSY = 'textarea, input:not([type="file"]):not([data-jb]), .confirm, [aria-busy="true"]';
 
 const KEPT_CHANGED = 'The kept journal changed in another tab. Look again.';
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;

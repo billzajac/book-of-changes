@@ -9,7 +9,7 @@ This app is the second text built on the engine of the Tao Te Ching app
 
 | Part | Where | Changes per text? |
 |---|---|---|
-| **Core** | `app/js/core/`, `app/css/core.css`, `app/sw.js`, `scripts/build-precache.mjs`, `scripts/check-core.mjs`, `scripts/core/`, `worker/index.js`, `worker/sync.js`, `worker/analytics.js`, `worker/body.js`, `worker/*.sql`, `tests/core/` | No. Copy it as it is. |
+| **Core** | `app/js/core/`, `app/css/core.css`, `app/css/journal-browser.css`, `app/sw.js`, `scripts/build-precache.mjs`, `scripts/check-core.mjs`, `scripts/core/`, `worker/index.js`, `worker/sync.js`, `worker/analytics.js`, `worker/body.js`, `worker/*.sql`, `tests/core/` | No. Copy it as it is. |
 | **Text pack** | `app/js/text/`, `app/js/views/`, `app/js/app.js`, `app/css/app.css`, `app/data/`, `sources/`, `scripts/` (other), `worker/pack.js`, `wrangler.jsonc`, `tests/` (other), `docs/translation-style.md`, `docs/creation-brief.md` | Yes. |
 
 `node scripts/check-core.mjs` scans every core file in the table, and every
@@ -38,6 +38,14 @@ generated block of `sw.js`, so cache names start with it. Core tests in
 - `core/sheet.js`: the bottom sheet with a back stack, breadcrumbs, browser-history steps, pull-down and swipe-back. Pass a `key`; opening a key that is already open does not nest (the sheet blinks and says so), and a key deeper in the trail jumps back to it.
 - `core/markup.js` + `core/notes.js`: `[[visible text|noteId]]` marks, tappable Han characters with occurrence glosses, note and character sheets. Configure with `configureNotes({ kindLabel, getLexicon, charLinks, charHead })`; `charHead(c, entry)` returns a node for the character sheet, right under the big character (this app: the pronunciation buttons), or null.
 - `core/journal.js`: `makeJournal({ app, isUnit })`: entries, draws, tombstones, a merge that every device agrees on, export and import, `putBack()` (the Undo of `remove()`, stamped after the tombstone), and the parts sync uses (`syncCore`, `sameCore`, `snapshot`, `wipeLocal`).
+- `core/journal-browser.js` + `css/journal-browser.css`: the Journal page's search box, filters (units, dates, kinds),
+  sort, month groups, and a "Close in meaning" group from the static model. No imports: the Tao app and Windup Tarot
+  hold byte copies (their drift tests compare them). The pack passes an adapter: items (`{ id, time, rev, units,
+  tags, text, meaningText, src }`, built by a pure `toItems()`), units, kinds, `renderItem` (the pack's own `<li>`;
+  text to highlight carries `data-jb-text`), `busy(li)`, and `meaning: { load, cached, size }`. Make it once per
+  view, in a node the page's render never replaces, and call `update()` after each change. `restore` comes from the
+  router's `back` (the second argument of every route function). Its controls carry `data-jb`, so the sync guard
+  (`BUSY`) does not count its search box as writing. Map the `--jb-*` properties to the pack's tokens in its CSS.
 - `core/theme.js`: light / dark / follows-the-phone, keyed by `<html data-app>`.
 - `sw.js` + `build-precache.mjs`: offline copy and the update flow.
 - `worker/index.js`: `makeWorker(cfg)`, the core Worker. It answers `POST /api/e`, the sync routes when the

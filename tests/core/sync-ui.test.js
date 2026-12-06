@@ -353,6 +353,28 @@ test('onSyncNews with journalKey re-renders on another tab\'s journal save; neve
   } finally { b.restore(); w.restore(); }
 });
 
+test('onSyncNews re-renders while the journal browser\'s search box holds a query (data-jb); a plain input still holds it', () => {
+  const b = fakeBrowser({ hash: '#/journal' });
+  const w = windowEvents();
+  try {
+    let renders = 0;
+    const root = h('section', {});
+    b.document.body.append(root);
+    const ui = makeSyncUi({ syncer: { keys: { DISMISSED: 'x.dismissed', LAST: 'x.last', REC: 'x.sync' }, record: () => null } });
+    ui.onSyncNews(root, () => { renders++; }, { onlyWhenChanged: true, journalKey: 'x.journal' });
+    const q = h('input', { type: 'search', 'data-jb': '' });
+    q.value = 'grief';
+    root.append(q);
+    w.fire('storage', { key: 'x.journal' });
+    assert.equal(renders, 1, 'the search box is not writing');
+    const plain = h('input', { type: 'text' });
+    root.append(plain);
+    w.fire('storage', { key: 'x.journal' });
+    assert.equal(renders, 1, 'another input still holds the page');
+    root.remove();
+  } finally { b.restore(); w.restore(); }
+});
+
 // ---- V8: the busy state lives in the syncer; no re-render during a ceremony; listeners go with the page ----
 
 test('a section built again while a sign-out runs keeps its buttons disabled, and enables them when it ends', async () => {

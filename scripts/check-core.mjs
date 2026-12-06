@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { readApp } from './build-precache.mjs';
 
 export const CORE = [
-  /^app\/js\/core\/.+\.js$/, /^app\/css\/core\.css$/, /^app\/sw\.js$/,
+  /^app\/js\/core\/.+\.js$/, /^app\/css\/core\.css$/, /^app\/css\/journal-browser\.css$/, /^app\/sw\.js$/,
   /^worker\/(index|sync|analytics|body)\.js$/, /^worker\/[\w-]+\.sql$/,
   /^scripts\/(check-core|build-precache)\.mjs$/, /^scripts\/core\/.+\.(mjs|js|sh|py)$/, /^tests\/core\/.+\.js$/,
 ];

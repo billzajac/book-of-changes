@@ -5,7 +5,8 @@ import { makeReturns, lastTap, waitLeft, bringBack, placeOnLoad, returnPlace, fi
 import { searchFiles, searchUsed, deepFilesUsed } from './search.js';
 
 /**
- * routes: [[RegExp, (match) => Promise<Node>|Node, navKey?]]
+ * routes: [[RegExp, (match, { back }) => Promise<Node>|Node, navKey?]]
+ * back: true when the page opens by Back or Forward (history traversal); a view may bring back its own state then.
  * nav links carry data-nav="<navKey>"; the matching one gets aria-current.
  */
 export function startRouter(routes, { notFound = () => h('p', {}, 'Nothing here. ', h('a', { href: '#/', text: 'Go to the start.' })) } = {}) {
@@ -40,7 +41,7 @@ export function startRouter(routes, { notFound = () => h('p', {}, 'Nothing here.
     try {
       for (const [re, fn, key] of routes) {
         const m = hash.match(re);
-        if (m) { node = await fn(m); nav = key ?? null; break; }
+        if (m) { node = await fn(m, { back: !!back }); nav = key ?? null; break; }
       }
       if (!node) node = notFound();
     } catch (err) {
