@@ -1,0 +1,99 @@
+// The journal browser's component on a small fake DOM: rows that hold typed text or a confirm box are never
+// removed, moved to another account's editor, or hidden (an account change, an empty journal, the meaning group,
+// a change in another tab), and a row that changed while busy is built again once it is no longer busy.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { fakeBrowser } from './helpers/fake-browser.js';
+
+const settle = () => new Promise((r) => setImmediate(r));
+const mk = (id, text, rev = 'r1', time = '2026-12-01T10:00:00Z') => ({ id, time, rev, units: [], tags: [], text, meaningText: text, src: null });
+
+let n = 0;
+async function setup(meaning = null) {
+  const b = fakeBrowser({ hash: '#/journal' });
+  const { journalBrowser } = await import('../../app/js/core/journal-browser.js');
+  const built = [];
+  const renderItem = (x) => { const li = document.createElement('li'); li.append(x.text); built.push(x.id); return li; };
+  const jb = journalBrowser({ app: `t${++n}`, noun: { one: 'entry', many: 'entries' }, busy: (li) => !!li.querySelector('textarea'), meaning });
+  document.body.append(jb.el);
+  const type = (id) => { const li = jb.el.querySelector(`li[data-jb-id="${id}"]`); const ta = document.createElement('textarea'); li.append(ta); return { li, ta }; };
+  return { b, jb, renderItem, built, type };
+}
+
+test('an account change keeps an open edit, and does not build the old entry with the new account', async () => {
+  const { b, jb, renderItem, built, type } = await setup();
+  jb.update([mk('a', 'alpha'), mk('b', 'beta')], { renderItem, key: 'acct1' });
+  const { li, ta } = type('a');
+  built.length = 0;
+  jb.update([mk('c', 'gamma')], { renderItem, key: 'acct2' });
+  assert.ok(li.isConnected && ta.isConnected, 'the editor stays');
+  assert.deepEqual(built, ['c'], 'only the new account\'s entry is built');
+  assert.ok(li.classList.contains('jb-kept'));
+  ta.remove(); // Cancel
+  jb.update([mk('c', 'gamma')], { renderItem, key: 'acct2' });
+  assert.equal(li.isConnected, false, 'once closed, the old entry goes');
+  b.restore();
+});
+
+test('an empty journal (removed in another tab) keeps an open edit, and only that row', async () => {
+  const { b, jb, renderItem, type } = await setup();
+  jb.update([mk('a', 'alpha'), mk('b', 'beta')], { renderItem, key: 'k' });
+  const { li } = type('b');
+  jb.update([], { renderItem, key: 'k' });
+  assert.ok(li.isConnected);
+  assert.deepEqual(jb.el.querySelectorAll('li[data-jb-id]').map((x) => x.dataset.jbId), ['b']);
+  b.restore();
+});
+
+test('a row edited elsewhere while busy keeps its node; it is built again when the edit closes', async () => {
+  const { b, jb, renderItem, built, type } = await setup();
+  jb.update([mk('a', 'alpha'), mk('b', 'beta')], { renderItem, key: 'k' });
+  const { li, ta } = type('a');
+  built.length = 0;
+  jb.update([mk('a', 'alpha 2', 'r2'), mk('b', 'beta')], { renderItem, key: 'k' });
+  assert.ok(ta.isConnected);
+  assert.deepEqual(built, []);
+  ta.remove();
+  jb.update([mk('a', 'alpha 2', 'r2'), mk('b', 'beta')], { renderItem, key: 'k' });
+  assert.equal(li.isConnected, false);
+  assert.match(jb.el.querySelector('li[data-jb-id="a"]').textContent, /alpha 2/);
+  b.restore();
+});
+
+test('a row deleted above a busy row does not move the busy row', async () => {
+  const { b, jb, renderItem, type } = await setup();
+  jb.update([mk('a', 'alpha', 'r1', '2026-12-03T10:00:00Z'), mk('b', 'beta', 'r1', '2026-12-02T10:00:00Z')], { renderItem, key: 'k' });
+  const { li } = type('b');
+  const parent = li.parentNode;
+  // Moving a node blurs its text box (on a phone, the keyboard closes): count the moves.
+  let moves = 0;
+  const own = li.remove;
+  li.remove = function () { moves++; return own.call(this); };
+  jb.update([mk('b', 'beta', 'r1', '2026-12-02T10:00:00Z')], { renderItem, key: 'k' });
+  assert.equal(li.parentNode, parent);
+  assert.equal(parent.children[0], li);
+  assert.equal(moves, 0, 'the busy row was not moved');
+  b.restore();
+});
+
+test('a busy row in "Close in meaning" stays in that group when the ranking or the query drops it', async () => {
+  // Vectors: one dimension per topic word.
+  const topics = ['sea', 'grief', 'tree'];
+  const vec = (t) => { const v = topics.map((w) => (t.includes(w) ? 1 : 0)); return v.some(Boolean) ? v : null; };
+  const meaning = { cached: async () => true, load: async () => ({ embed: vec, knows: (q) => !!vec(q) }) };
+  const { b, jb, renderItem, type } = await setup(meaning);
+  const items = [mk('a', 'by the sea'), mk('b', 'grief again'), mk('c', 'a tree')];
+  jb.update(items, { renderItem, key: 'k' });
+  const input = jb.el.querySelector('input');
+  input.value = 'grief sorrow'; input.dispatchEvent({ type: 'input' }); b.tick(500);
+  for (let i = 0; i < 5; i++) await settle();
+  const m = jb.el.querySelector('.jb-meaning').querySelector('li[data-jb-id]');
+  assert.ok(m, 'a meaning row is shown');
+  const { li, ta } = type(m.dataset.jbId);
+  input.value = 'tree'; input.dispatchEvent({ type: 'input' }); b.tick(500);
+  for (let i = 0; i < 5; i++) await settle();
+  assert.ok(ta.isConnected, 'the edit stays');
+  assert.ok(jb.el.querySelector('.jb-meaning').contains(li), 'in the meaning group');
+  assert.ok(li.classList.contains('jb-kept'));
+  b.restore();
+});

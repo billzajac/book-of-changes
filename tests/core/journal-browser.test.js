@@ -16,6 +16,9 @@ const iso = (y, m, d, h = 12) => new Date(y, m, d, h).toISOString();
 test('fold: lower case, no accents', () => {
   assert.equal(fold('Éa ÖSTER'), 'ea oster');
   assert.equal(fold('道可道'), '道可道');
+  // Final sigma: the whole text and one character at a time fold alike (the highlight folds by character).
+  assert.equal(fold('ΟΣ'), [...'ΟΣ'].map(fold).join(''));
+  assert.equal(fold('λόγος'), [...'λόγος'].map(fold).join(''));
 });
 
 test('terms: folded, split on spaces, unique, empty dropped', () => {

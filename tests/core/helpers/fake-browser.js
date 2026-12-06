@@ -9,6 +9,17 @@ class FakeNode {
   constructor() { this.parentNode = null; this.childNodes = []; }
   get firstChild() { return this.childNodes[0] ?? null; }
   get lastChild() { return this.childNodes.at(-1) ?? null; }
+  get children() { return this.childNodes.filter((c) => c instanceof FakeElement); }
+  get lastElementChild() { return this.children.at(-1) ?? null; }
+  contains(n) { for (; n; n = n.parentNode) if (n === this) return true; return false; }
+  insertBefore(n, ref) {
+    n.remove();
+    const i = ref ? this.childNodes.indexOf(ref) : -1;
+    this.childNodes.splice(i < 0 ? this.childNodes.length : i, 0, n);
+    n.parentNode = this;
+    return n;
+  }
+  replaceChildren(...nodes) { for (const c of [...this.childNodes]) c.remove(); this.append(...nodes); }
   get isConnected() {
     let n = this;
     while (n.parentNode) n = n.parentNode;
@@ -141,7 +152,7 @@ export function elements(root) {
 }
 
 export function fakeBrowser({ hash = '#/' } = {}) {
-  const names = ['document', 'Node', 'location', 'history', 'setTimeout', 'clearTimeout', 'matchMedia', 'scrollBy'];
+  const names = ['document', 'Node', 'Element', 'location', 'history', 'setTimeout', 'clearTimeout', 'matchMedia', 'scrollBy'];
   const saved = names.map((k) => [k, Object.getOwnPropertyDescriptor(globalThis, k)]);
   const set = (k, value) => Object.defineProperty(globalThis, k, { value, configurable: true, writable: true });
 
@@ -149,6 +160,7 @@ export function fakeBrowser({ hash = '#/' } = {}) {
   const location = { hash };
   set('document', document);
   set('Node', FakeNode);
+  set('Element', FakeElement);
   set('location', location);
   set('history', { replaceState: (state, title, url) => { location.hash = String(url); } });
   const scrolls = [];
