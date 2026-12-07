@@ -53,7 +53,8 @@ once in its first three seconds. Later updates take effect on the next open or r
   journal, about (its story cards in `about-story.js`), how, search;
   `picture.js` (a painting that opens larger in the sheet).
 - Journal browser (`core/journal-browser.js` + `css/journal-browser.css`): search by words and
-  meaning, filters, newest first, Back keeps the view. This core copy is canonical: the Tao app
+  meaning, filters, newest first; Back brings each visit its own view (`history.state.jbVisit`, from
+  `journalVisit()` called before the route's first await). This core copy is canonical: the Tao app
   and Windup Tarot hold byte copies with drift tests, so change it here first and copy it on.
   The Journal page passes `text/journal-items.js` (pure adapter, tested) and draws each
   hexagram button with `hexFigure`. `views/search-data.js` is the one model loader for Search

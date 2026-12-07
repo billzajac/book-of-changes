@@ -10,7 +10,7 @@ import { brushMark } from '../core/brush.js';
 import { PAGE_BRUSH } from '../text/calligraphy.js';
 import { picture } from './picture.js';
 import { JOURNAL_ART } from '../text/art.js';
-import { journalBrowser } from '../core/journal-browser.js';
+import { journalBrowser, journalVisit } from '../core/journal-browser.js';
 import { toItems, hexUnits, KINDS } from '../text/journal-items.js';
 import { journalMeaning } from './search-data.js';
 
@@ -18,6 +18,7 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 /** @param {{ restore?: boolean }} o  restore: Back to this page brings back the search and the filters */
 export async function journalView({ restore = false } = {}) {
+  const visit = journalVisit(); // before the await: the reader may leave meanwhile
   const text = await getText();
   const root = h('section', { class: 'journal' });
   const top = h('div', {});
@@ -41,6 +42,7 @@ export async function journalView({ restore = false } = {}) {
     // Each event and detail once per visit: a reader who taps through filters stays under the events limit.
     onEvent: (name, detail) => { const k = `${name}:${detail}`; if (!sent.has(k)) { sent.add(k); track(name === 'search' ? 'journal-search' : 'journal-filter', detail); } },
     restore,
+    visit,
   });
   const render = () => {
     const j = state.journal;

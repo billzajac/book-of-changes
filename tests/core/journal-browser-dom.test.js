@@ -117,6 +117,43 @@ test('an older browser of the same app, off the page, does not overwrite the vie
   b.restore();
 });
 
+test('Back brings each journal visit its own view: the visit id lives in the history entry, not the URL', async () => {
+  const { b, jb: first, renderItem } = await setup();
+  const app = `t${n}`;
+  const { journalBrowser } = await import('../../app/js/core/journal-browser.js');
+  const items = [mk('a', 'quiet day'), mk('b', 'travel plans')];
+  const search = (jb, q) => { const input = jb.el.querySelector('input'); input.value = q; input.dispatchEvent({ type: 'input' }); b.tick(500); };
+  const visitA = history.state;
+  assert.equal(typeof visitA?.jbVisit, 'string');
+  first.update(items, { renderItem, key: 'k' });
+  search(first, 'quiet');
+  first.el.remove();
+  history.state = { trail: { y: 0 } }; // a new journal visit (a new history entry, with another field)
+  const second = journalBrowser({ app, noun: { one: 'entry', many: 'entries' }, restore: false });
+  assert.deepEqual(Object.keys(history.state).sort(), ['jbVisit', 'trail']); // the other field stays
+  document.body.append(second.el);
+  second.update(items, { renderItem, key: 'k' });
+  search(second, 'travel');
+  second.el.remove();
+  const visitB = history.state;
+  history.state = visitA; // Back to the first visit
+  assert.equal(journalBrowser({ app, noun: { one: 'entry', many: 'entries' }, restore: true }).state().q, 'quiet');
+  history.state = visitB;
+  assert.equal(journalBrowser({ app, noun: { one: 'entry', many: 'entries' }, restore: true }).state().q, 'travel');
+  history.state = null; // an entry another script cleared: the latest view, as before
+  assert.equal(journalBrowser({ app, noun: { one: 'entry', many: 'entries' }, restore: true }).state().q, 'travel');
+  // The id read when the route started stays with the journal's entry, though the reader left before the browser was made.
+  const { journalVisit } = await import('../../app/js/core/journal-browser.js');
+  history.state = null;
+  const v = journalVisit();
+  const journalEntry = history.state;
+  history.state = { trail: { y: 9 } }; // the next page's entry
+  journalBrowser({ app, noun: { one: 'entry', many: 'entries' }, visit: v });
+  assert.deepEqual(history.state, { trail: { y: 9 } });
+  assert.equal(journalEntry.jbVisit, v.id);
+  b.restore();
+});
+
 test('a row kept while busy goes once its box closes (a click), when the view leaves it out', async () => {
   const { b, jb, renderItem, type } = await setup();
   jb.update([mk('a', 'alpha'), mk('b', 'beta')], { renderItem, key: 'k' });

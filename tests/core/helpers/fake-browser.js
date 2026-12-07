@@ -162,7 +162,7 @@ export function fakeBrowser({ hash = '#/' } = {}) {
   set('Node', FakeNode);
   set('Element', FakeElement);
   set('location', location);
-  set('history', { replaceState: (state, title, url) => { location.hash = String(url); } });
+  set('history', { state: null, replaceState(state, title, url) { this.state = state; if (url !== undefined) location.hash = String(url); } });
   const scrolls = [];
   set('matchMedia', () => ({ matches: false }));
   set('scrollBy', (o) => { scrolls.push(o); });
