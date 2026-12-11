@@ -18,6 +18,7 @@ import { journalView } from './views/journal.js';
 import { aboutView } from './views/about.js';
 import { howView } from './views/how.js';
 import { searchView } from './views/search.js';
+import { wireSkipLink } from './views/skip-link.js';
 
 registerServiceWorker();
 // Trail: taps blink, and Back brings the reader to the place they left (core/trail.js). The router scrolls on
@@ -129,6 +130,7 @@ const ROUTES = [
     return node;
   }, 'about'],
 ];
+wireSkipLink();
 startRouter(ROUTES);
 trackView(location.hash, ROUTES);
 // The Share button at the top right: Share this page, and Add to Home Screen (share-menu.js, as in the Library).
