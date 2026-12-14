@@ -17,7 +17,7 @@ test('the section shows the first 5 links and folds the rest in a details', asyn
     assert.equal(lists[0].querySelectorAll('li').length, 5);
     const more = el.querySelector('details');
     assert.ok(more, 'a details holds the rest');
-    assert.equal(more.querySelector('summary').textContent, '3 more');
+    assert.equal(more.querySelector('summary').textContent, '3 more in Meditations');
     assert.equal(more.querySelectorAll('li').length, 3);
     const a = lists[0].querySelector('a');
     assert.equal(a.getAttribute('href'), 'https://meditations.windupworkshop.com/#/m/1.1');
@@ -61,11 +61,41 @@ test('a missing data file renders nothing; a present one fills the slot', async 
   } finally { globalThis.fetch = real; b.restore(); }
 });
 
+test('each entry is checked on its own: bad ones drop, valid ones render', async () => {
+  const b = fakeBrowser({ hash: '#/h/30' });
+  try {
+    const { parallelsSection } = await import('../app/js/views/parallels.js');
+    const bad = [null, {}, 'x', 7, { ...link(2), title: '  ' }, { ...link(3), ref: '' }, { ...link(4), href: 'https://evil.example/#/m/4.1' },
+      { ...link(5), href: 'https://meditations.windupworkshop.com/other' }, { ...link(6), href: 'javascript:alert(1)' }];
+    const el = parallelsSection([...bad, link(1)]);
+    assert.equal(el.querySelectorAll('li').length, 1);
+    assert.match(el.textContent, /Title 1/);
+    // The 5/rest split counts only valid entries.
+    const mixed = [];
+    for (let i = 1; i <= 6; i++) mixed.push(link(i), null);
+    const two = parallelsSection(mixed);
+    assert.equal(two.querySelector('ul').querySelectorAll('li').length, 5);
+    assert.equal(two.querySelector('summary').textContent, '1 more in Meditations');
+  } finally { b.restore(); }
+});
+
+test('an off-site href, or a units entry that is not an array, renders nothing', async () => {
+  const b = fakeBrowser({ hash: '#/h/30' });
+  try {
+    const { parallelsSection } = await import('../app/js/views/parallels.js');
+    assert.equal(parallelsSection([{ ...link(1), href: 'https://evil.example/#/m/1.1' }]), null);
+    for (const v of [{}, 'abc', 5, null]) assert.equal(parallelsSection(v), null);
+  } finally { b.restore(); }
+});
+
 test('the shipped data file matches its shape', async () => {
   const { readFileSync } = await import('node:fs');
   const d = JSON.parse(readFileSync(new URL('../app/data/parallels-meditations.json', import.meta.url), 'utf8'));
   for (const [n, links] of Object.entries(d.units)) {
     assert.ok(n >= 1 && n <= 64);
-    for (const l of links) assert.ok(l.ref && l.title && l.on && l.href.startsWith('https://meditations.windupworkshop.com/'));
+    for (const l of links) {
+      for (const k of ['ref', 'title']) assert.ok(typeof l[k] === 'string' && l[k].trim(), `${n}: ${k}`);
+      assert.ok(l.href.startsWith('https://meditations.windupworkshop.com/#/m/'), `${n}: href`);
+    }
   }
 });
