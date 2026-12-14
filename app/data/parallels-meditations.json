@@ -1,0 +1,793 @@
+{
+ "source": {
+  "app": "meditations",
+  "title": "Meditations",
+  "origin": "https://meditations.windupworkshop.com"
+ },
+ "licence": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Written by the Meditations app, scripts/reverse-links.mjs.",
+ "units": {
+  "1": [
+   {
+    "key": "5.1~yijing:1",
+    "ref": "5.1",
+    "title": "The Work of a Human Being",
+    "on": "the cultivated one grows strong from within, without pause",
+    "href": "https://meditations.windupworkshop.com/#/m/5.1"
+   },
+   {
+    "key": "6.8~yijing:1",
+    "ref": "6.8",
+    "title": "Waking and Turning Itself",
+    "on": "a power that moves itself",
+    "href": "https://meditations.windupworkshop.com/#/m/6.8"
+   },
+   {
+    "key": "7.47~yijing:1",
+    "ref": "7.47",
+    "title": "Running with the Stars",
+    "on": "moving with the sky",
+    "href": "https://meditations.windupworkshop.com/#/m/7.47"
+   },
+   {
+    "key": "7.69~yijing:1",
+    "ref": "7.69",
+    "title": "Each Day as the Last",
+    "on": "the shape of one day",
+    "href": "https://meditations.windupworkshop.com/#/m/7.69"
+   },
+   {
+    "key": "8.2~yijing:1",
+    "ref": "8.2",
+    "title": "Will I Regret It?",
+    "on": "regret as a sign",
+    "href": "https://meditations.windupworkshop.com/#/m/8.2"
+   },
+   {
+    "key": "8.19~yijing:1",
+    "ref": "8.19",
+    "title": "Even the Sun Has Work",
+    "on": "the sky's work as a measure for a person",
+    "href": "https://meditations.windupworkshop.com/#/m/8.19"
+   }
+  ],
+  "2": [
+   {
+    "key": "5.4~yijing:2",
+    "ref": "5.4",
+    "title": "Little Seed, Little Milk",
+    "on": "the earth that carries",
+    "href": "https://meditations.windupworkshop.com/#/m/5.4"
+   },
+   {
+    "key": "8.46~yijing:2",
+    "ref": "8.46",
+    "title": "Nothing Beyond Bearing",
+    "on": "what the ground can bear",
+    "href": "https://meditations.windupworkshop.com/#/m/8.46"
+   },
+   {
+    "key": "9.16~yijing:2",
+    "ref": "9.16",
+    "title": "Done, Not Undergone",
+    "on": "what receives, and what acts",
+    "href": "https://meditations.windupworkshop.com/#/m/9.16"
+   }
+  ],
+  "4": [
+   {
+    "key": "5.28~yijing:4",
+    "ref": "5.28",
+    "title": "Such a Mouth, Such Armpits",
+    "on": "teaching one who does not see",
+    "href": "https://meditations.windupworkshop.com/#/m/5.28"
+   },
+   {
+    "key": "8.59~yijing:4",
+    "ref": "8.59",
+    "title": "Teach, or Bear",
+    "on": "teaching between two",
+    "href": "https://meditations.windupworkshop.com/#/m/8.59"
+   }
+  ],
+  "6": [
+   {
+    "key": "5.35~yijing:6",
+    "ref": "5.35",
+    "title": "Why Am I at Odds?",
+    "on": "letting a quarrel go early",
+    "href": "https://meditations.windupworkshop.com/#/m/5.35"
+   }
+  ],
+  "8": [
+   {
+    "key": "6.39~yijing:8",
+    "ref": "6.39",
+    "title": "Love Them Truly",
+    "on": "standing beside others from within",
+    "href": "https://meditations.windupworkshop.com/#/m/6.39"
+   },
+   {
+    "key": "8.34~yijing:8",
+    "ref": "8.34",
+    "title": "Cut Off, and Grown Together",
+    "on": "the one who comes late to the whole",
+    "href": "https://meditations.windupworkshop.com/#/m/8.34"
+   }
+  ],
+  "9": [
+   {
+    "key": "5.7~yijing:9",
+    "ref": "5.7",
+    "title": "Rain, Rain, Dear Zeus",
+    "on": "rain over the fields",
+    "href": "https://meditations.windupworkshop.com/#/m/5.7"
+   }
+  ],
+  "10": [
+   {
+    "key": "5.14~yijing:10",
+    "ref": "5.14",
+    "title": "Straight Actions",
+    "on": "the level road",
+    "href": "https://meditations.windupworkshop.com/#/m/5.14"
+   },
+   {
+    "key": "7.7~yijing:10",
+    "ref": "7.7",
+    "title": "A Soldier at the Wall",
+    "on": "the lame soldier",
+    "href": "https://meditations.windupworkshop.com/#/m/7.7"
+   },
+   {
+    "key": "7.53~yijing:10",
+    "ref": "7.53",
+    "title": "Nothing Terrible There",
+    "on": "a step with no fault",
+    "href": "https://meditations.windupworkshop.com/#/m/7.53"
+   }
+  ],
+  "13": [
+   {
+    "key": "7.13~yijing:13",
+    "ref": "7.13",
+    "title": "A Limb, Not a Part",
+    "on": "together as the different people they are",
+    "href": "https://meditations.windupworkshop.com/#/m/7.13"
+   }
+  ],
+  "15": [
+   {
+    "key": "1.17~yijing:15",
+    "ref": "1.17",
+    "title": "Gods as Helpers, and Fortune",
+    "on": "the ruler’s line of Modesty",
+    "href": "https://meditations.windupworkshop.com/#/m/1.17"
+   },
+   {
+    "key": "8.7~yijing:15",
+    "ref": "8.7",
+    "title": "The Leaf and the Plant",
+    "on": "giving out evenly",
+    "href": "https://meditations.windupworkshop.com/#/m/8.7"
+   },
+   {
+    "key": "8.42~yijing:15",
+    "ref": "8.42",
+    "title": "Never Willingly Distressed",
+    "on": "one measure for all",
+    "href": "https://meditations.windupworkshop.com/#/m/8.42"
+   }
+  ],
+  "16": [
+   {
+    "key": "7.39~yijing:16",
+    "ref": "7.39",
+    "title": "Joys for Gods and Us",
+    "on": "joy for the powers above",
+    "href": "https://meditations.windupworkshop.com/#/m/7.39"
+   }
+  ],
+  "17": [
+   {
+    "key": "8.12~yijing:17",
+    "ref": "8.12",
+    "title": "Out of Sleep",
+    "on": "going in and coming out with the day",
+    "href": "https://meditations.windupworkshop.com/#/m/8.12"
+   }
+  ],
+  "18": [
+   {
+    "key": "8.17~yijing:18",
+    "ref": "8.17",
+    "title": "Whom Do You Blame?",
+    "on": "setting right what has decayed",
+    "href": "https://meditations.windupworkshop.com/#/m/8.17"
+   }
+  ],
+  "20": [
+   {
+    "key": "4.38~yijing:20",
+    "ref": "4.38",
+    "title": "What They Flee, What They Pursue",
+    "on": "beholding a life",
+    "href": "https://meditations.windupworkshop.com/#/m/4.38"
+   },
+   {
+    "key": "7.4~yijing:20",
+    "ref": "7.4",
+    "title": "Word by Word, Impulse by Impulse",
+    "on": "seeing what a thing is for",
+    "href": "https://meditations.windupworkshop.com/#/m/7.4"
+   },
+   {
+    "key": "7.30~yijing:20",
+    "ref": "7.30",
+    "title": "Get Inside What Happens",
+    "on": "looking from outside, and going in",
+    "href": "https://meditations.windupworkshop.com/#/m/7.30"
+   },
+   {
+    "key": "7.48~yijing:20",
+    "ref": "7.48",
+    "title": "From Somewhere Above",
+    "on": "beholding the people",
+    "href": "https://meditations.windupworkshop.com/#/m/7.48"
+   }
+  ],
+  "24": [
+   {
+    "key": "2.14~yijing:24",
+    "ref": "2.14",
+    "title": "Three Thousand Years",
+    "on": "what comes round again",
+    "href": "https://meditations.windupworkshop.com/#/m/2.14"
+   },
+   {
+    "key": "4.16~yijing:24",
+    "ref": "4.16",
+    "title": "Inside Ten Days",
+    "on": "a turn back that comes soon",
+    "href": "https://meditations.windupworkshop.com/#/m/4.16"
+   },
+   {
+    "key": "5.9~yijing:24",
+    "ref": "5.9",
+    "title": "The Sponge and the Egg",
+    "on": "returning again and again",
+    "href": "https://meditations.windupworkshop.com/#/m/5.9"
+   },
+   {
+    "key": "6.11~yijing:24",
+    "ref": "6.11",
+    "title": "Out of Rhythm, and Back",
+    "on": "returning again and again",
+    "href": "https://meditations.windupworkshop.com/#/m/6.11"
+   },
+   {
+    "key": "7.2~yijing:24",
+    "ref": "7.2",
+    "title": "Rekindle the Impressions",
+    "on": "returning more than once",
+    "href": "https://meditations.windupworkshop.com/#/m/7.2"
+   },
+   {
+    "key": "8.22~yijing:24",
+    "ref": "8.22",
+    "title": "Good Tomorrow, or Today",
+    "on": "turning back before it is late",
+    "href": "https://meditations.windupworkshop.com/#/m/8.22"
+   },
+   {
+    "key": "8.55~yijing:24",
+    "ref": "8.55",
+    "title": "Harmful Only to One",
+    "on": "the way back, close at hand",
+    "href": "https://meditations.windupworkshop.com/#/m/8.55"
+   }
+  ],
+  "25": [
+   {
+    "key": "3.12~yijing:25",
+    "ref": "3.12",
+    "title": "Nothing Carried on the Side",
+    "on": "nothing false, nothing waited for",
+    "href": "https://meditations.windupworkshop.com/#/m/3.12"
+   },
+   {
+    "key": "5.8~yijing:25",
+    "ref": "5.8",
+    "title": "As Asclepius Prescribes",
+    "on": "a sickness with nothing false in it",
+    "href": "https://meditations.windupworkshop.com/#/m/5.8"
+   },
+   {
+    "key": "8.5~yijing:25",
+    "ref": "8.5",
+    "title": "Without Turning Around",
+    "on": "an act with nothing false",
+    "href": "https://meditations.windupworkshop.com/#/m/8.5"
+   },
+   {
+    "key": "9.41~yijing:25",
+    "ref": "9.41",
+    "title": "What Epicurus Did When Sick",
+    "on": "sickness, and the place of medicine",
+    "href": "https://meditations.windupworkshop.com/#/m/9.41"
+   }
+  ],
+  "29": [
+   {
+    "key": "4.43~yijing:29",
+    "ref": "4.43",
+    "title": "A River, a Violent Current",
+    "on": "water that keeps arriving",
+    "href": "https://meditations.windupworkshop.com/#/m/4.43"
+   },
+   {
+    "key": "12.14~yijing:29",
+    "ref": "12.14",
+    "title": "Such a Surge",
+    "on": "the heart-mind in rough water",
+    "href": "https://meditations.windupworkshop.com/#/m/12.14"
+   }
+  ],
+  "30": [
+   {
+    "key": "3.1~yijing:30",
+    "ref": "3.1",
+    "title": "Put Out Before the End",
+    "on": "what to do as the light goes",
+    "href": "https://meditations.windupworkshop.com/#/m/3.1"
+   },
+   {
+    "key": "4.1~yijing:30",
+    "ref": "4.1",
+    "title": "A Bright Fire",
+    "on": "fire that lives by what it burns",
+    "href": "https://meditations.windupworkshop.com/#/m/4.1"
+   },
+   {
+    "key": "4.17~yijing:30",
+    "ref": "4.17",
+    "title": "While You Live",
+    "on": "the light already going",
+    "href": "https://meditations.windupworkshop.com/#/m/4.17"
+   },
+   {
+    "key": "4.47~yijing:30",
+    "ref": "4.47",
+    "title": "Tomorrow, or the Day After",
+    "on": "the end of the day",
+    "href": "https://meditations.windupworkshop.com/#/m/4.47"
+   },
+   {
+    "key": "7.43~yijing:30",
+    "ref": "7.43",
+    "title": "Not to Join the Wailing",
+    "on": "a lament and its time",
+    "href": "https://meditations.windupworkshop.com/#/m/7.43"
+   },
+   {
+    "key": "7.56~yijing:30",
+    "ref": "7.56",
+    "title": "Living the Surplus",
+    "on": "the light that is left",
+    "href": "https://meditations.windupworkshop.com/#/m/7.56"
+   },
+   {
+    "key": "8.57~yijing:30",
+    "ref": "8.57",
+    "title": "A Ray in a Darkened Room",
+    "on": "light that holds to what it meets",
+    "href": "https://meditations.windupworkshop.com/#/m/8.57"
+   },
+   {
+    "key": "9.3~yijing:30",
+    "ref": "9.3",
+    "title": "Out of This Sheath",
+    "on": "meeting the end of the light",
+    "href": "https://meditations.windupworkshop.com/#/m/9.3"
+   }
+  ],
+  "31": [
+   {
+    "key": "6.53~yijing:31",
+    "ref": "6.53",
+    "title": "Inside the Speaker’s Soul",
+    "on": "making room for another person",
+    "href": "https://meditations.windupworkshop.com/#/m/6.53"
+   }
+  ],
+  "32": [
+   {
+    "key": "2.3~yijing:32",
+    "ref": "2.3",
+    "title": "All Things Flow From There",
+    "on": "lasting by changing",
+    "href": "https://meditations.windupworkshop.com/#/m/2.3"
+   },
+   {
+    "key": "7.25~yijing:32",
+    "ref": "7.25",
+    "title": "Always Young",
+    "on": "lasting by changing",
+    "href": "https://meditations.windupworkshop.com/#/m/7.25"
+   }
+  ],
+  "33": [
+   {
+    "key": "4.3~yijing:33",
+    "ref": "4.3",
+    "title": "A Little Field of Your Own",
+    "on": "withdrawing without hatred",
+    "href": "https://meditations.windupworkshop.com/#/m/4.3"
+   },
+   {
+    "key": "5.29~yijing:33",
+    "ref": "5.29",
+    "title": "Smoke, and I Go",
+    "on": "leaving without hatred",
+    "href": "https://meditations.windupworkshop.com/#/m/5.29"
+   }
+  ],
+  "37": [
+   {
+    "key": "1.9~yijing:37",
+    "ref": "1.9",
+    "title": "Calmest, and Warmest to His Own",
+    "on": "a household with awe and warmth",
+    "href": "https://meditations.windupworkshop.com/#/m/1.9"
+   },
+   {
+    "key": "5.31~yijing:37",
+    "ref": "5.31",
+    "title": "A Full Story, a Finished Service",
+    "on": "words and acts inside a household",
+    "href": "https://meditations.windupworkshop.com/#/m/5.31"
+   }
+  ],
+  "38": [
+   {
+    "key": "2.1~yijing:38",
+    "ref": "2.1",
+    "title": "Upper and Lower Teeth",
+    "on": "meeting the bad person without turning away",
+    "href": "https://meditations.windupworkshop.com/#/m/2.1"
+   },
+   {
+    "key": "6.43~yijing:38",
+    "ref": "6.43",
+    "title": "The Sun and the Rain",
+    "on": "different, and at one",
+    "href": "https://meditations.windupworkshop.com/#/m/6.43"
+   },
+   {
+    "key": "6.57~yijing:38",
+    "ref": "6.57",
+    "title": "A Bit of Bile",
+    "on": "a seeing bent, and a weapon put down",
+    "href": "https://meditations.windupworkshop.com/#/m/6.57"
+   },
+   {
+    "key": "7.65~yijing:38",
+    "ref": "7.65",
+    "title": "Toward the Inhuman",
+    "on": "meeting the one you dislike",
+    "href": "https://meditations.windupworkshop.com/#/m/7.65"
+   },
+   {
+    "key": "9.24~yijing:38",
+    "ref": "9.24",
+    "title": "Breaths Carrying Corpses",
+    "on": "the living seen as ghosts",
+    "href": "https://meditations.windupworkshop.com/#/m/9.24"
+   }
+  ],
+  "39": [
+   {
+    "key": "5.20~yijing:39",
+    "ref": "5.20",
+    "title": "The Reservation and the Turn",
+    "on": "a blocked way and a turn",
+    "href": "https://meditations.windupworkshop.com/#/m/5.20"
+   },
+   {
+    "key": "6.50~yijing:39",
+    "ref": "6.50",
+    "title": "Use the Hindrance",
+    "on": "a block turned back into work on oneself",
+    "href": "https://meditations.windupworkshop.com/#/m/6.50"
+   },
+   {
+    "key": "8.47~yijing:39",
+    "ref": "8.47",
+    "title": "Then Do It, or Go Kindly",
+    "on": "a blocked way, and where the cause lies",
+    "href": "https://meditations.windupworkshop.com/#/m/8.47"
+   }
+  ],
+  "41": [
+   {
+    "key": "4.25~yijing:41",
+    "ref": "4.25",
+    "title": "Try This Life Too",
+    "on": "finding enough in little",
+    "href": "https://meditations.windupworkshop.com/#/m/4.25"
+   },
+   {
+    "key": "7.38~yijing:41",
+    "ref": "7.38",
+    "title": "Things Do Not Care",
+    "on": "anger made less",
+    "href": "https://meditations.windupworkshop.com/#/m/7.38"
+   }
+  ],
+  "42": [
+   {
+    "key": "4.12~yijing:42",
+    "ref": "4.12",
+    "title": "Ready for Two Things",
+    "on": "moving toward the good",
+    "href": "https://meditations.windupworkshop.com/#/m/4.12"
+   }
+  ],
+  "45": [
+   {
+    "key": "9.9~yijing:45",
+    "ref": "9.9",
+    "title": "Earth That Touches No Earth",
+    "on": "beings gathering as water runs together",
+    "href": "https://meditations.windupworkshop.com/#/m/9.9"
+   }
+  ],
+  "46": [
+   {
+    "key": "8.32~yijing:46",
+    "ref": "8.32",
+    "title": "Action by Action",
+    "on": "building high from small parts",
+    "href": "https://meditations.windupworkshop.com/#/m/8.32"
+   }
+  ],
+  "47": [
+   {
+    "key": "7.64~yijing:47",
+    "ref": "7.64",
+    "title": "Neither Unbearable nor Eternal",
+    "on": "a bound on discomfort",
+    "href": "https://meditations.windupworkshop.com/#/m/7.64"
+   },
+   {
+    "key": "8.9~yijing:47",
+    "ref": "8.9",
+    "title": "Not Even You Yourself",
+    "on": "words that do not help",
+    "href": "https://meditations.windupworkshop.com/#/m/8.9"
+   }
+  ],
+  "48": [
+   {
+    "key": "6.35~yijing:48",
+    "ref": "6.35",
+    "title": "The Reason of the Craft",
+    "on": "a fixed source among things that move",
+    "href": "https://meditations.windupworkshop.com/#/m/6.35"
+   },
+   {
+    "key": "7.59~yijing:48",
+    "ref": "7.59",
+    "title": "Dig Within",
+    "on": "water reached by work",
+    "href": "https://meditations.windupworkshop.com/#/m/7.59"
+   },
+   {
+    "key": "8.24~yijing:48",
+    "ref": "8.24",
+    "title": "The Water in the Bath",
+    "on": "a plain look at fouled water",
+    "href": "https://meditations.windupworkshop.com/#/m/8.24"
+   },
+   {
+    "key": "8.51~yijing:48",
+    "ref": "8.51",
+    "title": "A Spring, Not a Well",
+    "on": "a spring, a well, and mud",
+    "href": "https://meditations.windupworkshop.com/#/m/8.51"
+   }
+  ],
+  "49": [
+   {
+    "key": "4.42~yijing:49",
+    "ref": "4.42",
+    "title": "Into Change, Out of Change",
+    "on": "change without fear",
+    "href": "https://meditations.windupworkshop.com/#/m/4.42"
+   },
+   {
+    "key": "7.18~yijing:49",
+    "ref": "7.18",
+    "title": "The Firewood Changes",
+    "on": "change at its time",
+    "href": "https://meditations.windupworkshop.com/#/m/7.18"
+   },
+   {
+    "key": "7.37~yijing:49",
+    "ref": "7.37",
+    "title": "The Face Obeys",
+    "on": "a change of face",
+    "href": "https://meditations.windupworkshop.com/#/m/7.37"
+   }
+  ],
+  "51": [
+   {
+    "key": "6.31~yijing:51",
+    "ref": "6.31",
+    "title": "Awake Once More",
+    "on": "the jolt of waking",
+    "href": "https://meditations.windupworkshop.com/#/m/6.31"
+   },
+   {
+    "key": "7.61~yijing:51",
+    "ref": "7.61",
+    "title": "Standing, Not Falling",
+    "on": "the shock that comes unannounced",
+    "href": "https://meditations.windupworkshop.com/#/m/7.61"
+   }
+  ],
+  "52": [
+   {
+    "key": "2.5~yijing:52",
+    "ref": "2.5",
+    "title": "As a Roman and a Male",
+    "on": "thought that stays with the thing in hand",
+    "href": "https://meditations.windupworkshop.com/#/m/2.5"
+   },
+   {
+    "key": "3.4~yijing:52",
+    "ref": "3.4",
+    "title": "This and That",
+    "on": "thought that keeps its place",
+    "href": "https://meditations.windupworkshop.com/#/m/3.4"
+   },
+   {
+    "key": "5.19~yijing:52",
+    "ref": "5.19",
+    "title": "No Way In",
+    "on": "the mind in its own place",
+    "href": "https://meditations.windupworkshop.com/#/m/5.19"
+   },
+   {
+    "key": "7.16~yijing:52",
+    "ref": "7.16",
+    "title": "Let the Body Say So",
+    "on": "stilling inside the body",
+    "href": "https://meditations.windupworkshop.com/#/m/7.16"
+   },
+   {
+    "key": "7.29~yijing:52",
+    "ref": "7.29",
+    "title": "Stop the String-Pulling",
+    "on": "stopping, and keeping to the place",
+    "href": "https://meditations.windupworkshop.com/#/m/7.29"
+   },
+   {
+    "key": "8.49~yijing:52",
+    "ref": "8.49",
+    "title": "Reported, and Not Reported",
+    "on": "thought that keeps to what is given",
+    "href": "https://meditations.windupworkshop.com/#/m/8.49"
+   },
+   {
+    "key": "9.7~yijing:52",
+    "ref": "9.7",
+    "title": "Quench Desire",
+    "on": "stilling what moves",
+    "href": "https://meditations.windupworkshop.com/#/m/9.7"
+   },
+   {
+    "key": "9.12~yijing:52",
+    "ref": "9.12",
+    "title": "To Move and to Hold Back",
+    "on": "moving and holding still in time",
+    "href": "https://meditations.windupworkshop.com/#/m/9.12"
+   }
+  ],
+  "56": [
+   {
+    "key": "2.17~yijing:56",
+    "ref": "2.17",
+    "title": "A War and a Stranger’s Stay",
+    "on": "a troop away from home, a guest",
+    "href": "https://meditations.windupworkshop.com/#/m/2.17"
+   },
+   {
+    "key": "4.29~yijing:56",
+    "ref": "4.29",
+    "title": "An Abscess on the World",
+    "on": "the stranger and the loss",
+    "href": "https://meditations.windupworkshop.com/#/m/4.29"
+   },
+   {
+    "key": "8.45~yijing:56",
+    "ref": "8.45",
+    "title": "Throw Me Where You Want",
+    "on": "steady wherever one is put",
+    "href": "https://meditations.windupworkshop.com/#/m/8.45"
+   }
+  ],
+  "58": [
+   {
+    "key": "6.7~yijing:58",
+    "ref": "6.7",
+    "title": "Delight in One Thing",
+    "on": "delight in shared work",
+    "href": "https://meditations.windupworkshop.com/#/m/6.7"
+   },
+   {
+    "key": "6.48~yijing:58",
+    "ref": "6.48",
+    "title": "The Likenesses of Excellence",
+    "on": "delight that comes from other people",
+    "href": "https://meditations.windupworkshop.com/#/m/6.48"
+   },
+   {
+    "key": "8.61~yijing:58",
+    "ref": "8.61",
+    "title": "Into Each Guiding Part",
+    "on": "two that open into each other",
+    "href": "https://meditations.windupworkshop.com/#/m/8.61"
+   }
+  ],
+  "60": [
+   {
+    "key": "1.16~yijing:60",
+    "ref": "1.16",
+    "title": "The Robe from Lorium",
+    "on": "measure that can be lived in",
+    "href": "https://meditations.windupworkshop.com/#/m/1.16"
+   },
+   {
+    "key": "7.20~yijing:60",
+    "ref": "7.20",
+    "title": "One Thing Only",
+    "on": "an act and its hour",
+    "href": "https://meditations.windupworkshop.com/#/m/7.20"
+   }
+  ],
+  "61": [
+   {
+    "key": "1.13~yijing:61",
+    "ref": "1.13",
+    "title": "Back to the Old Footing",
+    "on": "a parent’s call and the young one’s answer",
+    "href": "https://meditations.windupworkshop.com/#/m/1.13"
+   },
+   {
+    "key": "3.7~yijing:61",
+    "ref": "3.7",
+    "title": "Walls and Curtains",
+    "on": "moods set from outside",
+    "href": "https://meditations.windupworkshop.com/#/m/3.7"
+   }
+  ],
+  "63": [
+   {
+    "key": "3.13~yijing:63",
+    "ref": "3.13",
+    "title": "Knives Laid Out",
+    "on": "readiness laid up before the trouble",
+    "href": "https://meditations.windupworkshop.com/#/m/3.13"
+   }
+  ],
+  "64": [
+   {
+    "key": "3.8~yijing:64",
+    "ref": "3.8",
+    "title": "Nothing Lurking in a Den",
+    "on": "not carried through to the end",
+    "href": "https://meditations.windupworkshop.com/#/m/3.8"
+   }
+  ]
+ }
+}

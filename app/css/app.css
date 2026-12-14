@@ -498,3 +498,12 @@ a.ref.ext::after { content: "\2197"; font-size: .7em; margin-left: .12em; vertic
 .jb .jb-hex-n { font-size: .62rem; line-height: 1; color: var(--ink-3); }
 .jb .jb-unit[aria-pressed="true"] .jb-hex-n { color: inherit; }
 html:has(.jb) { scroll-padding-top: calc(var(--tap) + .7rem + 1px + 4.5rem); }
+
+/* In Meditations (views/parallels.js) */
+.par-list { list-style: none; margin: 0; padding: 0; }
+.par-list li { display: grid; gap: .1rem; padding: .2rem 0; border-top: 1px solid var(--rule); }
+.par-list li:first-child { border-top: 0; }
+.par-link { display: block; min-height: var(--tap); box-sizing: border-box; padding: .6rem 0 .1rem; overflow-wrap: anywhere; }
+.par-on { font-size: .95rem; padding-bottom: .5rem; }
+.par-more summary { cursor: pointer; display: list-item; list-style-position: inside; padding: .7rem 0; min-height: var(--tap); box-sizing: border-box; color: var(--ink-2); }
+.par-credit { margin-top: .6rem; }

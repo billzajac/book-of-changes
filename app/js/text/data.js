@@ -20,6 +20,9 @@ export const getIndex = () => json('data/index.json').catch(() => ({}));
 /** The Listen recordings (data/listen.json: zh and en entries by hexagram), or null when it cannot load. */
 export const getListen = () => json('data/listen.json').catch(() => null);
 
+/** The Meditations notes that link to hexagrams (data/parallels-meditations.json), or null when it cannot load. */
+export const getParallels = () => json('data/parallels-meditations.json').catch(() => null);
+
 /** {text, rich|null}. rich is null while the hexagram file is not written yet. */
 export async function getHexagram(n) {
   const [all, rich] = await Promise.all([

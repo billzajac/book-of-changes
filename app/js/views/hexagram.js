@@ -18,6 +18,7 @@ import { TRIGRAM_ART } from '../text/art.js';
 import { whyLink } from '../text/explain.js';
 import { linkRefs, namesReady } from '../text/refs.js';
 import { mapStrip } from './map-strip.js';
+import { parallelsSlot } from './parallels.js';
 
 export async function hexagramView(n, drawId, line = null) {
   if (!(n >= 1 && n <= 64)) return h('p', { text: 'There are 64 hexagrams.' });
@@ -118,6 +119,7 @@ export async function hexagramView(n, drawId, line = null) {
     for (const k of Object.keys(LENS)) if (r.lenses[k]) box.append(h('div', { class: 'lens' }, h('h3', { text: LENS[k] }), rich(r.lenses[k], ctx, { block: true, refs: true })));
     root.append(box);
   }
+  root.append(parallelsSlot(n));
   const jbox = journalBox(n, draw);
   if (r?.questions?.length) root.append(questionSection(r.questions, jbox));
   root.append(jbox.el);
