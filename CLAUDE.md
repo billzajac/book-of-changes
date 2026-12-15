@@ -27,7 +27,7 @@ npm run audio -- N                  # Listen: record hexagram N with Google Clou
 npm run audio -- --en N             # Listen: record the English of hexagram N (add --estimate for the cost)
 node scripts/check-audio.mjs [--all]   # check the recordings (part of npm run check); --all: every hexagram needs one
 node scripts/list-readings.mjs [--all] # the places that need a reading decision (TSV, with the gloss of each place)
-node scripts/dev/drive.mjs <url> <outdir> '<steps json>'   # headless Chrome at 390 px
+node scripts/dev/drive.mjs <url> <outdir> '<steps json>'   # headless Brave/Chromium/Chrome at 390 px (BROWSER_BIN overrides)
 ```
 
 Run `npm test` and `npm run check` before you say a change is done. Run
