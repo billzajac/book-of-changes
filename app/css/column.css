@@ -9,6 +9,11 @@
   --column-gutter-c: var(--column-gutter, 1.1rem);
 }
 .column-box { position: relative; }
+/* The whole text for screen readers, marks included; the column's buttons are for looking up one character. */
+.column-text {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; border: 0;
+}
 .column-wrap {
   margin: 0 calc(-1 * var(--column-gutter-c)); padding: 1rem var(--column-gutter-c) 1.25rem;
   overflow-x: auto; overscroll-behavior-x: contain;
@@ -34,7 +39,7 @@
    text: a run reads as short dashes, not one heavy line. A background renders the same in every writing mode
    and moves no text. No font-weight change on any state: it would reflow the column. */
 .column .han {
-  appearance: none; border: 0; margin: 0; padding: .06em 0; min-width: 1.2em;
+  display: inline-block; appearance: none; border: 0; margin: 0; padding: .06em 0; min-width: 1.2em;
   font: inherit; color: inherit; cursor: pointer; border-radius: 3px;
   --han-rule: color-mix(in srgb, var(--column-quiet-c) 45%, transparent);
   text-decoration-line: none;
@@ -45,7 +50,7 @@
 .column span.han { cursor: inherit; }
 .column .han.glossed { color: var(--column-accent-c); --han-rule: color-mix(in srgb, var(--column-accent-c) 60%, transparent); }
 .column .han:active, .column .han.open { background-color: var(--column-wash-c); }
-.column .han:focus-visible { outline: 2px solid var(--column-accent-c); outline-offset: 1px; }
+.column .han:focus-visible { outline: 3px solid var(--column-accent-c); outline-offset: 1px; }
 @media (hover: hover) {
   .column .han:hover { color: var(--column-accent-c); --han-rule: var(--column-accent-c); }
 }
@@ -63,8 +68,10 @@
 .column-box.has-more .col-more { opacity: 1; }
 .column-layout { display: flex; gap: .5rem; margin: .7rem 0 0; }
 .column-layout button {
-  appearance: none; min-height: 40px; padding: .3rem .9rem; border-radius: 999px; cursor: pointer;
+  appearance: none; min-height: 44px; padding: .3rem .9rem; border-radius: 999px; cursor: pointer;
   border: 1px solid var(--column-rule-c); background: none; color: inherit; font: inherit; font-size: .9rem;
 }
-.column-layout button[aria-pressed="true"] { border-color: var(--column-accent-c); color: var(--column-accent-c); }
+.column-layout button[aria-pressed="true"] {
+  border: 2px solid var(--column-accent-c); color: var(--column-accent-c); background: var(--column-wash-c);
+}
 @media (prefers-reduced-motion: reduce) { .col-more { transition: none; } }
