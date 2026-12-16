@@ -4,7 +4,7 @@ Cast a hexagram with 49 virtual yarrow stalks or three coins, read a new English
 
 - The translation approach: [`docs/translation-style.md`](docs/translation-style.md)
 - Notes on the translators and every comparison: [`docs/translators.md`](docs/translators.md)
-- The template this app shares with the Tao Te Ching app: [`docs/template.md`](docs/template.md)
+- The template this app shares with the Daodejing app: [`docs/template.md`](docs/template.md)
 - What comes next: [`docs/TODO.md`](docs/TODO.md)
 
 ```sh

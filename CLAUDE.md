@@ -4,7 +4,7 @@ Book of Changes · 易經: an interactive tool for the I Ching (Zhouyi). A reade
 casts a hexagram with 49 virtual yarrow stalks (or three coins), reads a new
 non-dual English rendering written from the Chinese with tap-to-open notes,
 sees what the moment becomes, compares translators, answers questions, and
-writes a journal. Built on the template from the Tao Te Ching app
+writes a journal. Built on the template from the Daodejing app
 (`docs/template.md`). The main user reads on a phone, in Brave. Test at
 phone width.
 
