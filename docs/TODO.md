@@ -39,7 +39,7 @@ More to come. Add them here.
 
 ## Library hub (Billy, 2026-11-27)
 
-- [ ] `library.tensor.group`: one home page with the Tao App Atlas and a link to each text app as it ships (Tao Te Ching, Book of Changes, then Meditations…). Shares the core look; each text keeps its own identity.
+- [ ] `library.tensor.group`: one home page with the Tao App Atlas and a link to each text app as it ships (Daodejing, Book of Changes, then Meditations…). Shares the core look; each text keeps its own identity.
 
 ## Template work
 

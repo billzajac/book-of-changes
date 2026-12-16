@@ -1,6 +1,6 @@
 # The template: one core, many texts
 
-This app is the second text built on the engine of the Tao Te Ching app
+This app is the second text built on the engine of the Daodejing app (Tao Te Ching, in the older spelling)
 (tao.tensor.group). It splits the code in two, so that the next text
 (Meditations is next; the full list is in `docs/TODO.md`) needs a new
 **text pack**, not a new app.
