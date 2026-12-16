@@ -3,7 +3,7 @@
 importScripts('js/core/sw-range.js'); // swRange: Range (206) answers for cached audio, and the recordings to keep
 // <precache>
 const APP = 'changes';
-const VERSION = 'e38a73c9cd24';
+const VERSION = '2a1a0fab574f';
 const MODEL_VERSION = 'a31ada72';
 const BGE_VERSION = '0295ce0d94c263ed';
 const SEARCH_VERSION = '31268e91';
@@ -14,6 +14,7 @@ const FILES = [
  "art/fuxi-guo-xu.jpg",
  "css/about-map.css",
  "css/app.css",
+ "css/column.css",
  "css/core.css",
  "css/how-why.css",
  "css/journal-browser.css",
@@ -178,6 +179,7 @@ const FILES = [
  "js/core/audio.js",
  "js/core/brush.js",
  "js/core/build-stamp.js",
+ "js/core/column.js",
  "js/core/deep.js",
  "js/core/drafts.js",
  "js/core/journal-browser.js",
