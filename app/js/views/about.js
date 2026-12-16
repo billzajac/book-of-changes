@@ -49,7 +49,7 @@ export async function aboutView(sectionId) {
     h('section', { id: 'library' }, h('h2', { text: 'Part of the Library' }),
       h('p', {}, 'This app is one book in ', ext('the Library', 'https://library.windupworkshop.com/'),
         ': old texts, read slowly. Each text gets a small app of its own, built the same way: the source language first, a new English translation made from it, and the depth one tap away. Each one is a website, with nothing to install and no account.'),
-      h('p', {}, 'The ', ext('Daodejing', 'https://tao.windupworkshop.com/'), ' (also spelled Tao Te Ching) is open beside this one. ', ext('Meditations', 'https://meditations.windupworkshop.com/'), ' by Marcus Aurelius is open too. ',
+      h('p', {}, 'The ', ext('Daodejing', 'https://dao.windupworkshop.com/'), ' (also spelled Tao Te Ching) is open beside this one. ', ext('Meditations', 'https://meditations.windupworkshop.com/'), ' by Marcus Aurelius is open too. ',
         ext('The Atlas', 'https://library.windupworkshop.com/atlas/?text=yi'), ' shows how and why the books were written as they are: a map, the powers of each age, the characters from the oldest carved forms to the brush, the readers, and the art.')),
     h('nav', { class: 'about-toc', 'aria-label': 'Contents' }, h('p', { class: 'toc-k', text: 'Contents' }),
       h('ol', {}, CHAPTERS.map(([id, title]) => h('li', {}, sectionLink(id, title))))),
