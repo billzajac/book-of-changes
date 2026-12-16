@@ -1,0 +1,70 @@
+/* Chinese text in vertical columns (core/column.js). Core: a pack sets the --column-* properties to its own
+   colours and font; each one has a plain fallback. */
+.zh-column {
+  --column-bg-c: var(--column-bg, #f4efe4);
+  --column-rule-c: var(--column-rule, #d8d5c7);
+  --column-quiet-c: var(--column-quiet, #6b6b6b);
+  --column-accent-c: var(--column-accent, #9b2c20);
+  --column-wash-c: var(--column-wash, rgba(0, 0, 0, .07));
+  --column-gutter-c: var(--column-gutter, 1.1rem);
+}
+.column-box { position: relative; }
+.column-wrap {
+  margin: 0 calc(-1 * var(--column-gutter-c)); padding: 1rem var(--column-gutter-c) 1.25rem;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  background: var(--column-bg-c);
+  border-block: 1px solid var(--column-rule-c);
+  scrollbar-width: thin;
+}
+.column {
+  /* Plain block flow: in vertical-rl each line of the text is a block that sits to the left of the one before;
+     inside it, columns wrap at the height. */
+  writing-mode: vertical-rl; text-orientation: upright;
+  display: block; height: 20rem;
+  font: 400 var(--column-size, 1.6rem)/1.2 var(--column-font, serif);
+  width: max-content; margin-left: auto;
+}
+.column .seg { display: block; margin-block-end: .9rem; }
+.column .seg:last-child { margin-block-end: 0; }
+.column .clause { display: inline; }
+.column.lines .clause { display: block; margin-block-end: .12rem; }
+.column .zh-cell { white-space: nowrap; }
+.column .punct { color: var(--column-quiet-c); }
+/* A tappable character. Each one gets its own quiet rule on the left, where Chinese puts marks in vertical
+   text: a run reads as short dashes, not one heavy line. A background renders the same in every writing mode
+   and moves no text. No font-weight change on any state: it would reflow the column. */
+.column .han {
+  appearance: none; border: 0; margin: 0; padding: .06em 0; min-width: 1.2em;
+  font: inherit; color: inherit; cursor: pointer; border-radius: 3px;
+  --han-rule: color-mix(in srgb, var(--column-quiet-c) 45%, transparent);
+  text-decoration-line: none;
+  background-color: transparent;
+  background-image: linear-gradient(var(--han-rule), var(--han-rule));
+  background-repeat: no-repeat; background-size: 1px 82%; background-position: 0 50%;
+}
+.column span.han { cursor: inherit; }
+.column .han.glossed { color: var(--column-accent-c); --han-rule: color-mix(in srgb, var(--column-accent-c) 60%, transparent); }
+.column .han:active, .column .han.open { background-color: var(--column-wash-c); }
+.column .han:focus-visible { outline: 2px solid var(--column-accent-c); outline-offset: 1px; }
+@media (hover: hover) {
+  .column .han:hover { color: var(--column-accent-c); --han-rule: var(--column-accent-c); }
+}
+/* "← more": reading starts at the right and ends at the left. */
+.col-more {
+  position: absolute; left: calc(-1 * var(--column-gutter-c)); top: 1px; bottom: 1px; width: 3.2rem;
+  pointer-events: none; opacity: 0; transition: opacity .2s ease;
+  background: linear-gradient(to right, var(--column-bg-c) 20%, transparent);
+}
+.col-more::after {
+  content: "← more"; position: absolute; left: 1.2rem; bottom: .25rem; white-space: nowrap; font-size: .78rem;
+  color: var(--column-quiet-c); background: var(--column-bg-c); border: 1px solid var(--column-rule-c);
+  border-radius: 999px; padding: .05rem .5rem;
+}
+.column-box.has-more .col-more { opacity: 1; }
+.column-layout { display: flex; gap: .5rem; margin: .7rem 0 0; }
+.column-layout button {
+  appearance: none; min-height: 40px; padding: .3rem .9rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--column-rule-c); background: none; color: inherit; font: inherit; font-size: .9rem;
+}
+.column-layout button[aria-pressed="true"] { border-color: var(--column-accent-c); color: var(--column-accent-c); }
+@media (prefers-reduced-motion: reduce) { .col-more { transition: none; } }
