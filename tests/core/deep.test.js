@@ -56,6 +56,16 @@ test('routeDeep: concept questions go to chapter search; quotes, names, single w
   assert.equal(routeDeep('how can I get my talent noticed?', index, s, null), false, 'no static model yet');
 });
 
+test('routeDeep: a text with curly quotes and accents holds the plain quote a reader types', () => {
+  const texts = ['subhūti said, i don’t hold on to the raft.', 'x'];
+  const vecs = new Int8Array(texts.length * model.dim);
+  const curly = loadIndex({ dim: model.dim, count: 2, text: texts, vecsHash: bytesHash(vecs.buffer),
+    docs: [{ type: 'line', key: 1, title: 'One' }, { type: 'note', key: 2, title: 'Two' }] }, vecs.buffer);
+  assert.equal(routeDeep("Subhuti said, I don't hold on to the raft", curly, s, model), false, 'a straight apostrophe, no accent');
+  assert.equal(routeDeep('“Subhūti said, I don’t hold”', curly, s, model), false, 'as the text has it, in quote marks');
+  assert.equal(routeDeep('how do I let go of the teaching?', curly, s, model), true, 'a question still goes to chapters');
+});
+
 /** A deep index where doc d has the vector at angle a[d] in the first two dimensions. */
 function deepOf(angles, units) {
   const v = new Int8Array(angles.length * DEEP_DIM);
