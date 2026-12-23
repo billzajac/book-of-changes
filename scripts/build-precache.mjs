@@ -58,8 +58,28 @@ export function listFiles(dir = APP_DIR) {
 /** The checksum of a file, as the browser's `integrity` check takes it (base64 of its SHA-256). */
 const sumOf = (p) => createHash('sha256').update(readFileSync(p)).digest('base64');
 
-/** sums: the checksum of each file, in the order of files. */
-export function precacheBlock({ app, version, model, bge, search, audio, art, files, sums }) {
+/**
+ * path -> the first 12 characters of its checksum, for the files cached on first use. Not the Listen recordings
+ * (audio/listen/): a changed recording has a new address.
+ */
+export function lazySums(dir = APP_DIR) {
+  const out = {};
+  const walk = (d) => {
+    let names;
+    try { names = readdirSync(d).sort(); } catch { return; } // no such folder yet
+    for (const name of names) {
+      const p = join(d, name);
+      const rel = posixRel(dir, p);
+      if (name.startsWith('.') || rel === 'audio/listen') continue;
+      if (statSync(p).isDirectory()) walk(p); else out[rel] = sumOf(p).slice(0, 12);
+    }
+  };
+  for (const l of LAZY) walk(join(dir, l));
+  return out;
+}
+
+/** sums: the checksum of each file, in the order of files. lazy: lazySums(). */
+export function precacheBlock({ app, version, model, bge, search, audio, art, files, sums, lazy }) {
   return [
     '// <precache>',
     `const APP = '${app}';`,
@@ -71,6 +91,7 @@ export function precacheBlock({ app, version, model, bge, search, audio, art, fi
     `const ART_VERSION = '${art}';`,
     `const FILES = ${JSON.stringify(files, null, 1)};`,
     `const SUMS = ${JSON.stringify(sums, null, 1)};`,
+    `const LAZY_SUMS = ${JSON.stringify(lazy, null, 1)};`,
     '// </precache>',
   ].join('\n');
 }
@@ -91,6 +112,7 @@ export function build(dir = APP_DIR) {
     art: hashDir(dir, 'art/lazy'),
     files: ['./', ...files],
     sums: ['index.html', ...files].map((f) => sumOf(join(dir, f))),
+    lazy: lazySums(dir),
   });
   const swPath = join(dir, 'sw.js');
   const sw = readFileSync(swPath, 'utf8');

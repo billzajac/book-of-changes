@@ -6,13 +6,13 @@ import { basename, dirname, join } from 'node:path';
 import { tmpdir } from 'node:os';
 import vm from 'node:vm';
 import { createHash } from 'node:crypto';
-import { LAZY, listFiles, readApp, precacheBlock, build } from '../../scripts/build-precache.mjs';
+import { LAZY, lazySums, listFiles, readApp, precacheBlock, build } from '../../scripts/build-precache.mjs';
 
 const root = new URL('../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
 // build() over a test tree, then the block it wrote into that tree's sw.js.
 const read2 = (dir) => { build(dir); return readFileSync(join(dir, 'sw.js'), 'utf8').match(/\/\/ <precache>[\s\S]*?\/\/ <\/precache>/)[0]; };
-const blockValues = (src) => new Function(`${src}\nreturn { APP, VERSION, MODEL_VERSION, BGE_VERSION, SEARCH_VERSION, AUDIO_VERSION, ART_VERSION, FILES, SUMS };`)();
+const blockValues = (src) => new Function(`${src}\nreturn { APP, VERSION, MODEL_VERSION, BGE_VERSION, SEARCH_VERSION, AUDIO_VERSION, ART_VERSION, FILES, SUMS, LAZY_SUMS };`)();
 
 function tree(files) {
   const dir = mkdtempSync(join(tmpdir(), 'precache-'));
@@ -51,11 +51,11 @@ test('readApp reads data-app and refuses a page without it', () => {
 });
 
 test('the block names the app, the versions, and the files', () => {
-  const b = precacheBlock({ app: 'x', version: 'v', model: 'm', bge: 'g', search: 's', audio: 'a', art: 'p', files: ['./'], sums: ['c'] });
+  const b = precacheBlock({ app: 'x', version: 'v', model: 'm', bge: 'g', search: 's', audio: 'a', art: 'p', files: ['./'], sums: ['c'], lazy: { 'art/lazy/a.jpg': 'd' } });
   assert.ok(b.startsWith('// <precache>\n'));
   assert.ok(b.endsWith('// </precache>'));
   for (const s of ["const APP = 'x';", "const MODEL_VERSION = 'm';", 'const FILES = [']) assert.ok(b.includes(s), s);
-  assert.deepEqual(blockValues(b), { APP: 'x', VERSION: 'v', MODEL_VERSION: 'm', BGE_VERSION: 'g', SEARCH_VERSION: 's', AUDIO_VERSION: 'a', ART_VERSION: 'p', FILES: ['./'], SUMS: ['c'] });
+  assert.deepEqual(blockValues(b), { APP: 'x', VERSION: 'v', MODEL_VERSION: 'm', BGE_VERSION: 'g', SEARCH_VERSION: 's', AUDIO_VERSION: 'a', ART_VERSION: 'p', FILES: ['./'], SUMS: ['c'], LAZY_SUMS: { 'art/lazy/a.jpg': 'd' } });
 });
 
 test('build writes the block; the version follows the page and the precached files, each lazy folder has its own', () => {
@@ -123,10 +123,11 @@ test('sw.js never answers /api/ and names caches by APP only', () => {
 // ---- The service worker, run in a sandbox with in-memory caches ----
 
 const ORIGIN = 'https://app.example';
+const RECORDING = '/audio/listen/01.zh.mp3';
 // In a service worker a relative URL resolves against the worker's own address.
 class SwRequest extends Request { constructor(input, init) { super(typeof input === 'string' ? new URL(input, `${ORIGIN}/`).href : input, init); } }
 /** store: the CacheStorage, shared by two worker versions in one test; src: the worker's code. */
-function loadSw(fetchLog, { store = new Map(), src = read('app/sw.js'), clients = [], release = 'net', old = new Map(), active = false } = {}) {
+function loadSw(fetchLog, { store = new Map(), src = read('app/sw.js'), clients = [], release = 'net', old = new Map(), active = false, oldLazy = new Map() } = {}) {
   const on = {};
   let online = true;
   const tries = [];
@@ -155,14 +156,18 @@ function loadSw(fetchLog, { store = new Map(), src = read('app/sw.js'), clients 
         return new Response(`file ${req.url}`);
       }
       fetchLog.push(new URL(req.url).pathname);
+      const before = oldLazy.get(req.url) || 0; // the server sends the file of the release before this many times
+      if (before) { oldLazy.set(req.url, before - 1); return new Response(`before ${req.url}`, { status: 200 }); }
       return new Response(`${release} ${req.url}`, { status: 200 });
     },
-    location: new URL(`${ORIGIN}/`), URL, Request: SwRequest, Response, console, setTimeout: (f) => queueMicrotask(f),
+    location: new URL(`${ORIGIN}/`), URL, Request: SwRequest, Response, console, crypto, btoa, Uint8Array, setTimeout: (f) => queueMicrotask(f),
   };
   // As in a worker: the scripts run in the worker's own global scope, paths relative to the worker (app/).
   sandbox.importScripts = (...paths) => { for (const p of paths) vm.runInContext(read(`app/${p}`), ctx); };
   const ctx = vm.createContext(sandbox);
-  vm.runInContext(src, ctx);
+  // The files loaded on first use are made up here: the checksum of each is that of its text in this release.
+  sandbox.lazySums = new Proxy({}, { get: (_, path) => createHash('sha256').update(`${release} ${ORIGIN}/${String(path)}`).digest('base64').slice(0, 12) });
+  vm.runInContext(src.replace(/const LAZY_SUMS = \{[\s\S]*?\};/, 'const LAZY_SUMS = lazySums;'), ctx);
   const names = vm.runInContext('({ CACHE, MODEL_CACHE, SEARCH_CACHE, AUDIO_CACHE, ART_CACHE, LISTEN_CACHE, APP })', ctx);
   const sums = new Map(vm.runInContext('FILES.map((f, i) => [f, `sha256-${SUMS[i]}`])', ctx).map(([f, sum]) => [keyOf(f), sum]));
   const run = async (type, extra = {}) => { const waits = []; on[type]({ waitUntil: (p) => waits.push(p), ...extra }); await Promise.all(waits); };
@@ -446,4 +451,50 @@ test('the checksums are those of the files, in the same order', () => {
   const { FILES, SUMS } = new Function(`${block}\nreturn { FILES, SUMS };`)();
   assert.equal(SUMS.length, FILES.length);
   FILES.forEach((f, i) => assert.equal(SUMS[i], createHash('sha256').update(readFileSync(new URL(`app/${f === './' ? 'index.html' : f}`, root))).digest('base64'), f));
+});
+
+test('a file loaded on first use is kept only when it is of this release; an old one is shown, then asked for again', async () => {
+  for (const path of ['/data/search/index.json', '/audio/ba1.mp3']) {
+    const log = [];
+    const sw = loadSw(log, { oldLazy: new Map([[`${ORIGIN}${path}`, 1]]) });
+    await sw.run('install');
+    const texts = [];
+    for (let i = 0; i < 3; i++) texts.push(await (await sw.get(path)).text());
+    assert.deepEqual(texts, [`before ${ORIGIN}${path}`, `net ${ORIGIN}${path}`, `net ${ORIGIN}${path}`]);
+    assert.equal(log.filter((p) => p === path).length, 2, 'the third answer is the kept file');
+  }
+});
+
+test('a recording is kept without a checksum: its address names its bytes', async () => {
+  const sw = loadSw([], { oldLazy: new Map([[`${ORIGIN}${RECORDING}`, 1]]) });
+  await sw.run('install');
+  await sw.get(RECORDING);
+  assert.ok(sw.store.get(sw.names.LISTEN_CACHE).has(`${ORIGIN}${RECORDING}`));
+});
+
+test('every file loaded on first use has a checksum, except the recordings', () => {
+  const sums = lazySums();
+  const block = read('app/sw.js').match(/\/\/ <precache>[\s\S]*?\/\/ <\/precache>/)[0];
+  assert.deepEqual(new Function(`${block}\nreturn LAZY_SUMS;`)(), sums);
+  for (const [f, sum] of Object.entries(sums)) {
+    assert.equal(sum, createHash('sha256').update(readFileSync(new URL(`app/${f}`, root))).digest('base64').slice(0, 12), f);
+    assert.ok(!`/${f}`.startsWith(RECORDING.slice(0, RECORDING.lastIndexOf('/') + 1)), f);
+    assert.equal(encodeURI(f), f, 'the address of the file is its path');
+  }
+});
+
+test('files kept unchecked by an earlier worker are checked once, on a page load; the old ones go', async () => {
+  const sw = loadSw([]);
+  await sw.run('install');
+  const good = `${ORIGIN}/data/search/index.json`, old = `${ORIGIN}/data/search/vecs.bin`, recording = `${ORIGIN}${RECORDING}`;
+  const kept = new Map([[good, new Response(`net ${good}`)], [old, new Response(`before ${old}`)]]);
+  sw.store.set(sw.names.SEARCH_CACHE, kept);
+  sw.store.set(sw.names.LISTEN_CACHE, new Map([[recording, new Response('any')]]));
+  const open = () => sw.run('fetch', { request: { url: `${ORIGIN}/`, method: 'GET', mode: 'navigate' }, respondWith() {} });
+  await open();
+  assert.deepEqual([...kept.keys()], [good]);
+  assert.ok(sw.store.get(sw.names.LISTEN_CACHE).has(recording), 'recordings are not checked');
+  kept.set(old, new Response(`before ${old}`));
+  await open();
+  assert.ok(kept.has(old), 'once is enough: every later file is checked before it is kept');
 });
