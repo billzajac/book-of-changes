@@ -283,10 +283,8 @@ function questionSection(qs, jbox) {
       h('button', { class: 'btn quiet small', type: 'button', text: 'Write about this', onclick: () => jbox.answer(q) }))));
 }
 
-// The draft writer of the journal box on screen. Leaving the page releases it (a write still waiting runs
-// first). After "Remove it from this browser", a box with typed text keeps it (afterWipeDrafts in app.js).
-let current = null;
-addEventListener('hashchange', () => { current?.release(); current = null; });
+// The box's draft writer ends when the router has put another page in its place (releaseGone). After "Remove it
+// from this browser", a box with typed text keeps it (afterWipeDrafts in app.js).
 
 function journalBox(n, draw) {
   const ta = keepAboveKeyboard(h('textarea', { id: `journal-${n}`, rows: 5, placeholder: 'What arises?', 'aria-label': 'Journal entry' }));
@@ -294,9 +292,7 @@ function journalBox(n, draw) {
   let q = null;
   const stamp = syncer.stamp(); // the box belongs to the account it opened under: a save under another is refused
   const qLine = h('p', { class: 'muted small', hidden: true });
-  current?.release();
-  const writer = draftWriter({ load: () => journalStore.loadDraft(n), save: (v) => journalStore.saveDraft(n, v), text: () => ta.value });
-  current = writer;
+  const writer = draftWriter({ load: () => journalStore.loadDraft(n), save: (v) => journalStore.saveDraft(n, v), text: () => ta.value, el: ta });
   ta.addEventListener('input', () => writer.schedule());
   const list = h('ul', { class: 'entries' });
   const drawList = () => fill(list, state.journal.entries.filter((e) => e.unit === n).reverse().map((e) => h('li', {},

@@ -19,10 +19,12 @@ export function gateDrafts(fn, gen = () => null) { gate = fn; generation = gen; 
  * that waits at the gate is queued once, and it reads the text when it runs.
  * schedule(): the reader typed: write after `delay` ms (at once when 0). flush(): write now. release(): the
  * editor closed; a write still waiting (timer or gate) runs first (rule 1 still applies), then the writer ends.
- * @param {{ load: () => string, save: (text: string) => (boolean | void), text: () => string }} io
+ * io.el: the editor's text box. The router ends the writer once the box has left the page (releaseGone); without
+ * it, the pack calls release().
+ * @param {{ load: () => string, save: (text: string) => (boolean | void), text: () => string, el?: Element }} io
  * @param {{ delay?: number }} [o]
  */
-export function draftWriter({ load, save, text }, { delay = 0 } = {}) {
+export function draftWriter({ load, save, text, el }, { delay = 0 } = {}) {
   let last = load();
   let gen = generation();
   let timer = null;
@@ -36,9 +38,14 @@ export function draftWriter({ load, save, text }, { delay = 0 } = {}) {
   const put = () => {
     if (!live || queued) return;
     queued = true;
-    gate(() => { queued = false; if (live) write(text()); if (ending) end(); });
+    let ran = false;
+    const done = () => { queued = false; if (ending) end(); };
+    const p = gate(() => { ran = true; if (live) write(text()); done(); });
+    // The gate may refuse a write that waited (another account signed in meanwhile): it never runs, and the next may.
+    p?.then?.(() => { if (!ran) done(); }, () => { if (!ran) done(); });
   };
   const w = {
+    gone: () => Boolean(el) && !el.isConnected,
     schedule() {
       if (!live) return;
       gen = generation(); // typed now: after any wipe this tab knows of
@@ -55,11 +62,10 @@ export function draftWriter({ load, save, text }, { delay = 0 } = {}) {
       if (timer) { stop(); put(); }
       if (!queued) end();
     },
-    /** A wipe removed every draft: true when this editor holds text (it stays, and writes when the reader types). */
+    /** A wipe removed every draft: true when this editor holds text. It writes again when the reader types (rule 1). */
     afterWipe() {
-      if (!text().trim()) { end(); return false; }
       last = '';
-      return true;
+      return Boolean(text().trim());
     },
   };
   open.add(w);
@@ -67,14 +73,20 @@ export function draftWriter({ load, save, text }, { delay = 0 } = {}) {
 }
 
 /**
- * After a wipe (in this tab or another): an editor with text keeps it and writes again when the reader types;
- * the others stop without a write. True when an editor holds text.
+ * After a wipe (in this tab or another): an editor keeps its text, and writes again when the reader types. Also an
+ * empty one: its page may stay for a moment while the router builds the next. True when an editor holds text.
  */
 export function afterWipeDrafts() {
   let kept = false;
   for (const w of [...open]) if (w.afterWipe()) kept = true;
   return kept;
 }
+
+/**
+ * The router showed a page: end the writers whose text box is no longer in the document. Not at hashchange: the
+ * old page stays, and takes typing, until the new one has loaded.
+ */
+export function releaseGone() { for (const w of [...open]) if (w.gone()) w.release(); }
 
 /** How many writers are open (for tests). */
 export const openDrafts = () => open.size;

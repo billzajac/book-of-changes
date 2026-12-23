@@ -1,6 +1,7 @@
 // Hash router and service-worker update flow. (Core.)
 import { h, fill, toast } from './ui.js';
 import { closeAll } from './sheet.js';
+import { releaseGone } from './drafts.js';
 import { makeReturns, lastTap, waitLeft, bringBack, placeOnLoad, returnPlace, findRecord, blink, focusQuiet } from './trail.js';
 import { searchFiles, searchUsed, deepFilesUsed } from './search.js';
 
@@ -59,6 +60,7 @@ export function startRouter(routes, { notFound = () => h('p', {}, 'Nothing here.
     if (!live()) return; // a newer route started while this page loaded; its view took no editors (live, above)
     loading = null;
     fill(view, node);
+    releaseGone(); // the old page's journal box saved drafts until now
     for (const a of document.querySelectorAll('[data-nav]')) {
       if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     }

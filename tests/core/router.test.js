@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { fakeBrowser } from './helpers/fake-browser.js';
 import assert from 'node:assert/strict';
 import { lazyToWarm, registerServiceWorker, startRouter } from '../../app/js/core/router.js';
+import { draftWriter, openDrafts } from '../../app/js/core/drafts.js';
 import { makeSearchData, searchFiles, searchUsed } from '../../app/js/core/search.js';
 
 test('lazyToWarm: every known search file when this visit used search (a download under way too), else none', () => {
@@ -130,4 +131,20 @@ test('a second route for a page that is still loading keeps the place Back asked
   await p.go('#/two');
   await p.go('#/slow');
   assert.deepEqual(p.asked, [true, true, false]);
+});
+
+test('a box on the old page saves its draft until the next page shows; then its writer ends', async (t) => {
+  const p = twoPages(t);
+  await p.settle();
+  const store = { v: '' };
+  let text = '';
+  const w = draftWriter({ load: () => store.v, save: (v) => { store.v = v; }, text: () => text, el: p.view.firstChild });
+  const open = openDrafts();
+  await p.go('#/slow');
+  text = 'typed while it loads'; w.schedule();
+  assert.equal(store.v, 'typed while it loads');
+  assert.equal(openDrafts(), open);
+  p.ends[0].resolve();
+  await p.settle();
+  assert.equal(openDrafts(), open - 1);
 });

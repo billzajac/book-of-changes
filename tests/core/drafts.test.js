@@ -2,7 +2,7 @@
 // wipe waits for new typing, and editors keep their typed text when another tab removes the journal.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { draftWriter, openDrafts, gateDrafts, afterWipeDrafts } from '../../app/js/core/drafts.js';
+import { draftWriter, openDrafts, gateDrafts, releaseGone, afterWipeDrafts } from '../../app/js/core/drafts.js';
 
 /** One editor: its stored draft (store.v) and its text box (box.value). */
 function editor(initial = '') {
@@ -109,6 +109,25 @@ test('release ends a writer: it leaves the open set and writes nothing more', ()
   assert.equal(e.store.v, '');
 });
 
+test('releaseGone ends a writer only once its box has left the page; words typed until then are kept', () => {
+  const e = editor();
+  const el = { isConnected: true };
+  const before = openDrafts();
+  const w = draftWriter({ ...e.io, el });
+  const other = draftWriter(editor().io); // no el: its owner releases it
+  releaseGone(); // another page showed, and this box is in it
+  e.box.value = 'typed while the next page loads';
+  w.schedule();
+  assert.equal(e.store.v, 'typed while the next page loads');
+  el.isConnected = false;
+  releaseGone();
+  e.box.value = 'late';
+  w.schedule(); w.flush();
+  assert.equal(e.store.v, 'typed while the next page loads');
+  assert.equal(openDrafts(), before + 1);
+  other.release();
+});
+
 test('every write goes through the gate; a write waiting there is queued once, reads the text when it runs, and release waits for it', () => {
   const queue = [];
   gateDrafts((write) => { queue.push(write); });
@@ -129,7 +148,29 @@ test('every write goes through the gate; a write waiting there is queued once, r
   } finally { gateDrafts((write) => write()); }
 });
 
-test('after a wipe: a writer with text stays, and writes when the reader types; a writer with no text stops', () => {
+test('a write the gate refused does not block the next one, and does not keep a released writer open', async () => {
+  let refuse;
+  gateDrafts(() => new Promise((resolve) => { refuse = () => resolve(false); }));
+  try {
+    const e = editor();
+    const before = openDrafts();
+    const w = draftWriter(e.io);
+    e.box.value = 'a'; w.schedule();
+    refuse();
+    await Promise.resolve(); await Promise.resolve();
+    gateDrafts((write) => write());
+    e.box.value = 'ab'; w.schedule();
+    assert.equal(e.store.v, 'ab');
+    gateDrafts(() => new Promise((resolve) => { refuse = () => resolve(false); }));
+    e.box.value = 'abc'; w.schedule();
+    w.release();
+    refuse();
+    await Promise.resolve(); await Promise.resolve();
+    assert.equal(openDrafts(), before);
+  } finally { gateDrafts((write) => write()); }
+});
+
+test('after a wipe: every writer stays and writes when the reader types; true only when an editor holds text', () => {
   let gen = 'w0';
   gateDrafts((write) => write(), () => gen);
   try {
@@ -144,8 +185,8 @@ test('after a wipe: a writer with text stays, and writes when the reader types; 
     assert.equal(a.store.v, 'draft a, and more');
     b.box.value = 'late';
     wb.schedule();
-    assert.equal(b.store.v, '', 'stopped');
-    wa.release();
+    assert.equal(b.store.v, 'late', 'an empty box on a page about to be built again keeps what is typed');
+    wa.release(); wb.release();
     assert.equal(afterWipeDrafts(), false);
   } finally { gateDrafts((write) => write()); }
 });

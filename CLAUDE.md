@@ -133,8 +133,9 @@ once in its first three seconds. Later updates take effect on the next open or r
   reloads its journal when WIPED or the account changed (`revive()`; also on
   `pageshow` from the back-forward cache, which reloads only then). Every
   load from storage notes its account (`syncer.reloadJournal()`). After a
-  wipe, an editor with typed text keeps it (`core/drafts.js`); its draft
+  wipe, an editor with typed text keeps it (`core/drafts.js`); every draft
   writes again when the reader types. For drafts, the last writer wins.
+  A box saves its draft until the next page shows (`releaseGone()`, called by the router), not until `hashchange`.
   Restore of the kept journal stops when that copy changed in another tab. A sign-in never waits before the
   passkey prompt; right before `/verify` it waits for a logout or DELETE
   that is out (`beforeSignIn()`, 30 s at most). Only a logout and a delete
