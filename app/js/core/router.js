@@ -5,15 +5,18 @@ import { makeReturns, lastTap, waitLeft, bringBack, placeOnLoad, returnPlace, fi
 import { searchFiles, searchUsed, deepFilesUsed } from './search.js';
 
 /**
- * routes: [[RegExp, (match, { back }) => Promise<Node>|Node, navKey?]]
+ * routes: [[RegExp, (match, { back, live }) => Promise<Node|null>|Node, navKey?]]
  * back: true when the page opens by Back or Forward (history traversal); a view may bring back its own state then.
+ * live(): false once a newer route has started. A view that takes something shared as it builds (the draft
+ * editors, a window listener, module state) asks after each await, and returns null when it is no longer the newest.
  * nav links carry data-nav="<navKey>"; the matching one gets aria-current.
  */
 export function startRouter(routes, { notFound = () => h('p', {}, 'Nothing here. ', h('a', { href: '#/', text: 'Go to the start.' })) } = {}) {
   // Trail: Back or Forward to a page brings back the place the reader left it at (trail.js).
   const returns = makeReturns();
   addEventListener('popstate', (e) => returns.pop(e.state, location.hash));
-  let seq = 0, filled = 0; // routes in the order they started; the newest one shown
+  let seq = 0; // routes in the order they started; only the newest one shows its page
+  let loading = null; // the newest route while its page is not on screen yet: { hash, first, back }
   // The first route: Back from another site brings the link left by (or the noted place); a reload, the place.
   const navType = globalThis.performance?.getEntriesByType?.('navigation')?.[0]?.type;
   let firstPlace = navType === 'back_forward' ? returnPlace(history.state) : placeOnLoad() != null ? { rec: null, y: placeOnLoad() } : null;
@@ -26,14 +29,18 @@ export function startRouter(routes, { notFound = () => h('p', {}, 'Nothing here.
   async function route(e) {
     closeAll({ leaving: true });
     const mine = ++seq;
-    const first = firstPlace; firstPlace = null;
-    const back = returns.take(location.hash, Boolean(e?.oldURL)); // code that dispatches hashchange sends no oldURL
+    // The place to bring back. A route that replaces a loading one for the same page keeps that one's place.
+    const kept = loading?.hash === location.hash ? loading : null;
+    const first = firstPlace || kept?.first; firstPlace = null;
+    const back = returns.take(location.hash, Boolean(e?.oldURL)) || kept?.back; // code that dispatches hashchange sends no oldURL
+    loading = { hash: location.hash, first, back };
     // The old page stays a moment, so the link just tapped is seen to blink. Before the view runs: a view's
     // scrollSoon() must find the new page in place.
     const t = lastTap();
     const wait = back ? 0 : waitLeft(t?.at, t?.kb);
     if (wait) await new Promise((r) => setTimeout(r, wait));
-    if (mine !== seq) return;
+    const live = () => mine === seq;
+    if (!live()) return;
     if (wait) closeAll({ leaving: true }); // a note tapped on the old page during the wait
     const view = document.getElementById('view');
     const hash = location.hash || '#/';
@@ -41,17 +48,16 @@ export function startRouter(routes, { notFound = () => h('p', {}, 'Nothing here.
     try {
       for (const [re, fn, key] of routes) {
         const m = hash.match(re);
-        if (m) { node = await fn(m, { back: !!back }); nav = key ?? null; break; }
+        if (m) { node = await fn(m, { back: !!back, live }); nav = key ?? null; break; }
       }
       if (!node) node = notFound();
     } catch (err) {
+      if (!live()) return;
       console.error(err);
       node = h('div', { class: 'pending' }, h('p', { text: 'This page could not load. If you are offline, the offline copy may be incomplete.' }), h('p', { class: 'small', text: String(err.message || err) }));
     }
-    // A route that ends after a newer one was shown: its view took the page's editors (journal drafts) as it was
-    // built, so the newest page is built again (and gets them back) in place of showing this one.
-    if (mine < filled) { route(); return; }
-    filled = mine;
+    if (!live()) return; // a newer route started while this page loaded; its view took no editors (live, above)
+    loading = null;
     fill(view, node);
     for (const a of document.querySelectorAll('[data-nav]')) {
       if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');

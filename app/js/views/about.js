@@ -36,8 +36,9 @@ const CHAPTERS = [
   ['trigrams', 'The trigrams'], ['translation', 'The translation'], ['data', 'Sources and your data'],
 ];
 
-export async function aboutView(sectionId) {
+export async function aboutView(sectionId, { live = () => true } = {}) {
   const [tr, index] = await Promise.all([getTranslators(), getIndex(), namesReady]);
+  if (!live()) return null;
   // The story cards link their own names (about-story.js); the page's prose shares one first-mention set.
   const cards = h('div', { class: 'story' }, ...storyCards());
   const cardsSlot = h('div');

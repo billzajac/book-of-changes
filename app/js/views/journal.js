@@ -17,9 +17,10 @@ import { journalMeaning } from './search-data.js';
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 /** @param {{ restore?: boolean }} o  restore: Back to this page brings back the search and the filters */
-export async function journalView({ restore = false } = {}) {
+export async function journalView({ restore = false, live = () => true } = {}) {
   const visit = journalVisit(); // before the await: the reader may leave meanwhile
   const text = await getText();
+  if (!live()) return null;
   const root = h('section', { class: 'journal' });
   const top = h('div', {});
   const below = h('div', {});

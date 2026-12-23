@@ -20,9 +20,10 @@ import { linkRefs, namesReady } from '../text/refs.js';
 import { mapStrip } from './map-strip.js';
 import { parallelsSlot } from './parallels.js';
 
-export async function hexagramView(n, drawId, line = null) {
+export async function hexagramView(n, drawId, line = null, { live = () => true } = {}) {
   if (!(n >= 1 && n <= 64)) return h('p', { text: 'There are 64 hexagrams.' });
   const [{ text: t, rich: r }, all, tr, listen, lex] = await Promise.all([getHexagram(n), getText(), getTranslators(), getListen(), getLexicon().catch(() => ({})), namesReady]); // names first: a bare "復 (24)" links only once they are set
+  if (!live()) return null;
   const draw = drawId ? state.journal.draws.find((d) => d.id === drawId) : null;
   const moving = draw?.unit === n ? draw.moving || [] : [];
   const ctx = { notes: r?.notes || {} };

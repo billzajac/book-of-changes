@@ -115,14 +115,14 @@ const safeDecode = (s) => { try { return decodeURIComponent(s); } catch { return
 // The routes: [pattern, view, nav key]. Analytics sends the route of a matching fragment (never its query),
 // and "unknown" for any other fragment, so no path part takes free text.
 const ROUTES = [
-  [/^#?\/?$/, () => castView(), 'cast'],
+  [/^#?\/?$/, (m, { live }) => castView({ live }), 'cast'],
   // ?d= a cast from the journal; ?l= a line to scroll to (a search result).
-  [/^#\/h\/(\d{1,2})(?:\?(?:d=([\w-]+)|l=([1-7])))?$/, (m) => hexagramView(Number(m[1]), m[2], m[3] ? Number(m[3]) : null), null],
+  [/^#\/h\/(\d{1,2})(?:\?(?:d=([\w-]+)|l=([1-7])))?$/, (m, { live }) => hexagramView(Number(m[1]), m[2], m[3] ? Number(m[3]) : null, { live }), null],
   [/^#\/search(?:\?q=([^&]*))?$/, (m) => searchView(m[1] ? safeDecode(m[1]) : ''), 'search'],
   [/^#\/browse(?:\?v=(\w+))?$/, (m) => browseView(m[1]), 'browse'],
   [/^#\/trigrams$/, () => trigramsView(), 'browse'],
-  [/^#\/journal$/, (m, { back }) => journalView({ restore: back }), 'journal'], // Back brings back the search and filters
-  [/^#\/about(?:\?s=([\w-]+))?$/, (m) => aboutView(m[1]), 'about'],
+  [/^#\/journal$/, (m, { back, live }) => journalView({ restore: back, live }), 'journal'], // Back brings back the search and filters
+  [/^#\/about(?:\?s=([\w-]+))?$/, (m, { live }) => aboutView(m[1], { live }), 'about'],
   // ?s= a section to scroll to, as on About (a "Read more" from a why? sheet).
   [/^#\/how(?:\?s=([\w-]+))?$/, async (m) => {
     const node = await howView(m[1]);

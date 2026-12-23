@@ -22,9 +22,10 @@ let activeRun = 0;
 const getMethod = () => { try { return localStorage.getItem(METHOD_KEY) === 'coins' ? 'coins' : 'yarrow'; } catch { return 'yarrow'; } };
 const setMethod = (m) => { try { localStorage.setItem(METHOD_KEY, m); } catch { /* fine */ } };
 
-export async function castView() {
-  activeRun++;
+export async function castView({ live = () => true } = {}) {
   const [text, idx] = await Promise.all([getText(), getIndex()]);
+  if (!live()) return null;
+  activeRun++; // a cast on the page this one replaces ends
   const root = h('section', { class: 'cast' });
   let method = getMethod();
   const tabs = h('div', { class: 'seg', role: 'radiogroup', 'aria-label': 'Method' });
