@@ -53,3 +53,4 @@ jobs:
             exit 0
           fi
           npx wrangler deploy
+          node scripts/core/check-live.mjs https://yijing.windupworkshop.com/

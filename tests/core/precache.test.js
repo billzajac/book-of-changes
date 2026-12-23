@@ -5,13 +5,14 @@ import { readFileSync, writeFileSync, mkdtempSync, mkdirSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { tmpdir } from 'node:os';
 import vm from 'node:vm';
+import { createHash } from 'node:crypto';
 import { LAZY, listFiles, readApp, precacheBlock, build } from '../../scripts/build-precache.mjs';
 
 const root = new URL('../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
 // build() over a test tree, then the block it wrote into that tree's sw.js.
 const read2 = (dir) => { build(dir); return readFileSync(join(dir, 'sw.js'), 'utf8').match(/\/\/ <precache>[\s\S]*?\/\/ <\/precache>/)[0]; };
-const blockValues = (src) => new Function(`${src}\nreturn { APP, VERSION, MODEL_VERSION, BGE_VERSION, SEARCH_VERSION, AUDIO_VERSION, ART_VERSION, FILES };`)();
+const blockValues = (src) => new Function(`${src}\nreturn { APP, VERSION, MODEL_VERSION, BGE_VERSION, SEARCH_VERSION, AUDIO_VERSION, ART_VERSION, FILES, SUMS };`)();
 
 function tree(files) {
   const dir = mkdtempSync(join(tmpdir(), 'precache-'));
@@ -50,11 +51,11 @@ test('readApp reads data-app and refuses a page without it', () => {
 });
 
 test('the block names the app, the versions, and the files', () => {
-  const b = precacheBlock({ app: 'x', version: 'v', model: 'm', bge: 'g', search: 's', audio: 'a', art: 'p', files: ['./'] });
+  const b = precacheBlock({ app: 'x', version: 'v', model: 'm', bge: 'g', search: 's', audio: 'a', art: 'p', files: ['./'], sums: ['c'] });
   assert.ok(b.startsWith('// <precache>\n'));
   assert.ok(b.endsWith('// </precache>'));
   for (const s of ["const APP = 'x';", "const MODEL_VERSION = 'm';", 'const FILES = [']) assert.ok(b.includes(s), s);
-  assert.deepEqual(blockValues(b), { APP: 'x', VERSION: 'v', MODEL_VERSION: 'm', BGE_VERSION: 'g', SEARCH_VERSION: 's', AUDIO_VERSION: 'a', ART_VERSION: 'p', FILES: ['./'] });
+  assert.deepEqual(blockValues(b), { APP: 'x', VERSION: 'v', MODEL_VERSION: 'm', BGE_VERSION: 'g', SEARCH_VERSION: 's', AUDIO_VERSION: 'a', ART_VERSION: 'p', FILES: ['./'], SUMS: ['c'] });
 });
 
 test('build writes the block; the version follows the page and the precached files, each lazy folder has its own', () => {
@@ -125,9 +126,10 @@ const ORIGIN = 'https://app.example';
 // In a service worker a relative URL resolves against the worker's own address.
 class SwRequest extends Request { constructor(input, init) { super(typeof input === 'string' ? new URL(input, `${ORIGIN}/`).href : input, init); } }
 /** store: the CacheStorage, shared by two worker versions in one test; src: the worker's code. */
-function loadSw(fetchLog, { store = new Map(), src = read('app/sw.js'), clients = [], release = 'net' } = {}) {
+function loadSw(fetchLog, { store = new Map(), src = read('app/sw.js'), clients = [], release = 'net', old = new Map(), active = false } = {}) {
   const on = {};
   let online = true;
+  const tries = [];
   const activated = [];
   const keyOf = (r, ignoreSearch) => { const u = new URL(typeof r === 'string' ? r : r.url, `${ORIGIN}/`); if (ignoreSearch) u.search = ''; return u.href; };
   const open = (name) => {
@@ -136,27 +138,33 @@ function loadSw(fetchLog, { store = new Map(), src = read('app/sw.js'), clients 
     return {
       match: async (r, o) => m.get(keyOf(r, o?.ignoreSearch))?.clone(),
       put: async (r, res) => { m.set(keyOf(r), res); },
-      // All or nothing, as the Cache API: one failed request leaves the cache as it was.
-      addAll: async (list) => { if (!online) throw new TypeError('Failed to fetch'); for (const r of list) m.set(keyOf(r), new Response(`file ${keyOf(r)}`)); },
       keys: async () => [...m.keys()].map((u) => new Request(u)),
       delete: async (r) => m.delete(keyOf(r)),
     };
   };
   const sandbox = {
-    self: { addEventListener: (t, f) => { on[t] = f; }, skipWaiting() { activated.push(store.get(names.CACHE)?.size); }, clients: { claim: async () => {}, matchAll: async () => clients }, registration: { scope: `${ORIGIN}/` } },
+    self: { navigator: { get onLine() { return online; } }, addEventListener: (t, f) => { on[t] = f; }, skipWaiting() { activated.push(store.get(names.CACHE)?.size); }, clients: { claim: async () => {}, matchAll: async () => clients }, registration: { scope: `${ORIGIN}/`, active: active ? {} : null } },
     caches: { open: async (n) => open(n), has: async (n) => store.has(n), keys: async () => [...store.keys()], delete: async (n) => store.delete(n) },
     fetch: async (req) => {
+      tries.push(req.url);
       if (!online) throw new TypeError('Failed to fetch');
+      if (req.cache === 'no-cache') { // the install; the browser refuses bytes that do not match the checksum
+        const left = old.get(req.url) || 0;
+        if (left) old.set(req.url, left - 1);
+        if (left || req.integrity !== sums.get(req.url)) throw new TypeError('integrity');
+        return new Response(`file ${req.url}`);
+      }
       fetchLog.push(new URL(req.url).pathname);
       return new Response(`${release} ${req.url}`, { status: 200 });
     },
-    location: new URL(`${ORIGIN}/`), URL, Request: SwRequest, Response, console,
+    location: new URL(`${ORIGIN}/`), URL, Request: SwRequest, Response, console, setTimeout: (f) => queueMicrotask(f),
   };
   // As in a worker: the scripts run in the worker's own global scope, paths relative to the worker (app/).
   sandbox.importScripts = (...paths) => { for (const p of paths) vm.runInContext(read(`app/${p}`), ctx); };
   const ctx = vm.createContext(sandbox);
   vm.runInContext(src, ctx);
   const names = vm.runInContext('({ CACHE, MODEL_CACHE, SEARCH_CACHE, AUDIO_CACHE, ART_CACHE, LISTEN_CACHE, APP })', ctx);
+  const sums = new Map(vm.runInContext('FILES.map((f, i) => [f, `sha256-${SUMS[i]}`])', ctx).map(([f, sum]) => [keyOf(f), sum]));
   const run = async (type, extra = {}) => { const waits = []; on[type]({ waitUntil: (p) => waits.push(p), ...extra }); await Promise.all(waits); };
   async function get(path, headers = {}, init = {}, clientId = '') {
     let answer = null;
@@ -167,7 +175,7 @@ function loadSw(fetchLog, { store = new Map(), src = read('app/sw.js'), clients 
     return res;
   }
   const put = (cache, path, body) => open(cache).put(path, new Response(body));
-  return { store, names, activated, run, get, put, setOnline: (v) => { online = v; } };
+  return { store, names, activated, tries, run, get, put, setOnline: (v) => { online = v; } };
 }
 
 test('the worker leaves /api/ alone, keeps each lazy folder in its own cache, and serves the rest from the precache', async () => {
@@ -389,4 +397,53 @@ test('an upgrade from a worker without a generation record keeps its populated l
   newer.setOnline(false);
   assert.equal(await (await newer.get(path, {}, {}, 'old')).text(), `old ${ORIGIN}${path}`);
   await assert.rejects(newer.get(path, {}, {}, 'new'));
+});
+
+test('a file of the release before is refused and asked for again; the offline copy is not a mix', async () => {
+  const old = new Map([[`${ORIGIN}/js/app.js`, 2], [`${ORIGIN}/`, 1]]); // the server sends the old copy this many times
+  const sw = loadSw([], { old });
+  await sw.run('install');
+  assert.equal(sw.activated.length, 1);
+  for (const [url, left] of old) assert.equal(left, 0, url);
+  assert.equal(await sw.store.get(sw.names.CACHE).get(`${ORIGIN}/js/app.js`).text(), `file ${ORIGIN}/js/app.js`);
+});
+
+test('a file that stays old fails the install: the running version keeps its own copy', async () => {
+  const store = new Map();
+  const v1 = loadSw([], { store });
+  await v1.run('install');
+  const src = read('app/sw.js').replace(/const VERSION = '[0-9a-f]+';/, "const VERSION = '000000000000';");
+  const v2 = loadSw([], { store, src, old: new Map([[`${ORIGIN}/js/app.js`, 99]]) });
+  await assert.rejects(v2.run('install'), /1 files missing or not of this release/);
+  assert.deepEqual(v2.activated, []);
+  assert.equal(store.has(v2.names.CACHE), false, 'nothing is left of the failed one');
+  assert.ok(store.has(v1.names.CACHE));
+});
+
+test('an update that fails half way leaves the bytes of the running copy as they were, and says nothing', async () => {
+  const store = new Map();
+  const v1 = loadSw([], { store });
+  await v1.run('install');
+  const said = [];
+  // The same shell name (only a lazy folder changed); the page and one script stay old.
+  const src = read('app/sw.js').replace(/const MODEL_VERSION = '[0-9a-f]+';/, "const MODEL_VERSION = '00000000';");
+  const v2 = loadSw([], { store, src, active: true, clients: [{ postMessage: (m) => said.push(m) }], old: new Map([[`${ORIGIN}/`, 99], [`${ORIGIN}/js/app.js`, 99]]) });
+  assert.equal(v2.names.CACHE, v1.names.CACHE);
+  await assert.rejects(v2.run('install'), /2 files missing/);
+  for (const [url, res] of store.get(v1.names.CACHE)) assert.equal(await res.clone().text(), `file ${url}`);
+  assert.deepEqual(said, [], 'the reader still has a whole offline copy');
+});
+
+test('an offline phone asks once for each file, and does not wait for more tries', async () => {
+  const sw = loadSw([]);
+  sw.setOnline(false);
+  await assert.rejects(sw.run('install'));
+  assert.equal(new Set(sw.tries).size, sw.tries.length);
+});
+
+test('the checksums are those of the files, in the same order', () => {
+  const block = read('app/sw.js').match(/\/\/ <precache>[\s\S]*?\/\/ <\/precache>/)[0];
+  const { FILES, SUMS } = new Function(`${block}\nreturn { FILES, SUMS };`)();
+  assert.equal(SUMS.length, FILES.length);
+  FILES.forEach((f, i) => assert.equal(SUMS[i], createHash('sha256').update(readFileSync(new URL(`app/${f === './' ? 'index.html' : f}`, root))).digest('base64'), f));
 });

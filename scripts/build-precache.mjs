@@ -55,7 +55,11 @@ export function listFiles(dir = APP_DIR) {
   return out.sort();
 }
 
-export function precacheBlock({ app, version, model, bge, search, audio, art, files }) {
+/** The checksum of a file, as the browser's `integrity` check takes it (base64 of its SHA-256). */
+const sumOf = (p) => createHash('sha256').update(readFileSync(p)).digest('base64');
+
+/** sums: the checksum of each file, in the order of files. */
+export function precacheBlock({ app, version, model, bge, search, audio, art, files, sums }) {
   return [
     '// <precache>',
     `const APP = '${app}';`,
@@ -66,6 +70,7 @@ export function precacheBlock({ app, version, model, bge, search, audio, art, fi
     `const AUDIO_VERSION = '${audio}';`,
     `const ART_VERSION = '${art}';`,
     `const FILES = ${JSON.stringify(files, null, 1)};`,
+    `const SUMS = ${JSON.stringify(sums, null, 1)};`,
     '// </precache>',
   ].join('\n');
 }
@@ -85,6 +90,7 @@ export function build(dir = APP_DIR) {
     audio: hashDir(dir, 'audio', ['listen']), // Listen recordings have their own cache, pruned by data/listen.json
     art: hashDir(dir, 'art/lazy'),
     files: ['./', ...files],
+    sums: ['index.html', ...files].map((f) => sumOf(join(dir, f))),
   });
   const swPath = join(dir, 'sw.js');
   const sw = readFileSync(swPath, 'utf8');
