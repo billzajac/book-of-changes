@@ -83,6 +83,7 @@ export function pageSections(root, { slugOf, prefix = '' }) {
   };
   let at = null;
   let block = null;
+  const late = new Set(); // parts of a row that come after its story
   const start = (id, title) => {
     block = null;
     at = named.has(id) ? null : { id, title: clean(title), lines: [] };
@@ -97,14 +98,19 @@ export function pageSections(root, { slugOf, prefix = '' }) {
       at.lines[at.lines.length - 1] += node.data;
       return;
     }
-    if (node.nodeType !== 1 || node.matches(SKIP)) return;
+    if (node.nodeType !== 1 || late.has(node) || node.matches(SKIP)) return;
     if (/^H[1-4]$/.test(node.tagName)) { start(nameOf(node), node.textContent); return; }
     const summary = node.matches('details[id]') ? node.querySelector('summary') : null;
     if (summary || node.matches('[id][data-title]')) {
       const outer = at;
       if (outer) outer.holds = true;
       start(bare(node.id), summary ? summary.textContent : node.dataset.title);
+      // The story of a row first, then the row itself (its title says most of it) and the picture's credit: a result
+      // shows the first words.
+      const last = summary ? [] : [...node.querySelectorAll(':scope > button, figcaption')];
+      for (const c of last) late.add(c);
       for (const c of node.childNodes) if (c !== summary) walk(c);
+      for (const c of last) { late.delete(c); walk(c); }
       at = outer;
       block = null;
       return;

@@ -15,7 +15,7 @@ const hrefOf = (type) => index.docs.flatMap((d, i) => (d.type === type ? [[d, li
 const found = (word) => lib.docs.filter((_, i) => index.text[i].includes(word)).map((d) => d.href);
 
 test('each part of the pages has its own address, and the page holds that part there', async () => {
-  const pages = hrefOf('page');
+  const pages = [...hrefOf('page'), ...hrefOf('how')];
   assert.equal(new Set(pages.map(([, href]) => href)).size, pages.length);
   const { settle, close } = browserFor(new URL('app/', root));
   try {
@@ -72,7 +72,7 @@ test('a character story opens over a page that holds the character; each Legge d
 
 test('these docs answer word search only: chapter search keeps its docs', () => {
   const { units } = read('app/data/search/deep.json');
-  index.docs.forEach((d, i) => { if (['char', 'legge', 'wangbi', 'zh', 'page'].includes(d.type)) assert.equal(units[i], 0, d.title); });
+  index.docs.forEach((d, i) => { if (['char', 'legge', 'wangbi', 'zh', 'page', 'how'].includes(d.type)) assert.equal(units[i], 0, d.title); });
 });
 
 test('an address opens its part, moves the focus there, and leaves a returning reader alone', async () => {

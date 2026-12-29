@@ -44,6 +44,7 @@ export function moreDocs({ hexagrams, text, lexicon }) {
   return docs;
 }
 
+const TYPE = { about: 'page', how: 'how' }; // a result's label names its page
 const PAGES = { about: 'About the Yi Jing', how: 'How a cast works' };
 // The cards that show one text at a time: all their texts, whichever is on screen when the page opens.
 const TAPS = {
@@ -63,12 +64,12 @@ export async function pageDocs(root) {
     for (const { id, title, body } of pageSections(page, { slugOf })) {
       const more = (TAPS[`${name}?s=${id}`] || []).filter(([, text]) => !plain(body).includes(plain(text))) // the one on screen is there
         .map(([label, text]) => `${label}: ${text}`);
-      docs.push({ type: 'page', key: name + (id ? `?s=${id}` : ''), title: plain(title), body: join(body, ...more), units: [] });
+      docs.push({ type: TYPE[name], key: name + (id ? `?s=${id}` : ''), title: plain(title), body: join(body, ...more), units: [] });
     }
   }
   for (const [key, x] of Object.entries({ ...HOW_WHY, ...ABOUT_WHY, ...PAGES_WHY })) {
     const on = /^#\/how\b/.test(x.more?.href) ? 'how' : 'about';
-    docs.push({ type: 'page', key: `${on}?why=${key}`, title: plain(x.title), body: join(...x.body, ...Object.values(x.notes || {}).map((n) => `${n.title}. ${n.body}`)), units: [] });
+    docs.push({ type: TYPE[on], key: `${on}?why=${key}`, title: plain(x.title), body: join(...x.body, ...Object.values(x.notes || {}).map((n) => `${n.title}. ${n.body}`)), units: [] });
   }
   for (const key of Object.keys(TAPS)) if (!docs.some((d) => d.key === key)) throw new Error(`${key}: the page has no such part`);
   close();
@@ -153,7 +154,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     docs, root, labels: LABEL,
     book: { id: 'yijing', title: 'Yi Jing', origin: 'https://yijing.windupworkshop.com' },
     hrefOf: (d) => (d.type === 'translator' ? `#/search?q=${encodeURIComponent(d.title)}` : resultHref(d)),
-    contextOf: (d) => (d.units.length ? context.get(d.units[0]) : d.type === 'page' ? PAGES[d.key.split('?')[0]] : ''),
+    contextOf: (d) => (d.units.length ? context.get(d.units[0]) : PAGES[String(d.key).split('?')[0]] || ''),
   });
   console.log(`search: ${count} entries`, byType);
 }

@@ -3,10 +3,10 @@
 importScripts('js/core/sw-range.js'); // swRange: Range (206) answers for cached audio, and the recordings to keep
 // <precache>
 const APP = 'changes';
-const VERSION = '8cf9d343f6bf';
+const VERSION = '6af1545791dd';
 const MODEL_VERSION = 'a31ada72';
 const BGE_VERSION = '0295ce0d94c263ed';
-const SEARCH_VERSION = 'ed427f7f';
+const SEARCH_VERSION = 'a35008fa';
 const AUDIO_VERSION = '58ae80ee';
 const ART_VERSION = '0b7220f2';
 const FILES = [
@@ -454,7 +454,7 @@ const SUMS = [
  "GrWDef/LW85tLWqWc2Rv2RcXZ2Bo8YtKcSTo8yNCpKI=",
  "BmUeFndsYiXZCFvEoxqiqtishkelqQOk1I48jsHUoQg=",
  "vhGic2a4iXwCuhbP1dJdQ6sUlV0VqlRU6hXR+L1P+1Q=",
- "ykMKf3ANlneNVF6fZCjQuHKEsRLpLyK81Yl0qsZti4s=",
+ "J0LbcrqTMpMEAqlLP/+2KQ3aAbHF65e/TIkA93IWgaI=",
  "5Ynbu0F/2YCWTs3t16bFzIg5jlYh9oEmJhi2ripzK8Q=",
  "NWpVE9iU9APNJTQ1BVK7Pl5zAVrtxcQdlCDQci7EAYo=",
  "sDxqi/s2+nAgyb2xmJNGf0nUQwgX63s4HDe6NDl7BOc=",
@@ -497,10 +497,10 @@ const LAZY_SUMS = {
  "ort/ort-wasm-simd-threaded.wasm": "ReruJ3Ya2IN0",
  "ort/ort.wasm.min.mjs": "aXUXIPYR430c",
  "data/search/deep.bin": "hGKA/2tmR1tn",
- "data/search/deep.json": "z4AXfrse46xx",
- "data/search/excerpts.json": "GKmzcXY/aW0X",
- "data/search/index.json": "gpPqgkiYEj0Z",
- "data/search/library.json": "ZJilkw+/JZkV",
+ "data/search/deep.json": "2vs5EEDwKjFX",
+ "data/search/excerpts.json": "xLNgJVZjWiLv",
+ "data/search/index.json": "+/CQ1QTXrYkL",
+ "data/search/library.json": "4x8yvZOyjsMJ",
  "data/search/vecs.bin": "JndBMQkA92cF",
  "audio/LICENSE.txt": "LPeQjfHQAHre",
  "audio/a1.mp3": "yCFD9Tu8o06A",
