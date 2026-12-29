@@ -209,6 +209,5 @@ export function momentSection() {
     h('h3', { text: 'What to read' }),
     h('p', { text: 'Read the moving lines first. They are the places where the moment is changing. Then read the figure the moment becomes. A cast with no moving line gives one figure only.' }),
     h('p', {}, 'The Zuozhuan, in its entry for 672 BCE, tells of an earlier cast: ', h('span', { lang: 'zh-Hant', text: '遇觀之否' }), ', “met 觀, going to 否”. That is hexagram 20 going to hexagram 12. Line 4 of hexagram 20 moved. Try it below: it starts on this cast.'),
-    h('h3', { text: 'Try it' }),
-    momentDemo());
+    h('div', { 'data-no-find': '' }, h('h3', { text: 'Try it' }), momentDemo())); // a tool, not a text to find
 }

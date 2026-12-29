@@ -18,7 +18,17 @@ import { TRIGRAM_ART } from '../text/art.js';
 import { whyLink } from '../text/explain.js';
 import { linkRefs, namesReady } from '../text/refs.js';
 import { mapStrip } from './map-strip.js';
+import { focusOn } from '../text/page-place.js';
 import { parallelsSlot } from './parallels.js';
+
+/**
+ * #/h/N?t=legge: Legge's translation unfolded under the judgment and each line, at the judgment. It unfolds as the page is
+ * built, so Back and a reload find the page as long as the reader left it.
+ */
+export function openLegge(root) {
+  for (const d of root.querySelectorAll('details.legge')) d.open = true;
+  scrollSoon(() => (root.isConnected ? focusOn(root.querySelector('details.legge')) : null));
+}
 
 export async function hexagramView(n, drawId, line = null, { live = () => true } = {}) {
   if (!(n >= 1 && n <= 64)) return h('p', { text: 'There are 64 hexagrams.' });

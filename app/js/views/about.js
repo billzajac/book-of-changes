@@ -5,6 +5,7 @@
 // Names of people and works link to Wikipedia (first mention on the page), hexagram references and page names
 // link in the app. The story cards link their own (see about-story.js).
 import { h, scrollSoon } from '../core/ui.js';
+import { focusOn, placeOn, reveal } from '../text/page-place.js';
 import { getTranslators, getIndex } from '../text/data.js';
 import { storyCards } from './about-story.js';
 import { bigPictureSection, chapterKicker, sectionLink } from './about-map.js';
@@ -145,6 +146,9 @@ export async function aboutView(sectionId, { live = () => true } = {}) {
   linkRefsIn(root);
   cardsSlot.replaceWith(cards);
   // After the router put the page in and scrolled to the top; reader input first cancels it.
-  if (sectionId) scrollSoon(() => (root.isConnected ? root.querySelector(`#${CSS.escape(sectionId)}`) : null));
+  if (sectionId) {
+    reveal(placeOn(root, sectionId));
+    scrollSoon(() => (root.isConnected ? focusOn(placeOn(root, sectionId)) : null));
+  }
   return root;
 }

@@ -1,13 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, mkdtempSync, mkdirSync, copyFileSync, rmSync } from 'node:fs';
+import { readFileSync, mkdtempSync, mkdirSync, copyFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { LABEL, resultHref } from '../app/js/text/search.js';
-import { excerpt, writeLibraryExport } from '../scripts/core/search-index.mjs';
-import { hexagramDocs } from '../scripts/build-search.mjs';
+import { excerpt, fold, plain, writeLibraryExport } from '../scripts/core/search-index.mjs';
+import { allDocs } from '../scripts/build-search.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
@@ -34,6 +34,7 @@ test('every href is a hash route; docs with a page link to it, with the hexagram
     if (d.units.length) {
       const n = d.units[0];
       assert.equal(href, resultHref(d));
+      assert.match(href, new RegExp(`^#/h/${n}(\\?|$)`));
       assert.equal(context, `Hexagram ${n} ${text.find((t) => t.n === n).name} · ${english(n)}`);
     }
   });
@@ -56,9 +57,9 @@ test('excerpts are at most 601 characters; a cut one ends with an ellipsis', () 
   assert.ok(exc.excerpts.some((e) => e.endsWith('…')));
 });
 
-test('each excerpt is the excerpt of that doc rebuilt from the data files', () => {
-  const hexagrams = readdirSync(new URL('app/data/hexagrams/', root)).filter((f) => /^\d\d\.json$/.test(f)).sort().map((f) => read(`app/data/hexagrams/${f}`));
-  const docs = hexagramDocs({ hexagrams, text, translators: read('app/data/translators.json') });
+test('each excerpt is the excerpt of that doc rebuilt from the data files and the pages', async () => {
+  const docs = await allDocs(root);
+  assert.deepEqual(index.text, docs.map((d) => fold(`${plain(d.title)}. ${plain(d.body)}`)), 'npm run build');
   assert.equal(docs.length, index.count);
   docs.forEach((d, i) => {
     assert.equal(d.title, index.docs[i].title, `${i}: doc order differs from index.json`);

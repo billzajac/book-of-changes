@@ -7,6 +7,7 @@ import { NAMES, YI_STEPS, WHEN, TIMELINE, PEOPLE } from '../text/story.js';
 import { linkNamesIn, linkRefsIn } from '../text/refs.js';
 import { sectionLink } from './about-map.js';
 import { onSwipe } from '../core/swipe.js';
+import { slugOf } from '../text/page-place.js';
 
 /** Text with its names and hexagram references linked (first mention of each, within this text). */
 const linked = (el) => linkRefsIn(linkNamesIn(el, new Set()));
@@ -92,7 +93,7 @@ function timelineCard() {
     h('span', { class: 'tl-book', text: t.book }),
     h('span', { class: 'tl-when' }, h('span', { text: t.when })),
     h('span', { class: 'tl-world' }, h('span', { class: 'sr-only', text: '. Elsewhere: ' }), t.world));
-    return h('li', {}, row, more);
+    return h('li', { id: `when-${slugOf(t.when)}`, 'data-title': `${t.when} · ${t.book}` }, row, more);
   });
   return card('史', 'Timeline', 'Three thousand years, side by side',
     h('div', { class: 'tl-head', 'aria-hidden': 'true' }, h('span', { text: 'The book' }), h('span'), h('span', { text: 'Elsewhere' })),
@@ -110,7 +111,7 @@ function peopleCard() {
     } },
     p.face ? h('img', { class: 'avatar', src: p.face, width: 80, height: 80, alt: '', loading: 'lazy', decoding: 'async' }) : zh(p.zh, 'avatar'),
     h('span', { class: 'person-name' }, p.name, h('span', { class: 'person-dates', text: p.dates })));
-    return h('li', {}, btn, story);
+    return h('li', { id: `who-${p.id}`, 'data-title': `${p.name}, ${p.dates}` }, btn, story);
   });
   return card('人', 'People', 'Who read it', h('ul', { class: 'people' }, people),
     h('p', { class: 'small muted', text: 'Tap a person for their story.' }));

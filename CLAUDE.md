@@ -165,7 +165,15 @@ once in its first three seconds. Later updates take effect on the next open or r
   `npm run build`) lists every hexagram, line, note, reflection, question,
   translator reading, and translator profile, and the Chinese of each
   judgment, image, and line (titled 卦辭, 大象, or the line label, never in
-  English, so an English query does not bring them up); `scripts/core/search-index.mjs`
+  English, so an English query does not bring them up). The story of
+  each character (`#/h/N?c=字` opens it over a page that holds the character), Legge (`#/h/N?t=legge` opens it
+  unfolded) and the parts of About and How, with their folded rows, people and why? sheets (`?why=ID`, `views/linked-sheet.js`), have string keys, so chapter search
+  leaves them out and word search finds them. The page sections come from the page itself: `scripts/page-docs.mjs`
+  builds the view in jsdom and splits it at its headings and its folds, and `text/page-place.js` finds, opens and focuses
+  the place an address names. A card that shows one text at a time lists its texts in `TAPS`. Not searchable: the
+  "Try it" tools (`data-no-find`), and the compass places in a trigram's sheet. After a change to About and How, run `npm run build`; `tests/page-docs.test.js` and
+  `tests/library-export.test.js` fail until then.
+  `scripts/core/search-index.mjs`
   embeds them into `app/data/search/` with the same code that embeds a query.
   `tests/core/fixtures/wordpiece.json` pins tokenizer parity. `index.json`
   names the hash of its `vecs.bin` (`vecsHash`): the page refuses a pair from
