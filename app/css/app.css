@@ -148,8 +148,8 @@ h3 { font-size: 1.1rem; margin: 1.2rem 0 .4rem; }
 .legge summary { cursor: pointer; color: var(--ink-3); font-size: .88rem; letter-spacing: .06em; min-height: 36px; display: flex; align-items: center; }
 .legge-missing { margin: .3rem 0; }
 .line { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--rule); scroll-margin-top: 4.5rem; }
-/* #/about?s=<id> scrolls a section to the top: keep its heading clear of the sticky header. */
-.about section[id] { scroll-margin-top: 4.5rem; }
+/* An address can scroll to a section, a heading or Legge's translation: keep it clear of the sticky header. */
+#view :is(section[id], h1, h2, h3, h4, details.legge) { scroll-margin-top: 4.5rem; }
 
 /* About: the story cards (views/about-story.js). A faint character sits in the lower right, under the text. */
 .story { margin: 1.2rem 0 2rem; }

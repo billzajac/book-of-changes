@@ -1,6 +1,7 @@
 // Build the search index for the Book of Changes: one entry per hexagram, line, note, reflection, question
 // to sit with, translator reading ("How translators split"), and translator profile, and one for the
-// Chinese of each judgment, image, and line. The core (scripts/core/search-index.mjs) embeds them and
+// Chinese of each judgment, image, and line; one per character story, per hexagram in Legge's translation, and per
+// section of the About and How pages. The core (scripts/core/search-index.mjs) embeds them and
 // writes app/data/search/.
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -8,11 +9,65 @@ import { plain, writeIndex, writeLibraryExport } from './core/search-index.mjs';
 import { parseLabel } from '../app/js/text/hexagram.js';
 import { LABEL, resultHref } from '../app/js/text/search.js';
 import { LENS } from '../app/js/text/sections.js';
+import { slugOf } from '../app/js/text/page-place.js';
+import { browserFor, pageSections } from './page-docs.mjs';
 
 /** Rendering lines as one line of text; '' marks a stanza break. */
 const lines = (rendering) => (rendering || []).filter((l) => l.trim()).map(plain).join(' / ');
 const sentence = (s) => (s && !/[.?!…]$/.test(s) ? `${s}.` : s);
 const join = (...parts) => parts.map(plain).filter(Boolean).join(' ');
+/**
+ * The text around the hexagrams: a story for each character that has one (opened over the first hexagram that holds the
+ * character) and Legge's translation, one doc per hexagram. Their keys are strings: chapter search ranks the hexagrams
+ * by the docs above, and these answer word search.
+ */
+export function moreDocs({ text, lexicon }) {
+  const docs = [];
+  const zhOf = (t) => t.name + t.judgment + t.image + t.lines.map((l) => l.zh).join('');
+  for (const [c, e] of Object.entries(lexicon)) {
+    const t = e.story && text.find((x) => zhOf(x).includes(c));
+    if (!t) continue;
+    const sense = plain(e.senses?.[0] || '');
+    docs.push({ type: 'char', key: c, title: `${c} ${(e.py || []).join(' / ')}`, body: join(sense && `${sense}.`, e.story, e.shuowenEn && `Shuowen: ${e.shuowenEn}`), units: [t.n], names: [c] });
+  }
+  for (const t of text) {
+    const body = join(t.legge.judgment, ...t.legge.lines);
+    if (body) docs.push({ type: 'legge', key: `legge-${t.n}`, title: `Legge on ${t.n} ${t.name}`, body, units: [t.n] });
+  }
+  return docs;
+}
+
+const PAGES = { about: 'About the Yi Jing', how: 'How a cast works' };
+/** The sections of the About and How pages, as their own code builds them (page-docs.mjs). */
+export async function pageDocs(root) {
+  const app = new URL('app/', root);
+  const { settle, close } = browserFor(app);
+  const docs = [];
+  for (const name of Object.keys(PAGES)) {
+    const view = await import(new URL(`js/views/${name}.js`, app).href);
+    const page = await view[`${name}View`]();
+    await settle();
+    for (const { id, title, body } of pageSections(page, { slugOf })) {
+      docs.push({ type: 'page', key: name + (id ? `?s=${id}` : ''), title: plain(title), body: plain(body), units: [] });
+    }
+  }
+  close();
+  return docs;
+}
+
+/** Every doc of the index, in its order. */
+export async function allDocs(root) {
+  const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
+  const dir = new URL('app/data/hexagrams/', root);
+  const hexagrams = readdirSync(dir).filter((f) => /^\d\d\.json$/.test(f)).sort().map((f) => JSON.parse(readFileSync(new URL(f, dir), 'utf8')));
+  const text = read('app/data/text.json');
+  return [
+    ...hexagramDocs({ hexagrams, text, translators: read('app/data/translators.json') }),
+    ...moreDocs({ text, lexicon: read('app/data/lexicon.json') }),
+    ...await pageDocs(root),
+  ];
+}
+
 /** "James Legge" → "Legge"; "Richard Wilhelm, English by Cary F. Baynes" → "Wilhelm"; "A B and C D" → "B and D". */
 const surname = (name) => name.split(',')[0].split(' and ').map((p) => p.trim().split(/\s+/).pop()).join(' and ');
 /** Each person named: "Richard Wilhelm, English by Cary F. Baynes" → ["Richard Wilhelm", "Cary F. Baynes"]. */
@@ -69,16 +124,16 @@ export function hexagramDocs({ hexagrams, text, translators }) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const root = new URL('../', import.meta.url);
   const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
-  const hexagrams = readdirSync(new URL('app/data/hexagrams/', root)).filter((f) => /^\d\d\.json$/.test(f)).sort().map((f) => read(`app/data/hexagrams/${f}`));
-  const docs = hexagramDocs({ hexagrams, text: read('app/data/text.json'), translators: read('app/data/translators.json') });
+  const text = read('app/data/text.json');
+  const docs = await allDocs(root);
   const { count, byType } = writeIndex({ docs, root });
   // Library search: a doc with a page links to it, under its hexagram; a translator has no page, so it links to this book's search.
-  const context = new Map(read('app/data/text.json').map((t) => [t.n, `Hexagram ${t.n} ${t.name} · ${hexagrams.find((r) => r.n === t.n)?.name.en}`]));
+  const context = new Map(text.map((t) => [t.n, `Hexagram ${t.n} ${t.name} · ${docs.find((d) => d.type === 'hexagram' && d.key === t.n).names[1]}`]));
   writeLibraryExport({
     docs, root, labels: LABEL,
     book: { id: 'yijing', title: 'Yi Jing', origin: 'https://yijing.windupworkshop.com' },
-    hrefOf: (d) => ((d.units || []).length ? resultHref(d) : `#/search?q=${encodeURIComponent(d.title)}`),
-    contextOf: (d) => ((d.units || []).length ? context.get(d.units[0]) : ''),
+    hrefOf: (d) => (d.type === 'translator' ? `#/search?q=${encodeURIComponent(d.title)}` : resultHref(d)),
+    contextOf: (d) => (d.units.length ? context.get(d.units[0]) : d.type === 'page' ? PAGES[d.key.split('?')[0]] : ''),
   });
   console.log(`search: ${count} entries`, byType);
 }

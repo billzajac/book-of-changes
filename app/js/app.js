@@ -11,12 +11,13 @@ import { makeSyncUi } from './core/sync-ui.js';
 import { gateDrafts, afterWipeDrafts } from './core/drafts.js';
 import { PACK, journalStore } from './text/pack.js';
 import { castView } from './views/cast.js';
-import { hexagramView } from './views/hexagram.js';
+import { hexagramView, openLinkedChar, openLegge } from './views/hexagram.js';
 import { browseView } from './views/browse.js';
 import { trigramsView } from './views/trigrams.js';
 import { journalView } from './views/journal.js';
 import { aboutView } from './views/about.js';
 import { howView } from './views/how.js';
+import { placeOn } from './text/page-place.js';
 import { searchView } from './views/search.js';
 import { wireSkipLink } from './views/skip-link.js';
 
@@ -116,8 +117,14 @@ const safeDecode = (s) => { try { return decodeURIComponent(s); } catch { return
 // and "unknown" for any other fragment, so no path part takes free text.
 const ROUTES = [
   [/^#?\/?$/, (m, { live }) => castView({ live }), 'cast'],
-  // ?d= a cast from the journal; ?l= a line to scroll to (a search result).
-  [/^#\/h\/(\d{1,2})(?:\?(?:d=([\w-]+)|l=([1-7])))?$/, (m, { live }) => hexagramView(Number(m[1]), m[2], m[3] ? Number(m[3]) : null, { live }), null],
+  // ?d= a cast from the journal; ?l= a line to scroll to; ?c= a character whose story opens; ?t=legge his translation,
+  // unfolded (search results).
+  [/^#\/h\/(\d{1,2})(?:\?(?:d=([\w-]+)|l=([1-7])|c=([^&]+)|t=(legge)))?$/, async (m, { live }) => {
+    const node = await hexagramView(Number(m[1]), m[2], m[3] ? Number(m[3]) : null, { live });
+    if (node && m[4]) openLinkedChar(node, Number(m[1]), safeDecode(m[4]));
+    if (node && m[5]) openLegge(node);
+    return node;
+  }, null],
   [/^#\/search(?:\?q=([^&]*))?$/, (m) => searchView(m[1] ? safeDecode(m[1]) : ''), 'search'],
   [/^#\/browse(?:\?v=(\w+))?$/, (m) => browseView(m[1]), 'browse'],
   [/^#\/trigrams$/, () => trigramsView(), 'browse'],
@@ -126,7 +133,7 @@ const ROUTES = [
   // ?s= a section to scroll to, as on About (a "Read more" from a why? sheet).
   [/^#\/how(?:\?s=([\w-]+))?$/, async (m) => {
     const node = await howView(m[1]);
-    if (m[1]) scrollSoon(() => (node.isConnected ? node.querySelector(`#${CSS.escape(m[1])}`) : null));
+    if (m[1]) scrollSoon(() => (node.isConnected ? placeOn(node, m[1]) : null));
     return node;
   }, 'about'],
 ];

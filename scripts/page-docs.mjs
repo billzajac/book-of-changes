@@ -1,0 +1,90 @@
+// The words of a page that is written in code (About, How), for the search index: one text for each heading, as a
+// reader sees it, with the id to scroll to. The page's own view builds the page in jsdom, so the search holds what
+// the page says and nothing is copied by hand. (The Tao app has a copy.)
+import { readFileSync } from 'node:fs';
+import { JSDOM } from 'jsdom';
+
+/**
+ * The globals that a view reads, on a page of the app (app: the URL of the app folder). Call it before the views are
+ * imported. Returns { settle, close }: settle() waits until what a view loads after it returns is on the page (the
+ * files are local); close() ends the page's timers and puts the globals back.
+ */
+export function browserFor(app) {
+  const { window } = new JSDOM('<!DOCTYPE html><main id="view"></main>', { url: 'https://example.org/', pretendToBeVisual: true });
+  const quiet = class { observe() {} unobserve() {} disconnect() {} };
+  window.CSS ||= { escape: (s) => String(s).replace(/[^\w-]/g, '\\$&') };
+  window.HTMLCanvasElement.prototype.getContext = () => null;
+  const over = {
+    window,
+    matchMedia: () => ({ matches: true, addEventListener() {}, removeEventListener() {} }), // reduced motion: nothing animates
+    scrollTo: () => {},
+    IntersectionObserver: quiet,
+    ResizeObserver: quiet,
+    fetch: async (path) => {
+      const body = readFileSync(new URL(String(path).replace(/^\.?\//, ''), app), 'utf8');
+      return { ok: true, status: 200, json: async () => JSON.parse(body), text: async () => body };
+    },
+  };
+  window.matchMedia = over.matchMedia;
+  window.scrollTo = over.scrollTo;
+  for (const k of ['document', 'location', 'history', 'localStorage', 'sessionStorage', 'Node', 'NodeFilter', 'Element', 'HTMLElement', 'SVGElement',
+    'Event', 'CustomEvent', 'MutationObserver', 'AbortController', 'AbortSignal', 'CSS']) over[k] = window[k];
+  for (const k of ['getComputedStyle', 'requestAnimationFrame', 'cancelAnimationFrame', 'addEventListener', 'removeEventListener', 'dispatchEvent',
+    'setTimeout', 'clearTimeout', 'setInterval', 'clearInterval']) {
+    over[k] = window[k].bind(window);
+  }
+  const wait = setTimeout; // Node's own
+  const before = Object.keys(over).map((k) => [k, Object.getOwnPropertyDescriptor(globalThis, k)]);
+  for (const [k, value] of Object.entries(over)) Object.defineProperty(globalThis, k, { value, configurable: true, writable: true });
+  const close = () => {
+    for (const [k, was] of before) if (was) Object.defineProperty(globalThis, k, was); else delete globalThis[k];
+    window.close();
+  };
+  return { settle: () => new Promise((done) => { wait(done, 150); }), close };
+}
+
+const BLOCK = 'p, li, dt, dd, td, th, figcaption, caption, summary, blockquote, div, section, article';
+// Controls and pictures are no text of the page; a contents list repeats its headings.
+const SKIP = 'nav, button, svg, canvas, select, input, textarea, label, script, style, [aria-hidden="true"], [role="status"], [aria-live]';
+const clean = (s) => s.replace(/\s+/g, ' ').trim();
+
+/**
+ * [{ id, title, body }] of a page, one for each heading (h1 to h4) with words under it. id: the name in the address
+ * (page-place.js): the heading's own id or its section's when it is the first heading there, else the slug of its
+ * words; '' for the h1 (the top of the page). prefix: what the page puts before its ids. The first of two sections with one name wins.
+ */
+export function pageSections(root, { slugOf, prefix = '' }) {
+  const out = [];
+  const named = new Set();
+  const nameOf = (el) => {
+    if (el.tagName === 'H1') return '';
+    const around = el.closest('[id]'); // itself, or a section that starts with this heading
+    const own = around && (around === el || around.querySelector('h1, h2, h3, h4') === el) ? around.id : '';
+    const id = own.startsWith(prefix) ? own.slice(prefix.length) : '';
+    return id && !named.has(id) ? id : slugOf(el.textContent);
+  };
+  let at = null;
+  let block = null;
+  const walk = (node) => {
+    if (node.nodeType === 3) {
+      if (!at || !node.data.trim() && !at.lines.length) return;
+      const b = node.parentElement.closest(BLOCK);
+      if (b !== block || !at.lines.length) { at.lines.push(''); block = b; }
+      at.lines[at.lines.length - 1] += node.data;
+      return;
+    }
+    if (node.nodeType !== 1 || node.matches(SKIP)) return;
+    if (/^H[1-4]$/.test(node.tagName)) {
+      at = { id: nameOf(node), title: clean(node.textContent), lines: [] };
+      if (named.has(at.id)) { at = null; return; }
+      named.add(at.id);
+      out.push(at);
+      block = null;
+      return;
+    }
+    for (const c of node.childNodes) walk(c);
+  };
+  walk(root);
+  return out.map(({ id, title, lines }) => ({ id, title, body: lines.map(clean).filter(Boolean).join('\n') }))
+    .filter((s) => s.title && s.body.length >= 40);
+}

@@ -18,6 +18,7 @@
     "@simplewebauthn/server": "14.1.0"
   },
   "devDependencies": {
+    "jsdom": "31.0.1",
     "onnxruntime-web": "1.23.2",
     "wrangler": "4.168.0"
   }
