@@ -38,7 +38,7 @@ test('each part of the pages has its own address, and the page holds that part t
       const first = /^H[1-4]$/.test(at.tagName) ? at : at.querySelector('h1, h2, h3, h4');
       assert.equal(first.textContent.replace(/\s+/g, ' ').trim(), d.title, href);
     }
-    assert.ok(!pages.some(([d]) => /\(, | , |\s\.(?:\s|$)/.test(d.snippet)), 'no word fell out of a sentence');
+    assert.ok(!pages.some(([, href]) => /\(, | , |\s\.(?:\s|$)/.test(index.text[lib.docs.findIndex((x) => x.href === href)])), 'no word fell out of a sentence');
   } finally { close(); }
 });
 
@@ -73,4 +73,64 @@ test('a character story opens over a page that holds the character; each Legge d
 test('these docs answer word search only: chapter search keeps its docs', () => {
   const { units } = read('app/data/search/deep.json');
   index.docs.forEach((d, i) => { if (['char', 'legge', 'wangbi', 'zh', 'page'].includes(d.type)) assert.equal(units[i], 0, d.title); });
+});
+
+test('an address opens its part, moves the focus there, and leaves a returning reader alone', async () => {
+  const { settle, close } = browserFor(new URL('app/', root));
+  try {
+    document.body.insertAdjacentHTML('beforeend', '<div id="sheet-root"></div>');
+    const { hexagramView, openLegge } = await import('../app/js/views/hexagram.js');
+    const { aboutView } = await import('../app/js/views/about.js');
+    const { howView } = await import('../app/js/views/how.js');
+    const { openLinkedChar, openLinkedWhy } = await import('../app/js/views/linked-sheet.js');
+    const { restore, stopRestore } = await import('../app/js/core/trail.js');
+    const main = document.getElementById('view');
+    const live = () => true;
+    const sheet = () => document.querySelector('[role="dialog"]')?.textContent || '';
+
+    location.hash = '#/h/48?t=legge';
+    const legge = await hexagramView(48, null, null, { live });
+    openLegge(legge);
+    assert.ok([...legge.querySelectorAll('details.legge')].every((d) => d.open), 'unfolded before the page is shown');
+    main.replaceChildren(legge);
+    await settle();
+    assert.equal(document.activeElement, legge.querySelector('details.legge summary'));
+
+    location.hash = '#/about?s=when-c-1250-bce';
+    const about = await aboutView('when-c-1250-bce', { live });
+    main.replaceChildren(about);
+    await settle();
+    assert.equal(document.activeElement.id, 'when-c-1250-bce');
+    assert.ok(!document.activeElement.querySelector('[hidden]'), 'the row is open');
+
+    // The reader moved on, or came back: no sheet, and the address stays.
+    const well = await hexagramView(48, null, null, { live });
+    main.replaceChildren(well);
+    location.hash = '#/h/48?c=x';
+    openLinkedChar(well, '井', () => false);
+    await settle();
+    restore(() => {}, { root: main });
+    openLinkedChar(well, '井', live);
+    await settle();
+    stopRestore();
+    openLinkedChar(well, '井', live);
+    location.hash = '#/h/47';
+    await settle();
+    assert.equal(location.hash, '#/h/47');
+    assert.doesNotMatch(sheet(), /well-field/);
+
+    location.hash = '#/h/48?c=x';
+    openLinkedChar(well, '井', live);
+    await settle();
+    assert.equal(location.hash, '#/h/48', 'Back does not open it again');
+    assert.match(sheet(), /well-field/);
+
+    const how = await howView();
+    main.replaceChildren(how);
+    location.hash = '#/how?why=yarrow-why';
+    openLinkedWhy(how, 'yarrow-why', live);
+    await settle();
+    assert.equal(location.hash, '#/how');
+    assert.match(sheet(), /intercalary month/);
+  } finally { close(); }
 });

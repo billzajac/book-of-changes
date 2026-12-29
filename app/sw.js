@@ -6,7 +6,7 @@ const APP = 'changes';
 const VERSION = '8cf9d343f6bf';
 const MODEL_VERSION = 'a31ada72';
 const BGE_VERSION = '0295ce0d94c263ed';
-const SEARCH_VERSION = '878957d3';
+const SEARCH_VERSION = 'ed427f7f';
 const AUDIO_VERSION = '58ae80ee';
 const ART_VERSION = '0b7220f2';
 const FILES = [
@@ -496,12 +496,12 @@ const LAZY_SUMS = {
  "ort/ort-wasm-simd-threaded.mjs": "kKVX0VwCusRQ",
  "ort/ort-wasm-simd-threaded.wasm": "ReruJ3Ya2IN0",
  "ort/ort.wasm.min.mjs": "aXUXIPYR430c",
- "data/search/deep.bin": "iqF9BcZyErGp",
- "data/search/deep.json": "DrXpa9umDS1C",
- "data/search/excerpts.json": "nOn5cdnKOomy",
- "data/search/index.json": "PYcznItiw5bm",
- "data/search/library.json": "24afkObr9DCa",
- "data/search/vecs.bin": "TmxIuEMMZusv",
+ "data/search/deep.bin": "hGKA/2tmR1tn",
+ "data/search/deep.json": "z4AXfrse46xx",
+ "data/search/excerpts.json": "GKmzcXY/aW0X",
+ "data/search/index.json": "gpPqgkiYEj0Z",
+ "data/search/library.json": "ZJilkw+/JZkV",
+ "data/search/vecs.bin": "JndBMQkA92cF",
  "audio/LICENSE.txt": "LPeQjfHQAHre",
  "audio/a1.mp3": "yCFD9Tu8o06A",
  "audio/a3.mp3": "FMglSlDp1P7T",

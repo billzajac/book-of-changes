@@ -13,11 +13,13 @@ export function browserFor(app) {
   const { window } = new JSDOM('<!DOCTYPE html><main id="view"></main>', { url: 'https://example.org/', pretendToBeVisual: true });
   const quiet = class { observe() {} unobserve() {} disconnect() {} };
   window.CSS ||= { escape: (s) => String(s).replace(/[^\w-]/g, '\\$&') };
+  window.Element.prototype.scrollIntoView = () => {};
   window.HTMLCanvasElement.prototype.getContext = () => null;
   const over = {
     window,
     matchMedia: () => ({ matches: true, addEventListener() {}, removeEventListener() {} }), // reduced motion: nothing animates
     scrollTo: () => {},
+    scrollY: 0,
     IntersectionObserver: quiet,
     ResizeObserver: quiet,
     fetch: async (path) => {
@@ -51,7 +53,15 @@ export function browserFor(app) {
 const BLOCK = 'p, li, dt, dd, td, th, figcaption, caption, summary, blockquote, div, section, article';
 // Controls and pictures are no text of the page; a contents list repeats its headings; a chapter label is in its heading.
 // Other buttons stay: a tappable character, term or name is a word of its sentence.
-const SKIP = 'nav, .btn, .pill, .why, .chapter-k, [data-no-find], svg, canvas, select, input, textarea, label, script, style, [aria-hidden="true"], [role="status"]';
+const SKIP = 'nav, .btn, .pill, .chapter-k, .card-k, [data-no-find], svg, canvas, select, input, textarea, label, script, style, [aria-hidden="true"], [role="status"]';
+// A button that is a row or a chip of its own, not a word in a sentence: each of its pieces starts a new line, so that
+// "I Ching" and "Yijing" do not run together. (A button of Han alone is one character of a run.)
+const ownLine = (button) => /\p{Script=Latin}/u.test(button.textContent)
+  && ![...button.parentElement.childNodes].some((n) => n.nodeType === 3 && n.data.trim());
+const blockOf = (el) => {
+  const button = el.closest('button');
+  return button && ownLine(button) ? el : el.closest(BLOCK);
+};
 const clean = (s) => s.replace(/\s+/g, ' ').trim();
 
 /**
@@ -81,8 +91,9 @@ export function pageSections(root, { slugOf, prefix = '' }) {
   const walk = (node) => {
     if (node.nodeType === 3) {
       if (!at || (!node.data.trim() && !at.lines.length)) return;
-      const b = node.parentElement.closest(BLOCK);
-      if (b !== block || !at.lines.length) { at.lines.push(''); block = b; }
+      const b = blockOf(node.parentElement);
+      const goesOn = /^\s*[.,:;]/.test(node.data); // a mark ends the piece before it
+      if ((b !== block && !goesOn) || !at.lines.length) { at.lines.push(''); block = b; }
       at.lines[at.lines.length - 1] += node.data;
       return;
     }
@@ -91,6 +102,7 @@ export function pageSections(root, { slugOf, prefix = '' }) {
     const summary = node.matches('details[id]') ? node.querySelector('summary') : null;
     if (summary || node.matches('[id][data-title]')) {
       const outer = at;
+      if (outer) outer.holds = true;
       start(bare(node.id), summary ? summary.textContent : node.dataset.title);
       for (const c of node.childNodes) if (c !== summary) walk(c);
       at = outer;
@@ -100,6 +112,7 @@ export function pageSections(root, { slugOf, prefix = '' }) {
     for (const c of node.childNodes) walk(c);
   };
   walk(root);
-  return out.map(({ id, title, lines }) => ({ id, title, body: lines.map(clean).filter(Boolean).join('\n') }))
-    .filter((s) => s.title && s.body.length >= 40);
+  return out.map(({ id, title, lines, holds }) => ({ id, title, holds, body: lines.map(clean).filter(Boolean).join('\n') }))
+    .filter((s) => s.title && (s.holds || s.body.length >= 40)) // the heading of folded parts stays, with no words of its own
+    .map(({ id, title, body }) => ({ id, title, body }));
 }

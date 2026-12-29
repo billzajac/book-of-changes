@@ -47,9 +47,9 @@ export function moreDocs({ hexagrams, text, lexicon }) {
 const PAGES = { about: 'About the Yi Jing', how: 'How a cast works' };
 // The cards that show one text at a time: all their texts, whichever is on screen when the page opens.
 const TAPS = {
-  'about?s=story': NAMES.map((x) => `${x.label}: ${x.text}`),
-  'about?s=one-character-three-readings': YI_STEPS.map((x) => `${x.title}. ${x.text}`),
-  'about?s=big-picture': GROW_STEPS.map((x) => `${x.zh} ${x.title}. ${x.text}`),
+  'about?s=story': NAMES.map((x) => [x.label, x.text]),
+  'about?s=one-character-three-readings': YI_STEPS.map((x) => [x.title, x.text]),
+  'about?s=big-picture': GROW_STEPS.map((x) => [`${x.zh} ${x.title}`, x.text]),
 };
 /** The parts of the About and How pages, as their own code builds them (page-docs.mjs), and the why? sheets. */
 export async function pageDocs(root) {
@@ -61,7 +61,8 @@ export async function pageDocs(root) {
     const page = await view[`${name}View`]();
     await settle();
     for (const { id, title, body } of pageSections(page, { slugOf })) {
-      const more = TAPS[`${name}?s=${id}`] || [];
+      const more = (TAPS[`${name}?s=${id}`] || []).filter(([, text]) => !plain(body).includes(plain(text))) // the one on screen is there
+        .map(([label, text]) => `${label}: ${text}`);
       docs.push({ type: 'page', key: name + (id ? `?s=${id}` : ''), title: plain(title), body: join(body, ...more), units: [] });
     }
   }
