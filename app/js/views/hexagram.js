@@ -18,29 +18,16 @@ import { TRIGRAM_ART } from '../text/art.js';
 import { whyLink } from '../text/explain.js';
 import { linkRefs, namesReady } from '../text/refs.js';
 import { mapStrip } from './map-strip.js';
-import { restoring } from '../core/trail.js';
+import { focusOn } from '../text/page-place.js';
 import { parallelsSlot } from './parallels.js';
 
-// An address from the search can name one thing on the page. It opens once the router has put the page in (a timer, as
-// scrollSoon). The address becomes the plain #/h/N first, so Back or a reload never opens it again.
-const onceShown = (node, open) => setTimeout(() => { if (node.isConnected && !restoring()) open(); }, 0);
-
-/** #/h/N?c=井: the character's sheet, over its hexagram. A character the lexicon does not hold opens nothing. */
-export function openLinkedChar(node, n, c) {
-  onceShown(node, async () => {
-    history.replaceState(history.state, '', `#/h/${n}`);
-    const lex = await getLexicon().catch(() => null);
-    if (node.isConnected && location.hash === `#/h/${n}` && lex && Object.hasOwn(lex, c)) openChar(c, null, {});
-  });
-}
-
-/** #/h/N?t=legge: Legge's translation unfolded under the judgment and each line, at the first one. */
-export function openLegge(node) {
-  onceShown(node, () => {
-    const all = [...node.querySelectorAll('details.legge')];
-    for (const d of all) d.open = true;
-    all[0]?.scrollIntoView({ block: 'start' });
-  });
+/**
+ * #/h/N?t=legge: Legge's translation unfolded under the judgment and each line, at the judgment. It unfolds as the page is
+ * built, so Back and a reload find the page as long as the reader left it.
+ */
+export function openLegge(root) {
+  for (const d of root.querySelectorAll('details.legge')) d.open = true;
+  scrollSoon(() => (root.isConnected ? focusOn(root.querySelector('details.legge')) : null));
 }
 
 export async function hexagramView(n, drawId, line = null, { live = () => true } = {}) {

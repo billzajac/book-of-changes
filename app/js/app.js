@@ -11,13 +11,14 @@ import { makeSyncUi } from './core/sync-ui.js';
 import { gateDrafts, afterWipeDrafts } from './core/drafts.js';
 import { PACK, journalStore } from './text/pack.js';
 import { castView } from './views/cast.js';
-import { hexagramView, openLinkedChar, openLegge } from './views/hexagram.js';
+import { hexagramView, openLegge } from './views/hexagram.js';
 import { browseView } from './views/browse.js';
 import { trigramsView } from './views/trigrams.js';
 import { journalView } from './views/journal.js';
 import { aboutView } from './views/about.js';
 import { howView } from './views/how.js';
-import { placeOn } from './text/page-place.js';
+import { focusOn, placeOn } from './text/page-place.js';
+import { openLinkedChar, openLinkedWhy } from './views/linked-sheet.js';
 import { searchView } from './views/search.js';
 import { wireSkipLink } from './views/skip-link.js';
 
@@ -121,7 +122,7 @@ const ROUTES = [
   // unfolded (search results).
   [/^#\/h\/(\d{1,2})(?:\?(?:d=([\w-]+)|l=([1-7])|c=([^&]+)|t=(legge)))?$/, async (m, { live }) => {
     const node = await hexagramView(Number(m[1]), m[2], m[3] ? Number(m[3]) : null, { live });
-    if (node && m[4]) openLinkedChar(node, Number(m[1]), safeDecode(m[4]));
+    if (node && m[4]) openLinkedChar(node, safeDecode(m[4]), live);
     if (node && m[5]) openLegge(node);
     return node;
   }, null],
@@ -129,11 +130,16 @@ const ROUTES = [
   [/^#\/browse(?:\?v=(\w+))?$/, (m) => browseView(m[1]), 'browse'],
   [/^#\/trigrams$/, () => trigramsView(), 'browse'],
   [/^#\/journal$/, (m, { back, live }) => journalView({ restore: back, live }), 'journal'], // Back brings back the search and filters
-  [/^#\/about(?:\?s=([\w-]+))?$/, (m, { live }) => aboutView(m[1], { live }), 'about'],
-  // ?s= a section to scroll to, as on About (a "Read more" from a why? sheet).
-  [/^#\/how(?:\?s=([\w-]+))?$/, async (m) => {
+  [/^#\/about(?:\?(?:s=([\w-]+)|why=([\w-]+)))?$/, async (m, { live }) => {
+    const node = await aboutView(m[1], { live });
+    if (node && m[2]) openLinkedWhy(node, m[2], live);
+    return node;
+  }, 'about'],
+  // ?s= a section to scroll to, as on About (a "Read more" from a why? sheet); ?why= a why? sheet (a search result).
+  [/^#\/how(?:\?(?:s=([\w-]+)|why=([\w-]+)))?$/, async (m, { live }) => {
     const node = await howView(m[1]);
-    if (m[1]) scrollSoon(() => (node.isConnected ? placeOn(node, m[1]) : null));
+    if (m[1]) scrollSoon(() => (node.isConnected ? focusOn(placeOn(node, m[1])) : null));
+    if (m[2]) openLinkedWhy(node, m[2], live);
     return node;
   }, 'about'],
 ];

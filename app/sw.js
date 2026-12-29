@@ -3,10 +3,10 @@
 importScripts('js/core/sw-range.js'); // swRange: Range (206) answers for cached audio, and the recordings to keep
 // <precache>
 const APP = 'changes';
-const VERSION = '4f581ac740b2';
+const VERSION = '8cf9d343f6bf';
 const MODEL_VERSION = 'a31ada72';
 const BGE_VERSION = '0295ce0d94c263ed';
-const SEARCH_VERSION = '0fac8884';
+const SEARCH_VERSION = '878957d3';
 const AUDIO_VERSION = '58ae80ee';
 const ART_VERSION = '0b7220f2';
 const FILES = [
@@ -233,6 +233,7 @@ const FILES = [
  "js/views/how-why.js",
  "js/views/how.js",
  "js/views/journal.js",
+ "js/views/linked-sheet.js",
  "js/views/map-strip.js",
  "js/views/parallels.js",
  "js/views/picker.js",
@@ -247,7 +248,7 @@ const SUMS = [
  "X4L0PeeMBS99IcbsYTraAavjXv4GD2yhnx0baYUelhs=",
  "5ajXIk/3G1z5IspQTxXd0zEe/OF46vrqxgOGZewjXQQ=",
  "buuAurDt0A7z82PbnYwcInjzBcuS0Xnv6ybymeK2I1s=",
- "TNUC4sAKlpBqoD8WiWkcNgmkia01yJAThaM10L6OMMQ=",
+ "Ps1uczg7F/oByLEL7f0qHeWNx5TxkHJ9WjKAWZGy854=",
  "Jp7jh2U6FyOEjy3+CeALoCD7UeSWi29POFvNEXOoPt0=",
  "dyB/3R+Ekdi4Sz9WkQrxwRV364EdP7xi1MncHVXTaPA=",
  "/JfA+wQHpYkEfUWnrOdgQheXRNOGAsGU84imajKcgBY=",
@@ -409,7 +410,7 @@ const SUMS = [
  "Ift343YM3uOwIQMtDONlKFx6zTs+Z1ahFFEBMOObTmk=",
  "T4BRsQOQGFZDk+WZGRalgyKkfq41SSWt5F2qTusdTJ0=",
  "48ndyInbA7d12X1D7P4BvFBKRXtxLSUa2nI3bOTW8TE=",
- "3SqmK8y3zvlR3KNL0pw3jkmkWf48X7YuhXH3yWkE7CI=",
+ "wP7LHd/zo6vafN9ZA7NqqpQcx2a5aLAAx02GPSxieFc=",
  "zhgXVyH/0o4JybhKd0FDXfjmDRIOfP2TVDmQaPeO9EI=",
  "GwdGZ/LxPfK+2666QV/HkvH4z7P5Zm2scec73SmkvX8=",
  "yw2GvTEsrrWd5L2cP03eBZEvWpQDyBh0zoZVU+n031Y=",
@@ -451,22 +452,23 @@ const SUMS = [
  "9+RpdLWumRCc20PqguBxRX2vn8TuhsH6IDZOEY3cozk=",
  "OjnJ4MjyGsD2LT8IWvx3SZBZ2FWNtVoGLOCVaVGS6wU=",
  "GrWDef/LW85tLWqWc2Rv2RcXZ2Bo8YtKcSTo8yNCpKI=",
- "KFQ/qPKFBCcT6cfCag860AibjPe+wj1r28ORo1/ol6Q=",
+ "BmUeFndsYiXZCFvEoxqiqtishkelqQOk1I48jsHUoQg=",
  "vhGic2a4iXwCuhbP1dJdQ6sUlV0VqlRU6hXR+L1P+1Q=",
- "c03NmIF8tiukAnf7bpQTmuDWoJHfhnxIS0uzyZjMSOM=",
+ "ykMKf3ANlneNVF6fZCjQuHKEsRLpLyK81Yl0qsZti4s=",
  "5Ynbu0F/2YCWTs3t16bFzIg5jlYh9oEmJhi2ripzK8Q=",
  "NWpVE9iU9APNJTQ1BVK7Pl5zAVrtxcQdlCDQci7EAYo=",
  "sDxqi/s2+nAgyb2xmJNGf0nUQwgX63s4HDe6NDl7BOc=",
  "RDK0O1aKq/c1zOFm5xEBtnBUdakO3UXX+htpUjRMcco=",
- "0wvSrFIxxnj5icV7XQF39lk6c7aF+fw2cawmB7lIxSw=",
- "I+LK1pNBWbkdrNqDSkvrzuh+IiQDxwNT6cDIZ1HD3fk=",
+ "wZyid8XCAkfrBp3P+qKMT4/s/IiG9tAB0C0DKeIGLW8=",
+ "lfwLAH5F5MTQVGKRPG0e/alf92Qmz9AL4D0pvUAI/xw=",
  "z0rTtmL1w+hd2xhYwbi8WWrMoV991+PEXqjNolnKcig=",
  "14tImP5SkrM/VeDRwgmQwYylQ+jv8OmVTROjcxIOp0I=",
- "5LUSyF0h0JdsxeV2GmxD7Yx3Wx9/sgtLsfn3nwNh488=",
+ "FLSObGV9O8MJrMS7RDsye2AgFmgUwsow0H3dnBVV/D8=",
  "s9cssj3bOMNYrFVzBRxrq1iylDqSLlsCg0FwZML51n4=",
- "UXbGApbIGfw1Gyn9oYQwmtlFfDW3eIKw/ccLvrIhWwY=",
+ "us/temlTnw+PEpuwb9m8yS4MrV5KTIqmF7XdUc+8w3I=",
  "M+pVPueYJMSVaRTVsBFG9j3nr+5f6a9HsIjpfHDsACg=",
  "ZWDedvHYx/HZR3b/KJsJ0xmpM8hfAPpQ9QtdQ7+0ILk=",
+ "8goONnk03gnMbQ7k06JaCTm9q/Wxl5lBLqMRVYWYkpQ=",
  "OKos7NTLkBwpxKGNcjI1ep/zXh5iqzEcVekbBfXevLU=",
  "cdZ6XCBhz9Jxgov8K1ti/xMOhbzJEoRr1+YDwlaavQ8=",
  "I+QS+i0hEtnnGUC1Wvkm/tXgKH5o1Ymqi8jHUrEqrBA=",
@@ -494,12 +496,12 @@ const LAZY_SUMS = {
  "ort/ort-wasm-simd-threaded.mjs": "kKVX0VwCusRQ",
  "ort/ort-wasm-simd-threaded.wasm": "ReruJ3Ya2IN0",
  "ort/ort.wasm.min.mjs": "aXUXIPYR430c",
- "data/search/deep.bin": "C1swJbk51SnP",
- "data/search/deep.json": "Hj6WNf6CWwUU",
- "data/search/excerpts.json": "JUnz5QdBptcx",
- "data/search/index.json": "NTXFUDMHn/om",
- "data/search/library.json": "GMzHZj/yPURd",
- "data/search/vecs.bin": "y+TFjZmTbgLO",
+ "data/search/deep.bin": "iqF9BcZyErGp",
+ "data/search/deep.json": "DrXpa9umDS1C",
+ "data/search/excerpts.json": "nOn5cdnKOomy",
+ "data/search/index.json": "PYcznItiw5bm",
+ "data/search/library.json": "24afkObr9DCa",
+ "data/search/vecs.bin": "TmxIuEMMZusv",
  "audio/LICENSE.txt": "LPeQjfHQAHre",
  "audio/a1.mp3": "yCFD9Tu8o06A",
  "audio/a3.mp3": "FMglSlDp1P7T",

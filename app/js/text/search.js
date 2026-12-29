@@ -25,7 +25,7 @@ export const INTRO = 'Search by idea, not only by word. It looks through the Chi
 
 /**
  * Where a result link leads: a line, in English or Chinese, opens at its line (#/h/N?l=P); a character story opens over
- * its hexagram (?c=); Legge opens unfolded (?t=legge); a part of About or How is its own address (its key); the rest
+ * its hexagram (?c=); Legge opens unfolded (?t=legge); a part of About or How, or a why? sheet, is its own address (its key); the rest
  * open the hexagram.
  */
 export const resultHref = (d) => (d.type === 'page' ? `#/${d.key}`

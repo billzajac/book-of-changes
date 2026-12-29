@@ -29,14 +29,19 @@ export function browserFor(app) {
   window.scrollTo = over.scrollTo;
   for (const k of ['document', 'location', 'history', 'localStorage', 'sessionStorage', 'Node', 'NodeFilter', 'Element', 'HTMLElement', 'SVGElement',
     'Event', 'CustomEvent', 'MutationObserver', 'AbortController', 'AbortSignal', 'CSS']) over[k] = window[k];
-  for (const k of ['getComputedStyle', 'requestAnimationFrame', 'cancelAnimationFrame', 'addEventListener', 'removeEventListener', 'dispatchEvent',
-    'setTimeout', 'clearTimeout', 'setInterval', 'clearInterval']) {
+  for (const k of ['getComputedStyle', 'requestAnimationFrame', 'cancelAnimationFrame', 'addEventListener', 'removeEventListener', 'dispatchEvent']) {
     over[k] = window[k].bind(window);
   }
-  const wait = setTimeout; // Node's own
+  // Node's own timers, kept so close() can stop them.
+  const wait = setTimeout;
+  const every = setInterval;
+  const timers = new Set();
+  over.setTimeout = (...a) => { const t = wait(...a); timers.add(t); return t; };
+  over.setInterval = (...a) => { const t = every(...a); timers.add(t); return t; };
   const before = Object.keys(over).map((k) => [k, Object.getOwnPropertyDescriptor(globalThis, k)]);
   for (const [k, value] of Object.entries(over)) Object.defineProperty(globalThis, k, { value, configurable: true, writable: true });
   const close = () => {
+    for (const t of timers) clearTimeout(t);
     for (const [k, was] of before) if (was) Object.defineProperty(globalThis, k, was); else delete globalThis[k];
     window.close();
   };
@@ -44,41 +49,51 @@ export function browserFor(app) {
 }
 
 const BLOCK = 'p, li, dt, dd, td, th, figcaption, caption, summary, blockquote, div, section, article';
-// Controls and pictures are no text of the page; a contents list repeats its headings.
-const SKIP = 'nav, button, svg, canvas, select, input, textarea, label, script, style, [aria-hidden="true"], [role="status"], [aria-live]';
+// Controls and pictures are no text of the page; a contents list repeats its headings; a chapter label is in its heading.
+// Other buttons stay: a tappable character, term or name is a word of its sentence.
+const SKIP = 'nav, .btn, .pill, .why, .chapter-k, [data-no-find], svg, canvas, select, input, textarea, label, script, style, [aria-hidden="true"], [role="status"]';
 const clean = (s) => s.replace(/\s+/g, ' ').trim();
 
 /**
- * [{ id, title, body }] of a page, one for each heading (h1 to h4) with words under it. id: the name in the address
+ * [{ id, title, body }] of a page, one for each heading (h1 to h4) with words under it, and one for each folded part
+ * that has an address: details[id] (its summary is the title) and [id][data-title]. id: the name in the address
  * (page-place.js): the heading's own id or its section's when it is the first heading there, else the slug of its
- * words; '' for the h1 (the top of the page). prefix: what the page puts before its ids. The first of two sections with one name wins.
+ * words; '' for the h1 (the top of the page). prefix: what the page puts before its ids. The first of two parts with one
+ * name wins.
  */
 export function pageSections(root, { slugOf, prefix = '' }) {
   const out = [];
   const named = new Set();
+  const bare = (id) => (id.startsWith(prefix) ? id.slice(prefix.length) : '');
   const nameOf = (el) => {
     if (el.tagName === 'H1') return '';
     const around = el.closest('[id]'); // itself, or a section that starts with this heading
-    const own = around && (around === el || around.querySelector('h1, h2, h3, h4') === el) ? around.id : '';
-    const id = own.startsWith(prefix) ? own.slice(prefix.length) : '';
-    return id && !named.has(id) ? id : slugOf(el.textContent);
+    const own = around && (around === el || around.querySelector('h1, h2, h3, h4') === el) ? bare(around.id) : '';
+    return own && !named.has(own) ? own : slugOf(el.textContent);
   };
   let at = null;
   let block = null;
+  const start = (id, title) => {
+    block = null;
+    at = named.has(id) ? null : { id, title: clean(title), lines: [] };
+    if (at) { named.add(id); out.push(at); }
+  };
   const walk = (node) => {
     if (node.nodeType === 3) {
-      if (!at || !node.data.trim() && !at.lines.length) return;
+      if (!at || (!node.data.trim() && !at.lines.length)) return;
       const b = node.parentElement.closest(BLOCK);
       if (b !== block || !at.lines.length) { at.lines.push(''); block = b; }
       at.lines[at.lines.length - 1] += node.data;
       return;
     }
     if (node.nodeType !== 1 || node.matches(SKIP)) return;
-    if (/^H[1-4]$/.test(node.tagName)) {
-      at = { id: nameOf(node), title: clean(node.textContent), lines: [] };
-      if (named.has(at.id)) { at = null; return; }
-      named.add(at.id);
-      out.push(at);
+    if (/^H[1-4]$/.test(node.tagName)) { start(nameOf(node), node.textContent); return; }
+    const summary = node.matches('details[id]') ? node.querySelector('summary') : null;
+    if (summary || node.matches('[id][data-title]')) {
+      const outer = at;
+      start(bare(node.id), summary ? summary.textContent : node.dataset.title);
+      for (const c of node.childNodes) if (c !== summary) walk(c);
+      at = outer;
       block = null;
       return;
     }

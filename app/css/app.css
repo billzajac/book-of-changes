@@ -149,7 +149,8 @@ h3 { font-size: 1.1rem; margin: 1.2rem 0 .4rem; }
 .legge-missing { margin: .3rem 0; }
 .line { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--rule); scroll-margin-top: 4.5rem; }
 /* An address can scroll to a section, a heading or Legge's translation: keep it clear of the sticky header. */
-#view :is(section[id], h1, h2, h3, h4, details.legge) { scroll-margin-top: 4.5rem; }
+#view :is(section[id], li[id], h1, h2, h3, h4, details.legge) { scroll-margin-top: 4.5rem; }
+#view :is(section, li, h1, h2, h3, h4, .line)[tabindex="-1"]:focus { outline: none; }
 
 /* About: the story cards (views/about-story.js). A faint character sits in the lower right, under the text. */
 .story { margin: 1.2rem 0 2rem; }
@@ -212,7 +213,8 @@ h3 { font-size: 1.1rem; margin: 1.2rem 0 .4rem; }
 .avatar { object-fit: cover; }
 .person-story { padding: 0 .7rem .7rem; font-size: .9rem; line-height: 1.4; color: var(--ink-2); }
 .person-story p { margin: .3rem 0 0; }
-.person-story .story-fig img { max-height: 12rem; }
+/* A set height: the picture loads late, and the page must not move under a reader who landed on this person. */
+.person-story .story-fig img { height: 12rem; object-fit: contain; }
 .story-fig { margin: .4rem 0 0; }
 .story-fig img { display: block; width: auto; max-width: 100%; height: auto; max-height: 20rem; margin: 0 auto; border-radius: 8px; }
 .story-fig figcaption { margin-top: .3rem; font-size: .8rem; line-height: 1.35; color: var(--ink-3); text-align: center; }

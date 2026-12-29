@@ -1,6 +1,6 @@
 // Build the search index for the Book of Changes: one entry per hexagram, line, note, reflection, question
 // to sit with, translator reading ("How translators split"), and translator profile, and one for the
-// Chinese of each judgment, image, and line; one per character story, per hexagram in Legge's translation, and per
+// Chinese of each judgment, image, and line; one per character story, per hexagram in Legge's translation, per why? sheet, and per
 // section of the About and How pages. The core (scripts/core/search-index.mjs) embeds them and
 // writes app/data/search/.
 import { readFileSync, readdirSync } from 'node:fs';
@@ -10,6 +10,10 @@ import { parseLabel } from '../app/js/text/hexagram.js';
 import { LABEL, resultHref } from '../app/js/text/search.js';
 import { LENS } from '../app/js/text/sections.js';
 import { slugOf } from '../app/js/text/page-place.js';
+import { GROW_STEPS, NAMES, YI_STEPS } from '../app/js/text/story.js';
+import { EXPLAIN as HOW_WHY } from '../app/js/text/explain-how.js';
+import { EXPLAIN as ABOUT_WHY } from '../app/js/text/explain-about.js';
+import { EXPLAIN as PAGES_WHY } from '../app/js/text/explain-pages.js';
 import { browserFor, pageSections } from './page-docs.mjs';
 
 /** Rendering lines as one line of text; '' marks a stanza break. */
@@ -18,15 +22,18 @@ const sentence = (s) => (s && !/[.?!…]$/.test(s) ? `${s}.` : s);
 const join = (...parts) => parts.map(plain).filter(Boolean).join(' ');
 /**
  * The text around the hexagrams: a story for each character that has one (opened over the first hexagram that holds the
- * character) and Legge's translation, one doc per hexagram. Their keys are strings: chapter search ranks the hexagrams
+ * character, in the received text, the Tuan or our notes) and Legge's translation, one doc per hexagram: with one
+ * per line, his short dragon lines in hexagram 1 crowded hexagram 2 out of a search for "dragon". Their keys are strings: chapter search ranks the hexagrams
  * by the docs above, and these answer word search.
  */
-export function moreDocs({ text, lexicon }) {
+export function moreDocs({ hexagrams, text, lexicon }) {
   const docs = [];
   const zhOf = (t) => t.name + t.judgment + t.image + t.lines.map((l) => l.zh).join('');
+  const holders = [zhOf, (t) => String(t.tuan), (t) => JSON.stringify(hexagrams.find((r) => r.n === t.n))];
   for (const [c, e] of Object.entries(lexicon)) {
-    const t = e.story && text.find((x) => zhOf(x).includes(c));
-    if (!t) continue;
+    if (!e.story) continue;
+    const t = holders.reduce((found, zh) => found || text.find((x) => zh(x).includes(c)), null);
+    if (!t) throw new Error(`the story of ${c}: no hexagram holds the character`);
     const sense = plain(e.senses?.[0] || '');
     docs.push({ type: 'char', key: c, title: `${c} ${(e.py || []).join(' / ')}`, body: join(sense && `${sense}.`, e.story, e.shuowenEn && `Shuowen: ${e.shuowenEn}`), units: [t.n], names: [c] });
   }
@@ -38,7 +45,13 @@ export function moreDocs({ text, lexicon }) {
 }
 
 const PAGES = { about: 'About the Yi Jing', how: 'How a cast works' };
-/** The sections of the About and How pages, as their own code builds them (page-docs.mjs). */
+// The cards that show one text at a time: all their texts, whichever is on screen when the page opens.
+const TAPS = {
+  'about?s=story': NAMES.map((x) => `${x.label}: ${x.text}`),
+  'about?s=one-character-three-readings': YI_STEPS.map((x) => `${x.title}. ${x.text}`),
+  'about?s=big-picture': GROW_STEPS.map((x) => `${x.zh} ${x.title}. ${x.text}`),
+};
+/** The parts of the About and How pages, as their own code builds them (page-docs.mjs), and the why? sheets. */
 export async function pageDocs(root) {
   const app = new URL('app/', root);
   const { settle, close } = browserFor(app);
@@ -48,9 +61,15 @@ export async function pageDocs(root) {
     const page = await view[`${name}View`]();
     await settle();
     for (const { id, title, body } of pageSections(page, { slugOf })) {
-      docs.push({ type: 'page', key: name + (id ? `?s=${id}` : ''), title: plain(title), body: plain(body), units: [] });
+      const more = TAPS[`${name}?s=${id}`] || [];
+      docs.push({ type: 'page', key: name + (id ? `?s=${id}` : ''), title: plain(title), body: join(body, ...more), units: [] });
     }
   }
+  for (const [key, x] of Object.entries({ ...HOW_WHY, ...ABOUT_WHY, ...PAGES_WHY })) {
+    const on = /^#\/how\b/.test(x.more?.href) ? 'how' : 'about';
+    docs.push({ type: 'page', key: `${on}?why=${key}`, title: plain(x.title), body: join(...x.body, ...Object.values(x.notes || {}).map((n) => `${n.title}. ${n.body}`)), units: [] });
+  }
+  for (const key of Object.keys(TAPS)) if (!docs.some((d) => d.key === key)) throw new Error(`${key}: the page has no such part`);
   close();
   return docs;
 }
@@ -63,7 +82,7 @@ export async function allDocs(root) {
   const text = read('app/data/text.json');
   return [
     ...hexagramDocs({ hexagrams, text, translators: read('app/data/translators.json') }),
-    ...moreDocs({ text, lexicon: read('app/data/lexicon.json') }),
+    ...moreDocs({ hexagrams, text, lexicon: read('app/data/lexicon.json') }),
     ...await pageDocs(root),
   ];
 }

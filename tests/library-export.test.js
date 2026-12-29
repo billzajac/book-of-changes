@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { LABEL, resultHref } from '../app/js/text/search.js';
-import { excerpt, writeLibraryExport } from '../scripts/core/search-index.mjs';
+import { excerpt, fold, plain, writeLibraryExport } from '../scripts/core/search-index.mjs';
 import { allDocs } from '../scripts/build-search.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -59,6 +59,7 @@ test('excerpts are at most 601 characters; a cut one ends with an ellipsis', () 
 
 test('each excerpt is the excerpt of that doc rebuilt from the data files and the pages', async () => {
   const docs = await allDocs(root);
+  assert.deepEqual(index.text, docs.map((d) => fold(`${plain(d.title)}. ${plain(d.body)}`)), 'npm run build');
   assert.equal(docs.length, index.count);
   docs.forEach((d, i) => {
     assert.equal(d.title, index.docs[i].title, `${i}: doc order differs from index.json`);
